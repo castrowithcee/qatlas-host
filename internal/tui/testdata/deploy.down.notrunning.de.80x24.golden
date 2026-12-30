@@ -1,15 +1,13 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Befunde zeigen  Menü  ⇄ Neu laden  ✕ Beenden         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Der Deploy-Dienst ist eingerichtet, läuft aber nicht.                   
-  ▣  │  O öffnet die Befunde des Doctors mit Ursache und Reparatur.             
-  ◈  │                                                                          
-  ◷  │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
- [▤] │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ✧ Befunde zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
+  ▭  │  Der Deploy-Dienst ist eingerichtet, läuft aber nicht.                   
+  ⌔  │  O öffnet die Befunde des Doctors mit Ursache und Reparatur.             
+  ▬  │                                                                          
+  ▟  │                                                                          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Rezept installieren oder einstellen             
-  ▣  │                                                  
-  ◈  │Schlägt vor, ein Software-Rezept zu installieren  
-  ◷  │oder das auf dem Host installierte einzustellen.  
-  ▦  │                                                  
-  ◌  │Rezept                                            
-  ▤  │ aide                                          ▾  
- [⌖] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ⊞  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
+  ▭  │  Rezept installieren oder einstellen             
+  ⌔  │                                                  
+  ▬  │Schlägt vor, ein Software-Rezept zu installieren  
+  ▟  │oder das auf dem Host installierte einzustellen.  
+  ⬘  │                                                  
+  ◍  │Rezept                                            
+  ➤  │ aide                                          ▾  
+ [⊜] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Angeboten werden nur Rezepte, die sich von hier   
      │installieren oder einstellen lassen.              
      │Aktion                                            
@@ -21,10 +21,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+  ✲  │                                                  
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

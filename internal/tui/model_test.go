@@ -175,7 +175,7 @@ func TestReloadReadsAgainWithoutRefreshingRegistries(t *testing.T) {
 	if b.called("status") != 2 || b.called("updates") != 2 || b.called("refresh") != 0 {
 		t.Fatalf("calls %v", b.calls)
 	}
-	for _, name := range []string{"log", "changelog", "backups", "window"} {
+	for _, name := range []string{"Log", "changelog", "backups", "window"} {
 		if b.called(name) != 0 {
 			t.Errorf("the overview called %s", name)
 		}

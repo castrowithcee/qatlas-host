@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  Create data directories                                                                    
-  ▸ ▣ Security           ▐│ ╔═ Create data directories ════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups            ▐│ ║ ⚠ Create the missing data directories of the stack demo-     ║                            
-  ▸ ◷ Monitoring         ▐│ ║   stack and deploy it?                                       ║                            
-  ▸ ▦ Software           ▐│ ║                                                              ║                            
-  ▸ ◌ Network            ▐│ ║ Only the directories below are created, with this owner and  ║                            
-  ▾ ▤ Deployment         ▐│O║ mode. Existing directories stay as they are. Then a run of   ║                            
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Create data directories                                                                    
+  ▸ ⌔ Security           ▐│ ╔═ Create data directories ════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups            ▐│ ║ ⚠ Create the missing data directories of the stack demo-     ║                            
+  ▸ ▟ Monitoring         ▐│ ║   stack and deploy it?                                       ║                            
+  ▸ ⬘ Software           ▐│ ║                                                              ║                            
+  ▸ ◍ Network            ▐│ ║ Only the directories below are created, with this owner and  ║                            
+  ▾ ➤ Deployment         ▐│O║ mode. Existing directories stay as they are. Then a run of   ║                            
         Stacks           ▐│ ║ the stack is started.                                        ║                            
          [Overview]      ▐│━║ stack folder: /srv/stacks/demo-stack                         ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Update rules   ▐│U║ owner: 1000:1000                                             ║                            
@@ -15,10 +15,10 @@
           Compose        ▕│ ║   data/db                                                    ║                            
           Check          ▕│─║   data/files                                                 ║─────────────────────────── 
         Changes          ▕│ ║                                                              ║                            
-        Runs             ▕│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Runs             ▕│ ║                                   > Cancel <  [ Yes, do it ] ║                            
         Containers       ▕│ ╚══════════════════════════════════════════════════════════════╝                            
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

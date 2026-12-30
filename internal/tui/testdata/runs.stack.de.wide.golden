@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Überwachung        ▕│ zurück auf Stand davor  Dienstlog  alle Stacks  Log  ⌕ Suchen  Zurück   ↯ Aktionen  ⍰ Hilfe 
-  ▸ ▦ Software           ▐│  Nur Läufe von demo-stack. f zeigt alle Stacks.                                             
-  ▸ ◌ Netzwerk           ▐│  STACK       START        ERGEBNIS        AUSLÖSER  DAUER  LAUF                       TAG   
-  ▾ ▤ Deployment         ▐│  ────────────────────────────────────────────────────────────────────────────────────────   
-        Stacks           ▕│> demo-stack  10-30 14:02  erfolgreich     update    48s    20261030T140200Z-0000000c  -     
-        Änderungen       ▕│  demo-stack  10-29 02:00  fehlgeschlagen  poll      850ms  20261029T020000Z-00000010  -     
-       [Läufe]           ▕│                                                                                             
+  ▸ ▟ Überwachung        ▕│ ↶ Zurück auf Stand davor  ▯ Dienstlog  ▿ Alle Stacks  Log  ⌕ Suchen     ↯ Aktionen  ? Hilfe 
+  ▸ ⬘ Software           ▐│ ◉ Stack-Details  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                   
+  ▸ ◍ Netzwerk           ▐│  Nur Läufe von demo-stack. f zeigt alle Stacks.                                             
+  ▾ ➤ Deployment         ▐│  STACK       START        ERGEBNIS        AUSLÖSER  DAUER  LAUF                       TAG   
+        Stacks           ▕│  ────────────────────────────────────────────────────────────────────────────────────────   
+        Änderungen       ▕│> demo-stack  10-30 14:02  erfolgreich     update    48s    20261030T140200Z-0000000c  -     
+       [Läufe]           ▕│  demo-stack  10-29 02:00  fehlgeschlagen  poll      850ms  20261029T020000Z-00000010  -     
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

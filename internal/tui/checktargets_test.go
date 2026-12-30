@@ -134,13 +134,13 @@ func TestRegistryCheckIsInTheFooter(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), pageWidth, 40)
 	m.mouseOn = true
 	screen := m.render()
-	for _, want := range []string{" check registries ", " check all "} {
+	for _, want := range []string{" Check registries ", " Check all "} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the footer lacks %q:\n%s", want, screen)
 		}
 	}
 	send(m, "enter")
-	if !strings.Contains(shown(m), "check registries") {
+	if !strings.Contains(shown(m), "Check registries") {
 		t.Fatalf("the detail lacks the check:\n%s", m.render())
 	}
 }

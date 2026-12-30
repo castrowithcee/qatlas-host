@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ⊞  │                                ↯ Actions  ? Help 
   ╔═ Back to the state before ═══════════════════ × ═╗ ▐
   ║ ⚠ Set demo-stack back to the state before the    ║ ▐
   ║   update run 20261030T140200Z-0000000c?          ║ ▐
@@ -15,10 +15,10 @@
   ║ Version only: The data stays, the old version    ║│▕
   ║ may not understand migrated data.                ║│▕
   ║ This run made no backup, so only the version can ║╯▕
-  ║ go back.                                         ║╮▕
+──║ go back.                                         ║╮▕
   ║                                                  ║│▕
-──║                     > cancel <  [ version only ] ║│▕
+  ║                     > Cancel <  [ Version only ] ║│▕
   ╚══════════════════════════════════════════════════╝│▕
-  »  ││     Adds a dark theme.                        │▕
+     ││     Adds a dark theme.                        │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

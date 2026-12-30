@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  Eigenes Fenster von rootless:alice                                                         
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Tage                                                                                         
-  ▸ ◷ Überwachung        ▐│ ╔═ Eigenes Fenster setzen ═════════════════════════════════ × ═╗                            
-  ▸ ▦ Software           ▐│─║ ⚠ Das eigene Fenster von rootless:alice setzen?              ║─────────────────────────── 
-  ▸ ◌ Netzwerk           ▐│B║                                                              ║                            
-  ▾ ▤ Deployment         ▐│ ║ Nur diese Instanz ändert sich. Sie folgt dem Host-Fenster    ║                            
-        Stacks           ▐│━║ erst nach dem Zurücksetzen wieder.                           ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        Änderungen       ▐│H║ Beginn: 04:30 -> 04:45                                       ║                            
-        Läufe            ▐│D║ $ sudo qhost window set --start 04:45 --output json --engine ║                            
-        Container        ▐│ ║   rootless:alice                                             ║                            
-        Vorschläge       ▐│─║                                                              ║─────────────────────────── 
-        Zugangsdaten     ▐│Z║                              > abbrechen <  [ ja, mit sudo ] ║                            
-       [Wartungsfenster] ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-        Benachrichtigung…▕│──────────────────────────────────────────────────────────────────────────────────────────── 
-        Webhooks         ▕│                                                                                             
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Eigenes Fenster von rootless:alice                                                         
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Tage                                                                                         
+  ▸ ▟ Überwachung         │ ╔═ Eigenes Fenster setzen ═════════════════════════════════ × ═╗                            
+  ▸ ⬘ Software            │─║ ⚠ Das eigene Fenster von rootless:alice setzen?              ║─────────────────────────── 
+  ▸ ◍ Netzwerk            │B║                                                              ║                            
+  ▾ ➤ Deployment          │ ║ Nur diese Instanz ändert sich. Sie folgt dem Host-Fenster    ║                            
+        Stacks            │━║ erst nach dem Zurücksetzen wieder.                           ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Änderungen        │H║ Beginn: 04:30 -> 04:45                                       ║                            
+        Läufe             │D║ $ sudo qhost window set --start 04:45 --output json --engine ║                            
+        Container         │ ║   rootless:alice                                             ║                            
+        Vorschläge        │─║                                                              ║─────────────────────────── 
+        Zugangsdaten      │Z║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
+       [Wartungsfenster]  │ ╚══════════════════════════════════════════════════════════════╝                            
+        Benachrichtigung… │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]

@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Software › Rezepte                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ installieren  Details  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  REZEPT           STAND        VERSION  BESCHREIBUNG                     
-  ▣  │  ─────────────────────────────────────────────────────────────────────── 
-  ◈  │  Demo-Editor      vorhanden    3.1-2    Ein erfundenes Werkzeug für die… 
-  ◷  │  Demo-Betrachter  installiert  2.0-1    Ein erfundenes Werkzeug für die… 
- [▦] │  Teststack        installiert           Betreibt einen Testcontainer al… 
-  ◌  │> Testwerkzeug     fehlt                 Installiert ein Testpaket. Nur … 
-  ▤  │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ⇩ Installieren  Details  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                                                      
+  ⌔  │  REZEPT           STAND        VERSION  BESCHREIBUNG                     
+  ▬  │  ─────────────────────────────────────────────────────────────────────── 
+  ▟  │  Demo-Editor      vorhanden    3.1-2    Ein erfundenes Werkzeug für die… 
+ [⬘] │  Demo-Betrachter  installiert  2.0-1    Ein erfundenes Werkzeug für die… 
+  ◍  │  Teststack        installiert           Betreibt einen Testcontainer al… 
+  ➤  │> Testwerkzeug     fehlt                 Installiert ein Testpaket. Nur … 
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

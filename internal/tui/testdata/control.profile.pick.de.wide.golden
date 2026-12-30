@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ wählen  ⌕ Suchen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Profil wählen. Angehakte Hosts: 1                                                          
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Du siehst seinen Inhalt, bevor etwas gesendet wird.                                        
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  PROFIL            QUELLE          EBENE      BESCHREIBUNG                                  
-  ▸ ◌ Netzwerk            │  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▤ Deployment          │> secure-base       mitgeliefert    Grundlage  Sicherer Grundhost: gehärtetes SSH, Firewall… 
-    ⌖[Leitstelle]         │  web-host-traefik  mitgeliefert    Rolle      Web-Host mit Docker und Traefik: Ports 22, 8… 
+  ▸ ⊞ Übersicht           │ Wählen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Profil wählen. Angehakte Hosts: 1                                                          
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Du siehst seinen Inhalt, bevor etwas gesendet wird.                                        
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  PROFIL            QUELLE          EBENE      BESCHREIBUNG                                  
+  ▸ ◍ Netzwerk            │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ➤ Deployment          │> secure-base       mitgeliefert    Grundlage  Sicherer Grundhost: gehärtetes SSH, Firewall… 
+    ⊜[Leitstelle]         │  web-host-traefik  mitgeliefert    Rolle      Web-Host mit Docker und Traefik: Ports 22, 8… 
                           │  web-host-caddy    mitgeliefert    Rolle      Web-Host mit Docker und Caddy: Ports 22, 80 … 
                           │  test-server       mitgeliefert    Rolle      Testserver: führt die Tests deiner Projekte … 
                           │  roles/web.yaml    Git-Repository  -                                                        
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

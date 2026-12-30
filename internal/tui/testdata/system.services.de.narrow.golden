@@ -1,16 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Host › Dienste                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ► start  ⇄ restart  öffnen  ⌕ Suchen  Menü  Zurück   ↯ Aktionen  ⍰ Hilfe 
- [◎] │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG       
-  ▣  │  ─────────────────────────────────────────────────────────────────────── 
-  ◈  │> demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batc… 
-  ◷  │  demo-web.service    läuft           ja               Demo web server    
-  ▦  │  qhost-hook.service  läuft           ja               von Qatlas Host v… 
-  ◌  │  ssh.service         läuft           ja               OpenBSD Secure Sh… 
-  ▤  │  demo-idle.service   gestoppt        nein             Demo idle service  
-     │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ► Start  ⇄ Restart  Öffnen  ⌕ Suchen  ≣ Menü         ↯ Aktionen  ? Hilfe 
+ [▭] │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
+  ⌔  │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG       
+  ▬  │  ─────────────────────────────────────────────────────────────────────── 
+  ▟  │> demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batc… 
+  ⬘  │  demo-web.service    läuft           ja               Demo web server    
+  ◍  │  qhost-hook.service  läuft           ja               von Qatlas Host v… 
+  ➤  │  ssh.service         läuft           ja               OpenBSD Secure Sh… 
+     │  demo-idle.service   gestoppt        nein             Demo idle service  
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

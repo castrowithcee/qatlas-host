@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Switch on the regular backup                                                               
-  ▸ ▣ Security            │                                                                                             
-  ▾ ◈ Backups             │Choose the target the backups go to. They run at the time of the backup place of the         
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Switch on the regular backup                                                               
+  ▸ ⌔ Security            │                                                                                             
+  ▾ ▬ Backups             │Choose the target the backups go to. They run at the time of the backup place of the         
         Targets           │schedule. Choosing another target later moves the backups there. The snapshots at the old    
        [Regular backup]   │target stay.                                                                                 
         Restore a host    │                                                                                             
-  ▸ ◷ Monitoring          │Target                                                                                       
-  ▸ ▦ Software            │ disk                                                                                     ▾  
-  ▸ ◌ Network             │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ▤ Deployment          │one of the targets of the Targets page                                                       
+  ▸ ▟ Monitoring          │Target                                                                                       
+  ▸ ⬘ Software            │ disk                                                                                     ▾  
+  ▸ ◍ Network             │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ➤ Deployment          │one of the targets of the Targets page                                                       
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+    ✲ Settings            │                                                                                             
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │      HOST                 ZUSTAND  SCHLÜSSELTAUSC
-  ▣  │      ─────────────────────────────────────────── 
-  ◈  │  ▾ ■ Customers (1)                               
-  ◷  │>     web.example.org      erreic…  -             
-  ▦  │  ▾ ■ Family (1)                                  
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │      HOST                 ZUSTAND  SCHLÜSSELTAUSC
+  ⌔  │      ─────────────────────────────────────────── 
+  ▬  │  ▾ ■ Customers (1)                               
+  ▟  │>     web.example.org      erreic…  -             
+  ⬘  │  ▾ ■ Family (1)                                  
   ╔═ Hosts übernehmen ═══════════════════════════ × ═╗  
   ║ ⚠ Die Hosts dieser Liste übernehmen? Neue: 2.    ║  
  [║                                                  ║  
@@ -37,14 +37,14 @@
   ║ $ sudo qhost control device import --stdin       ║  
   ║   --output json --confirm                        ║  
   ║                                                  ║  
-  ║                  > abbrechen <  [ ja, mit sudo ] ║  
+  ║                  > Abbrechen <  [ Ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
-─────│  Dieser Host stellt jedem Host der Liste alle 5  
-  ⚙  │  Minuten per SSH nur feste Lesefragen und ändert 
-  »  │  von sich aus nichts.                            
+─────│                                                  
+  ✲  │                                                  
+     │  Dieser Host stellt jedem Host der Liste alle 5  
+  »  │  Minuten per SSH nur feste Lesefragen und ändert 
+     │  von sich aus nichts.                            
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

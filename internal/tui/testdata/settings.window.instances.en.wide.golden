@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + own window  instance  follow host  zone  menu  ⇄ reload  ✕ quit         ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││     ⚠ The maintenance window has a warning.                                               │
-  ▸ ◈ Backups             ││     Warning: the host window file is damaged; the default window applies                  │
-  ▸ ◷ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │  Instance: system                                                                           
-  ▸ ◌ Network             │╭─ system ──────────────────────────────────────────────────────────────────── host window ─╮
-  ▾ ▤ Deployment          ││ days: sun                                                                                 │
-        Stacks            ││ start: 03:00, duration: 2h, time zone: UTC                                                │
-        Changes           ││ maintenance window closed                                                                 │
-        Runs              ││ next opening: Sat 2026-10-31 03:00                                                        │
-        Containers        │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-        Proposals         │╭─ rootless:alice ───────────────────────────────────────────────────────────── own window ─╮
-        Credentials       ││ days: mon,thu                                                                             │
->      [Maintenance win…] ││ start: 04:30, duration: 1h, time zone: UTC                                                │
-        Notifications     ││ maintenance window closed                                                                 │
-        Webhooks          ││ next opening: Fri 2026-10-30 04:30                                                        │
-        Backups           ││ last work began: Tue 2026-10-27 04:30                                                     │
-        Limits            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ⊞ Overview            │ + Own window  ⊜ Instance  ⌫ Follow host  ⇥ Zone  ≣ Menu  ↻ Reload         ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ✕ Quit                                                                                      
+  ▸ ⌔ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││     ⚠ The maintenance window has a warning.                                               │
+  ▸ ▟ Monitoring          ││     Warning: the host window file is damaged; the default window applies                  │
+  ▸ ⬘ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◍ Network             │  Instance: system                                                                           
+  ▾ ➤ Deployment          │╭─ system ──────────────────────────────────────────────────────────────────── host window ─╮
+        Stacks            ││ days: sun                                                                                 │
+        Changes           ││ start: 03:00, duration: 2h, time zone: UTC                                                │
+        Runs              ││ maintenance window closed                                                                 │
+        Containers        ││ next opening: Sat 2026-10-31 03:00                                                        │
+        Proposals         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Credentials       │╭─ rootless:alice ───────────────────────────────────────────────────────────── own window ─╮
+>      [Maintenance win…] ││ days: mon,thu                                                                             │
+        Notifications     ││ start: 04:30, duration: 1h, time zone: UTC                                                │
+        Webhooks          ││ maintenance window closed                                                                 │
+        Backups           ││ next opening: Fri 2026-10-30 04:30                                                        │
+        Limits            ││ last work began: Tue 2026-10-27 04:30                                                     │
+                          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │    The host window follows the Deployment place of the schedule. Change it in Settings >    
                           │    Schedule.                                                                                
                           │                                                                                             
                           │                                                                                             
+                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

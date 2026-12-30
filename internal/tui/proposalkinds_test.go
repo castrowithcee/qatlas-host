@@ -72,7 +72,7 @@ func TestKindSettingsViewShowsContentAndDifferenceWithTheCommandMarked(t *testin
 	send(m, " ")
 	contains(t, m, "stack settings", "stack: demo", "Proposed", "Effect if applied now", "These settings would change:",
 		"update.mode", "before: \"manual\"", "!! backup.command[0]",
-		"The backup command runs on the host later", "approve", "reject")
+		"The backup command runs on the host later", "Approve", "Reject")
 	if b.called("settings") != 1 || len(b.proposalActs) != 0 {
 		t.Fatalf("settings reads %d, proposal calls %v", b.called("settings"), b.proposalActs)
 	}
@@ -102,7 +102,7 @@ func TestKindSettingsViewNeverCutsTheBackupCommandOrAnAddress(t *testing.T) {
 func TestKindSettingsViewWithoutRootReadsAndOffersTheKeys(t *testing.T) {
 	b := kindsBackend()
 	m := proposalOpen(t, b, false, kindSettingsRow)
-	contains(t, m, "These settings would change:", "!! backup.command[0]", "approve", "reject")
+	contains(t, m, "These settings would change:", "!! backup.command[0]", "Approve", "Reject")
 }
 
 func TestKindSettingsApproveReadsAgainApprovesWritesAndKeepsTheResult(t *testing.T) {
@@ -167,7 +167,7 @@ func TestKindSettingsApproveRefusesAChangedProposalOrChangedSettings(t *testing.
 func TestKindSettingsOfAnUnknownStackCannotBeApproved(t *testing.T) {
 	b := kindsBackend()
 	m := proposalOpen(t, b, true, kindGhostRow)
-	contains(t, m, "The stack ghost does not exist", "reject")
+	contains(t, m, "The stack ghost does not exist", "Reject")
 	if strings.Contains(m.render(), "y approve") {
 		t.Fatal("approve offered")
 	}

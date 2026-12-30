@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Änderungen                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
- [◎] │  ZEIT              VON   ÄNDERUNG         ERGEBNIS            RÜCKGÄNGIG 
-  ▣  │  ─────────────────────────────────────────────────────────────────────── 
-  ◈  │> ╔═ Host ändern ════════════════════════════════════════════ × ═╗lich    
-  ◷  │  ║ ⚠ Änderung rückgängig machen: Change /srv/media: owner cleo, ║        
-  ▦  │  ║   group media; the owner gets read and write, the group      ║        
-  ◌  │  ║   read, everyone else nothing.                               ║        
-  ▤  │  ║                                                              ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │  ZEIT              VON   ÄNDERUNG         ERGEBNIS            RÜCKGÄNGIG 
+  ⌔  │  ─────────────────────────────────────────────────────────────────────── 
+  ▬  │> ╔═ Host ändern ════════════════════════════════════════════ × ═╗lich    
+  ▟  │  ║ ⚠ Änderung rückgängig machen: Change /srv/media: owner cleo, ║        
+  ⬘  │  ║   group media; the owner gets read and write, the group      ║        
+  ◍  │  ║   read, everyone else nothing.                               ║        
+  ➤  │  ║                                                              ║        
      │  ║ Läuft mit sudo und steht im Journal. Das Rückgängigmachen    ║        
      │  ║ selbst lässt sich nicht rückgängig machen.                   ║        
      │  ║ Restore the previous owner, group and permissions of the     ║        
@@ -15,10 +15,10 @@
      │  ║ $ chown -h -- 1000:1000 /srv/media                           ║        
      │  ║ $ chmod -- 0755 /srv/media                                   ║        
      │╭─║                                                              ║───────╮
-     ││ ║                              > abbrechen <  [!ja, mit sudo ] ║ the   │
-     ││ ╚══════════════════════════════════════════════════════════════╝       │
-─────││ $ chown -h -- 1000:1000 /srv/media                                     │
-  ⚙  ││ $ chmod -- 0755 /srv/media                                             │
-  »  │╰────────────────────────────────────────────────────────────────────────╯
+─────││ ║                              > Abbrechen <  [!Ja, mit sudo ] ║ the   │
+  ✲  ││ ╚══════════════════════════════════════════════════════════════╝       │
+     ││ $ chown -h -- 1000:1000 /srv/media                                     │
+  »  ││ $ chmod -- 0755 /srv/media                                             │
+     │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

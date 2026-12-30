@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ close  approve                                                          ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  ⚠ Why proposed: “disk is filling up” Proposal h-0010 from ana                              
+  ▸ ⊞ Overview            │ ⊗ Close  ✓ Approve                                                        ↯ Actions  ? Help 
+  ▾ ▭ Host                │  ⚠ Why proposed: “disk is filling up” Proposal h-0010 from ana                              
         Users             │                                                                                             
         Groups            │  Yes runs the command shown. It marks the proposal as approved, reads the proposal and what 
         Folders           │  it acts on again, and then runs the same command as Qatlas Host does by hand. Nothing is   
@@ -12,12 +12,12 @@
         Control stations  │  submitted  10-30 15:00                                                                     
         Services          │  expires    11-13 15:00                                                                     
         Profiles          │  state      open                                                                            
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Proposed                                                                                   
-  ▸ ◷ Monitoring          │    No further content: the proposal asks to delete the expired data of the host service.    
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │  Effect if applied now                                                                      
-  ▸ ▤ Deployment          │    Expired logs and history entries of the host service (usage history, action log, closed  
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Proposed                                                                                   
+  ▸ ▟ Monitoring          │    No further content: the proposal asks to delete the expired data of the host service.    
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │  Effect if applied now                                                                      
+  ▸ ➤ Deployment          │    Expired logs and history entries of the host service (usage history, action log, closed  
                           │    proposals) are deleted for good, as each store would delete them itself at its next      
                           │    write. Entries inside their retention are kept. A deleted entry cannot be restored. The  
                           │    usage history is compacted afterwards, which needs free space as large as its file.      
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

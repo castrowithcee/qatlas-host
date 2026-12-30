@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
-  ◎  │      STACK        CURRENT      AVAILABLE      STATE     FINDINGS         
-  ▣  │      ─────────────────────────────────────────────────────────────       
-  ◈  │> [ ] demo-stack   1.4.2        1.5.0          deployed  1 warning        
-  ◷  │  ╔═ check registries ═══════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Ask the registries now about demo-stack?                   ║        
-  ◌  │  ║                                                              ║        
- [▤] │  ║ This asks the registries of the images, so the requests      ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │      STACK        CURRENT      AVAILABLE      STATE     FINDINGS         
+  ⌔  │      ─────────────────────────────────────────────────────────────       
+  ▬  │> [ ] demo-stack   1.4.2        1.5.0          deployed  1 warning        
+  ▟  │  ╔═ Check registries ═══════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Ask the registries now about demo-stack?                   ║        
+  ◍  │  ║                                                              ║        
+ [➤] │  ║ This asks the registries of the images, so the requests      ║        
      │  ║ leave the host. Asks the registries for newer image versions ║s       
      │  ║ now. This can take minutes and changes nothing in the        ║        
      │  ║ stacks.                                                      ║        
      │  ║ $ sudo qhost stack updates --refresh --output json --        ║        
      │  ║   demo-stack                                                 ║        
      │  ║                                                              ║        
-     │  ║                               > cancel <  [ yes, with sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
+     │  ║                               > Cancel <  [ Yes, with sudo ] ║        
+─────│  ╚══════════════════════════════════════════════════════════════╝        
+  ✲  │                                                                          
      │                                                                          
-─────│                                                                          
-  ⚙  │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

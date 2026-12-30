@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
-  ▣  │      ─────────────────────────────────────────── 
-  ◈  │> [ ] demo-stack   1.4.2    1.5.0      läuft    … 
-  ◷  │  [ ] mail-relay   3.1      aktuell    offen    … 
-  ▦  │  [ ] old-tool     -        ungeprüft  entfer…  … 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
+  ⌔  │      ─────────────────────────────────────────── 
+  ▬  │> [ ] demo-stack   1.4.2    1.5.0      läuft    … 
+  ▟  │  [ ] mail-relay   3.1      aktuell    offen    … 
+  ⬘  │  [ ] old-tool     -        ungeprüft  entfer…  … 
   ╔═ Update beendet ═════════════════════════════ × ═╗… 
  [║ Update von 2 Stacks beendet: 2 ok, 0             ║… 
   ║ fehlgeschlagen                                   ║… 
@@ -14,13 +14,13 @@
   ║ demo-stack: ok                                   ║  
   ║ mail-relay: ok                                   ║  
   ║                                                  ║  
-  ║                    > schließen <  [ Log zeigen ] ║  
+  ║                    > Schließen <  [ Log zeigen ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
 ⠋ Lauf web-shop 19:00:30  ● Update 2 Stacks: erfolgreich

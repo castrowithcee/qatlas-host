@@ -44,9 +44,9 @@ func TestOverviewOfAConflictNamesTheEditOfTheConflictFile(t *testing.T) {
 func TestResolveActionsOnlyForAMergeConflict(t *testing.T) {
 	m, _ := changesModel(t, mergeBackend(), false)
 	markConflict(t, m, envFile)
-	containsFlat(t, m, "take mine", "take theirs", "edit", "Merge open")
+	containsFlat(t, m, "Take mine", "Take theirs", "Edit", "Merge open")
 	for _, key := range []string{takeMineKey, takeTheirsKey, editConflictKey, commitMergeKey} {
-		if strings.Contains(m.render(), key+" commit merge") {
+		if strings.Contains(m.render(), key+" Commit merge") {
 			t.Fatalf("the merge commit is offered while a file is in conflict:\n%s", m.render())
 		}
 	}
@@ -55,12 +55,12 @@ func TestResolveActionsOnlyForAMergeConflict(t *testing.T) {
 	rebase.operations = map[string]string{stackDir: "rebase"}
 	r, _ := changesModel(t, rebase, false)
 	markConflict(t, r, envFile)
-	for _, word := range []string{"take mine", "take theirs", "commit merge"} {
+	for _, word := range []string{"Take mine", "Take theirs", "Commit merge"} {
 		if strings.Contains(r.render(), word) {
 			t.Fatalf("a rebase offers %q:\n%s", word, r.render())
 		}
 	}
-	containsFlat(t, r, "abort conflict")
+	containsFlat(t, r, "Abort conflict")
 	send(r, takeMineKey, takeTheirsKey, editConflictKey, commitMergeKey)
 	if r.modal != nil || r.sf.view.edit != nil {
 		t.Fatalf("a key settled a rebase:\n%s", r.render())
@@ -118,7 +118,7 @@ func TestRootResolvesWithTheBindingAndThenCommitsTheMerge(t *testing.T) {
 	if !slices.Equal(b.resolves, want) {
 		t.Fatalf("resolves %+v, want %+v", b.resolves, want)
 	}
-	containsFlat(t, m, "Every path is settled", "commit merge")
+	containsFlat(t, m, "Every path is settled", "Commit merge")
 	send(m, commitMergeKey)
 	containsFlat(t, m, "Commit the merge of", "in "+stackDir, "cannot be undone")
 	send(m, "n")

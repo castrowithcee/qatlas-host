@@ -1,13 +1,17 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ angehaltene Stacks           ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ⚠ 1 neuer Stack in /srv/stacks-example (system) 
-  ▣  │  ist angehalten und wartet auf deine             
-  ◈  │  Entscheidung. Über der Grenze: 256 Stacks       
-  ◷  │  insgesamt.                                      
-  ▦  │╔═ Engine system ════════════════════════════════╗
-  ◌  │║           STACK                    VERSION  VE ║
- [▤] │║           ───────────────────────────────────  ║
+  ⊞  │ ⊠ Angehaltene Stacks         ↯ Aktionen  ? Hilfe 
+  ▭  │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen 
+  ⌔  │ ⬚ Alle prüfen  Details  ⌕ Suchen  Markieren      
+  ▬  │ + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden      
+  ▟  │ ✕ Beenden                                        
+  ⬘  │  ⚠ 1 neuer Stack in /srv/stacks-example (system) 
+  ◍  │  ist angehalten und wartet auf deine             
+ [➤] │  Entscheidung. Über der Grenze: 256 Stacks       
+     │  insgesamt.                                      
+     │╔═ Engine system ════════════════════════════════╗
+     │║           STACK                    VERSION  VE ║
+     │║           ───────────────────────────────────  ║
      │║   ▾ [ ] ■ /srv/stacks-example (2)  Klon     …  ║
      │║ >     [ ] mail-relay               -        …  ║
      │║       [ ] wiki                     -        …  ║
@@ -15,12 +19,8 @@
      │╭─ Engine rootless:alice ────────────────────────╮
      ││           STACK                           VERS │
      ││           ───────────────────────────────────  │
-     ││   ▾ [ ] ■ /home/alice/stacks-example (2)  lo…  │
-     ││       [ ] photo-album                     - …  │
+─────││   ▾ [ ] ■ /home/alice/stacks-example (2)  lo…  │
+  ✲  ││       [ ] photo-album                     - …  │
      ││       [ ] wiki                            - …  │
-     │╰────────────────────────────────────────────────╯
-─────│                                                  
-  ⚙  │                                                  
-  »  │                                                  
-─────┴──────────────────────────────────────────────────
-                                                        
+  »  │╰────────────────────────────────────────────────╯
+     │                                                  

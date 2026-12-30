@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
-  ◎  │  Compose files of a stack                                                
-  ▣  │                                                                          
-  ◈  │  Compose files of the stack demo-stack. Update rules, backup and check   
-  ◷  │  ╔═ Compose files of a stack ═══════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Save the compose files of the stack demo-stack?            ║        
-  ◌  │●F║                                                              ║        
- [▤] │ c║ A commit with the new settings is created in the stack       ║d.yaml  
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  Compose files of a stack                                                
+  ⌔  │                                                                          
+  ▬  │  Compose files of the stack demo-stack. Update rules, backup and check   
+  ▟  │  ╔═ Compose files of a stack ═══════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Save the compose files of the stack demo-stack?            ║        
+  ◍  │●F║                                                              ║        
+ [➤] │ c║ A commit with the new settings is created in the stack       ║d.yaml  
      │━━║ repository and pushed to its remote. The files act on the    ║━━━━━━━ 
      │ i║ next deployment.                                             ║s       
      │ C║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║        
      │  ║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║        
      │  ║                                                              ║        
-     │  ║                                   > cancel <  [ yes, do it ] ║        
+     │  ║                                   > Cancel <  [ Yes, do it ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
-  »  │                                                    [ discard ]  [ save ] 
+  ✲  │                                                                          
+     │                                                                          
+  »  │                                                                          
+     │                                                    [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

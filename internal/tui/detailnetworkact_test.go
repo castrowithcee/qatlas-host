@@ -98,10 +98,10 @@ func netModel(t *testing.T, state string) (*Model, *fakeBackend) {
 // Each state offers the changes that act on it, in the keys of the page and in its action overview.
 func TestNetworkKeysAreOfferedWhereTheyAct(t *testing.T) {
 	want := map[string][]string{
-		"none":    {"join network"},
-		"file":    {"join network", "end join"},
-		"problem": {"join network", "end join"},
-		"compose": {"keep join"},
+		"none":    {"Join network"},
+		"file":    {"Join network", "End join"},
+		"problem": {"Join network", "End join"},
+		"compose": {"Keep join"},
 	}
 	for state, labels := range want {
 		m, _ := netModel(t, state)
@@ -146,7 +146,7 @@ func TestNetworkJoinAsksThenOffersTheRollout(t *testing.T) {
 	if got := b.actions(); !slices.Equal(got, []string{"netjoin:demo-stack/app"}) {
 		t.Fatalf("calls %v", got)
 	}
-	containsDialog(t, m, "takes effect at its next rollout. Roll it out now?", "deploy now")
+	containsDialog(t, m, "takes effect at its next rollout. Roll it out now?", "Deploy now")
 	send(m, "n")
 	if got := b.actions(); !slices.Equal(got, []string{"netjoin:demo-stack/app"}) {
 		t.Fatalf("a rollout started without the answer: %v", got)

@@ -53,7 +53,7 @@ func ctlStacksEnglish() map[kittui.TextID]string {
 		textCtlStMore:       "The list is cut: the host has more stacks than it reports.",
 		textCtlStReadRole:   "This station has the role read and only sees the stacks. Proposing a change needs the role propose, see Proposals below.",
 
-		textKeyCtlStRestart: "restart stack", textKeyCtlStUpdate: "update stack", textKeyCtlStDeploy: "deploy stack",
+		textKeyCtlStRestart: "Restart stack", textKeyCtlStUpdate: "Update stack", textKeyCtlStDeploy: "Deploy stack",
 		textTitleCtlStRestart: "Propose to restart a stack", textTitleCtlStUpdate: "Propose to update a stack", textTitleCtlStDeploy: "Propose to deploy a stack",
 		textLeadCtlStRestart: "Proposes to restart all containers of a stack. Nothing happens on the host until an administrator there approves the proposal.",
 		textLeadCtlStUpdate: "Proposes to update a stack to the versions its update rule allows. Only stacks with an update are offered. " +

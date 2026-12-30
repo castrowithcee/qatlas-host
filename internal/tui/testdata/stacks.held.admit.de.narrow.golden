@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ Neue Stacks warten auf deine             │
-  ◈  ││       Entscheidung.                            │
-  ◷  ││     300 neue Stacks sind seit Fr 2026-10-30    │
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │╭────────────────────────────────────────────────╮
+  ⌔  ││   ▾ ⚠ Neue Stacks warten auf deine             │
+  ▬  ││       Entscheidung.                            │
+  ▟  ││     300 neue Stacks sind seit Fr 2026-10-30    │
   ╔═ Neue Stacks starten lassen ═════════════════ × ═╗ │
   ║ ⚠ 2 neue Stacks trotz der Grenze zulassen?       ║ │
  [║                                                  ║─╯
@@ -15,12 +15,12 @@
   ║ new-003                                          ║  
   ║ new-004                                          ║  
   ║                                                  ║─ 
-  ║                 > abbrechen <  [ ja, ausführen ] ║ ▐
-  ╚══════════════════════════════════════════════════╝…▕
-     │  [ ] new-002  apps/new-002  kann nicht starten:…▕
-     │  [x] new-003  apps/new-003  kann nicht starten:…▕
-─────│> [x] new-004  apps/new-004  startet             ▕
-  ⚙  │  [ ] new-005  apps/new-005  startet             ▕
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║…▕
+  ╚══════════════════════════════════════════════════╝…▐
+─────│  [x] new-003  apps/new-003  kann nicht starten:…▕
+  ✲  │> [x] new-004  apps/new-004  startet             ▕
+     │  [ ] new-005  apps/new-005  startet             ▕
   »  │  [ ] new-006  apps/new-006  startet             ▕
+     │  [ ] new-007  apps/new-007  startet             ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

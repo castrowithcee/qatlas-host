@@ -1,14 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group  way  ⌾ show keys  back  ↯ actions  ⍰ help 
-  ◎  │  web.example.org                                ▐
-  ▣  │                                                 ▐
-  ◈  │╭─ State ───────────────────────────────────────╮▐
-  ◷  ││ State         reachable                       │▐
-  ▦  ││ Last checked  2026-10-28 09:30:00             │▐
-  ◌  │╰───────────────────────────────────────────────╯▐
-  ▤  │╭─ Readings ────────────────────────────────────╮▐
- [⌖] ││ Version               v1.4.0                  │▐
+  ⊞  │ ⟫ Group  ⊤ Way  ◉ Show keys    ↯ Actions  ? Help 
+  ▭  │ ➜ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  
+  ⌔  │  web.example.org                                ▐
+  ▬  │                                                 ▐
+  ▟  │╭─ State ───────────────────────────────────────╮▐
+  ⬘  ││ State         reachable                       │▐
+  ◍  ││ Last checked  2026-10-28 09:30:00             │▐
+  ➤  │╰───────────────────────────────────────────────╯▐
+ [⊜] │╭─ Readings ────────────────────────────────────╮▐
+     ││ Version               v1.4.0                  │▐
      ││ CPU                   12 %                    │▐
      ││ Cores                 4                       │▐
      ││ Load 1/5/15 min       0.50 / 0.40 / 0.30      │▐
@@ -43,18 +44,17 @@
      ││ propose, see Proposals below.                 │▐
      │╰───────────────────────────────────────────────╯▐
      │╭─ Pairing ─────────────────────────────────────╮▐
-     ││ Address                         web.example.… │▐
-     ││ Port                            22            │▐
+     ││ Address                         web.example.… │▕
+     ││ Port                            22            │▕
      ││ Over qrelay                     -             │▕
      ││ Way used last                   -             │▕
      ││ Host key type                   ssh-ed25519   │▕
      ││ ID of this station on the host  office        │▕
      ││ Role                            read          │▕
-     ││ Paired since                    2026-10-20 0… │▕
-     ││ Group                           -             │▕
+─────││ Paired since                    2026-10-20 0… │▕
+  ✲  ││ Group                           -             │▕
      ││ Host key fingerprint                          │▕
-─────││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf │▕
-  ⚙  ││ 01234                                         │▕
-  »  │╰───────────────────────────────────────────────╯▕
+  »  ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf │▕
+     ││ 01234                                         │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

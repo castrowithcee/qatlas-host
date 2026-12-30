@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Eine Übergabe beenden                                                                      
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Ein Import ist abgebrochen oder niemand hat sein Ende gemeldet. Sieh dir zuerst den Stack    
-  ▸ ◷ Überwachung         │auf diesem Host an und sage dann, wie es ausging.                                            
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │Ergebnis                                                                                     
-  ▾ ▤ Deployment          │ der Stack läuft auf diesem Host richtig                                                  ▾  
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Eine Übergabe beenden                                                                      
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Ein Import ist abgebrochen oder niemand hat sein Ende gemeldet. Sieh dir zuerst den Stack    
+  ▸ ▟ Überwachung         │auf diesem Host an und sage dann, wie es ausging.                                            
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │Ergebnis                                                                                     
+  ▾ ➤ Deployment          │ der Stack läuft auf diesem Host richtig                                                  ▾  
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Änderungen        │Wähle, was du beim Ansehen des Stacks auf diesem Host herausgefunden hast.                   
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

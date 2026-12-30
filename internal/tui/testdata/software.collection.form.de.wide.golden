@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Web-Host einrichten                                                                        
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Wähle den Reverse-Proxy und richte ihn ein. Speichern zeigt jeden Schritt und die genauen    
-  ▸ ◷ Überwachung         │Befehle, bevor etwas läuft.                                                                  
-  ▾ ▦ Software            │                                                                                             
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Web-Host einrichten                                                                        
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Wähle den Reverse-Proxy und richte ihn ein. Speichern zeigt jeden Schritt und die genauen    
+  ▸ ▟ Überwachung         │Befehle, bevor etwas läuft.                                                                  
+  ▾ ⬘ Software            │                                                                                             
        [Rezepte]          │Reverse-Proxy                                                                                
         Routen            │ Traefik                                                                                  ▾  
-  ▸ ◌ Netzwerk            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ▤ Deployment          │Der Proxy leitet jede Domain per HTTPS zu einer deiner Apps. Traefik und Caddy leisten       
+  ▸ ◍ Netzwerk            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ➤ Deployment          │Der Proxy leitet jede Domain per HTTPS zu einer deiner Apps. Traefik und Caddy leisten       
                           │dasselbe und brauchen dieselben Ports 80 und 443, deshalb wird nur einer eingerichtet. Seine 
                           │Einstellungen werden danach abgefragt.                                                       
                           │E-Mail für Let's Encrypt                                                                     
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

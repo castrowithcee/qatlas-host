@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten       
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Zugangsdaten setzen                             
-  ▣  │                                                  
-  ◈  │Zugangsdaten                                      
-  ◷  │ Registry-Login                                ▾  
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Zugangsdaten setzen                             
+  ⌔  │                                                  
+  ▬  │Zugangsdaten                                      
+  ▟  │ Registry-Login                                ▾  
   ╔═ Zugangsdaten setzen ════════════════════════ × ═╗─ 
   ║ ⚠ Die Zugangsdaten                               ║  
  [║   registry.registry.example.test-5000 speichern? ║  
@@ -13,12 +13,12 @@
   ║ wieder. Zugangsdaten gleichen Namens werden      ║  
   ║ ersetzt.                                         ║─ 
   ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝━ 
-     │verborgen: das Registry-Token oder das GitHub-    
-     │Token                                             
-─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+─────│verborgen: das Registry-Token oder das GitHub-    
+  ✲  │Token                                             
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

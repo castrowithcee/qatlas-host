@@ -371,7 +371,7 @@ func TestSourceAddApproveWithoutRootFilesWithAddressOffersOnlyTheRemote(t *testi
 		"source compare": compareJSON(t, cmp), "proposal approve": filesJSON})
 	send(m, "y")
 	screen := m.render()
-	if !strings.Contains(screen, "with a remote") {
+	if !strings.Contains(screen, "With a remote") {
 		t.Fatalf("the remote is not offered:\n%s", screen)
 	}
 	send(m, "w")
@@ -399,5 +399,5 @@ func TestSourceAddApproveWithoutRootFilesWithoutAddressOffersBoth(t *testing.T) 
 	m, _ := sudoProposalOpen(t, i18n.English, b, 0, map[string]string{
 		"source inspect": inspectJSON(t, b.inspects[filesDir], false, nil)})
 	send(m, "y")
-	contains(t, m, "yes", "with a remote")
+	contains(t, m, "yes", "With a remote")
 }

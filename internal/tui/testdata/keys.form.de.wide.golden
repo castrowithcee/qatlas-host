@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Backup eines Stacks                                                                        
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups       ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗n bleiben           
-  ▸ ◷ Überwachung   ║  ⌕ _Suchen…                                                                  ║                    
-  ▸ ▦ Software      ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                    
-  ▸ ◌ Netzwerk      ║                                                                              ║                    
-  ▾ ▤ Deployment    ║ Dieser Bildschirm                                                            ║                 ▾  
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Backup eines Stacks                                                                        
+  ▸ ⌔ Sicherheit    ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗                    
+  ▸ ▬ Backups       ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║n bleiben           
+  ▸ ▟ Überwachung   ║ ┃ ⌕ _Suchen…                                                               ┃ ║                    
+  ▸ ⬘ Software      ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║                    
+  ▸ ◍ Netzwerk      ║                                                                              ║                    
+  ▾ ➤ Deployment    ║ Dieser Bildschirm                                                            ║                 ▾  
         Stacks      ║ >   Öffnen oder bestä…  Öffnet die Auswahl des Feldes oder             enter ║━━━━━━━━━━━━━━━━━━━ 
           Übersicht ║ >                       übernimmt den markierten Eintrag.                    ║isten unten bleiben 
-          Update-Reg║     nächstes Feld       Wechselt zum nächsten Feld des                   tab ║                    
+          Update-Reg║   ⇥ Nächstes Feld       Wechselt zum nächsten Feld des                   tab ║                    
          [Backup]   ║                         Formulars.                                           ║                    
-          Compose   ║     voriges Feld        Wechselt zum vorigen Feld des              shift+tab ║                    
+          Compose   ║     Voriges Feld        Wechselt zum vorigen Feld des              shift+tab ║                    
           Prüfung   ║                         Formulars.                                           ║─────────────────── 
-        Änderungen  ║     speichern           Speichert Ihre Änderungen.                    ctrl+s ║                    
-        Läufe       ║     markieren           Öffnet die Auswahl des Feldes.                 space ║taste hakt ab)      
+        Änderungen  ║   ⬕ Speichern           Speichert Ihre Änderungen.                    ctrl+s ║                    
+        Läufe       ║     Markieren           Öffnet die Auswahl des Feldes.                 space ║taste hakt ab)      
         Container   ║                                                                              ║─────────────────── 
         Vorschläge  ║ Überall                                                                      ║                    
-        Zugangsdaten║   ⍰ Hilfe               Öffnet die Hilfe mit Themen und den             ?/F9 ║                    
+        Zugangsdaten║   ? Hilfe               Öffnet die Hilfe mit Themen und den             ?/F9 ║                    
         Wartungsfens║                         Tasten dieses Bildschirms.                           ║─────────────────── 
-        Benachrichti║     Befehle             Öffnet eine Seite oder führt eine                  : ║                    
+        Benachrichti║   ⟨ Befehle             Öffnet eine Seite oder führt eine                  : ║                    
         Webhooks    ║                         Aktion aus, jeweils über den Namen.                  ║                 ▾  
-        Backups     ║     Seitenleiste        Klappt die Seitenleiste zu einem                   | ║─────────────────── 
+        Backups     ║   ◧ Seitenleiste        Klappt die Seitenleiste zu einem                   | ║─────────────────── 
         Limits      ║                         Streifen mit Icons ein oder wieder                   ║                    
                     ║                         aus.                                                 ║                    
-                    ║     laufende Arbeit     Listet die laufende Arbeit und wie                F3 ║─────────────────── 
+                    ║   ⊠ Laufende Arbeit     Listet die laufende Arbeit und wie                F3 ║─────────────────── 
                     ║                         die letzte Arbeit endete.                            ║                    
-                    ║     Meldungen           Zeigt die Meldungen mit ihren                      ! ║                    
+                    ║   ♫ Meldungen           Zeigt die Meldungen mit ihren                      ! ║                    
                     ║                         Details.                                             ║─────────────────── 
                     ║   ✕ Beenden             Beendet das Programm sofort, ohne             ctrl+c ║                    
                     ║                         Rückfrage.                                           ║                    
-                    ║     Zurück              Geht einen Schritt zurück oder                   esc ║                    
+                    ║   ⇤ Zurück              Geht einen Schritt zurück oder                   esc ║                    
                     ║                         schließt, was offen ist.                             ║                    
-                    ║   ↯ Aktionen            Listet die Aktionen dieses           k/F4/ctrl+space ║                    
+                    ║   ↯ Aktionen            Listet die Aktionen dieses           ctrl+space/k/F4 ║                    
                     ║                         Bildschirms und die überall                          ║                    
                     ║                         gültigen auf, jede mit Taste und                     ║                    
                     ║                         einem Satz.                                          ║                    
                     ║                                                                              ║                    
-                    ║ enter ausführen  esc/F4 Schließen                                            ║                    
+                    ║ enter ausführen  esc/ctrl+space Schließen                                    ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

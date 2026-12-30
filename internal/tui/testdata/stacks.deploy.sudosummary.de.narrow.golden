@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ schließen  Log zeigen                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  deploy beendet: 1 ok, 0 fehlgeschlagen                                  
-  ▣  │                                                                          
-  ◈  │  demo-stack  ok                                                          
-  ◷  │    Lauf 20261030T160000Z-0123abcd bei Commit 0123456789ab gestartet      
-  ▦  │                                                                          
-  ◌  │                                                                          
- [▤] │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ⊗ Schließen  ▯ Log zeigen                            ↯ Aktionen  ? Hilfe 
+  ▭  │  Deploy beendet: 1 ok, 0 fehlgeschlagen                                  
+  ⌔  │                                                                          
+  ▬  │  demo-stack  ok                                                          
+  ▟  │    Lauf 20261030T160000Z-0123abcd bei Commit 0123456789ab gestartet      
+  ⬘  │                                                                          
+  ◍  │                                                                          
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                           ⠋ Lauf web-shop 0:42  ● Deploy demo-stack: erfolgreich

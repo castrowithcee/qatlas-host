@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  ⚠ Take over the repository /srv/repo-example as a local stack folder?                      
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Yes makes the changes listed below.                                                        
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │    folder: /srv/repo-example                                                                
-  ▸ ◌ Network             │    case: local (a repository without a remote, deployed as it is)                           
-  ▾ ▤ Deployment          │    owner: qhost, group: qhost, mode: 0755                                                   
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Take over the repository /srv/repo-example as a local stack folder?                      
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Yes makes the changes listed below.                                                        
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │    folder: /srv/repo-example                                                                
+  ▸ ◍ Network             │    case: local (a repository without a remote, deployed as it is)                           
+  ▾ ➤ Deployment          │    owner: qhost, group: qhost, mode: 0755                                                   
        [Stacks]           │    the service can write it: yes                                                            
         Changes           │    permissions are set: no                                                                  
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

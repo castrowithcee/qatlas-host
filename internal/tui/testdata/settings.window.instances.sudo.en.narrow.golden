@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Maintenance window 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │  Own window of rootless:alice                    
-  ▣  │                                                  
-  ◈  │Days                                              
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  Own window of rootless:alice                    
+  ⌔  │                                                  
+  ▬  │Days                                              
   ╔═ Set the own window ═════════════════════════ × ═╗  
   ║ ⚠ Set the own window of rootless:alice?          ║─ 
   ║                                                  ║  
@@ -13,12 +13,12 @@
   ║ $ sudo qhost window set --start 04:45 --output   ║  
   ║   json --engine rootless:alice                   ║  
   ║                                                  ║─ 
-  ║                   > cancel <  [ yes, with sudo ] ║  
+  ║                   > Cancel <  [ Yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
      │───────────────────────────────────────────────── 
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
-─────┴──────────────────────────────────────────────────
-                                                        
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]

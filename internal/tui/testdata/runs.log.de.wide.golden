@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Überwachung        ▕│ Log speichern  ⌕ Suchen  ► mitlaufen  Zeitraum  Zurück                  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ▦ Software           ▐│  demo-stack                                           erfolgreich  20261030T140200Z-0000000c
-  ▸ ◌ Netzwerk           ▐│  step backup                                                                               ▕
-  ▾ ▤ Deployment         ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB                                           ▕
-        Stacks           ▕│  step deploy                                                                               ▐
+  ▸ ▟ Überwachung        ▕│ ⬕ Log speichern  ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ↯ Aktionen  ? Hilfe 
+  ▸ ⬘ Software           ▐│ ◷ Zeitstempel  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                     
+  ▸ ◍ Netzwerk           ▐│  demo-stack                                           erfolgreich  20261030T140200Z-0000000c
+  ▾ ➤ Deployment         ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB                                           ▕
+        Stacks           ▕│  step deploy                                                                               ▕
         Änderungen       ▕│  info pull example/app:1.4.2                                                               ▐
        [Läufe]           ▕│  info up -d finished                                                                       ▐
 ──────────────────────────│  step verify                                                                               ▐
-    ⚙ Einstellungen       │  info all services healthy                                                                 ▐
-  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]     Zeilen 3-9 von 9
+    ✲ Einstellungen       │  info all services healthy                                                                 ▐
+  « Einklappen            │[ Mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]     Zeilen 4-9 von 9
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

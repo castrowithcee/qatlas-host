@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Stand lesen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                       ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Stelle einen alten Server Schritt für Schritt aus seinem Backup auf diesem wieder her. Zum 
-  ▸ ▣ Sicherheit          │  Lesen des Stands braucht es dein sudo-Passwort.                                            
-  ▾ ◈ Backups             │                                                                                             
+  ▸ ⊞ Übersicht           │ Stand lesen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Stelle einen alten Server Schritt für Schritt aus seinem Backup auf diesem wieder her. Zum 
+  ▸ ⌔ Sicherheit          │  Lesen des Stands braucht es dein sudo-Passwort.                                            
+  ▾ ▬ Backups             │                                                                                             
         Ziele             │                                                                                             
         Regelmäßiges Bac… │                                                                                             
        [Host wiederhers…] │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

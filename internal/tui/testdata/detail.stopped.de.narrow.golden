@@ -1,13 +1,20 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Log  Zurück                  ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  mail-relay                                     ▐
-  ▣  │                                                 ▐
-  ◈  │╭───────────────────────────────────────────────╮▐
-  ◷  ││   ▾ ⚠ Gestoppt                                │▐
-  ▦  ││     Gestoppt seit 10-29 16:40                 │▐
-  ◌  ││     Der Stack bleibt gestoppt: Commits, das   │▐
- [▤] ││     Wartungsfenster und Updates lassen ihn    │▐
+  ⊞  │ ▯ Log                        ↯ Aktionen  ? Hilfe 
+  ▭  │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen   
+  ⌔  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
+  ▬  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
+  ▟  │ Backup einspielen  Auf- oder zuklappen           
+  ⬘  │ ⊡ Prüfung  ▱ Dateien  + Freigeben                
+  ◍  │ ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü  ↻ Neu laden   
+ [➤] │ ✕ Beenden  ⇤ Zurück                              
+     │  mail-relay                                     ▐
+     │                                                 ▐
+     │╭───────────────────────────────────────────────╮▐
+     ││   ▾ ⚠ Gestoppt                                │▐
+     ││     Gestoppt seit 10-29 16:40                 │▐
+     ││     Der Stack bleibt gestoppt: Commits, das   │▐
+     ││     Wartungsfenster und Updates lassen ihn    │▐
      ││     aus. s in Deployment > Stacks startet ihn │▐
      ││     und hebt die Markierung auf.              │▐
      │╰───────────────────────────────────────────────╯▐
@@ -25,23 +32,16 @@
      │╰───────────────────────────────────────────────╯▐
      │╭─ Changelog ───────────────────────────────────╮▐
      ││ Nie auf Updates geprüft, daher gibt es keine  │▐
-     ││ Release-Notes.                                │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Geheimnisse ─────────────────────────────────╮▐
-     ││ Keine Geheimnisse.                            │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Webhooks ────────────────────────────────────╮▐
-     ││ Kein Webhook-Empfänger eingerichtet. Richte   │▐
-     ││ ihn unter Deployment > Webhooks ein.          │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Freigaben ───────────────────────────────────╮▐
-     ││ Eine Freigabe gilt für den Benutzer und für   │▐
-     ││ jeden Agenten, der unter seinem Konto         │▕
-     ││ arbeitet.                                     │▕
-     ││ Keine Freigaben für diesen Stack. z gibt eine │▕
-     ││ Aktion darauf frei.                           │▕
-─────│╰───────────────────────────────────────────────╯▕
-  ⚙  │╭─ Backups ─────────────────────────────────────╮▕
-  »  ││ Keine Backups.                                │▕
+     ││ Release-Notes.                                │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Geheimnisse ─────────────────────────────────╮▕
+     ││ Keine Geheimnisse.                            │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Webhooks ────────────────────────────────────╮▕
+─────││ Kein Webhook-Empfänger eingerichtet. Richte   │▕
+  ✲  ││ ihn unter Deployment > Webhooks ein.          │▕
+     │╰───────────────────────────────────────────────╯▕
+  »  │╭─ Freigaben ───────────────────────────────────╮▕
+     ││ Eine Freigabe gilt für den Benutzer und für   │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

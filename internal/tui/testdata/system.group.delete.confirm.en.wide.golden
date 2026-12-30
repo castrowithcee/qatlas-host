@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▾ ◎ Host                │      NAME        GID    MEMBERS                                                             
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │      NAME        GID    MEMBERS                                                             
         Users             │      ──────────────────────────                                                             
        [Groups]           │  ▾ ■ Groups (5)                                                                             
         Folders           │      ada         1000   ada                                                                 
@@ -12,15 +12,15 @@
         Control stations  │  ▾ ■ System groups (8)                                                                      
         Services          │      root        0      root                                                                
         Profiles          │      daemon      1      daemon                                                              
-  ▸ ▣ Security            │      adm         4                                                                          
-  ▸ ◈ Backups             │      sudo        27     ada,ben                                                             
-  ▸ ◷ Monitoring          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ ⚠ Delete the group backup-ops.                               ║                            
-  ▸ ◌ Network             │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ Runs with sudo, goes into the journal and can be undone.     ║                            
+  ▸ ⌔ Security            │      adm         4                                                                          
+  ▸ ▬ Backups             │      sudo        27     ada,ben                                                             
+  ▸ ▟ Monitoring          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ⬘ Software            │ ║ ⚠ Delete the group backup-ops.                               ║                            
+  ▸ ◍ Network             │ ║                                                              ║                            
+  ▸ ➤ Deployment          │ ║ Runs with sudo, goes into the journal and can be undone.     ║                            
                           │ ║ $ groupdel backup-ops                                        ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

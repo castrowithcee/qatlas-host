@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │  Modus    automatisch, Webhook                                                             ▐
-  ▸ ◷ Überwachung         │  Zustand  deployt                                                                          ▐
-  ▸ ▦ Software            │  Befunde  1 Warnung                                                                        ▐
-  ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  demo-stack                                                                                ▐
+  ▸ ⌔ Sicherheit          │                                                                                            ▐
+  ▸ ▬ Backups             │  Modus    automatisch, Webhook                                                             ▐
+  ▸ ▟ Überwachung         │  Zustand  deployt                                                                          ▐
+  ▸ ⬘ Software            │  Befunde  1 Warnung                                                                        ▐
+  ▸ ◍ Netzwerk            │                                                                                            ▐
+  ▾ ➤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
         Stacks            ││ APP_VERSION  example/app                                                                 │▐
          [Übersicht]      ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
           Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
@@ -32,7 +32,7 @@
                           │╭║ mehr. Das lässt sich nicht rückgängig machen.                ║──────────────────────────╮▐
                           ││║ $ sudo qhost hook remove --yes --output json -- h-a1b2c3d0   ║                          │▐
                           ││║                                                              ║                          │▐
-                          │╰║                              > abbrechen <  [!ja, mit sudo ] ║──────────────────────────╯▐
+                          │╰║                              > Abbrechen <  [!Ja, mit sudo ] ║──────────────────────────╯▐
                           │╭╚══════════════════════════════════════════════════════════════╝──────────────────────────╮▐
                           ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▐
                           ││ arbeitet.                                                                                │▐
@@ -58,7 +58,7 @@
                           ││   Compose starts the stack from compose.yaml                                             │▕
                           ││ Update  geht, automatisch                                                                │▕
 ──────────────────────────││   the maintenance window updates APP_VERSION by itself                                   │▕
-    ⚙ Einstellungen       ││ Rollback mit Daten  geht                                                                 │▕
+    ✲ Einstellungen       ││ Rollback mit Daten  geht                                                                 │▕
   « Einklappen            ││   a failed run goes back to the previous commit and restores the backup it made before   │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

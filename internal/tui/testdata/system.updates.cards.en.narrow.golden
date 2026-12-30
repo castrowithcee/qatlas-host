@@ -1,14 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇄ refresh list  ⇩ install all  back                    ↯ actions  ⍰ help 
- [◎] │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ The host needs a restart.                                        │
-  ◈  ││     1 package takes effect only after a restart. Until then the old    │
-  ◷  ││     versions keep running. Press p to see which packages these are.    │
-  ▦  ││     [ restart host (B) ]                                               │
-  ◌  │╰────────────────────────────────────────────────────────────────────────╯
-  ▤  │╭────────────────────────────────────────────────────────────────────────╮
-     ││   ▸ ⚠ The package list was last refreshed 9 days ago.                  │
+  ⊞  │ ↻ Refresh list  ⇩ Install all  ⇩ Install security      ↯ Actions  ? Help 
+ [▭] │ ‣ Restart packages  ⇄ Restart host  ✎ Automatic updates  Open or close   
+  ⌔  │ ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                               
+  ▬  │╭────────────────────────────────────────────────────────────────────────╮
+  ▟  ││   ▸ ⚠ The host needs a restart.                                        │
+  ⬘  │╰────────────────────────────────────────────────────────────────────────╯
+  ◍  │╭────────────────────────────────────────────────────────────────────────╮
+  ➤  ││   ▸ ⚠ The package list was last refreshed 9 days ago.                  │
      │╰────────────────────────────────────────────────────────────────────────╯
      │╭────────────────────────────────────────────────────────────────────────╮
      ││ > ▸ ⚠ Automatic updates are set up by Qatlas Host, but not running.    │
@@ -16,9 +15,10 @@
      │                                                                          
      │  PACKAGE      INSTALLED  AVAILABLE  STATUS                               
      │  ──────────────────────────────────────────────────────────────────      
-     │  libdemo1     1.2.3-1    1.2.4-1    security                             
-─────│  demo-tools   2.0-1      2.1-1      update                               
-  ⚙  │  demo-server  3.1-2      3.2-1      held back: rolled out in stages      
+─────│  libdemo1     1.2.3-1    1.2.4-1    security                             
+  ✲  │  demo-tools   2.0-1      2.1-1      update                               
+     │  demo-server  3.1-2      3.2-1      held back: rolled out in stages      
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

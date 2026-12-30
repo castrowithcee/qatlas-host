@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht          ▐│ öffnen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                            ↯ Aktionen  ⍰ Hilfe 
+  ▾ ⊞ Übersicht          ▐│ Öffnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                        ↯ Aktionen  ? Hilfe 
        [Übersicht]       ▐│  Host ──────────────────────────────────────────────────────────────────────────────────────
         Vorschläge       ▐│> Host-Dienst    unerreichbar                                                                
-  ▸ ◎ Host               ▐│  Überwachung ───────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Sicherheit         ▐│  Der Host-Dienst ist nicht erreichbar. Fehler: keine Verbindung zum Dienst: connection      
-  ▸ ◈ Backups            ▕│  refused                                                                                    
-  ▸ ◷ Überwachung        ▕│  Deployment ────────────────────────────────────────────────────────────────────────────────
+  ▸ ▭ Host               ▐│  Überwachung ───────────────────────────────────────────────────────────────────────────────
+  ▸ ⌔ Sicherheit         ▐│  Der Host-Dienst ist nicht erreichbar. Fehler: keine Verbindung zum Dienst: connection      
+  ▸ ▬ Backups            ▕│  refused                                                                                    
+  ▸ ▟ Überwachung        ▕│  Deployment ────────────────────────────────────────────────────────────────────────────────
 ──────────────────────────│  Hinweise                                                                                   
-    ⚙ Einstellungen       │  photo-album    Rollback                                                                    
+    ✲ Einstellungen       │  photo-album    Rollback                                                                    
   « Einklappen            │  demo-stack     ⚠ Warnungen                                                                 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

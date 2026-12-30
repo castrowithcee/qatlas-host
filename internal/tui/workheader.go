@@ -166,16 +166,15 @@ func (m *Model) ownStack(engine, name string) bool {
 // runLabel names the action of a sequence: its word and the stack it works on, or every stack once it ended.
 func (m *Model) runLabel(r *running, now bool) string {
 	t := m.text
-	word := []rune(t.Lookup(kindTexts[r.plan.kind].word))
-	word[0] = unicode.ToUpper(word[0])
+	word := t.Lookup(kindTexts[r.plan.kind].word)
 	switch {
 	case r.plan.kind == kindCheckAll:
-		return string(word)
+		return word
 	case len(r.plan.stacks) == 1 || !now:
-		return t.Lookup(textWorkAction, string(word), m.subject(r.plan))
+		return t.Lookup(textWorkAction, word, m.subject(r.plan))
 	}
 	n := min(len(r.outcomes)+1, r.plan.steps())
-	return t.Lookup(textBusyRun, string(word), n, r.plan.steps(), r.plan.stacks[n-1])
+	return t.Lookup(textBusyRun, word, n, r.plan.steps(), r.plan.stacks[n-1])
 }
 
 // noteHostEnds takes a refresh: it remembers the runs of the own sequence and shows how each work that was

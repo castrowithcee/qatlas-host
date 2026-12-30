@@ -1,13 +1,13 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ show findings  menu  ⇄ reload  ✕ quit                                     ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  The deploy service is set up, but it is not running.                                       
-  ▸ ▣ Security            │  O opens the findings of the doctor with the cause and a repair.                            
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ ✧ Show findings  ≣ Menu  ↻ Reload  ✕ Quit                                 ↯ Actions  ? Help 
+  ▸ ▭ Host                │  The deploy service is set up, but it is not running.                                       
+  ▸ ⌔ Security            │  O opens the findings of the doctor with the cause and a repair.                            
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
        [Stacks]           │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

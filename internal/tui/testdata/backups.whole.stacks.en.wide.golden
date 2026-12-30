@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ restore ticked  leave out  tick  menu  ⇄ reload  ✕ quit  back             ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Step 12 of 18: Stacks with their data                                                      
-  ▸ ▣ Security            │  Brings folders, volumes and databases of the stacks back and starts them.                  
-  ▾ ◈ Backups             │                                                                                             
+  ▸ ⊞ Overview            │ Restore ticked  ⇥ Leave out  Tick  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Step 12 of 18: Stacks with their data                                                      
+  ▸ ⌔ Security            │  Brings folders, volumes and databases of the stacks back and starts them.                  
+  ▾ ▬ Backups             │                                                                                             
         Targets           │  You have not said yet that the old server is off (step 4). While it runs, both servers     
         Regular backup    │  disturb each other here.                                                                   
        [Restore a host]   │  Better do these steps first:                                                               
-  ▸ ◷ Monitoring          │    Deploy services and sources                                                              
-  ▸ ▦ Software            │  Compare again (step 3) to see possible conflicts here.                                     
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │          ENTRY  WHAT TO KNOW                                                                
+  ▸ ▟ Monitoring          │    Deploy services and sources                                                              
+  ▸ ⬘ Software            │  Compare again (step 3) to see possible conflicts here.                                     
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │          ENTRY  WHAT TO KNOW                                                                
                           │          ────────────────────────────────────────────────────────                           
                           │  ▾ Stacks                                                                                   
                           │      [x] shop   is stopped here                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │  left out unless you tick it                                                                
+    ✲ Settings            │  left out unless you tick it                                                                
   « Collapse              │  runs here already: restoring it REPLACES its data                                          
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

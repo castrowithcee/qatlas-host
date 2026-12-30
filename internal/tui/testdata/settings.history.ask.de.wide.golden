@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Suchen…                                                                                       ║          
-        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Vo║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
-        Än║   Allgemein        │                                                                             ║          
-        Pr║ > Host          ●  │  Anzeigename                                      leer                      ║          
-        Up║   Zeitplan         │  ein kurzer Name für Menschen, etwa Shop production, der in Nachrichten     ║          
-        Le║   Host-Kanäle      │  neben dem Hostnamen steht. Ändern braucht sudo                             ║          
-        Di║   Speicher      ╔═ Verlauf der Auslastung ═════════════════════════════════ × ═╗                 ║          
-        Pr║   Bereiche      ║ ⚠ Die Einstellungen des Verlaufs ändern?                     ║              ▾  ║          
-  ▸ ▣ Sich║                 ║                                                              ║prüft und nicht  ║          
-  ▸ ◈ Back║                 ║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║                 ║          
-  ▸ ◷ Über║                 ║ schreibt er nicht mehr, und vorhandene Daten werden          ║                 ║          
-  ▸ ▦ Soft║                 ║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║  ▾  vorher: an  ║          
-  ▸ ◌ Netz║                 ║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║hnen, vorhandene ║          
-  ▸ ▤ Depl║                 ║ Stunde. Das läuft mit sudo.                                  ║                 ║          
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Or║ │ ⌕ Suchen…                                                                                    │ ║          
+        Vo║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Än║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+        Pr║   Allgemein        │                                                                             ║          
+        Up║ > Host          ●  │  Anzeigename                                      leer                      ║          
+        Le║   Zeitplan         │  ein kurzer Name für Menschen, etwa Shop production, der in Nachrichten     ║          
+        Di║   Host-Kanäle   ╔═ Verlauf der Auslastung ═════════════════════════════════ × ═╗                 ║          
+        Pr║   Speicher      ║ ⚠ Die Einstellungen des Verlaufs ändern?                     ║                 ║          
+  ▸ ⌔ Sich║   Bereiche      ║                                                              ║              ▾  ║          
+  ▸ ▬ Back║                 ║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║prüft und nicht  ║          
+  ▸ ▟ Über║                 ║ schreibt er nicht mehr, und vorhandene Daten werden          ║                 ║          
+  ▸ ⬘ Soft║                 ║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║                 ║          
+  ▸ ◍ Netz║                 ║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║  ▾  vorher: an  ║          
+  ▸ ➤ Depl║                 ║ Stunde. Das läuft mit sudo.                                  ║hnen, vorhandene ║          
           ║                 ║ Verlauf der Auslastung: an -> aus                            ║                 ║          
           ║                 ║ Stunden behalten: 365d -> 730d                               ║                 ║          
           ║                 ║ $ sudo qhost host usage-history-settings set --enabled=false ║                 ║          
           ║                 ║   --hours 730d --output json                                 ║                 ║          
           ║                 ║                                                              ║                 ║          
-          ║                 ║                              > abbrechen <  [ ja, mit sudo ] ║rte              ║          
-          ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+          ║                 ║                              > Abbrechen <  [ Ja, mit sudo ] ║                 ║          
+          ║                 ╚══════════════════════════════════════════════════════════════╝rte              ║          
+          ║                    │                                                                             ║          
           ║                    │ ●Stunden behalten                               > 730d_                     ║          
           ║                    │                                                 > vorher: 365d              ║          
-          ║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten             ║          
-          ║                    │                                                                             ║─────────╮
+          ║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten             ║─────────╮
           ║                                                                                                  ║         │
           ║ ● 2 ungespeicherte Änderungen                                       [ Verwerfen ]  [ Speichern ] ║         │
           ║                                                                                                  ║         │
           ║ esc Schließen                                                                                    ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+    ✲ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ✐ Adresse  Zone  Menü        ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭─ Webhooks ───────────────────────────── läuft ─╮
-  ▣  ││ Hooks: 1                                       │
-  ◈  ││ Die Adresse ist nicht lokal und der Empfänger  │
-  ◷  ││ spricht unverschlüsseltes HTTP: Ein Reverse    │
-  ▦  ││ Proxy sollte HTTPS bieten.                     │
-  ◌  │╰────────────────────────────────────────────────╯
->[▤] │                                                  
+  ⊞  │ ✎ Adresse  ⇥ Zone  ≣ Menü    ↯ Aktionen  ? Hilfe 
+  ▭  │ ↻ Neu laden  ✕ Beenden                           
+  ⌔  │╭─ Webhooks ───────────────────────────── läuft ─╮
+  ▬  ││ Hooks: 1                                       │
+  ▟  ││ Die Adresse ist nicht lokal und der Empfänger  │
+  ⬘  ││ spricht unverschlüsseltes HTTP: Ein Reverse    │
+  ◍  ││ Proxy sollte HTTPS bieten.                     │
+>[➤] │╰────────────────────────────────────────────────╯
+     │                                                  
      │ Adresse                                          
      │ 0.0.0.0:8480                                     
      │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                     [ Verwerfen ]  [ speichern ] 
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │                     [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

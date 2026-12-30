@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Details  Schließen           ↯ Aktionen  ⍰ Hilfe 
-  ◎  │Einstellungen                                   × 
-  ▣  │ ⌕ Suchen…                                        
-  ◈  │───────────────────────────────────────────────── 
-  ◷  │  ‹+2 Zeitplan Host-Kanäle(Speicher)Bereiche      
-  ▦  │                                                  
-  ◌  │[ aufräumen ]                                     
- [▤] │                                                  
+  ⊞  │ Details  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▭  │ ⌕ Suchen  ⌦ Aufräumen  ⇤ Schließen               
+  ⌔  │Einstellungen                                   × 
+  ▬  │╭───────────────────────────────────────────────╮ 
+  ▟  ││ ⌕ Suchen…                                     │ 
+  ⬘  │╰───────────────────────────────────────────────╯ 
+  ◍  │  ‹+2 Zeitplan Host-Kanäle(Speicher)Bereiche      
+ [➤] │                                                  
+     │[ Aufräumen ]                                     
+     │                                                  
      │╭────────────────────────────────────────────────╮
-     ││   ▾ ⚠ Ein Dienst ließ sich nicht lesen.        │
-     ││     Deploy rootless:alice: keine Verbindung    │
-     ││     zum Dienst: not running. Seine Speicher    │
-     ││     werden nicht gezeigt.                      │
-     ││     [ Neu laden (R) ]                          │
+     ││   ▸ ⚠ Ein Dienst ließ sich nicht lesen.        │
      │╰────────────────────────────────────────────────╯
      │      NAME             GRÖßE  AUFBEWAHRUNG        
      │      ────────────────────────────────────        
 ─────│  ▾ Host                                          
-  ⚙  │>     Usage history  1.0 KiB  keine               
+  ✲  │>     Usage history  1.0 KiB  keine               
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

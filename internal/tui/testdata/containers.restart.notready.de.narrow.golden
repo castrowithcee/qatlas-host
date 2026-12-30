@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ schließen                                          ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  restart beendet: 0 ok, 1 fehlgeschlagen                                 
-  ▣  │                                                                          
-  ◈  │  demo-stack-app-1  fehlgeschlagen                                        
-  ◷  │    neu gestartet, aber der Container ist nicht bereit: sein Health-Check 
-  ▦  │    schlägt fehl                                                          
-  ◌  │    Zustand danach: gestoppt (exited)                                     
- [▤] │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
+  ▭  │  Restart beendet: 0 ok, 1 fehlgeschlagen                                 
+  ⌔  │                                                                          
+  ▬  │  demo-stack-app-1  fehlgeschlagen                                        
+  ▟  │    neu gestartet, aber der Container ist nicht bereit: sein Health-Check 
+  ⬘  │    schlägt fehl                                                          
+  ◍  │    Zustand danach: gestoppt (exited)                                     
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                    ⠋ Lauf web-shop 0:42  ● Restart demo-stack-app-1: gescheitert

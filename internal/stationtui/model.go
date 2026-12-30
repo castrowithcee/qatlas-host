@@ -138,7 +138,7 @@ func newModel(c config) (*model, error) {
 	if c.newStation == nil {
 		c.newStation = ownStation
 	}
-	themes, err := kittui.NewThemeSet(nil)
+	themes, err := tuiparts.NewThemeSet()
 	if err != nil {
 		return nil, err
 	}

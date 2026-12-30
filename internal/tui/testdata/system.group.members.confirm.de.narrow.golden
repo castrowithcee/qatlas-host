@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Gruppen                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
- [◎] │      NAME         GID    MITGLIEDER                                      
-  ▣  │      ──────────────────────────────                                      
-  ◈  │  ▾ ■ Gruppen (5)                                                         
-  ◷  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║        
-  ◌  │  ║   media entfernen.                                           ║        
-  ▤  │> ║                                                              ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │      NAME         GID    MITGLIEDER                                      
+  ⌔  │      ──────────────────────────────                                      
+  ▬  │  ▾ ■ Gruppen (5)                                                         
+  ▟  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║        
+  ◍  │  ║   media entfernen.                                           ║        
+  ➤  │> ║                                                              ║        
      │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
      │  ║ machen.                                                      ║        
      │  ║ $ gpasswd -a ada media                                       ║        
      │  ║ $ gpasswd -a ben media                                       ║        
      │  ║ $ gpasswd -d cleo media                                      ║        
      │  ║                                                              ║        
-     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-     │      docker       999    ada                                             
-─────│      nogroup      65534  nobody                                          
-  ⚙  │                                                                          
+     │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
+─────│  ╚══════════════════════════════════════════════════════════════╝        
+  ✲  │      docker       999    ada                                             
+     │      nogroup      65534  nobody                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

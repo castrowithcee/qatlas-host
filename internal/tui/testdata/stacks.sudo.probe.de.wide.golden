@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Adresse des zu klonenden Repositorys                                                       
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │SSH-URL                                                                                      
-  ▸ ◷ Überwachung         │ ssh://git.example.test/ops/stacks.git_                                                      
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Netzwerk            │user@host:pfad oder ssh://[user@]host[:port]/pfad                                            
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Adresse des zu klonenden Repositorys                                                       
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │SSH-URL                                                                                      
+  ▸ ▟ Überwachung         │ ssh://git.example.test/ops/stacks.git_                                                      
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk            │user@host:pfad oder ssh://[user@]host[:port]/pfad                                            
+  ▾ ➤ Deployment          │                                                                                             
        [Stacks]           │                                                                                             
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
@@ -22,7 +22,7 @@
                           │ ║ $ sudo qhost repo probe --output json --                     ║                            
                           │ ║   ssh://git.example.test/ops/stacks.git                      ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

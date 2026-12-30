@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ filter  next page  ⌕ search  menu  ⇄ reload  ✕ quit  summary              ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Page 1 of 2, 2 entries match. Service: demo-failing.service, severity: all, since: 24h,    
-  ▸ ▣ Security            │  until: now, text: -.                                                                       
-  ▸ ◈ Backups             │  Read with: sudo qhost logs --full --service=demo-failing.service --page=1 --page-size=100 -
-  ▾ ◷ Monitoring          │  -output json                                                                               
+  ▸ ⊞ Overview            │ ▿ Filter  ⇥ Next page  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Summary      ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Page 1 of 2, 2 entries match. Service: demo-failing.service, severity: all, since: 24h,    
+  ▸ ⌔ Security            │  until: now, text: -.                                                                       
+  ▸ ▬ Backups             │  Read with: sudo qhost logs --full --service=demo-failing.service --page=1 --page-size=100 -
+  ▾ ▟ Monitoring          │  -output json                                                                               
         Usage             │                                                                                             
        [Logs]             │  TIME                 LEVEL  SERVICE               MESSAGE                                  
         Alerts            │  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software            │> 2026-03-02 09:00:00  error  demo-failing.service  demo-failing.service: Failed with resul… 
-  ▸ ◌ Network             │  2026-03-02 08:00:00  error  demo-failing.service  demo-failing.service: Main process exit… 
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⬘ Software            │> 2026-03-02 09:00:00  error  demo-failing.service  demo-failing.service: Failed with resul… 
+  ▸ ◍ Network             │  2026-03-02 08:00:00  error  demo-failing.service  demo-failing.service: Main process exit… 
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           ││ tells how: exit-code (the program quit with an error), signal (it was killed), timeout    │
                           ││ (it did not answer in time) or start-limit-hit (it failed repeatedly and systemd stopped  │
 ──────────────────────────││ retrying). Read the log of the service for the cause with `journalctl -u <service>`, and  │
-    ⚙ Settings            ││ see `systemctl status <service>`.                                                         │
+    ✲ Settings            ││ see `systemctl status <service>`.                                                         │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

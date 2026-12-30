@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
-  ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
-  ▸ ◈ Backups            ▐│  [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
-  ▸ ◷ Monitoring         ▐│  [ ] mail-relay   3.1          up to date     man · major   pending   none                  
-  ▸ ▦ Software           ▐│ ╔═ Cancel run ═════════════════════════════════════════════ × ═╗ved   none                  
-  ▸ ◌ Network            ▐│ ║ ⚠ Cancel the run of stack web-shop?                          ║back  1 error               
-  ▾ ▤ Deployment         ▐│>║                                                              ║ing   none                  
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ⌔ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ▬ Backups            ▐│  [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
+  ▸ ▟ Monitoring         ▐│  [ ] mail-relay   3.1          up to date     man · major   pending   none                  
+  ▸ ⬘ Software           ▐│ ╔═ Cancel run ═════════════════════════════════════════════ × ═╗ved   none                  
+  ▸ ◍ Network            ▐│ ║ ⚠ Cancel the run of stack web-shop?                          ║back  1 error               
+  ▾ ➤ Deployment         ▐│>║                                                              ║ing   none                  
        [Stacks]          ▐│ ║ The run ends as cancelled. The stack is rolled back if the   ║ed    2 warnings            
         Changes          ▐│ ║ run already changed it, and its data is restored from the    ║                            
         Runs             ▐│ ║ backup of the run.                                           ║                            
         Containers       ▐│ ║                                                              ║                            
-        Proposals        ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Proposals        ▐│ ║                                   > Cancel <  [!Yes, do it ] ║                            
         Credentials      ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Maintenance wind…▐│                                                                                             
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

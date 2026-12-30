@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Schritt 18 von 18: Server zur Probe neu starten                         
-  ▣  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗ndet    
- [◈] │  ║ ⚠ Den Host neu starten? Alle Dienste und alle Stacks stoppen ║ier geht
-  ◷  │  ║   kurz, solange er neu startet, und alle angemeldeten        ║        
-  ▦  │  ║   Personen werden getrennt. Sie starten von allein wieder,   ║        
-  ◌  │  ║   sobald der Host oben ist.                                  ║        
-  ▤  │  ║                                                              ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  Schritt 18 von 18: Server zur Probe neu starten                         
+  ⌔  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗ndet    
+ [▬] │  ║ ⚠ Den Host neu starten? Alle Dienste und alle Stacks stoppen ║ier geht
+  ▟  │  ║   kurz, solange er neu startet, und alle angemeldeten        ║        
+  ⬘  │  ║   Personen werden getrennt. Sie starten von allein wieder,   ║        
+  ◍  │  ║   sobald der Host oben ist.                                  ║        
+  ➤  │  ║                                                              ║        
      │  ║ Läuft mit sudo. Der Host startet eine Minute nach Ihrer      ║        
      │  ║ Bestätigung neu. Als root bricht 'shutdown -c' ihn vorher    ║        
      │  ║ ab. Das lässt sich nicht rückgängig machen. Melde dich       ║        
@@ -15,10 +15,10 @@
      │  ║ wiederherstellen. Dort geht es weiter.                       ║        
      │  ║ $ shutdown -r +1 'qhost: the host restarts to finish         ║        
      │  ║   updates'                                                   ║        
-     │  ║                                                              ║        
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+─────│  ║                                                              ║        
+  ✲  │  ║                              > Abbrechen <  [!Ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:00

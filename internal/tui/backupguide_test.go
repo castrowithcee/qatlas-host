@@ -92,7 +92,7 @@ func TestTheGuideWaitsForThePersonBeforeSudoAndReadsByItselfAsRoot(t *testing.T)
 	if len(h.reqs) != 0 {
 		t.Fatalf("a command ran without the person: %v", h.reqs)
 	}
-	has(t, m, "step by step from its backup", "read the state")
+	has(t, m, "step by step from its backup", "Read the state")
 	send(m, "enter")
 	has(t, m, "2 Choose the snapshot", "✓ done")
 	m.euid, m.bk.guide = func() int { return 0 }, guideState{}
@@ -112,7 +112,7 @@ func TestTheGuideLeadsThroughEveryStep(t *testing.T) {
 	send(m, "enter", "enter")
 	has(t, m, "Restore this server from the snapshot 89abcdef of db (2026-03-03 01:00)?")
 	send(m, "y", "enter")
-	has(t, m, "take this plan", "Possible conflict: Peak memory")
+	has(t, m, "Take this plan", "Possible conflict: Peak memory")
 	send(m, "y")
 	has(t, m, "Step 4 of 18", "disturb each other")
 	send(m, "enter")
@@ -140,7 +140,7 @@ func TestTheGuideLeadsThroughEveryStep(t *testing.T) {
 	send(m, "enter", "y", "enter", "enter")
 	has(t, m, "Open ports of the firewall: restore the ticked entries (1)?", "taken back after 10 minutes", "Have a second terminal ready")
 	send(m, "y")
-	has(t, m, "taken back at 2026-03-04 12:10 unless a new login confirms it (10 min left)", "Log in again over SSH from a second terminal", "443/tcp web of the demo shop", "next step")
+	has(t, m, "taken back at 2026-03-04 12:10 unless a new login confirms it (10 min left)", "Log in again over SSH from a second terminal", "443/tcp web of the demo shop", "Next step")
 	send(m, "enter", "y")
 	has(t, m, "This step is done.", "The change stays.")
 	send(m, "enter", "enter", "y", "enter", "y", "enter")
@@ -170,20 +170,20 @@ func TestANewLoginGoesOnWhereTheRestoreStands(t *testing.T) {
 		page    []string
 		buttons []string
 	}{
-		"open": {guided.StepPackages, func(*guideHost) {}, nil, []string{"[x] demo.list", "[x] htop"}, []string{"restore ticked", "leave out"}},
+		"open": {guided.StepPackages, func(*guideHost) {}, nil, []string{"[x] demo.list", "[x] htop"}, []string{"Restore ticked", "Leave out"}},
 		"interrupted": {guided.StepPackages, func(h *guideHost) { h.dies = true; run(h, guided.StepPackages); h.dies = false }, []string{"cut off, run it again"},
-			[]string{"The last run was cut off.", "[x] demo.list"}, []string{"restore ticked"}},
+			[]string{"The last run was cut off.", "[x] demo.list"}, []string{"Restore ticked"}},
 		"failed": {guided.StepPackages, func(h *guideHost) {
 			h.fails[guided.StepPackages] = "the package lists did not load"
 			run(h, guided.StepPackages)
 			for _, s := range guided.Steps[5:] {
 				_ = h.g.Skip(s.ID)
 			}
-		}, []string{"✗ failed the package lists did not load"}, []string{"The step failed: the package lists did not load"}, []string{"try again", "leave out"}},
+		}, []string{"✗ failed the package lists did not load"}, []string{"The step failed: the package lists did not load"}, []string{"Try again", "Leave out"}},
 		"waiting": {guided.StepFirewall, func(h *guideHost) { run(h, guided.StepFirewall); h.now = h.now.Add(4 * time.Minute) }, []string{"⚠ waits confirm it until 12:10"},
-			[]string{"taken back at 2026-03-04 12:10", "(6 min left)", "✓ restored"}, []string{"confirm", "next step"}},
+			[]string{"taken back at 2026-03-04 12:10", "(6 min left)", "✓ restored"}, []string{"Confirm", "Next step"}},
 		"overdue": {guided.StepFirewall, func(h *guideHost) { run(h, guided.StepFirewall); h.now = h.now.Add(11 * time.Minute) }, []string{"not confirmed in time"},
-			[]string{"The change is being taken back."}, []string{"read the state"}},
+			[]string{"The change is being taken back."}, []string{"Read the state"}},
 		"taken back": {guided.StepFirewall, func(h *guideHost) {
 			run(h, guided.StepFirewall)
 			for id, e := range h.journal {
@@ -193,7 +193,7 @@ func TestANewLoginGoesOnWhereTheRestoreStands(t *testing.T) {
 			for _, s := range guided.Steps[13:] {
 				_ = h.g.Skip(s.ID)
 			}
-		}, []string{"✗ taken back", "nobody confirmed it"}, []string{"The change was taken back, because no new login confirmed it in time."}, []string{"try again"}},
+		}, []string{"✗ taken back", "nobody confirmed it"}, []string{"The change was taken back, because no new login confirmed it in time."}, []string{"Try again"}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			h := startedGuide(t)
@@ -238,7 +238,7 @@ func TestAStepIsLeftOutAndDoneLater(t *testing.T) {
 	has(t, m, "demo.list ✓ restored", "htop left out")
 	// Once more the step starts from the last choice.
 	send(m, "a")
-	has(t, m, "[x] demo.list", "[ ] htop", "restore ticked")
+	has(t, m, "[x] demo.list", "[ ] htop", "Restore ticked")
 	send(m, "space")
 	if m.guideMain().label != textKeyGdNext {
 		t.Errorf("without a tick enter does %s on a step that is done", m.guideMain().label)
@@ -250,7 +250,7 @@ func TestAFailureHoldsOnlyItsStepAndOffersTheNext(t *testing.T) {
 	h.fails[guided.StepPackages] = "the package lists did not load"
 	m := h.login(i18n.English, wideWidth, 40)
 	send(m, "enter", "enter", "y")
-	has(t, m, "The step failed: the package lists did not load", "try again", "next step")
+	has(t, m, "The step failed: the package lists did not load", "Try again", "Next step")
 	send(m, "N")
 	has(t, m, "Step 6 of 18", "Better do these steps first: Package sources and packages")
 	// A run that sudo did not start is no failure of the step.
@@ -296,7 +296,7 @@ func TestTheVaultOpensWithItsSecretOnStandardInputOnly(t *testing.T) {
 	}
 	enter(nil, wrong)
 	send(m, "y")
-	has(t, m, "The step failed: the passphrase is wrong", "try again")
+	has(t, m, "The step failed: the passphrase is wrong", "Try again")
 	delete(h.fails, guided.StepQhost)
 	send(m, "enter")
 	enter([]string{"pick:next"}, right)
@@ -336,7 +336,7 @@ func TestTheGuideOutlivesTheRestartOfTheHostService(t *testing.T) {
 	timersOf[m].fire(t, m)
 	timersOf[m].fire(t, m)
 	hasNot(t, m, "connects again")
-	has(t, m, "next step")
+	has(t, m, "Next step")
 	if m.bk.reg.err != nil || m.bk.reg.res.Target != "disk" {
 		t.Errorf("the regular backup was not read again: %v", m.bk.reg.err)
 	}
@@ -346,7 +346,7 @@ func TestTheGuideOutlivesTheRestartOfTheHostService(t *testing.T) {
 	for range maxServiceTries {
 		timersOf[m].fire(t, m)
 	}
-	has(t, m, "The host service does not answer yet.", "next step")
+	has(t, m, "The host service does not answer yet.", "Next step")
 }
 
 func TestTextsOfTheSnapshotReachTheScreenWithoutControlCharacters(t *testing.T) {
@@ -392,7 +392,7 @@ func TestAnUnusableProgressIsNamedAndDiscarded(t *testing.T) {
 		t.Fatal(err)
 	}
 	m := h.login(i18n.English, wideWidth, 40)
-	has(t, m, "cannot be used", "Discard it and begin again", "discard progress")
+	has(t, m, "cannot be used", "Discard it and begin again", "Discard progress")
 	hasNot(t, m, "read the state")
 	send(m, "d")
 	has(t, m, "Forget how far the restore of this server is?", "What is restored stays")
@@ -409,7 +409,7 @@ func TestTheChoiceInThePlanPresetsTheStepsAlsoInANewLogin(t *testing.T) {
 	send(m, "enter", "enter", "c")
 	// Cron jobs off, host name on: only what differs from the preset is noted.
 	send(m, "space", "right", "space", "ctrl+s")
-	has(t, m, "[ ] Cron jobs", "[x] Host name", "take this plan")
+	has(t, m, "[ ] Cron jobs", "[x] Host name", "Take this plan")
 	send(m, "y")
 	if s := h.state(guided.StepCompare); s.State != guided.Done || !slices.Equal(s.Choice.Skip, []string{"cron"}) || !slices.Equal(s.Choice.Add, []string{"hostname"}) {
 		t.Fatalf("%+v", s)
@@ -435,7 +435,7 @@ func TestTheStepsNameAnOldServerThatMayStillRun(t *testing.T) {
 	m := h.login(i18n.English, wideWidth, 40)
 	for _, id := range []guided.ID{guided.StepStacks, guided.StepSSH} {
 		openStep(m, id)
-		has(t, m, "You have not said yet that the old server is off", "restore ticked")
+		has(t, m, "You have not said yet that the old server is off", "Restore ticked")
 	}
 	openStep(m, guided.StepPackages)
 	hasNot(t, m, "the old server is off")
@@ -452,10 +452,10 @@ func TestOnlyACleanRunOfTheDoctorEndsItsStep(t *testing.T) {
 		t.Fatalf("no doctor:\n%s", m.render())
 	}
 	send(m, "esc")
-	has(t, m, "The doctor found errors.", "run doctor")
+	has(t, m, "The doctor found errors.", "Run doctor")
 	report = kitdoctor.Report{}
 	send(m, "enter", "esc")
-	has(t, m, "The doctor found no error.", "mark as done")
+	has(t, m, "The doctor found no error.", "Mark as done")
 	if s := h.state(guided.StepDoctor); s.State != guided.Open {
 		t.Fatalf("the step is %s before the person goes on", s.State)
 	}
@@ -476,7 +476,7 @@ func TestATargetConnectedOnThePageLeadsToItsSnapshots(t *testing.T) {
 	send(m, seq(typed("old"), keys("ctrl+s"), typed("/mnt/old"), keys("ctrl+s"), typed(placeholderBackupKey))...)
 	h.targets = []string{"old"}
 	send(m, "ctrl+s", "y", "esc")
-	has(t, m, "Step 2 of 18", "89abcdef db", "use snapshot")
+	has(t, m, "Step 2 of 18", "89abcdef db", "Use snapshot")
 	if m.bk.page != bkWhole {
 		t.Errorf("the page is %s", m.bk.page)
 	}

@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Route anlegen                                                                              
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Die Anfragen für die Domain gehen über HTTPS an einen Dienst eines Stacks oder an einen Port 
-  ▸ ◷ Überwachung         │auf diesem Host. Ein Dienst eines Stacks bekommt ein eigenes Netz mit dem Proxy, damit keine 
-  ▾ ▦ Software            │andere App ihn über den Proxy erreicht. Die Domain muss auf diesen Host zeigen.              
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Route anlegen                                                                              
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Die Anfragen für die Domain gehen über HTTPS an einen Dienst eines Stacks oder an einen Port 
+  ▸ ▟ Überwachung         │auf diesem Host. Ein Dienst eines Stacks bekommt ein eigenes Netz mit dem Proxy, damit keine 
+  ▾ ⬘ Software            │andere App ihn über den Proxy erreicht. Die Domain muss auf diesen Host zeigen.              
         Rezepte           │                                                                                             
        [Routen]           │Domain                                                                                       
-  ▸ ◌ Netzwerk            │ _                                                                                           
-  ▸ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk            │ _                                                                                           
+  ▸ ➤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Zum Beispiel app.example.org. Nur ASCII, kein Platzhalter.                                   
                           │Ziel                                                                                         
                           │ ein Dienst eines Stacks                                                                  ▾  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

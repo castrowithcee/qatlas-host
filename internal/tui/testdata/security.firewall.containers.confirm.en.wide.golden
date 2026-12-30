@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Security            ││ Firewall: ufw                                                                            │ 
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Security            ││ Firewall: ufw                                                                            │ 
         Assessment        ││ Who leads it: Qatlas Host can lead it                                                    │ 
         SSH               ││ Rules: read                                                                              │ 
         Firewall          ││ Docker uses: iptables                                                                    │ 
@@ -10,11 +10,11 @@
           Blocked addres… │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
         Unusual activity  │ ╔═ Change the host ════════════════════════════════════════ × ═╗ so ufw does not protect    
         First setup       │ ║ ⚠ Let ufw decide for the ports of containers too? Every port ║h now is opened in ufw with 
-  ▸ ◈ Backups             │ ║   that Docker publishes now is opened in ufw with the reason ║ rules for the chain        
-  ▸ ◷ Monitoring          │ ║   "published by Docker", and Qatlas Host writes rules for    ║t that ufw allows. A port   
-  ▸ ▦ Software            │ ║   the chain DOCKER-USER into the files of ufw and reloads    ║. You can take this back    
-  ▸ ◌ Network             │ ║   ufw. Ports that containers publish later stay closed until ║                            
-  ▸ ▤ Deployment          │╭║   you open them.                                             ║────────────────────── 2 ─╮ 
+  ▸ ▬ Backups             │ ║   that Docker publishes now is opened in ufw with the reason ║ rules for the chain        
+  ▸ ▟ Monitoring          │ ║   "published by Docker", and Qatlas Host writes rules for    ║t that ufw allows. A port   
+  ▸ ⬘ Software            │ ║   the chain DOCKER-USER into the files of ufw and reloads    ║. You can take this back    
+  ▸ ◍ Network             │ ║   ufw. Ports that containers publish later stay closed until ║                            
+  ▸ ➤ Deployment          │╭║   you open them.                                             ║────────────────────── 2 ─╮ 
                           ││║                                                              ║                          │ 
                           ││║ Runs with sudo, goes into the journal and can be undone.     ║                          │ 
                           │╰║ $ ufw allow '<port>/<protocol>' comment 'published by        ║──────────────────────────╯ 
@@ -25,7 +25,7 @@
                           │ ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║                            
                           │ ║ $ ufw reload                                                 ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

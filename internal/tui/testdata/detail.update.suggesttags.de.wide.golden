@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + hinzufügen  ✐ ändern  entfernen  fertig                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Tag-Filter                                                                                 
-  ▸ ▣ Sicherheit          │  Nur Tags, die zum Muster passen, werden als Update der Variable angeboten.                 
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  VARIABLE     MUSTER                                                                        
-  ▸ ▦ Software            │  ──────────────────────────────────────────────────                                         
-  ▸ ◌ Netzwerk            │> APP_VERSION  ^[0-9]+\.[0-9]+\.[0-9]+$  (Vorschlag)                                         
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ⇤ Fertig                           ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Tag-Filter                                                                                 
+  ▸ ⌔ Sicherheit          │  Nur Tags, die zum Muster passen, werden als Update der Variable angeboten.                 
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  VARIABLE     MUSTER                                                                        
+  ▸ ⬘ Software            │  ──────────────────────────────────────────────────                                         
+  ▸ ◍ Netzwerk            │> APP_VERSION  ^[0-9]+\.[0-9]+\.[0-9]+$  (Vorschlag)                                         
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
           Übersicht       │                                                                                             
          [Update-Regeln]  │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │  Allows tags like 1.4.2: three numbers and nothing else. e übernimmt ihn als Eintrag. Er    
+    ✲ Einstellungen       │  Allows tags like 1.4.2: three numbers and nothing else. e übernimmt ihn als Eintrag. Er    
   « Einklappen            │  gilt erst, wenn das Formular gespeichert ist.                                              
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

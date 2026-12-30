@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Dienste                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
- [◎] │╭─ demo-web.service ─────────────────────────────────────────────────────╮
-  ▣  ││ Beschreibung: Demo web server                                          │
-  ◈  ││ Zustand: läuft (systemd: active, running)                              │
-  ◷  ││ Seit: 2023-11-14 22:13                                                 │
-  ▦  ││ ╔═ Als root lesen ═════════════════════════════════════════ × ═╗       │
-  ◌  ││ ║ ⚠ Nur root darf das Log von demo-web.service lesen. Mit sudo ║       │
-  ▤  ││ ║   lesen?                                                     ║       │
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │╭─ demo-web.service ─────────────────────────────────────────────────────╮
+  ⌔  ││ Beschreibung: Demo web server                                          │
+  ▬  ││ Zustand: läuft (systemd: active, running)                              │
+  ▟  ││ Seit: 2023-11-14 22:13                                                 │
+  ⬘  ││ ╔═ Als root lesen ═════════════════════════════════════════ × ═╗       │
+  ◍  ││ ║ ⚠ Nur root darf das Log von demo-web.service lesen. Mit sudo ║       │
+  ➤  ││ ║   lesen?                                                     ║       │
      ││ ║                                                              ║       │
      │╰─║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║───────╯
      │  ║ $ sudo qhost host service --output json --lines 20 --        ║        
      │  ║   demo-web.service                                           ║        
      │  ║                                                              ║        
-     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

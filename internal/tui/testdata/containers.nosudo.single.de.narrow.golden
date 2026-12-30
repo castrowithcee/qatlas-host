@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Log  ⇄ restart  stop  Details  ⌕ Suchen  Zurück      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │  ▾ ■ eigener Stack demo-stack (2)                                        
-  ◷  │>     demo-stack-app-1   ok        example.invalid/…  3h2m      0         
-  ▦  │      demo-stack-db-1    ungesund  example.invalid/…  1m        2         
-  ◌  │  ▾ ■ einzelne Container (1)                                              
- [▤] │      example-cache      ok        example.invalid/…  45s       0         
+  ⊞  │ ▯ Log  ⇄ Restart  ▮ Stop  Details  ⌕ Suchen          ↯ Aktionen  ? Hilfe 
+  ▭  │ ► Start  ◉ Stack-Details  Mehrere übernehmen  ≣ Menü  ↻ Neu laden        
+  ⌔  │ ✕ Beenden  ⇤ Zurück                                                      
+  ▬  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
+  ▟  │      ─────────────────────────────────────────────────────────────────── 
+  ⬘  │  ▾ ■ eigener Stack demo-stack (2)                                        
+  ◍  │>     demo-stack-app-1   ok        example.invalid/…  3h2m      0         
+ [➤] │      demo-stack-db-1    ungesund  example.invalid/…  1m        2         
+     │  ▾ ■ einzelne Container (1)                                              
+     │      example-cache      ok        example.invalid/…  45s       0         
      │  ▾ ■ fremdes Projekt legacy-blog (2)                                     
      │      legacy-blog-db-1   gestoppt  example.invalid/…  -         0         
      │      legacy-blog-web-1  ok        example.invalid/…  5d1h      0         
      │  ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner]… 
      │      wiki-app-1         Neustart  example.invalid/…  -         14        
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
-  »  │  Engines ohne Deploy-Dienst werden nur mit sudo gezeigt.                 
+  ✲  │                                                                          
+     │                                                                          
+  »  │                                                                          
+     │  Engines ohne Deploy-Dienst werden nur mit sudo gezeigt.                 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

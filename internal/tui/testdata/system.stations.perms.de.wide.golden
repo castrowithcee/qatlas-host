@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ einschalten  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                       ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  Berechtigungen der Leitstelle lab                                                          
+  ▸ ⊞ Übersicht           │ Einschalten  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                   ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  Berechtigungen der Leitstelle lab                                                          
         Benutzer          │                                                                                             
         Gruppen           │  BERECHTIGUNG  ZUSTAND  BIS                                                                 
         Ordner            │  ──────────────────────────                                                                 
@@ -12,12 +12,12 @@
        [Leitstellen]      │  updates       aus      -                                                                   
         Dienste           │  Zugang        nie      -                                                                   
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │    Ein Profil zuweisen und Updates, Rezepte und Bereiche mit root-Rechten ohne Freigabe     
-  ▸ ◈ Backups             │    daran angleichen, auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.              
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  Ohne Freigabe ausgeführt                                                                   
-  ▸ ◌ Netzwerk            │    2026-10-27 08:15  service.restart  erledigt                                              
-  ▸ ▤ Deployment          │    2026-10-26 08:15  service.restart  unklar                                                
+  ▸ ⌔ Sicherheit          │    Ein Profil zuweisen und Updates, Rezepte und Bereiche mit root-Rechten ohne Freigabe     
+  ▸ ▬ Backups             │    daran angleichen, auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.              
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  Ohne Freigabe ausgeführt                                                                   
+  ▸ ◍ Netzwerk            │    2026-10-27 08:15  service.restart  erledigt                                              
+  ▸ ➤ Deployment          │    2026-10-26 08:15  service.restart  unklar                                                
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

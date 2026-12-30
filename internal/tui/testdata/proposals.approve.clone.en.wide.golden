@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  ⚠ Why proposed: “Clone the shared demo stacks \x1b[31mso the team can deploy them.”        
-  ▸ ▣ Security            │    Approve proposal p-0004 and apply these changes to /srv/new-example?                     
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  Yes marks the proposal as approved and then makes the changes shown, the way adding the    
-  ▸ ▦ Software            │  folder by hand makes them. Right before that the proposal and its effect are read again,   
-  ▸ ◌ Network             │  and nothing is applied if either differs from what you saw. The result is kept on the      
-  ▾ ▤ Deployment          │  proposal.                                                                                  
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Why proposed: “Clone the shared demo stacks \x1b[31mso the team can deploy them.”        
+  ▸ ⌔ Security            │    Approve proposal p-0004 and apply these changes to /srv/new-example?                     
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  Yes marks the proposal as approved and then makes the changes shown, the way adding the    
+  ▸ ⬘ Software            │  folder by hand makes them. Right before that the proposal and its effect are read again,   
+  ▸ ◍ Network             │  and nothing is applied if either differs from what you saw. The result is kept on the      
+  ▾ ➤ Deployment          │  proposal.                                                                                  
         Stacks            │    host: example.test                                                                       
         Changes           │    key type: ssh-ed25519                                                                    
         Runs              │    fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

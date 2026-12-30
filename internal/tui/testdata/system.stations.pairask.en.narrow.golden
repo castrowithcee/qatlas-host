@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
- [◎] │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
-  ▣  │  ║ ⚠ Pair with the host at 203.0.113.7, port 22, as its control ║─────── 
-  ◈  │> ║   station office?                                            ║9:30:00 
-  ◷  │  ║                                                              ║        
-  ▦  │  ║ This host connects over SSH with the single-use key of the   ║        
-  ◌  │  ║ token and accepts only a host with exactly the key above,    ║        
-  ▤  │  ║ otherwise it stops before it sends anything. It then sends   ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
+  ⌔  │  ║ ⚠ Pair with the host at 203.0.113.7, port 22, as its control ║─────── 
+  ▬  │> ║   station office?                                            ║9:30:00 
+  ▟  │  ║                                                              ║        
+  ⬘  │  ║ This host connects over SSH with the single-use key of the   ║        
+  ◍  │  ║ token and accepts only a host with exactly the key above,    ║        
+  ➤  │  ║ otherwise it stops before it sends anything. It then sends   ║        
      │  ║ the public half of its own permanent key, made on first use, ║        
      │  ║ and a second public key that only the backup keys are        ║        
      │  ║ encrypted to, made on first use as well. It keeps the        ║        
@@ -15,10 +15,10 @@
      │  ║ accepts it. No secret is kept. The token works once.         ║        
      │  ║ Expected host key: ssh-ed25519 SHA256:demoDemoDemo           ║        
      │  ║ The token ends at 2026-10-30 16:00:42 UTC.                   ║        
-     │  ║ $ sudo qhost control redeem --stdin --output json            ║        
-     │  ║                                                              ║        
-─────│  ║                               > cancel <  [ yes, with sudo ] ║        
-  ⚙  │  ╚══════════════════════════════════════════════════════════════╝        
-  »  │                                                                          
+─────│  ║ $ sudo qhost control redeem --stdin --output json            ║        
+  ✲  │  ║                                                              ║        
+     │  ║                               > Cancel <  [ Yes, with sudo ] ║        
+  »  │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

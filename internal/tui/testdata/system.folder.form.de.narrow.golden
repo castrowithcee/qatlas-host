@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Ordner                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
- [◎] │  /srv/media ändern                                                       
-  ▣  │                                                                          
-  ◈  │Besitzer, Gruppe und was jeder darf. Lesen erlaubt Öffnen und Auflisten,  
-  ◷  │lesen und schreiben auch das Ändern des Inhalts.                          
-  ▦  │                                                                          
-  ◌  │ Gruppe                                                                  ▕
-  ▤  │ media                                                                 ▾ ▕
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+ [▭] │  /srv/media ändern                                                       
+  ⌔  │                                                                          
+  ▬  │Besitzer, Gruppe und was jeder darf. Lesen erlaubt Öffnen und Auflisten,  
+  ▟  │lesen und schreiben auch das Ändern des Inhalts.                          
+  ⬘  │                                                                          
+  ◍  │ Gruppe                                                                  ▕
+  ➤  │ media                                                                 ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▐
      │●Besitzer darf                                                           ▐
      │ lesen                                    ▾  vorher: lesen und schreiben ▐
@@ -15,10 +15,10 @@
      │ nichts, lesen oder lesen und schreiben.                                 ▐
      │ Gruppe darf                                                             ▐
      │ lesen                                                                 ▾ ▕
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+  »  │                                                                          
+     │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

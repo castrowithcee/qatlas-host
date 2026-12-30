@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
-  ◎  │      NAME               STATE       IMAGE               UPTIME  RESTARTS 
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │  ▾ ■ foreign project legacy-blog (2)                                     
-  ◷  │> ╔═ start ══════════════════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Start container legacy-blog-db-1 (foreign project legacy-  ║        
-  ◌  │  ║   blog)?                                                     ║r] (1)  
- [▤] │  ║                                                              ║4       
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │      NAME               STATE       IMAGE               UPTIME  RESTARTS 
+  ⌔  │      ─────────────────────────────────────────────────────────────────── 
+  ▬  │  ▾ ■ foreign project legacy-blog (2)                                     
+  ▟  │> ╔═ Start ══════════════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Start container legacy-blog-db-1 (foreign project legacy-  ║        
+  ◍  │  ║   blog)?                                                     ║r] (1)  
+ [➤] │  ║                                                              ║4       
      │  ║ Starts the container and waits up to a minute until it runs  ║        
      │  ║ and, if it has a health check, is healthy. A container that  ║        
      │  ║ already runs is left as it is.                               ║        
      │  ║ State: stopped (exited)                                      ║        
      │  ║                                                              ║        
-     │  ║                                   > cancel <  [ yes, do it ] ║        
+     │  ║                                   > Cancel <  [ Yes, do it ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

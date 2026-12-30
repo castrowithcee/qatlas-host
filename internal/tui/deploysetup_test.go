@@ -92,7 +92,7 @@ func deployModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, rows 
 	m, err := newModel(config{ctx: context.Background(), backend: b, deploy: d, lang: lang, theme: kittui.ThemeTerminal,
 		profile: kittui.ProfileNone, charset: kittui.CharsetUnicode, start: areaDeployment, loc: time.UTC,
 		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaDeployment), Icons: uiprefs.IconsUnicode,
-			Language: uiprefs.LanguageEnglish, StatusBar: true, MouseEnabled: true}, accounts: testAccounts(false)})
+			Language: uiprefs.LanguageEnglish, MouseEnabled: true}, accounts: testAccounts(false)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -241,11 +241,11 @@ func instanceModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, row
 
 func TestInstanceSetupIsOfferedInStacksOfARunningHost(t *testing.T) {
 	m, _ := instanceModel(t, i18n.English, instanceDeploy(), 0, footerWidth, goldenRows)
-	if screen := m.render(); !strings.Contains(screen, "set up deploy service") {
+	if screen := m.render(); !strings.Contains(screen, "Set up deploy service") {
 		t.Fatalf("no hint for the setup:\n%s", screen)
 	}
 	send(m, "O")
-	contains(t, m, "Which deploy service do you want to set up?", "system engine", "rootless engine")
+	contains(t, m, "Which deploy service do you want to set up?", "System engine", "Rootless engine")
 }
 
 func TestInstanceSetupListsUsersAndAsksWithWarningAndSteps(t *testing.T) {

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Tag-Filter                                                                                 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Variable                                                                                     
-  ▸ ◷ Überwachung         │ APP_VERSION                                                                              ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Netzwerk            │Muster                                                                                       
-  ▾ ▤ Deployment          │ ^1_                                                                                         
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Tag-Filter                                                                                 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Variable                                                                                     
+  ▸ ▟ Überwachung         │ APP_VERSION                                                                              ▾  
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Netzwerk            │Muster                                                                                       
+  ▾ ➤ Deployment          │ ^1_                                                                                         
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Übersicht       │ein regulärer Ausdruck, z. B. ^[0-9.]+$                                                      
          [Update-Regeln]  │Vorlage                                                                                      
@@ -32,9 +32,9 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                               [ Verwerfen ]  [ übernehmen ] 
+                          │                                                               [ Verwerfen ]  [ Übernehmen ] 
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │  Passende Tags, neueste zuerst: 1.5.0, 1.4.3, 1.4.2 und 7 weitere                           
+    ✲ Einstellungen       │  Passende Tags, neueste zuerst: 1.5.0, 1.4.3, 1.4.2 und 7 weitere                           
   « Einklappen            │  Qatlas Host würde wählen: 1.5.0                                                            
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

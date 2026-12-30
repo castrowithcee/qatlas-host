@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ details  ⌕ search  tick  menu  ⇄ reload  ✕ quit  back  ↯ actions  ⍰ help 
-  ◎  │      KIND            FROM  REASON  SUBMITTED    EXPIRES      STATE       
-  ▣  │      ─────────────────────────────────────────────────────────────       
-  ◈  │> [ ] standing grant  ana   -       10-30 18:00  11-13 18:00  open        
-  ◷  │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
- [▤] │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+  ▭  │ ⇤ Back                                                                   
+  ⌔  │      KIND            FROM  REASON  SUBMITTED    EXPIRES      STATE       
+  ▬  │      ─────────────────────────────────────────────────────────────       
+  ▟  │> [ ] standing grant  ana   -       10-30 18:00  11-13 18:00  open        
+  ⬘  │                                                                          
+  ◍  │                                                                          
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

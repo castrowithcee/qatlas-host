@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Changes                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
- [◎] │  TIME              BY    CHANGE                         RESULT  UNDO     
-  ▣  │  ─────────────────────────────────────────────────────────────────────── 
-  ◈  │  2026-11-02 09:00  ada   Change /srv/media: owner cle…  done    possible 
-  ◷  │> 2026-11-01 17:00  ada   Delete the user ben together…  done    -        
-  ▦  │  ╔═ Host ═══════════════════════════════════════════════════ × ═╗        
-  ◌  │  ║ Not undone: Delete the user ben together with its home and   ║        
-  ▤  │  ║ mail spool.                                                  ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │  TIME              BY    CHANGE                         RESULT  UNDO     
+  ⌔  │  ─────────────────────────────────────────────────────────────────────── 
+  ▬  │  2026-11-02 09:00  ada   Change /srv/media: owner cle…  done    possible 
+  ▟  │> 2026-11-01 17:00  ada   Delete the user ben together…  done    -        
+  ⬘  │  ╔═ Host ═══════════════════════════════════════════════════ × ═╗        
+  ◍  │  ║ Not undone: Delete the user ben together with its home and   ║        
+  ➤  │  ║ mail spool.                                                  ║        
      │  ║                                                              ║        
      │  ║ This change cannot be undone, as a deleted home or an undo   ║        
      │  ║ itself.                                                      ║        
      │  ║                                                              ║        
-     │  ║                                                    > close < ║        
+     │  ║                                                    > Close < ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
-─────│╭─ 20261101T170000.000000Z-d4e5f6 ───────────────────────────────────────╮
-  ⚙  ││ This change cannot be undone, as a deleted home or an undo itself.     │
-  »  │╰────────────────────────────────────────────────────────────────────────╯
+─────│                                                                          
+  ✲  │                                                                          
+     │╭─ 20261101T170000.000000Z-d4e5f6 ───────────────────────────────────────╮
+  »  ││ This change cannot be undone, as a deleted home or an undo itself.     │
+     │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

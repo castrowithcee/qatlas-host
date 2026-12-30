@@ -40,12 +40,12 @@
 
 # tui_browse_filtered tells whether the file browser shows the line of its filter, which is no line of the action bar.
 tui_browse_filtered() {
-	tui_screen | grep -vE '(actions|Aktionen) ' | grep -qE '^ *⌕ '
+	tui_screen | grep -E '^(│ )? *⌕ [^ ]+ *│?$' | grep -qvE '⌕ (Search|Suchen) *$'
 }
 
 # tui_browse_mark marks the entry $1 of the folder the file browser shows: / filters by the name, enter keeps the
-# filter, and the marked row must then be the entry. A filter the browser kept across a reload is cleared first, since
-# / would add to it.
+# filter, and the marked row, with its icon before the name, must then be the entry. A filter the browser kept across a
+# reload is cleared first, since / would add to it.
 tui_browse_mark() {
 	if tui_browse_filtered; then
 		tui_send Escape
@@ -60,7 +60,7 @@ tui_browse_mark() {
 	tui_type "$1"
 	tui_send Enter
 	i=0
-	until tui_screen | grep -qE "^> $1(/| |\$)"; do
+	until tui_screen | grep -qE "^> ([^ -~]+ )?$1(/| |\$)"; do
 		i=$((i + 1))
 		[ "$i" -lt 40 ] || fail "the file browser does not mark $1: $(tui_screen)"
 		sleep 0.25
@@ -122,19 +122,19 @@ scenario_tui_system() {
 	tui_wait "$ts_group" 10
 	tui_pointer 2 "$ts_group"
 	i=0
-	until tui_screen | grep -q '│.* delete .*│'; do
+	until tui_screen | grep -q '│.* Delete .*│'; do
 		i=$((i + 1))
 		[ "$i" -lt 40 ] || fail "the right click opened no context menu: $(tui_screen)"
 		sleep 0.25
 	done
 	tui_send Escape
 	i=0
-	while tui_screen | grep -q '│.* delete .*│'; do
+	while tui_screen | grep -q '│.* Delete .*│'; do
 		i=$((i + 1))
 		[ "$i" -lt 40 ] || fail "esc did not close the context menu: $(tui_screen)"
 		sleep 0.25
 	done
-	tui_pointer 35 'help'
+	tui_pointer 35 'Help'
 	tui_wait 'Opens the help with topics' 10
 	tui_pointer 35 "$ts_group"
 	docker exec "$host" getent group "$ts_group" >/dev/null || fail "the group $ts_group does not exist after the interface created it"
@@ -667,7 +667,7 @@ tui_updates_no_list() {
 	tui_started
 	tui_area host/updates
 	tui_wait "The package list of the source $nl_source is not loaded yet" 30
-	tui_has 'refresh list' || fail "the page does not offer the refresh: $(tui_screen)"
+	tui_has 'Refresh list' || fail "the page does not offer the refresh: $(tui_screen)"
 	tui_has 'Automatic updates' || fail "the page does not show the automatic updates: $(tui_screen)"
 	tui_has 'Cache-only' && fail "the page shows the message of dnf: $(tui_screen)"
 	tui_has 'No updates are available' && fail "the page says that there are no updates: $(tui_screen)"
@@ -840,7 +840,7 @@ scenario_tui_file_edit() {
 	tui_send y
 	tui_wait "Write the edited file $fe_etc" 30
 	tui_has "file-write $fe_etc" || fail "the question does not show the command: $(tui_screen)"
-	tui_has 'yes, with sudo' || fail "the question does not offer sudo: $(tui_screen)"
+	tui_has 'Yes, with sudo' || fail "the question does not offer sudo: $(tui_screen)"
 	tui_has 'This is a system path' || fail "the question of the system path does not say so: $(tui_screen)"
 	tui_send y
 	tui_sudo_password "$fe_login"
@@ -1263,14 +1263,14 @@ scenario_tui_reboot_needed() {
 	tui_has "$rn_overview" || fail "the Overview does not show $rn_overview: $(tui_screen)"
 	tui_area host/updates
 	tui_wait 'The host needs a restart.' 15
-	tui_wait_action 'restart host' 10
+	tui_wait_action 'Restart host' 10
 	case $host_os in
 	rocky*) ;;
 	*)
 		tui_send p
 		tui_wait "- $rn_pkg" 10
 		tui_send Enter
-		tui_wait_action 'restart host' 10
+		tui_wait_action 'Restart host' 10
 		;;
 	esac
 
@@ -1279,7 +1279,7 @@ scenario_tui_reboot_needed() {
 	tui_wait 'Restart the host?' 10
 	tui_has 'shutdown' || fail "the question does not show the command: $(tui_screen)"
 	tui_send n
-	tui_wait_action 'restart host' 10
+	tui_wait_action 'Restart host' 10
 	docker exec "$host" test ! -e /run/systemd/shutdown/scheduled || fail 'a restart was scheduled'
 
 	tui_send Escape

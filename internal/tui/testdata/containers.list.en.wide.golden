@@ -1,19 +1,19 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  ► start  + adopt  details  ⌕ search  stop  ⇄ restart  back           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
-  ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │  ▾ ■ foreign project legacy-blog (2)                                                        
-  ▸ ◷ Monitoring          │>     legacy-blog-db-1   stopped     example.invalid…  -       0         -                   
-  ▸ ▦ Software            │      legacy-blog-web-1  ok          example.invalid…  5d1h    0         -                   
-  ▸ ◌ Network             │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
-  ▾ ▤ Deployment          │      wiki-app-1         restarting  example.invalid…  -       14        -                   
-        Stacks            │  ▾ ■ own stack demo-stack (2)                                                               
-        Changes           │      demo-stack-app-1   ok          example.invalid…  3h2m    0         0                   
-        Runs              │      demo-stack-db-1    unhealthy   example.invalid…  1m      2         2                   
-       [Containers]       │  ▾ ■ single containers (1)                                                                  
-        Proposals         │      example-cache      ok          example.invalid…  45s     0         -                   
-        Credentials       │                                                                                             
+  ▸ ⊞ Overview            │ ▯ Log  ► Start  + Adopt  Details  ⌕ Search  ▮ Stop  ⇄ Restart             ↯ Actions  ? Help 
+  ▸ ▭ Host                │ Adopt several  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
+  ▸ ⌔ Security            │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
+  ▸ ▬ Backups             │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Monitoring          │  ▾ ■ foreign project legacy-blog (2)                                                        
+  ▸ ⬘ Software            │>     legacy-blog-db-1   stopped     example.invalid…  -       0         -                   
+  ▸ ◍ Network             │      legacy-blog-web-1  ok          example.invalid…  5d1h    0         -                   
+  ▾ ➤ Deployment          │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
+        Stacks            │      wiki-app-1         restarting  example.invalid…  -       14        -                   
+        Changes           │  ▾ ■ own stack demo-stack (2)                                                               
+        Runs              │      demo-stack-app-1   ok          example.invalid…  3h2m    0         0                   
+       [Containers]       │      demo-stack-db-1    unhealthy   example.invalid…  1m      2         2                   
+        Proposals         │  ▾ ■ single containers (1)                                                                  
+        Credentials       │      example-cache      ok          example.invalid…  45s     0         -                   
         Maintenance wind… │                                                                                             
         Notifications     │                                                                                             
         Webhooks          │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

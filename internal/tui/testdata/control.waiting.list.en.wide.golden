@@ -1,22 +1,22 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group  way  ➤ send a profile  add device  details  ⌕ search  moves  back  ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││     ⚠ A host has not let this control station in yet.                                     │
-  ▸ ◈ Backups             ││     Its view shows the next step.                                                         │
-  ▸ ◷ Monitoring          ││     [ reload (R) ]                                                                        │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Network             │  HOST                 STATE                        KEY SWAP        FAILING  VERSION   CPU   
-  ▸ ▤ Deployment          │  ────────────────────────────────────────────────────────────────────────────────────────   
-    ⌖[Control]            │> web.example.org      reachable                    -                     1  v1.4.0   12 %   
+  ▸ ⊞ Overview            │ ⟫ Group  ⊤ Way  ➤ Send a profile  + Add device  Details  ⌕ Search         ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⇰ Moves  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                   
+  ▸ ⌔ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││     ⚠ A host has not let this control station in yet.                                     │
+  ▸ ▟ Monitoring          ││     Its view shows the next step.                                                         │
+  ▸ ⬘ Software            ││     [ Reload (R) ]                                                                        │
+  ▸ ◍ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ➤ Deployment          │  HOST                 STATE                        KEY SWAP        FAILING  VERSION   CPU   
+    ⊜[Control]            │  ────────────────────────────────────────────────────────────────────────────────────────   
+                          │> web.example.org      reachable                    -                     1  v1.4.0   12 %   
                           │  db.example.org:2222  waiting for admission: open  -         not available  -           -   
                           │  new.example.org      unreachable: no connection   -         not available  -           -   
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
+    ✲ Settings            │  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
   « Collapse              │  and changes nothing on its own.                                                            
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

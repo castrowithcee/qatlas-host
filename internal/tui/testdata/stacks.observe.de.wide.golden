@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ➤ deploy  ⇩ update  pause  ⌕ Registries prüfen  ⌕ Alle prüfen  Details  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      ZUSTAND               BEFUNDE                 
-  ▸ ▣ Sicherheit          │      ──────────────────────────────────────────────────────────────────────────             
-  ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          deployt               1 Warnung               
-  ▸ ◷ Überwachung         │  [ ] mail-relay   3.1          aktuell        beobachtet bis 12:00  keine                   
-  ▸ ▦ Software            │  [ ] old-tool     -            ungeprüft      entfernt              keine                   
-  ▸ ◌ Netzwerk            │  [ ] photo-album  2.0.1        Fehler         Rollback              1 Fehler                
-  ▾ ▤ Deployment          │  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  läuft                 keine                   
-       [Stacks]           │  [ ] wiki         1.41.0       ungeprüft      gepinnt               2 Warnungen             
-        Änderungen        │                                                                                             
+  ▸ ⊞ Übersicht           │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ▸ ⌔ Sicherheit          │      STACK        VERSION      VERFÜGBAR      ZUSTAND               BEFUNDE                 
+  ▸ ▬ Backups             │      ──────────────────────────────────────────────────────────────────────────             
+  ▸ ▟ Überwachung         │> [ ] demo-stack   1.4.2        1.5.0          deployt               1 Warnung               
+  ▸ ⬘ Software            │  [ ] mail-relay   3.1          aktuell        beobachtet bis 12:00  keine                   
+  ▸ ◍ Netzwerk            │  [ ] old-tool     -            ungeprüft      entfernt              keine                   
+  ▾ ➤ Deployment          │  [ ] photo-album  2.0.1        Fehler         Rollback              1 Fehler                
+       [Stacks]           │  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  läuft                 keine                   
+        Änderungen        │  [ ] wiki         1.41.0       ungeprüft      gepinnt               2 Warnungen             
         Läufe             │                                                                                             
         Container         │                                                                                             
         Vorschläge        │                                                                                             
@@ -41,7 +41,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

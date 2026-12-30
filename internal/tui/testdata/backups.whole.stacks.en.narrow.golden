@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ restore ticked  leave out  tick  menu  ⇄ reload  back  ↯ actions  ⍰ help 
-  ◎  │  Step 12 of 18: Stacks with their data                                   
-  ▣  │  Brings folders, volumes and databases of the stacks back and starts     
- [◈] │  them.                                                                   
-  ◷  │                                                                          
-  ▦  │  You have not said yet that the old server is off (step 4). While it     
-  ◌  │  runs, both servers disturb each other here.                             
-  ▤  │  Better do these steps first:                                            
+  ⊞  │ Restore ticked  ⇥ Leave out  Tick  ≣ Menu  ↻ Reload    ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                                           
+  ⌔  │  Step 12 of 18: Stacks with their data                                   
+ [▬] │  Brings folders, volumes and databases of the stacks back and starts     
+  ▟  │  them.                                                                   
+  ⬘  │                                                                          
+  ◍  │  You have not said yet that the old server is off (step 4). While it     
+  ➤  │  runs, both servers disturb each other here.                             
+     │  Better do these steps first:                                            
      │    Deploy services and sources                                           
      │  Compare again (step 3) to see possible conflicts here.                  
      │                                                                          
      │          ENTRY  WHAT TO KNOW                                             
      │          ────────────────────────────────────────────────────────        
      │  ▾ Stacks                                                                
-     │      [x] shop   is stopped here                                          
-     │>     [ ] blog   runs here already: restoring it REPLACES its data        
+─────│      [x] shop   is stopped here                                          
+  ✲  │>     [ ] blog   runs here already: restoring it REPLACES its data        
      │                                                                          
-─────│                                                                          
-  ⚙  │  left out unless you tick it                                             
-  »  │  runs here already: restoring it REPLACES its data                       
+  »  │  left out unless you tick it                                             
+     │  runs here already: restoring it REPLACES its data                       
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:00

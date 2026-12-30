@@ -1,13 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ abbrechen  ja, ausführen   ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ⚠ Soll es mit dem Stack demo-stack weitergehen,▐
-  ▣  │    im Ordner /srv/demo-stack, nachdem du gelesen▐
-  ◈  │    hast, was er auf diesem Host darf?           ▐
-  ◷  │                                                 ▐
-  ▦  │  Bisher wurde nichts geändert. Jeder kann ein   ▐
-  ◌  │  Archiv erzeugen, und sein Stack läuft mit den  ▐
- [▤] │  Rechten, die seine Dateien verlangen. Lies jede▐
+  ⊞  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✓ Ja, ausführen                                  
+  ⌔  │  ⚠ Soll es mit dem Stack demo-stack weitergehen,▐
+  ▬  │    im Ordner /srv/demo-stack, nachdem du gelesen▐
+  ▟  │    hast, was er auf diesem Host darf?           ▐
+  ⬘  │                                                 ▐
+  ◍  │  Bisher wurde nichts geändert. Jeder kann ein   ▐
+ [➤] │  Archiv erzeugen, und sein Stack läuft mit den  ▐
+     │  Rechten, die seine Dateien verlangen. Lies jede▐
      │  Zeile, vor allem die Warnungen. Blättere mit   ▐
      │  den Pfeiltasten.                               ▐
      │                                                 ▐
@@ -18,7 +19,7 @@
      │    geschrieben am 2026-11-02T09:00:00Z von      ▐
      │    Qatlas Host v1.2.3 auf amd64.                ▐
      │    Der Stack stand beim Export still.           ▐
-     │    SHA-256 der Datei:                           ▕
+     │    SHA-256 der Datei:                           ▐
      │    ababababababababababababababababababababababa▕
      │    bababababababababab                          ▕
      │                                                 ▕
@@ -32,9 +33,8 @@
      │    (volle Kontrolle über diesen Host)           ▕
      │    ! db bindet den Ordner /etc/hosts dieses     ▕
      │    Hosts ein (nur lesend)                       ▕
-     │    ! Die Einstellung backup.command führt diesen▕
-─────│    Befehl aus: "sh" "-c" "echo hi"              ▕
-  ⚙  │    ! web: cap_add NET_ADMIN                     ▕
+─────│    ! Die Einstellung backup.command führt diesen▕
+  ✲  │    Befehl aus: "sh" "-c" "echo hi"              ▕
+     │    ! web: cap_add NET_ADMIN                     ▕
   »  │                                                 ▕
-─────┴──────────────────────────────────────────────────
-                                                        
+     │  Images (2)                                     ▕

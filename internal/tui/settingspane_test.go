@@ -44,7 +44,7 @@ func TestAWaitingChangeShowsTheButtonAndIsAskedAboutOnClosing(t *testing.T) {
 	row, _ := m.set.activeList().Selected()
 	toGeneralField(t, m, fieldFreeCmds)
 	send(m, "pick:prev")
-	contains(t, m, "[ save ]", "1 unsaved change")
+	contains(t, m, "[ Save ]", "1 unsaved change")
 	send(m, "esc")
 	contains(t, m, "Leave without saving?")
 	send(m, "n")

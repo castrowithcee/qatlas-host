@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Check of a stack                                                                           
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Check of the stack demo-stack. Update rules, backup and compose files stay as they are.    
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │●Container check                                                                            ▐
-  ▸ ◌ Network             │ off                                                                             ▾  was: on ▐
-  ▾ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Check of a stack                                                                           
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Check of the stack demo-stack. Update rules, backup and compose files stay as they are.    
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │●Container check                                                                            ▐
+  ▸ ◍ Network             │ off                                                                             ▾  was: on ▐
+  ▾ ➤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
         Stacks            │ On: the stack counts as healthy only while all its containers run.                         ▐
           Overview        │ HTTP check                                                                                 ▐
           Update rules    │ on                                                                                       ▾ ▐
@@ -21,7 +21,7 @@
         Credentials       │ ║ next deployment, the comparison on the next promotion.       ║                           ▐
         Maintenance wind… │ ║ check.containers: true -> false                              ║                           ▐
         Notifications     │─║                                                              ║───────────────────────────▐
-        Webhooks          │ ║                                   > cancel <  [ yes, do it ] ║                           ▐
+        Webhooks          │ ║                                   > Cancel <  [ Yes, do it ] ║                           ▐
         Backups           │ ╚══════════════════════════════════════════════════════════════╝                           ▐
         Limits            │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │ Scheme                                                                                     ▐
@@ -34,7 +34,7 @@
                           │ 5m                                                                                         ▕
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● 1 unsaved change                                                      [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

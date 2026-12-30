@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Sich║   Aussehen         │ [ aufräumen ]                                                               ║          
-  ▸ ◈ Back║   Allgemein        │                                                                             ║          
-  ▸ ◷ Über║   Zeitplan         │       NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG          ║          
-  ▸ ▦ Soft║   Host-Kanäle      │       ────────────────────────────────────────────────────────────          ║          
-  ▸ ◌ Netz║ > Speicher         │   ▾ Host                                                                    ║          
-  ▾ ▤ Depl║   Bereiche         │ >     Usage history        3.0 MiB  2026-10-02 03:04  eigene Regel          ║          
-       [St║                    │       Host change records  4.0 KiB  -                 keine                 ║          
-        Än║                    │   ▾ Deploy system                                                           ║          
-        Lä║                    │       Action log           2.0 KiB  2026-10-05 03:04  90d                   ║          
-        Co║                    │       Run history             10 B  -                 50 Einträge           ║          
-        Vo║                    │                                                                             ║          
+  ▸ ⊞ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ▭ Host║ │ ⌕ Suchen…                                                                                    │ ║en        
+  ▸ ⌔ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Aussehen         │ [ Aufräumen ]                                                               ║          
+  ▸ ▟ Über║   Allgemein        │                                                                             ║          
+  ▸ ⬘ Soft║   Zeitplan         │       NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG          ║          
+  ▸ ◍ Netz║   Host-Kanäle      │       ────────────────────────────────────────────────────────────          ║          
+  ▾ ➤ Depl║ > Speicher         │   ▾ Host                                                                    ║          
+       [St║   Bereiche         │ >     Usage history        3.0 MiB  2026-10-02 03:04  eigene Regel          ║          
+        Än║                    │       Host change records  4.0 KiB  -                 keine                 ║          
+        Lä║                    │   ▾ Deploy system                                                           ║          
+        Co║                    │       Action log           2.0 KiB  2026-10-05 03:04  90d                   ║          
+        Vo║                    │       Run history             10 B  -                 50 Einträge           ║          
         Zu║                    │                                                                             ║          
         Wa║                    │                                                                             ║          
         Be║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Eins║                                                                                                  ║          
-  « Einkla║ enter Details  u aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
+    ✲ Eins║                                                                                                  ║          
+  « Einkla║ enter Details  u Aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

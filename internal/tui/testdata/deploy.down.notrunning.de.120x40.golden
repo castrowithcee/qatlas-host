@@ -1,13 +1,13 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Befunde zeigen  Menü  ⇄ Neu laden  ✕ Beenden                            ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Der Deploy-Dienst ist eingerichtet, läuft aber nicht.                                      
-  ▸ ▣ Sicherheit          │  O öffnet die Befunde des Doctors mit Ursache und Reparatur.                                
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ✧ Befunde zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden                        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Der Deploy-Dienst ist eingerichtet, läuft aber nicht.                                      
+  ▸ ⌔ Sicherheit          │  O öffnet die Befunde des Doctors mit Ursache und Reparatur.                                
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
        [Stacks]           │                                                                                             
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

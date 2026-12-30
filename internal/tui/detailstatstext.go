@@ -29,7 +29,7 @@ const (
 )
 
 var detailStatsTexts = map[kittui.TextID][2]string{
-	textKeyStatsPeriod: {"period", "Zeitraum"},
+	textKeyStatsPeriod: {"Period", "Zeitraum"},
 	textDetailStats:    {"Resource use, last %s", "Auslastung, letzte %s"},
 	textStatsP24h:      {"24 hours", "24 Stunden"},
 	textStatsP7d:       {"7 days", "7 Tage"},

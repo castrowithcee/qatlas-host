@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ close  approve                                       ↯ actions  ⍰ help 
- [◎] │  ⚠ Why proposed: “Cleo needs to build images for the demo stacks.”       
-  ▣  │    Proposal h-0001 from ben                                              
-  ◈  │                                                                          
-  ◷  │  Yes goes on to the question that shows the commands. Nothing is applied 
-  ▦  │  before you answer that one.                                             
-  ◌  │  why proposed: Cleo needs to build images for the demo stacks.           
-  ▤  │                                                                          
+  ⊞  │ ⊗ Close  ✓ Approve                                     ↯ Actions  ? Help 
+ [▭] │  ⚠ Why proposed: “Cleo needs to build images for the demo stacks.”       
+  ⌔  │    Proposal h-0001 from ben                                              
+  ▬  │                                                                          
+  ▟  │  Yes goes on to the question that shows the commands. Nothing is applied 
+  ⬘  │  before you answer that one.                                             
+  ◍  │  why proposed: Cleo needs to build images for the demo stacks.           
+  ➤  │                                                                          
      │  from       ben (1001)                                                   
      │  submitted  10-30 16:00                                                  
      │  expires    11-13 16:00                                                  
@@ -15,10 +15,10 @@
      │                                                                          
      │  The change                                                              
      │    Give cleo access to Docker (group docker).                            
-     │                                                                          
-     │    ⚠ The Docker right means full control over this host.                 
 ─────│                                                                          
-  ⚙  │  Commands, as typed by hand                                              
-  »  │    $ usermod -aG docker cleo                                             
+  ✲  │    ⚠ The Docker right means full control over this host.                 
+     │                                                                          
+  »  │  Commands, as typed by hand                                              
+     │    $ usermod -aG docker cleo                                             
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

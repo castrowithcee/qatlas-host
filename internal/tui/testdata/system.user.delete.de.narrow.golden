@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
- [◎] │  Benutzer löschen                                                        
-  ▣  │                                                                          
-  ◈  │Sperren ist der übliche Weg, wenn jemand geht. Bleibt das Home, lässt     
-  ◷  │sich das Löschen rückgängig machen.                                       
-  ▦  │                                                                          
-  ◌  │Home                                                                      
-  ▤  │ Home und Dateien behalten                                             ▾  
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+ [▭] │  Benutzer löschen                                                        
+  ⌔  │                                                                          
+  ▬  │Sperren ist der übliche Weg, wenn jemand geht. Bleibt das Home, lässt     
+  ▟  │sich das Löschen rückgängig machen.                                       
+  ⬘  │                                                                          
+  ◍  │Home                                                                      
+  ➤  │ Home und Dateien behalten                                             ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Das Löschen des Homes lässt sich nicht rückgängig machen.                 
      │                                                                          
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
-  »  │                                             [ Verwerfen ]  [ speichern ] 
+  ✲  │                                                                          
+     │                                                                          
+  »  │                                                                          
+     │                                             [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

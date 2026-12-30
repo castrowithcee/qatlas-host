@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
-  ▣  │      ─────────────────────────────────────────── 
-  ╔═ restart ════════════════════════════════════ × ═╗… 
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │      STACK        CURRENT  AVAILABLE  STATE  FIND
+  ⌔  │      ─────────────────────────────────────────── 
+  ╔═ Restart ════════════════════════════════════ × ═╗… 
   ║ ⚠ Restart demo-stack?                            ║… 
   ║                                                  ║… 
   ║ Restarts the containers of the stack and checks  ║… 
  [║ the stack. A stack stopped through Qatlas Host   ║… 
   ║ is refused. Start it instead.                    ║… 
   ║                                                  ║  
-  ║                       > cancel <  [ yes, do it ] ║  
-  ╚══════════════════════════════════════════════════╝  
+  ║                       > Cancel <  [ Yes, do it ] ║  
+──╚══════════════════════════════════════════════════╝  
+  ✲  │                                                  
      │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

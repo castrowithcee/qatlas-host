@@ -1,29 +1,31 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  Einstellungen entfernen  ⌕ Registries prüfen  Zurück               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  mail-relay                                                                                ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │  Modus        manuell                                                                      ▐
-  ▸ ◷ Überwachung         │  Zustand      beobachtet bis 12:00                                                         ▐
-  ▸ ▦ Software            │  Befunde      keine                                                                        ▐
-  ▸ ◌ Netzwerk            │  Beobachtung  Update bbbbbbbbbbbb bis 12:00, noch 35 Min.                                  ▐
-  ▾ ▤ Deployment          │  Update       APP_VERSION von 1.0.0 auf 2.0.0                                              ▐
-        Stacks            │    Ein Ausfall bis zum Ende bekommt einen Neustart. Hält er an, rollt Qatlas Host das      ▐
-         [Übersicht]      │    Update mit dem Backup zurück, und Daten seit dem Update gehen dabei verloren. Nach dem  ▐
-          Update-Regeln   │    Ende gilt die normale Reparatur, nur mit Neustarts.                                     ▐
-          Backup          │                                                                                            ▐
-          Compose         │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
-          Prüfung         ││ RELAY_VERSION  example/relay                                                             │▐
-        Änderungen        ││   3.1  aktuell                                                                           │▐
-        Läufe             │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Container         │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
-        Vorschläge        ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
-        Zugangsdaten      │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Wartungsfenster   │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-        Benachrichtigung… ││ Nie auf Updates geprüft, daher gibt es keine Release-Notes.                              │▐
-        Webhooks          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Backups           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▐
-        Limits            ││ Keine Geheimnisse.                                                                       │▐
+  ▸ ⊞ Übersicht           │ ▯ Log  ⌫ Einstellungen entfernen  ⬚ Registries prüfen  ✎ Update-Regeln  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen  ⊡ Prüfung  
+  ▸ ⌔ Sicherheit          │ ▱ Dateien  + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück 
+  ▸ ▬ Backups             │  mail-relay                                                                                ▐
+  ▸ ▟ Überwachung         │                                                                                            ▐
+  ▸ ⬘ Software            │  Modus        manuell                                                                      ▐
+  ▸ ◍ Netzwerk            │  Zustand      beobachtet bis 12:00                                                         ▐
+  ▾ ➤ Deployment          │  Befunde      keine                                                                        ▐
+        Stacks            │  Beobachtung  Update bbbbbbbbbbbb bis 12:00, noch 35 Min.                                  ▐
+         [Übersicht]      │  Update       APP_VERSION von 1.0.0 auf 2.0.0                                              ▐
+          Update-Regeln   │    Ein Ausfall bis zum Ende bekommt einen Neustart. Hält er an, rollt Qatlas Host das      ▐
+          Backup          │    Update mit dem Backup zurück, und Daten seit dem Update gehen dabei verloren. Nach dem  ▐
+          Compose         │    Ende gilt die normale Reparatur, nur mit Neustarts.                                     ▐
+          Prüfung         │                                                                                            ▐
+        Änderungen        │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+        Läufe             ││ RELAY_VERSION  example/relay                                                             │▐
+        Container         ││   3.1  aktuell                                                                           │▐
+        Vorschläge        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Zugangsdaten      │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
+        Wartungsfenster   ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
+        Benachrichtigung… │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Webhooks          │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Backups           ││ Nie auf Updates geprüft, daher gibt es keine Release-Notes.                              │▐
+        Limits            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ Keine Geheimnisse.                                                                       │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▐
@@ -38,10 +40,8 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▐
                           ││ erfolgreich  10-28 03:10  poll  31s                                                      │▐
-                          ││   20261028T031000Z-0000000e                                                              │▐
-                          ││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▐
-──────────────────────────│╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-    ⚙ Einstellungen       │╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────╮▐
-  « Einklappen            ││ Nicht geprüft.                                                                           │▕
+──────────────────────────││   20261028T031000Z-0000000e                                                              │▕
+    ✲ Einstellungen       ││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▕
+  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

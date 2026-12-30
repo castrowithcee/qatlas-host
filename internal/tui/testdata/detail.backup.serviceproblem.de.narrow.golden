@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Umschalten  verwerfen                                ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Backup eines Stacks                                                     
-  ▣  │                                                                          
-  ◈  │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │ Volumes                                                                 ▕
- [▤] │ >[x] app-data  [x] old-volume (!)  [ ] db-data                          ▕
+  ⊞  │ Umschalten  ⇤ Verwerfen                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Backup eines Stacks                                                     
+  ⌔  │                                                                          
+  ▬  │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien
+  ▟  │  bleiben unverändert.                                                    
+  ⬘  │                                                                          
+  ◍  │ Volumes                                                                 ▕
+ [➤] │ >[x] app-data  [x] old-volume (!)  [ ] db-data                          ▕
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▕
      │ (!) ist gespeichert, steht aber nicht in den Compose-Dateien. Leertaste ▐
      │ hakt ab                                                                 ▐
@@ -15,10 +15,10 @@
      │ backup.volumes[1]: "old volume" is not a volume name: Korrigiere das    ▐
      │ Feld.                                                                   ▐
      │ Befehl                                                                  ▕
-     │ pg_dump, --clean                                                        ▕
-     │─────────────────────────────────────────────────────────────────────────▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────│ pg_dump, --clean                                                        ▕
+  ✲  │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+  »  │                                                                          
+     │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

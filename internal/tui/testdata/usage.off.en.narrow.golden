@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Monitoring › Usage                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ period  history setting  previous value  back          ↯ actions  ⍰ help 
-  ◎  │ [CPU] Load  Memory  Swap  Disk  GPU  Network                             
-  ▣  │  Live [1 hour] 24 hours  7 days                                          
-  ◈  │    History is off or unreadable. Open its setting.                       
- [◷] │                                                                          
-  ▦  │    CPU  42 %   peak 42 %                                                 
-  ◌  │                                                                          
-  ▤  │                                                                          
+  ⊞  │ ▿ Period  History setting  Previous value  Next value  ↯ Actions  ? Help 
+  ▭  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                         
+  ⌔  │ [CPU] Load  Memory  Swap  Disk  GPU  Network                             
+  ▬  │  Live [1 hour] 24 hours  7 days                                          
+ [▟] │    History is off or unreadable. Open its setting.                       
+  ⬘  │                                                                          
+  ◍  │    CPU  42 %   peak 42 %                                                 
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                    ⣀     
-     │                                                                    ⣿     
-     │                                                                    ⣿     
-     │                                                                    ⣿     
+     │                                                                          
+     │                                                                    ⣶     
      │                                                                    ⣿     
 ─────│                                                                    ⣿     
-  ⚙  │    -4 min                                                        now     
-  »  │                                                                          
+  ✲  │                                                                    ⣿     
+     │                                                                    ⣿     
+  »  │    -4 min                                                        now     
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

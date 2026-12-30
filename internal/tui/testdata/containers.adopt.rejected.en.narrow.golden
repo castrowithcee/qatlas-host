@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ close                                                ↯ actions  ⍰ help 
-  ◎  │  The project legacy-blog cannot be taken over.                           
-  ▣  │                                                                          
-  ◈  │  Nothing was changed.                                                    
-  ◷  │                                                                          
-  ▦  │    folder: /srv/demo-foreign                                             
-  ◌  │                                                                          
- [▤] │  Foreign project                                                         
+  ⊞  │ ⊗ Close                                                ↯ Actions  ? Help 
+  ▭  │  The project legacy-blog cannot be taken over.                           
+  ⌔  │                                                                          
+  ▬  │  Nothing was changed.                                                    
+  ▟  │                                                                          
+  ⬘  │    folder: /srv/demo-foreign                                             
+  ◍  │                                                                          
+ [➤] │  Foreign project                                                         
      │    project: legacy-blog                                                  
      │    compose files (labels): /srv/demo-foreign/compose.yaml                
      │    env files (labels): /srv/elsewhere/blog.env                           
@@ -15,10 +15,10 @@
      │    /srv/demo-foreign. A stack folder holds all files of its stack        
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

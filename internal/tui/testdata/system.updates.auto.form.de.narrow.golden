@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
- [◎] │  Automatische Updates                                                    
-  ▣  │                                                                          
-  ◈  │Laufen hier schon ohne Qatlas Host, über unattended-upgrades. Beim        
-  ◷  │Übernehmen bleibt der Dienst, und Qatlas Host ergänzt seine               
-  ▦  │Einstellungen. Nach dem Einrichten starten sie jeden Sonntag um 05:00     
-  ◌  │(UTC), im Platz „Updates des Hosts“ des Zeitplans. Vor Qatlas Host        
-  ▤  │eingestellt: Der tägliche Lauf ist eingeschaltet, der Timer               
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+ [▭] │  Automatische Updates                                                    
+  ⌔  │                                                                          
+  ▬  │Laufen hier schon ohne Qatlas Host, über unattended-upgrades. Beim        
+  ▟  │Übernehmen bleibt der Dienst, und Qatlas Host ergänzt seine               
+  ⬘  │Einstellungen. Nach dem Einrichten starten sie jeden Sonntag um 05:00     
+  ◍  │(UTC), im Platz „Updates des Hosts“ des Zeitplans. Vor Qatlas Host        
+  ➤  │eingestellt: Der tägliche Lauf ist eingeschaltet, der Timer               
      │apt-daily-upgrade.timer ist active.                                       
      │                                                                          
      │Installieren                                                              
@@ -15,10 +15,10 @@
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Sicherheitsupdates schließen bekannte Lücken und ändern selten, wie sich  
      │Software verhält. Alle Updates bringen auch neue Versionen.               
-     │Host von selbst neu starten                                               
-     │ nein                                                                  ▾  
-─────│───────────────────────────────────────────────────────────────────────── 
-  ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+─────│Host von selbst neu starten                                               
+  ✲  │ nein                                                                  ▾  
+     │───────────────────────────────────────────────────────────────────────── 
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

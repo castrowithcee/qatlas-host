@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten       
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + hinzufügen  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Instanz: rootless:alice                         
-  ▣  │  NAME     GESPEICHERT                            
-  ◈  │  ─────────────────────────                       
-  ◷  │> ghcr.io  2026-10-29 09:00                       
-  ▦  │                                                  
-  ◌  │                                                  
- [▤] │                                                  
+  ⊞  │ + Hinzufügen  ⌫ Entfernen    ↯ Aktionen  ? Hilfe 
+  ▭  │ ⊜ Instanz  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ⌔  │ ⇤ Zurück                                         
+  ▬  │  Instanz: rootless:alice                         
+  ▟  │  NAME     GESPEICHERT                            
+  ⬘  │  ─────────────────────────                       
+  ◍  │> ghcr.io  2026-10-29 09:00                       
+ [➤] │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -18,7 +18,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
-─────┴──────────────────────────────────────────────────
-                                                        
+     │                                                  

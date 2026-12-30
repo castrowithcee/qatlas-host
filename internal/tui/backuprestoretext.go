@@ -28,8 +28,8 @@ func init() {
 }
 
 var backupRestoreTexts = map[kittui.TextID][2]string{
-	textKeyBkBrowse:    {"browse", "durchsuchen"},
-	textKeyBkRestore:   {"restore files", "zurückholen"},
+	textKeyBkBrowse:    {"Browse", "Durchsuchen"},
+	textKeyBkRestore:   {"Restore files", "Zurückholen"},
 	textTitleBkRestore: {"Restore from the snapshot %s", "Aus dem Stand %s wiederherstellen"},
 	textLeadBkRestore: {
 		"Name a file or folder of the snapshot with its full path, such as /etc/hosts or /srv/app, and where it comes back: / puts it back to its old place, " +

@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✐ Einstellungen  entfernen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭─ Teststack ──────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▣ Sicherheit          ││ Betreibt einen Testcontainer als Stack. Nur für Tests.                                   │ 
-  ▸ ◈ Backups             ││                                                                                          │ 
-  ▸ ◷ Überwachung         ││ Läuft als Stack /srv/qhost/stacks/test-stack und wird von Qatlas Host geführt. Entfernen │ 
-  ▾ ▦ Software            ││ stoppt den Stack, seine Volumes und Daten bleiben.                                       │ 
+  ▸ ⊞ Übersicht           │ ✎ Einstellungen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │╭─ Teststack ──────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ⌔ Sicherheit          ││ Betreibt einen Testcontainer als Stack. Nur für Tests.                                   │ 
+  ▸ ▬ Backups             ││                                                                                          │ 
+  ▸ ▟ Überwachung         ││ Läuft als Stack /srv/qhost/stacks/test-stack und wird von Qatlas Host geführt. Entfernen │ 
+  ▾ ⬘ Software            ││ stoppt den Stack, seine Volumes und Daten bleiben.                                       │ 
        [Rezepte]          ││                                                                                          │ 
         Routen            ││ Dateien: /srv/qhost/stacks/test-stack/compose.yaml, /srv/qhost/stacks/test-stack/.env    │ 
-  ▸ ◌ Netzwerk            ││                                                                                          │ 
-  ▸ ▤ Deployment          ││ Einstellungen                                                                            │ 
+  ▸ ◍ Netzwerk            ││                                                                                          │ 
+  ▸ ➤ Deployment          ││ Einstellungen                                                                            │ 
                           ││ Image (image): registry.example/demo:1 (Standard)                                        │ 
                           ││ Begrüßung (greeting): hi                                                                 │ 
                           ││ Token (token): geheim, im Tresor und nie angezeigt                                       │ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

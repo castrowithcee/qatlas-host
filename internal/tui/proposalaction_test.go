@@ -41,7 +41,7 @@ func TestActionViewShowsTheEffectInPlainWords(t *testing.T) {
 		t.Run(action, func(t *testing.T) {
 			b := stackActionBackend()
 			m := proposalOpen(t, b, true, stackActionFirstRow+i)
-			contains(t, m, "stack action", "stack: demo", "action: "+action, "after the import", want[action], "approve", "reject")
+			contains(t, m, "stack action", "stack: demo", "action: "+action, "after the import", want[action], "Approve", "Reject")
 			if len(b.proposalActs) != 0 || slices.Contains(b.actions(), action+":demo") {
 				t.Fatalf("something changed: %v %v", b.proposalActs, b.actions())
 			}

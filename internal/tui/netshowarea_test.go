@@ -46,7 +46,7 @@ func TestAddressesTabShowsInterfacesDomainsAndTheirChecks(t *testing.T) {
 	m, _ := addrModel(t, i18n.English, demoNetReport())
 	s := flat(m.render())
 	for _, w := range []string{"eth0 (up): 192.0.2.10/24, 2001:db8::10/64", "everything else goes via 192.0.2.1 on eth0", "does not ask for the public address",
-		"app.example.org", "points here", "valid until 2030-03-02", "blog.example.org", "by hand", "points elsewhere", "none served", "add domain", "ask public address"} {
+		"app.example.org", "points here", "valid until 2030-03-02", "blog.example.org", "by hand", "points elsewhere", "none served", "Add domain", "Ask public address"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the tab lacks %q:\n%s", w, s)
 		}
@@ -61,7 +61,7 @@ func TestAddressesTabNamesTheServiceWhenTheLookupIsOn(t *testing.T) {
 	r := demoNetReport()
 	r.Public = netshow.Public{Enabled: true, URL: "https://ip.example.com", Addr: netip.MustParseAddr("203.0.113.5")}
 	m, _ := addrModel(t, i18n.English, r)
-	if s := flat(m.render()); !strings.Contains(s, "203.0.113.5") || !strings.Contains(s, "https://ip.example.com") || !strings.Contains(s, "stop asking") {
+	if s := flat(m.render()); !strings.Contains(s, "203.0.113.5") || !strings.Contains(s, "https://ip.example.com") || !strings.Contains(s, "Stop asking") {
 		t.Errorf("public address:\n%s", s)
 	}
 	r.Public.Err = "the service answered 503"
@@ -110,11 +110,11 @@ func TestOnlyADomainEnteredByHandCanBeRemoved(t *testing.T) {
 	if _, ok := m.markedNetDomain(); !ok {
 		t.Fatal("nothing marked")
 	}
-	if s := flat(m.render()); strings.Contains(s, "remove domain") {
+	if s := flat(m.render()); strings.Contains(s, "Remove domain") {
 		t.Errorf("removal offered for a route:\n%s", s)
 	}
 	send(m, "down")
-	if s := flat(m.render()); !strings.Contains(s, "remove domain") {
+	if s := flat(m.render()); !strings.Contains(s, "Remove domain") {
 		t.Errorf("removal not offered for a domain by hand:\n%s", s)
 	}
 }

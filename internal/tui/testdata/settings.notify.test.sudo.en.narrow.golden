@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Notifications      
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │  This instance sends through its own channels    
-  ▣  │  below, not through those of the host.           
-  ◈  │  NAME      TYPE     TARGET                       
-  ◷  │  ─────────────────────────────────────────────── 
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  This instance sends through its own channels    
+  ⌔  │  below, not through those of the host.           
+  ▬  │  NAME      TYPE     TARGET                       
+  ▟  │  ─────────────────────────────────────────────── 
   ╔═ Notifications ══════════════════════════════ × ═╗  
   ║ ⚠ Send a test message through ops-hook?          ║… 
  [║                                                  ║  
@@ -13,12 +13,12 @@
   ║ $ sudo qhost notify test --output json --        ║  
   ║   ops-hook                                       ║  
   ║                                                  ║  
-  ║                   > cancel <  [ yes, with sudo ] ║  
+  ║                   > Cancel <  [ Yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

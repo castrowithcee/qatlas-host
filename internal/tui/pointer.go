@@ -23,13 +23,13 @@ func tipGerman() map[kittui.TextID]string {
 		textTipHeld: "Über die angehaltenen neuen Stacks entscheiden"}
 }
 
-// keyTip says what a click on a target does and names the key that does it too.
-func (m *Model) keyTip(text kittui.TextID, id kittui.ActionID) string {
-	tip := m.text.Lookup(text)
-	if names := m.pageKeys().Keys(id); len(names) > 0 {
-		tip += "  [" + names[0] + "]"
+// keyTip gives target the sentence of what a click on it does and the key that does it too.
+func (m *Model) keyTip(target kittui.Target, text kittui.TextID, id kittui.ActionID) kittui.Target {
+	target.Tip = m.text.Lookup(text)
+	if keys := m.pageKeys(); len(keys.Keys(id)) > 0 {
+		target.TipKey = keys.KeyNameLabel(keys.Keys(id)[0])
 	}
-	return tip
+	return target
 }
 
 // pointerSeen gives msg to the highlight and the tooltip first; quiet says that nothing else is to read it.

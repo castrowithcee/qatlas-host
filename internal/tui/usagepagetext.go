@@ -49,9 +49,9 @@ func usagePageEnglish() map[kittui.TextID]string {
 		textUsageNoGPU:          "No GPU measured.",
 		textUsageNow:            "now",
 		textUsagePeak:           "peak %s",
-		textKeyPrevValue:        "previous value",
-		textKeyNextValue:        "next value",
-		textKeyHistorySetting:   "history setting",
+		textKeyPrevValue:        "Previous value",
+		textKeyNextValue:        "Next value",
+		textKeyHistorySetting:   "History setting",
 	}
 }
 
@@ -76,8 +76,8 @@ func usagePageGerman() map[kittui.TextID]string {
 		textUsageNoGPU:          "Keine GPU gemessen.",
 		textUsageNow:            "jetzt",
 		textUsagePeak:           "Spitze %s",
-		textKeyPrevValue:        "voriger Wert",
-		textKeyNextValue:        "nächster Wert",
+		textKeyPrevValue:        "Voriger Wert",
+		textKeyNextValue:        "Nächster Wert",
 		textKeyHistorySetting:   "Verlauf einstellen",
 	}
 }

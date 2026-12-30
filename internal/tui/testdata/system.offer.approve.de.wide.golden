@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, mit sudo  markieren  nächste Änderung                  ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  ⚠ Das Profil der Control station office der Ebene Rolle zuweisen und die angehakten       ▐
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, mit sudo  Markieren  ⇥ Nächste Änderung              ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  ⚠ Das Profil der Control station office der Ebene Rolle zuweisen und die angehakten       ▐
         Benutzer          │    Änderungen ausführen?                                                                   ▐
         Gruppen           │                                                                                            ▐
         Ordner            │  Zuerst wird das Profil zugewiesen, dann laufen die Änderungen nacheinander, jede mit      ▐
@@ -12,12 +12,12 @@
         Leitstellen       │                                                                                            ▐
         Dienste           │  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                                   ▐
         Profile           │    > format: 1                                                                             ▐
-  ▸ ▣ Sicherheit          │    > # web hosts                                                                           ▐
-  ▸ ◈ Backups             │    > ssh:                                                                                  ▕
-  ▸ ◷ Überwachung         │    >   harden: true                                                                        ▕
-  ▸ ▦ Software            │    >   port: 40222                                                                         ▕
-  ▸ ◌ Netzwerk            │    > firewall:                                                                             ▕
-  ▸ ▤ Deployment          │    >   ports: []                                                                           ▕
+  ▸ ⌔ Sicherheit          │    > # web hosts                                                                           ▐
+  ▸ ▬ Backups             │    > ssh:                                                                                  ▕
+  ▸ ▟ Überwachung         │    >   harden: true                                                                        ▕
+  ▸ ⬘ Software            │    >   port: 40222                                                                         ▕
+  ▸ ◍ Netzwerk            │    > firewall:                                                                             ▕
+  ▸ ➤ Deployment          │    >   ports: []                                                                           ▕
                           │    > updates:                                                                              ▕
                           │    >   automatic: true                                                                     ▕
                           │                                                                                            ▕
@@ -34,7 +34,7 @@
                           │    firewall, aus der Ebene Rolle: {"ports":[]}                                             ▕
                           │      Der Host weicht ab: Offen, aber nicht im Profil, von Hand zu schließen: 3000:3010/tcp.▕
 ──────────────────────────│    updates, aus der Ebene Grundlage: {"automatic":true}                                    ▕
-    ⚙ Einstellungen       │      Der Host weicht ab: automatische Updates sind aus.                                    ▕
+    ✲ Einstellungen       │      Der Host weicht ab: automatische Updates sind aus.                                    ▕
   « Einklappen            │                                                                                            ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

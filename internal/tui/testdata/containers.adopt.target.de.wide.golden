@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Fremdes Projekt übernehmen                                                                 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Übernehmen als                                                                               
-  ▸ ◷ Überwachung         │ eigene Quelle                                                                            ▾  
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Netzwerk            │eigene Quelle. Kein Stack-Ordner dieser Engine kann es aufnehmen, weil es keinen gibt oder   
-  ▾ ▤ Deployment          │jeder selbst ein Stack im Wurzelordner ist: lege unter Stacks > Stack-Ordner hinzufügen      
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Fremdes Projekt übernehmen                                                                 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Übernehmen als                                                                               
+  ▸ ▟ Überwachung         │ eigene Quelle                                                                            ▾  
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk            │eigene Quelle. Kein Stack-Ordner dieser Engine kann es aufnehmen, weil es keinen gibt oder   
+  ▾ ➤ Deployment          │jeder selbst ein Stack im Wurzelordner ist: lege unter Stacks > Stack-Ordner hinzufügen      
         Stacks            │einen leeren an                                                                              
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

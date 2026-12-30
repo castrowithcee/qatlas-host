@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Secu║   Appearance       │ [ add ]  [ edit ]  [ send test ]  [ remove ]  [ vault ]                     ║          
-  ▸ ◈ Back║   General          │                                                                             ║          
-  ▸ ◷ Moni║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
-  ▸ ▦ Soft║ > Host channels    │ │   ▾ ✗ The vault is locked.                                               │║          
-  ▸ ◌ Netw║   Storage          │ │     only a person opens it. The credentials of the host cannot be used,  │║          
-  ▾ ▤ Depl║   Areas            │ │     so its channels cannot send. $ opens it with the passphrase or the   │║          
-       [St║                    │ │     recovery key.                                                        │║          
-        Ch║                    │ │     [ vault ($) ]                                                        │║          
-        Ru║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
-        Co║                    │   NAME       TYPE     EVENTS  REPORT  TARGET                                ║          
-        Pr║                    │   ──────────────────────────────────────────                                ║          
-        Cr║                    │ > host-hook  webhook  failed  daily   -                                     ║          
-        Ma║                    │                                                                             ║          
+  ▸ ⊞ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ▭ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ⌔ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Appearance       │ [ Add ]  [ Edit ]  [ Send test ]  [ Remove ]  [ Vault ]                     ║          
+  ▸ ▟ Moni║   General          │                                                                             ║          
+  ▸ ⬘ Soft║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+  ▸ ◍ Netw║ > Host channels    │ │   ▾ ✗ The vault is locked.                                               │║          
+  ▾ ➤ Depl║   Storage          │ │     only a person opens it. The credentials of the host cannot be used,  │║          
+       [St║   Areas            │ │     so its channels cannot send. $ opens it with the passphrase or the   │║          
+        Ch║                    │ │     recovery key.                                                        │║          
+        Ru║                    │ │     [ Vault ($) ]                                                        │║          
+        Co║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
+        Pr║                    │   NAME       TYPE     EVENTS  REPORT  TARGET                                ║          
+        Cr║                    │   ──────────────────────────────────────────                                ║          
+        Ma║                    │ > host-hook  webhook  failed  daily   -                                     ║          
         No║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Sett║                                                                                                  ║          
-  « Collap║ n add  e edit  t send test  delete/d remove  $ vault  R reload  / search  esc close              ║          
+    ✲ Sett║                                                                                                  ║          
+  « Collap║ n Add  e Edit  t Send test  delete/d Remove  $ Vault  R reload  / search  esc close              ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

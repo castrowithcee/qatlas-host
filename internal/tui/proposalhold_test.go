@@ -40,7 +40,7 @@ func TestHoldViewShowsTheEffectInPlainWords(t *testing.T) {
 	b := stackHoldBackend()
 	m := proposalOpen(t, b, true, stackHoldPauseRow)
 	contains(t, m, "stack hold", "stack: demo", "action: pause", "freeze before the release",
-		"Stack demo: the maintenance window starts no more runs of it until someone unpauses it", "approve", "reject")
+		"Stack demo: the maintenance window starts no more runs of it until someone unpauses it", "Approve", "Reject")
 	if len(b.proposalActs) != 0 || slices.Contains(b.actions(), "pause:demo") {
 		t.Fatalf("something changed: %v %v", b.proposalActs, b.actions())
 	}

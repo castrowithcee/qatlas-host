@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ wählen  Menü  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Dem Proxy-Netz beitreten                        
-  ▣  │                                                  
-  ◈  │  DIENST   HINWEIS                                
-  ◷  │  ─────────────────────────────────────────────── 
-  ▦  │> app                                             
-  ◌  │  sniffer  Kann nicht beitreten: service sniffer… 
- [▤] │                                                  
-     │                                                  
-     │                                                  
+  ⊞  │ Wählen  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                              
+  ⌔  │  Dem Proxy-Netz beitreten                        
+  ▬  │                                                  
+  ▟  │  DIENST   HINWEIS                                
+  ⬘  │  ─────────────────────────────────────────────── 
+  ◍  │> app                                             
+ [➤] │  sniffer  Kann nicht beitreten: service sniffer… 
      │                                                  
      │                                                  
      │                                                  
@@ -18,7 +16,9 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

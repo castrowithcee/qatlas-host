@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  Einstellungen des Kanals                                                                   
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Webhook-URL                                                                                  
-  ▸ ◷ Überwachung        ▐│ (eingegeben, verborgen)                                                                     
-  ▸ ▦ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Netzwerk           ▐│Signaturschlüssel                                                                            
-  ▾ ▤ Deployment         ▐│ ••••••••••••••••••••••••_                                                                   
+  ▸ ⊞ Übersicht          ▐│ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Einstellungen des Kanals                                                                   
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Webhook-URL                                                                                  
+  ▸ ▟ Überwachung        ▐│ (eingegeben, verborgen)                                                                     
+  ▸ ⬘ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Netzwerk           ▐│Signaturschlüssel                                                                            
+  ▾ ➤ Deployment         ▐│ ••••••••••••••••••••••••_                                                                   
         Stacks           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Änderungen       ▐│verborgen, signiert jede Nachricht                                                           
         Läufe            ▐│Logs mitsenden                                                                               
@@ -18,7 +18,7 @@
        [Benachrichtigun…]▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

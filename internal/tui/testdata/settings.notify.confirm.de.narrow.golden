@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Benachrichtigungen 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Einstellungen des Kanals                        
-  ▣  │                                                  
-  ◈  │Webhook-URL                                       
-  ◷  │ (eingegeben, verborgen)                          
-  ▦  │───────────────────────────────────────────────── 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Einstellungen des Kanals                        
+  ⌔  │                                                  
+  ▬  │Webhook-URL                                       
+  ▟  │ (eingegeben, verborgen)                          
+  ⬘  │───────────────────────────────────────────────── 
   ╔═ Benachrichtigungskanal anlegen ═════════════ × ═╗  
  [║ ⚠ Den Kanal deploy-hook (webhook) anlegen?       ║  
   ║                                                  ║━ 
   ║ Der Dienst speichert die geheimen Teile und      ║  
   ║ zeigt sie nie wieder.                            ║  
   ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║─ 
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║─ 
   ╚══════════════════════════════════════════════════╝  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+  ✲  │                                                  
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

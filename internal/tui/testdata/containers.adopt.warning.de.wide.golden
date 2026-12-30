@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ⚠ Das Repository /srv/demo-foreign als lokalen Stack-Ordner übernehmen?                    
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Ja nimmt die unten aufgeführten Änderungen vor.                                            
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │    Ordner: /srv/demo-foreign                                                                
-  ▸ ◌ Netzwerk            │    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)                         
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Das Repository /srv/demo-foreign als lokalen Stack-Ordner übernehmen?                    
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Ja nimmt die unten aufgeführten Änderungen vor.                                            
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │    Ordner: /srv/demo-foreign                                                                
+  ▸ ◍ Netzwerk            │    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)                         
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │  Fremdes Projekt                                                                            
         Änderungen        │    Projekt: legacy-blog                                                                     
         Läufe             │    Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml                                 
@@ -34,7 +34,7 @@
                           │    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
                           │    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

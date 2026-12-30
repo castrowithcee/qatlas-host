@@ -1,29 +1,31 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  clear settings  ⌕ check registries  ✐ update rules  backup  back     ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  mail-relay                                                                                ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ◷ Monitoring          ││   ▾ ⚠ Stopped outside Qatlas Host                                                        │▐
-  ▸ ▦ Software            ││     stopped outside Qatlas Host since 10-29 16:40                                        │▐
-  ▸ ◌ Network             ││     mail-relay-relay-1                                                                   │▐
-  ▾ ▤ Deployment          ││     spool (removed)                                                                      │▐
-        Stacks            ││     The stack stays off: commits, the maintenance window and updates leave it out. s in  │▐
-         [Overview]       ││     Deployment > Stacks starts it and lifts the mark.                                    │▐
-          Update rules    │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-          Backup          │  mode      manual                                                                          ▐
-          Compose         │  state     stopped outside 10-29 16:40                                                     ▐
-          Check           │  findings  none                                                                            ▐
-        Changes           │                                                                                            ▐
-        Runs              │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
-        Containers        ││ RELAY_VERSION  example/relay                                                             │▐
-        Proposals         ││   3.1  up to date                                                                        │▐
-        Credentials       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Maintenance wind… │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
-        Notifications     ││ No containers of this stack. Deploying it creates them.                                  │▐
-        Webhooks          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Backups           │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-        Limits            ││ Never checked for updates, so there are no release notes.                                │▐
+  ▸ ⊞ Overview            │ ▯ Log  ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup     ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  Open or close  ⊡ Checks  ▱ Files  
+  ▸ ⌔ Security            │ + Grant  ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                           
+  ▸ ▬ Backups             │  mail-relay                                                                                ▐
+  ▸ ▟ Monitoring          │                                                                                            ▐
+  ▸ ⬘ Software            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ◍ Network             ││   ▾ ⚠ Stopped outside Qatlas Host                                                        │▐
+  ▾ ➤ Deployment          ││     stopped outside Qatlas Host since 10-29 16:40                                        │▐
+        Stacks            ││     mail-relay-relay-1                                                                   │▐
+         [Overview]       ││     spool (removed)                                                                      │▐
+          Update rules    ││     The stack stays off: commits, the maintenance window and updates leave it out. s in  │▐
+          Backup          ││     Deployment > Stacks starts it and lifts the mark.                                    │▐
+          Compose         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+          Check           │  mode      manual                                                                          ▐
+        Changes           │  state     stopped outside 10-29 16:40                                                     ▐
+        Runs              │  findings  none                                                                            ▐
+        Containers        │                                                                                            ▐
+        Proposals         │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+        Credentials       ││ RELAY_VERSION  example/relay                                                             │▐
+        Maintenance wind… ││   3.1  up to date                                                                        │▐
+        Notifications     │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Webhooks          │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
+        Backups           ││ No containers of this stack. Deploying it creates them.                                  │▐
+        Limits            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ Never checked for updates, so there are no release notes.                                │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▐
                           ││ No secrets.                                                                              │▐
@@ -37,11 +39,9 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▐
                           ││ No backups.                                                                              │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ succeeded  10-28 03:10  poll  31s                                                        │▐
-──────────────────────────││   20261028T031000Z-0000000e                                                              │▕
-    ⚙ Settings            ││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▕
-  « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────│╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮▕
+    ✲ Settings            ││ succeeded  10-28 03:10  poll  31s                                                        │▕
+  « Collapse              ││   20261028T031000Z-0000000e                                                              │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

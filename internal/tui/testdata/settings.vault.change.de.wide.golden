@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ═╔═ Tresor ändern ══════════════════════════════════════════ × ═╗═════════════ × ═╗──────────
-  ▸ ◉ Über║  ⌕ Suchen…      ║ Ändern                                                       ║                 ║  ⍰ Hilfe 
-  ▸ ◎ Host║ ────────────────║  streng an: nur ein Mensch öffnet ihn                     ▾  ║──────────────── ║          
-  ▸ ▣ Sich║   Aussehen      ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║ [ Tresor ]      ║          
-  ▸ ◈ Back║   Allgemein     ║ jede Änderung fragt die Passphrase ab. Passphrase und        ║                 ║          
-  ▸ ◷ Über║   Zeitplan      ║ Wiederherstellungsschlüssel werden nicht auf dem Server      ║s und öffnet sich║          
-  ▸ ▦ Soft║ > Host-Kanäle   ║ gespeichert                                                  ║                 ║          
-  ▸ ◌ Netz║   Speicher      ║ Passphrase                                                   ║                 ║          
-  ▾ ▤ Depl║   Bereiche      ║  leer                                                        ║                 ║          
-       [St║                 ║ ──────────────────────────────────────────────────────────── ║                 ║          
+  ▸ ⊞ Über║ ╭───────────────║ Ändern                                                       ║───────────────╮ ║  ? Hilfe 
+  ▸ ▭ Host║ │ ⌕ Suchen…     ║  streng an: nur ein Mensch öffnet ihn                     ▾  ║               │ ║en        
+  ▸ ⌔ Sich║ ╰───────────────║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║───────────────╯ ║          
+  ▸ ▬ Back║   Aussehen      ║ jede Änderung fragt die Passphrase ab. Passphrase und        ║ [ Tresor ]      ║          
+  ▸ ▟ Über║   Allgemein     ║ Wiederherstellungsschlüssel werden nicht auf dem Server      ║                 ║          
+  ▸ ⬘ Soft║   Zeitplan      ║ gespeichert                                                  ║s und öffnet sich║          
+  ▸ ◍ Netz║ > Host-Kanäle   ║ Passphrase                                                   ║                 ║          
+  ▾ ➤ Depl║   Speicher      ║  leer                                                        ║                 ║          
+       [St║   Bereiche      ║ ──────────────────────────────────────────────────────────── ║                 ║          
         Än║                 ║ Neue Passphrase                                              ║                 ║          
         Lä║                 ║  leer                                                        ║                 ║          
         Co║                 ║ ──────────────────────────────────────────────────────────── ║                 ║          
@@ -16,9 +16,9 @@
         Zu║                 ║  leer                                                        ║                 ║          
         Wa║                 ║ ──────────────────────────────────────────────────────────── ║                 ║          
         Be║                 ║                                                              ║                 ║          
-        We║                 ║                                 [ Verwerfen ]  [ speichern ] ║                 ║          
+        We║                 ║                                 [ Verwerfen ]  [ Speichern ] ║                 ║          
 ──────────║                 ║                                                              ║                 ║          
-    ⚙ Eins║                 ║ enter Auswählen                                              ║                 ║          
-  « Einkla║ n hinzufügen  e ╚══════════════════════════════════════════════════════════════╝  esc Schließen  ║          
+    ✲ Eins║                 ║ enter Auswählen                                              ║                 ║          
+  « Einkla║ n Hinzufügen  e ╚══════════════════════════════════════════════════════════════╝  esc Schließen  ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

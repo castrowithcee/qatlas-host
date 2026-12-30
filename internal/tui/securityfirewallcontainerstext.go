@@ -38,7 +38,7 @@ func firewallContainersEnglish() map[kittui.TextID]string {
 			"publishes later stays closed until you open it. You can take this back with undo.",
 		textFwContainersNftables:  "Docker writes its rules with nftables here. Qatlas Host only assesses these ports and does not turn the firewall for containers on.",
 		textFwContainersDockerOff: "Docker is set not to write firewall rules here. Qatlas Host only assesses these ports and does not turn the firewall for containers on.",
-		textKeyFwContainers:       "firewall for containers",
+		textKeyFwContainers:       "Firewall for containers",
 		textAskFwContainersFirewalld: "Let firewalld decide for the ports of containers too? Every port that Docker publishes now and that firewalld does not open yet is opened in firewalld " +
 			"with the reason \"published by Docker\". Qatlas Host then writes the nftables table inet qhost to /etc/qhost/firewall-containers.nft and a unit that loads it at every start, " +
 			"after firewalld and before Docker, and starts the unit. firewalld is not reloaded. Ports that containers publish later stay closed until you open them.",

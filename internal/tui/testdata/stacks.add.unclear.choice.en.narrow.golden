@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ toggle  discard                ↯ actions  ⍰ help 
-  ◎  │  Choose unclear files                            
-  ▣  │                                                  
-  ◈  │Files to take                                     
-  ◷  │ >[x] demo/acme.json (writable-file)              
-  ▦  │  [ ] demo/secrets/db.txt (secrets-file)          
-  ◌  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
- [▤] │space ticks a file. Ticked files go into the      
+  ⊞  │ Toggle  ⇤ Discard              ↯ Actions  ? Help 
+  ▭  │  Choose unclear files                            
+  ⌔  │                                                  
+  ▬  │Files to take                                     
+  ▟  │ >[x] demo/acme.json (writable-file)              
+  ⬘  │  [ ] demo/secrets/db.txt (secrets-file)          
+  ◍  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+ [➤] │space ticks a file. Ticked files go into the      
      │first commit, the others stay out                 
      │                                                  
      │                                                  
@@ -15,10 +15,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                            [ discard ]  [ save ] 
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │                            [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

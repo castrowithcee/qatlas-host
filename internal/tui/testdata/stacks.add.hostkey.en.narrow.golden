@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │          STACK                    CURRENT  AVAILA
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │          STACK                    CURRENT  AVAILA
   ╔═ Add a stack folder ═════════════════════════ × ═╗─ 
   ║ ⚠ Trust this host key for                        ║… 
   ║   ssh://git.example.test/ops/stacks.git?         ║… 
@@ -15,10 +15,10 @@
   ║ SHA256:ExampleFingerprintForTestsOnly0000000000  ║  
   ║ folder: /srv/clone-example                       ║  
   ║                                                  ║  
-  ║                       > cancel <  [ yes, do it ] ║  
+──║                       > Cancel <  [ Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-─────│                                                  
-  ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

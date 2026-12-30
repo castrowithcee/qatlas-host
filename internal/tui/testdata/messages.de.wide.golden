@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Sicherheit         ▕│ Details  ⌕ Suchen  markieren  + hinzufügen  Menü  ⇄ Neu laden           ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◈ Backups            ▐│ ╔═ Meldungen ══════════════════════════════════════════════ × ═╗AND   BEFUNDE               
-  ▸ ◷ Überwachung        ▐│ ║ > ✗ Fehler: cannot reach git.example.test      Fehler  15:00 ║─────────────────           
-  ▸ ▦ Software           ▐│>║     dial tcp 192.0.2.10:443: connection refused              ║oyt   1 Warnung             
-  ▸ ◌ Netzwerk           ▕│ ║   ⚠ Warnung: the folder was not fetched       Warnung  15:00 ║n     keine                 
-  ▾ ▤ Deployment         ▕│ ║     The last successful fetch is 2 hours old.                ║ernt  keine                 
-       [Stacks]          ▕│ ║                                                              ║back  1 Fehler              
-──────────────────────────│ ║ [ entfernen ]  [ alle entfernen ]  [ Schließen ]             ║t     keine                 
-    ⚙ Einstellungen       │ ╚══════════════════════════════════════════════════════════════╝nnt   2 Warnungen           
-  « Einklappen            │                                                                                             
+  ▸ ⌔ Sicherheit         ▕│ Details  ⌕ Suchen  Markieren  + Hinzufügen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▸ ▬ Backups            ▐│ ╔═ Meldungen ══════════════════════════════════════════════ × ═╗                            
+  ▸ ▟ Überwachung        ▐│ ║ > ✗ Fehler: cannot reach git.example.test      Fehler  15:00 ║AND   BEFUNDE               
+  ▸ ⬘ Software           ▐│ ║     dial tcp 192.0.2.10:443: connection refused              ║─────────────────           
+  ▸ ◍ Netzwerk           ▕│>║   ⚠ Warnung: the folder was not fetched       Warnung  15:00 ║oyt   1 Warnung             
+  ▾ ➤ Deployment         ▕│ ║     The last successful fetch is 2 hours old.                ║n     keine                 
+       [Stacks]          ▕│ ║                                                              ║ernt  keine                 
+──────────────────────────│ ║ [ Entfernen ]  [ Alle entfernen ]  [ Schließen ]             ║back  1 Fehler              
+    ✲ Einstellungen       │ ╚══════════════════════════════════════════════════════════════╝t     keine                 
+  « Einklappen            │  [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt   2 Warnungen           
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                      ⠋ Lauf web-shop 0:42  ✗ 2 Meldungen

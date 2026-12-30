@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  New group                                                                                  
+  ▸ ⊞ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▾ ▭ Host                │  New group                                                                                  
         Users             │                                                                                             
        [Groups]           │The system gives the group a regular group number.                                           
         Folders           │                                                                                             
@@ -12,12 +12,12 @@
         Control stations  │                                                                                             
         Services          │                                                                                             
         Profiles          │                                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+    ✲ Settings            │                                                                                             
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

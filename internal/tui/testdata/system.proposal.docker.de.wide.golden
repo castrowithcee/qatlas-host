@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ schließen  freigeben                                                  ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  ⚠ Begründung: „Cleo needs to build images for the demo stacks.“ Vorschlag h-0001 von ben   
+  ▸ ⊞ Übersicht           │ ⊗ Schließen  ✓ Freigeben                                                ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  ⚠ Begründung: „Cleo needs to build images for the demo stacks.“ Vorschlag h-0001 von ben   
         Benutzer          │                                                                                             
         Gruppen           │  Ja führt zur Rückfrage mit den Befehlen. Vorher wird nichts angewendet.                    
         Ordner            │  Begründung: Cleo needs to build images for the demo stacks.                                
@@ -12,12 +12,12 @@
         Leitstellen       │  Zustand      offen                                                                         
         Dienste           │                                                                                             
         Profile           │  Die Änderung                                                                               
-  ▸ ▣ Sicherheit          │    Give cleo access to Docker (group docker).                                               
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │    ⚠ Das Docker-Recht bedeutet volle Kontrolle über diesen Host.                            
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │  Befehle, wie von Hand eingegeben                                                           
-  ▸ ▤ Deployment          │    $ usermod -aG docker cleo                                                                
+  ▸ ⌔ Sicherheit          │    Give cleo access to Docker (group docker).                                               
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │    ⚠ Das Docker-Recht bedeutet volle Kontrolle über diesen Host.                            
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │  Befehle, wie von Hand eingegeben                                                           
+  ▸ ➤ Deployment          │    $ usermod -aG docker cleo                                                                
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  grant removal                                                                       p-0051 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  from       ana (1001)                                                                      
-  ▸ ◷ Monitoring          │  submitted  10-30 14:00                                                                     
-  ▸ ▦ Software            │  expires    11-13 14:00                                                                     
-  ▸ ◌ Network             │  state      open                                                                            
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                     ↯ Actions  ? Help 
+  ▸ ▭ Host                │  grant removal                                                                       p-0051 
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  from       ana (1001)                                                                      
+  ▸ ▟ Monitoring          │  submitted  10-30 14:00                                                                     
+  ▸ ⬘ Software            │  expires    11-13 14:00                                                                     
+  ▸ ◍ Network             │  state      open                                                                            
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │  Proposed                                                                                   
         Changes           │    grant g-0123abcd: user ana, action stack.restart, stack demo                             
         Runs              │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

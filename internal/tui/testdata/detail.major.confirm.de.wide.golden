@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ⚠ demo-stack auf die Version 2.0.0 aktualisieren?                                          
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Nur dieses eine Mal: Der Stack geht über jede Major-Version auf dem Weg, ein Lauf je       
-  ▸ ◷ Überwachung         │  Schritt (update.major stepwise). Beobachte den Stack danach: Ein Ausfall in der            
-  ▸ ▦ Software            │  Beobachtungszeit setzt das Update zurück, und eine Migration nach einer Major-Version kann 
-  ▸ ◌ Netzwerk            │  spät fehlschlagen. Die Obergrenze in den Update-Regeln bleibt unverändert. Die Prüfung     
-  ▾ ▤ Deployment          │  dieses Stacks belegt nur, dass die Container laufen. Ein Erfolg belegt keine gelungene     
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ demo-stack auf die Version 2.0.0 aktualisieren?                                          
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Nur dieses eine Mal: Der Stack geht über jede Major-Version auf dem Weg, ein Lauf je       
+  ▸ ▟ Überwachung         │  Schritt (update.major stepwise). Beobachte den Stack danach: Ein Ausfall in der            
+  ▸ ⬘ Software            │  Beobachtungszeit setzt das Update zurück, und eine Migration nach einer Major-Version kann 
+  ▸ ◍ Netzwerk            │  spät fehlschlagen. Die Obergrenze in den Update-Regeln bleibt unverändert. Die Prüfung     
+  ▾ ➤ Deployment          │  dieses Stacks belegt nur, dass die Container laufen. Ein Erfolg belegt keine gelungene     
         Stacks            │  Migration.                                                                                 
          [Übersicht]      │                                                                                             
           Update-Regeln   │  demo-stack                                                                                 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

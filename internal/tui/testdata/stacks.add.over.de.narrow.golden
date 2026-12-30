@@ -1,13 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ abbrechen  ja, ausführen   ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ⚠ Den Klon /srv/clone-example mit der Adresse   
-  ▣  │    ssh://git.example.test/ops/stacks.git         
-  ◈  │    übernehmen?                                   
-  ◷  │                                                  
-  ▦  │  Erst jetzt wird der Hostschlüssel gespeichert,  
-  ◌  │  und die unten aufgeführten Änderungen werden    
- [▤] │  vorgenommen. Das überschreitet die Grenze für   
+  ⊞  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✓ Ja, ausführen                                  
+  ⌔  │  ⚠ Den Klon /srv/clone-example mit der Adresse   
+  ▬  │    ssh://git.example.test/ops/stacks.git         
+  ▟  │    übernehmen?                                   
+  ⬘  │                                                  
+  ◍  │  Erst jetzt wird der Hostschlüssel gespeichert,  
+ [➤] │  und die unten aufgeführten Änderungen werden    
+     │  vorgenommen. Das überschreitet die Grenze für   
      │  Stacks insgesamt (21, höchstens 20). Du kannst  
      │  es trotzdem bestätigen.                         
      │    Host: example.test                            
@@ -20,11 +21,10 @@
      │  Änderungen nach Ja                              
      │    Der Hostschlüssel wird gespeichert und der    
      │    Klon mit seiner Adresse übernommen.           
-     │    9 paths get the group of the service account  
-     │    with group write; the owner stays             
+─────│    9 paths get the group of the service account  
+  ✲  │    with group write; the owner stays             
      │    Der Ordner wird in das systemd-Drop-in des    
-─────│    Dienstes eingetragen, der einmal neu startet. 
-  ⚙  │                                                  
-  »  │                                                  
+  »  │    Dienstes eingetragen, der einmal neu startet. 
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

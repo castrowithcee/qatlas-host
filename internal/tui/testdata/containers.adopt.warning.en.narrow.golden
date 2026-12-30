@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  yes, do it                                   ↯ actions  ⍰ help 
-  ◎  │  ⚠ Take over the repository /srv/demo-foreign as a local stack folder?  ▐
-  ▣  │                                                                         ▐
-  ◈  │  Yes makes the changes listed below.                                    ▐
-  ◷  │                                                                         ▐
-  ▦  │    folder: /srv/demo-foreign                                            ▐
-  ◌  │    case: local (a repository without a remote, deployed as it is)       ▐
- [▤] │                                                                         ▐
+  ⊞  │ ⊗ Cancel  ✓ Yes, do it                                 ↯ Actions  ? Help 
+  ▭  │  ⚠ Take over the repository /srv/demo-foreign as a local stack folder?  ▐
+  ⌔  │                                                                         ▐
+  ▬  │  Yes makes the changes listed below.                                    ▐
+  ▟  │                                                                         ▐
+  ⬘  │    folder: /srv/demo-foreign                                            ▐
+  ◍  │    case: local (a repository without a remote, deployed as it is)       ▐
+ [➤] │                                                                         ▐
      │  Foreign project                                                        ▐
      │    project: legacy-blog                                                 ▐
      │    compose files (labels): /srv/demo-foreign/compose.yaml               ▐
@@ -15,10 +15,10 @@
      │                                                                         ▕
      │  Warning                                                                ▕
      │    project name: the running containers belong to legacy-blog, a deploy ▕
-     │    would use blog                                                       ▕
-     │    compose files: the running containers use /srv/demo-                 ▕
-─────│    foreign/compose.yaml, a deploy would pass /srv/demo-                 ▕
-  ⚙  │    foreign/compose.yml                                                  ▕
-  »  │    env files: the running containers use /srv/demo-foreign/.env, a      ▕
+─────│    would use blog                                                       ▕
+  ✲  │    compose files: the running containers use /srv/demo-                 ▕
+     │    foreign/compose.yaml, a deploy would pass /srv/demo-                 ▕
+  »  │    foreign/compose.yml                                                  ▕
+     │    env files: the running containers use /srv/demo-foreign/.env, a      ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

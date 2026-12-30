@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
-  ▸ ▣ Security           ▐│                                                                                            ▐
-  ▸ ◈ Backups            ▐│  mode      automatic                                                                       ▐
-  ▸ ◷ Monitoring         ▐│ ╔═ Restore a backup ═══════════════════════════════════════ × ═╗                           ▐
-  ▸ ▦ Software           ▐│ ║ ⚠ Restore the backup 20261023T031000Z-4567cdef of the stack  ║                           ▐
-  ▸ ◌ Network            ▐│ ║   demo-stack?                                                ║                           ▕
-  ▾ ▤ Deployment         ▐│╭║                                                              ║──────────────────────────╮▕
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  demo-stack                                                                                ▐
+  ▸ ⌔ Security           ▐│                                                                                            ▐
+  ▸ ▬ Backups            ▐│  mode      automatic                                                                       ▐
+  ▸ ▟ Monitoring         ▐│ ╔═ Restore a backup ═══════════════════════════════════════ × ═╗                           ▐
+  ▸ ⬘ Software           ▐│ ║ ⚠ Restore the backup 20261023T031000Z-4567cdef of the stack  ║                           ▐
+  ▸ ◍ Network            ▐│ ║   demo-stack?                                                ║                           ▕
+  ▾ ➤ Deployment         ▐│╭║                                                              ║──────────────────────────╮▕
         Stacks           ▐││║ The stack is stopped and its current data is overwritten     ║                          │▕
          [Overview]      ▐││║ with the backup. The stack is started again afterwards. This ║                          │▕
           Update rules   ▐│╰║ cannot be undone.                                            ║──────────────────────────╯▕
           Backup         ▐│╭║ 10-23 03:10                                                  ║──────────────────────────╮▕
           Compose        ▕││║ 11.0 MiB                                                     ║                          │▕
           Check          ▕│╰║                                                              ║──────────────────────────╯▕
-        Changes          ▕│╭║                                   > cancel <  [!yes, do it ] ║──────────────────────────╮▕
+        Changes          ▕│╭║                                   > Cancel <  [!Yes, do it ] ║──────────────────────────╮▕
         Runs             ▕││╚══════════════════════════════════════════════════════════════╝                          │▕
         Containers       ▕││   source example/app                                                                     │▕
 ──────────────────────────││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
-    ⚙ Settings            ││     Adds a dark theme.                                                                   │▕
+    ✲ Settings            ││     Adds a dark theme.                                                                   │▕
   « Collapse              ││                                                                                          │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

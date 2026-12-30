@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Backups            
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭─ Backups ──────────────────────────────────────╮
-  ▣  ││ Backups auf diesem Host sind an, und die Daten │
-  ◈  ││ eines Stacks werden gesichert, bevor ein Lauf  │
-  ◷  ││ ihn ändert.                                    │
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │╭─ Backups ──────────────────────────────────────╮
+  ⌔  ││ Backups auf diesem Host sind an, und die Daten │
+  ▬  ││ eines Stacks werden gesichert, bevor ein Lauf  │
+  ▟  ││ ihn ändert.                                    │
   ╔═ Backups auf diesem Host ════════════════════ × ═╗─╯
   ║ ⚠ Die Backups aller Stacks auf diesem Host       ║  
  [║   ausschalten?                                   ║  
@@ -13,12 +13,12 @@
   ║ diesem Host mehr gesichert, und ein Rollback     ║  
   ║ nimmt nur den Commit zurück, nicht die Daten.    ║  
   ║                                                  ║  
-  ║                 > abbrechen <  [!ja, ausführen ] ║  
+  ║                 > Abbrechen <  [!Ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

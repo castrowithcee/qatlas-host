@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Überwachung        ▕│ ⌕ Suchen  ► mitlaufen  Zeitraum  ≣ Zeilen umbrechen  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▸ ▦ Software           ▐│  Dienstlog                                                                       alle Stufen
-  ▸ ◌ Netzwerk           ▐│  INFO service started version=1.2.3                                                         
-  ▾ ▤ Deployment         ▐│  DEBUG poll tick                                                                            
-        Stacks           ▕│  WARN maintenance window without a bound source window="night shift"                        
-        Änderungen       ▕│  ERROR registry unreachable                                                                 
-       [Läufe]           ▕│                                                                                             
+  ▸ ▟ Überwachung        ▕│ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ◷ Zeitstempel    ↯ Aktionen  ? Hilfe 
+  ▸ ⬘ Software           ▐│ ⬕ Log speichern  ▿ Stufe  ⬘ Diagnose  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              
+  ▸ ◍ Netzwerk           ▐│  Dienstlog                                                                       alle Stufen
+  ▾ ➤ Deployment         ▐│  INFO service started version=1.2.3                                                         
+        Stacks           ▕│  DEBUG poll tick                                                                            
+        Änderungen       ▕│  WARN maintenance window without a bound source window="night shift"                        
+       [Läufe]           ▕│  ERROR registry unreachable                                                                 
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]     Zeilen 1-4 von 4
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │[ Mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]     Zeilen 1-4 von 4
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

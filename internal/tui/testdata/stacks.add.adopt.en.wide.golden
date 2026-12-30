@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ⊗ cancel  continue                                                        ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  ⚠ Take over the clone /srv/clone-example with the address                                 ▐
-  ▸ ▣ Security           ▐│    ssh://git.example.test/ops/stacks.git?                                                  ▐
-  ▸ ◈ Backups            ▐│                                                                                            ▐
-  ▸ ◷ Monitoring         ▐│  Next the host key is shown and the deploy key of the folder is checked. Nothing changes   ▐
-  ▸ ▦ Software           ▐│  before the last question.                                                                 ▐
-  ▸ ◌ Network            ▐│                                                                                            ▐
-  ▾ ▤ Deployment         ▐│    folder: /srv/clone-example                                                              ▐
+  ▸ ⊞ Overview           ▐│ ⊗ Cancel  ✓ Continue                                                      ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  ⚠ Take over the clone /srv/clone-example with the address                                 ▐
+  ▸ ⌔ Security           ▐│    ssh://git.example.test/ops/stacks.git?                                                  ▐
+  ▸ ▬ Backups            ▐│                                                                                            ▐
+  ▸ ▟ Monitoring         ▐│  Next the host key is shown and the deploy key of the folder is checked. Nothing changes   ▐
+  ▸ ⬘ Software           ▐│  before the last question.                                                                 ▐
+  ▸ ◍ Network            ▐│                                                                                            ▐
+  ▾ ➤ Deployment         ▐│    folder: /srv/clone-example                                                              ▐
        [Stacks]          ▐│    case: adopt-clone (a clone with an origin remote, taken over as it is)                  ▐
         Changes          ▐│    owner: admin, group: admin, mode: 0755                                                  ▐
         Runs             ▐│    the service can write it: no                                                            ▐
@@ -18,7 +18,7 @@
         Notifications    ▕│    wiki (folder wiki)                                                                      ▐
         Webhooks         ▕│      works: deploy                                                                         ▐
 ──────────────────────────│                                                                                            ▐
-    ⚙ Settings            │  Changes after yes                                                                         ▕
+    ✲ Settings            │  Changes after yes                                                                         ▕
   « Collapse              │    The host key is stored and the clone is taken over with its address.                    ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Secu║   Appearance       │ [ add ]  [ vault ]                                                          ║          
-  ▸ ◈ Back║   General          │                                                                             ║          
-  ▸ ◷ Moni║   Schedule         │   Vault: open. It encrypts the credentials of the host and opens by itself  ║          
-  ▸ ▦ Soft║ > Host channels    │   after a restart.                                                          ║          
-  ▸ ◌ Netw║   Storage          │   No notification channels. n adds one.                                     ║          
-  ▾ ▤ Depl║   Areas            │                                                                             ║          
-       [St║                    │                                                                             ║          
+  ▸ ⊞ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ▭ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ⌔ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Appearance       │ [ Add ]  [ Vault ]                                                          ║          
+  ▸ ▟ Moni║   General          │                                                                             ║          
+  ▸ ⬘ Soft║   Schedule         │   Vault: open. It encrypts the credentials of the host and opens by itself  ║          
+  ▸ ◍ Netw║ > Host channels    │   after a restart.                                                          ║          
+  ▾ ➤ Depl║   Storage          │   No notification channels. n adds one.                                     ║          
+       [St║   Areas            │                                                                             ║          
         Ch║                    │                                                                             ║          
         Ru║                    │                                                                             ║          
         Co║                    │                                                                             ║          
@@ -18,7 +18,7 @@
         No║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Sett║                                                                                                  ║          
-  « Collap║ n add  $ vault  R reload  / search  esc close                                                    ║          
+    ✲ Sett║                                                                                                  ║          
+  « Collap║ n Add  $ Vault  R reload  / search  esc close                                                    ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

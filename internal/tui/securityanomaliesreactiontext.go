@@ -34,7 +34,7 @@ const (
 )
 
 var reactionTexts = map[kittui.TextID][2]string{
-	textKeyReaction:   {"automatic reaction", "automatische Reaktion"},
+	textKeyReaction:   {"Automatic reaction", "Automatische Reaktion"},
 	textTitleReaction: {"Automatic reaction", "Automatische Reaktion"},
 	textLeadReaction: {"Whether Qatlas Host answers a suspected break-in after a login over SSH by itself.",
 		"Ob Qatlas Host auf einen Einbruchsverdacht nach einer Anmeldung über SSH selbst reagiert."},

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ new line  discard                                                         ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  New user                                                                                   
+  ▸ ⊞ Overview            │ New line  ⇤ Discard                                                       ↯ Actions  ? Help 
+  ▾ ▭ Host                │  New user                                                                                   
        [Users]            │                                                                                             
         Groups            │The user must change the initial password at the first login.                                
         Folders           │                                                                                             
@@ -12,12 +12,12 @@
         Control stations  │ (entered, hidden)                                                                           
         Services          │──────────────────────────────────────────────────────────────────────────────────────────── 
         Profiles          │Repeat                                                                                       
-  ▸ ▣ Security            │ (entered, hidden)                                                                           
-  ▸ ◈ Backups             │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◷ Monitoring          │Admin                                                                                        
-  ▸ ▦ Software            │ yes                                                                                      ▾  
-  ▸ ◌ Network             │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▤ Deployment          │Docker                                                                                       
+  ▸ ⌔ Security            │ (entered, hidden)                                                                           
+  ▸ ▬ Backups             │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Monitoring          │Admin                                                                                        
+  ▸ ⬘ Software            │ yes                                                                                      ▾  
+  ▸ ◍ Network             │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ➤ Deployment          │Docker                                                                                       
                           │ no                                                                                       ▾  
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │Further groups                                                                               
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -50,17 +50,17 @@ const (
 func TestTheFirstCardIsOpenAndTheListKeepsItsRowsOnASmallScreen(t *testing.T) {
 	m := troubledUpdates(t, 40)
 	s := flat(m.render())
-	lacks(t, "page", s, titleReboot, textReboot, "restart host (B)", titleOldList, titleAutoOff, "libdemo1", "demo-server")
+	lacks(t, "page", s, titleReboot, textReboot, "Restart host (B)", titleOldList, titleAutoOff, "libdemo1", "demo-server")
 	fsHasNot(t, "page", s, textOldList, "last refreshed 9 days ago. Newer updates are not shown")
 
-	// At 20 rows the open card closes first, and the list keeps its rows.
-	m = troubledUpdates(t, 20)
+	// At 22 rows the open card closes first, and the list keeps its rows.
+	m = troubledUpdates(t, 22)
 	s = flat(m.render())
 	lacks(t, "small page", s, titleOldList, titleReboot, titleAutoOff, "libdemo1", "demo-tools", "demo-server")
 	fsHasNot(t, "small page", s, textReboot)
 
 	// Where not even the titles fit, a line counts the others.
-	m = troubledUpdates(t, 15)
+	m = troubledUpdates(t, 17)
 	s = flat(m.render())
 	lacks(t, "low page", s, titleReboot, "More notices need a taller window: 2.", "libdemo1")
 }
@@ -100,13 +100,13 @@ func TestACardFoldsOnAClickAndItsButtonTakesTheWayOfItsKey(t *testing.T) {
 	send(m, "B")
 	want := m.render()
 	send(m, "n")
-	clickOn(t, m, "restart host (B)")
+	clickOn(t, m, "Restart host (B)")
 	if got := m.render(); m.modal == nil || got != want {
 		t.Fatalf("the button asks:\n%s\nwant what the key asks:\n%s", got, want)
 	}
 	send(m, "n")
 	clickOn(t, m, titleOldList)
-	lacks(t, "opened card", flat(m.render()), textOldList, "refresh list (l)")
+	lacks(t, "opened card", flat(m.render()), textOldList, "Refresh list (l)")
 }
 
 func TestACardGoesWithItsCause(t *testing.T) {
@@ -116,7 +116,7 @@ func TestACardGoesWithItsCause(t *testing.T) {
 	m.autoSrc = autoSource(demoAutoOwn(true), nil)
 	toUpdatesPageAgain(m, ov)
 	s := flat(m.render())
-	fsHasNot(t, "page", s, titleOldList, titleReboot, titleAutoOff, "restart host")
+	fsHasNot(t, "page", s, titleOldList, titleReboot, titleAutoOff, "Restart host")
 	lacks(t, "page", s, "Package list refreshed 2 days ago.", "libdemo1")
 	send(m, "up")
 	if m.focus() == kittui.ZoneRows {
@@ -146,7 +146,7 @@ func TestCardsOfAPageOfTextScrollWithItAndFoldWithTheKeys(t *testing.T) {
 	}
 	m.mouseOn = true
 	m.render()
-	clickOn(t, m, "confirm port change (n)")
+	clickOn(t, m, "Confirm port change (n)")
 	if m.modal == nil || !strings.Contains(flat(m.render()), "qhost host confirm "+revertID) {
 		t.Fatalf("the button does not ask as its key does:\n%s", m.render())
 	}

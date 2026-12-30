@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Vorschlag ablehnen                                                                         
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Grund                                                                                        
-  ▸ ◷ Überwachung         │ not this host_                                                                              
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Netzwerk            │optional, höchstens 300 Zeichen. Der Einreicher liest ihn mit qhost proposal show            
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Vorschlag ablehnen                                                                         
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Grund                                                                                        
+  ▸ ▟ Überwachung         │ not this host_                                                                              
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk            │optional, höchstens 300 Zeichen. Der Einreicher liest ihn mit qhost proposal show            
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
@@ -21,7 +21,7 @@
         Limits            │ ║ $ sudo qhost proposal reject p-0005 --reason 'not this host' ║                            
                           │ ║   --output json                                              ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

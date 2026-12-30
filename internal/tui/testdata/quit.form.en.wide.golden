@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  Set a secret                                                                               
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Name                                                                                         
-  ▸ ◷ Monitoring         ▐│ SERVICE_TOKEN_                                                                              
-  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network            ▐│l╔═ Quit ═══════════════════════════════════════════════════ × ═╗                            
-  ▾ ▤ Deployment         ▐│V║ ⚠ Quit anyway?                                               ║                            
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Set a secret                                                                               
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Name                                                                                         
+  ▸ ▟ Monitoring         ▐│ SERVICE_TOKEN_                                                                              
+  ▸ ⬘ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network            ▐│l╔═ Quit ═══════════════════════════════════════════════════ × ═╗                            
+  ▾ ➤ Deployment         ▐│V║ ⚠ Quit anyway?                                               ║                            
         Stacks           ▐│ ║                                                              ║                            
          [Overview]      ▐│─║ Quitting now loses or breaks off what is listed.             ║─────────────────────────── 
           Update rules   ▐│ ║ The open form has changes that are not saved. They are lost. ║                            
@@ -18,7 +18,7 @@
         Runs             ▕│                                                                                             
         Containers       ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

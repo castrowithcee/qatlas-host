@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3       ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
 ──────────────────────────┬─║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║────────────────────────────
-  ▸ ◉ Übersicht           │ ║   mit Neustart, wenn ein Update ihn braucht?                 ║        ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │╭║                                                              ║───────────────────────────╮
+  ▸ ⊞ Übersicht           │ ║   mit Neustart, wenn ein Update ihn braucht?                 ║        ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │╭║                                                              ║───────────────────────────╮
         Benutzer          ││║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║                           │
         Gruppen           ││║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║e alten Versionen weiter.  │
         Ordner            ││║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║                           │
@@ -12,12 +12,12 @@
         Leitstellen       │ ║ Systems, etwa die Einstellungen des Pakets, bleiben         ▐║                            
         Dienste           │ ║ unverändert:                                                ▐║                            
         Profile           │ ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▐║───────────                 
-  ▸ ▣ Sicherheit          │>║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▐║                            
-  ▸ ◈ Backups             │ ║   f                                                         ▐║                            
-  ▸ ◷ Überwachung         │ ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▐║se verteilt                 
-  ▸ ▦ Software            │ ║   onf                                                       ▐║                            
-  ▸ ◌ Netzwerk            │ ║ Das Paket unattended-upgrades ist nicht installiert. Es wird▐║                            
-  ▸ ▤ Deployment          │ ║ jetzt aus den Paketquellen dieses Hosts installiert.        ▐║                            
+  ▸ ⌔ Sicherheit          │>║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▐║                            
+  ▸ ▬ Backups             │ ║   f                                                         ▐║                            
+  ▸ ▟ Überwachung         │ ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▐║se verteilt                 
+  ▸ ⬘ Software            │ ║   onf                                                       ▐║                            
+  ▸ ◍ Netzwerk            │ ║ Das Paket unattended-upgrades ist nicht installiert. Es wird▐║                            
+  ▸ ➤ Deployment          │ ║ jetzt aus den Paketquellen dieses Hosts installiert.        ▐║                            
                           │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▐║                            
                           │ ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                  ▐║                            
                           │ ║   Dpkg::Options::=--force-confdef -o                        ▐║                            
@@ -34,7 +34,7 @@
                           │ ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▕║                            
                           │ ║   f < <content>                                             ▕║                            
 ──────────────────────────│ ║ $ [builtin] file-write                                      ▕║                            
-    ⚙ Einstellungen       │ ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║                            
+    ✲ Einstellungen       │ ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║                            
   « Einklappen            │ ║                                                              ║                            
-──────────────────────────┴─║                              > abbrechen <  [!ja, mit sudo ] ║────────────────────────────
+──────────────────────────┴─║                              > Abbrechen <  [!Ja, mit sudo ] ║────────────────────────────
                             ╚══════════════════════════════════════════════════════════════╝        ⠋ Lauf web-shop 0:42

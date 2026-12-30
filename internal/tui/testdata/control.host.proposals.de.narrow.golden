@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Zurück                       ↯ Aktionen  ⍰ Hilfe 
-  ◎  ││   4.1                                         │▕
-  ▣  │╰───────────────────────────────────────────────╯▕
-  ◈  │╭─ Kopplung ────────────────────────────────────╮▕
-  ◷  ││ Adresse                                 web.… │▕
-  ▦  ││ Port                                    22    │▕
-  ◌  ││ Über qrelay                             -     │▕
-  ▤  ││ Zuletzt genutzter Weg                   -     │▕
- [⌖] ││ Typ des Host-Keys                       ssh-… │▕
+  ⊞  │ ⇩ Updates einspielen         ↯ Aktionen  ? Hilfe 
+  ▭  │ ⬘ Rezept  ⇄ Einen Dienst neu starten             
+  ⌔  │ ⇄ Stack neu starten  ✦ Stack aktualisieren       
+  ▬  │ ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe      
+  ▟  │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen       
+  ⬘  │ ➜ Stacks umziehen  ≣ Menü  ↻ Neu laden           
+  ◍  │ ✕ Beenden  ⇤ Zurück                              
+  ➤  ││ Zuletzt genutzter Weg                   -     │▕
+ [⊜] ││ Typ des Host-Keys                       ssh-… │▕
      ││ Kennung dieser Leitstelle auf dem Host  offi… │▕
      ││ Rolle                                   anfr… │▕
      ││ Gekoppelt seit                          2026… │▕
@@ -19,12 +19,12 @@
      │╰───────────────────────────────────────────────╯▕
      │╭─ Backup-Schlüssel ────────────────────────────╮▕
      ││ Dieser Host hat eine ältere Version und       │▕
-     ││ bietet nicht an, seine Backup-Schlüssel zu    │▐
-     ││ verwahren. Entferne diese Leitstelle nach dem │▐
-     ││ Update auf jenem Host und lade sie dort neu   │▐
-     ││ ein.                                          │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Vorschläge ──────────────────────────────────╮▐
+     ││ bietet nicht an, seine Backup-Schlüssel zu    │▕
+     ││ verwahren. Entferne diese Leitstelle nach dem │▕
+     ││ Update auf jenem Host und lade sie dort neu   │▕
+     ││ ein.                                          │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Vorschläge ──────────────────────────────────╮▕
      ││ Auf dem Host ändert sich nichts, bis dort ein │▐
      ││ Admin einen Vorschlag übernimmt.              │▐
      ││                                               │▐
@@ -35,10 +35,10 @@
      ││ 10-26 09:00  abgelehnt: Das Rezept fail2ban … │▐
      ││   Grund des Admins: Not before the            │▐
      ││   maintenance window.                         │▐
-     ││ 10-25 09:00  zurückgezogen: Alle verfügbaren… │▐
-     ││ 10-24 09:00  fehlgeschlagen: Den Dienst work… │▐
-─────││ Warum eine Änderung fehlschlug, zeigt nur der │▐
-  ⚙  ││ Host selbst.                                  │▐
-  »  │╰───────────────────────────────────────────────╯▐
+─────││ 10-25 09:00  zurückgezogen: Alle verfügbaren… │▐
+  ✲  ││ 10-24 09:00  fehlgeschlagen: Den Dienst work… │▐
+     ││ Warum eine Änderung fehlschlug, zeigt nur der │▐
+  »  ││ Host selbst.                                  │▐
+     │╰───────────────────────────────────────────────╯▐
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -1,23 +1,23 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
-       [Benutzer]         │      ─────────────────────────────────────────────────────────────────────                  
-        Gruppen           │  ▾ ■ Benutzer (3)                                                                           
-        Ordner            │>     ada           1000   ja                    ja      unbekannt                           
-        Vorschläge        │      ben           1001   ja, ohne Qatlas Host  nein    unbekannt                           
-        Änderungen        │      cleo          1002   nein                  nein    unbekannt  media                    
-        Protokoll         │  ▾ ■ Systemkonten (3)                                                                       
-        Updates           │      root          0      nein                  nein    unbekannt                           
-        Leitstellen       │      daemon        1      nein                  nein    unbekannt                           
-        Dienste           │      nobody        65534  nein                  nein    unbekannt                           
-        Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+       [Benutzer]         │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+        Gruppen           │      ─────────────────────────────────────────────────────────────────────                  
+        Ordner            │  ▾ ■ Benutzer (3)                                                                           
+        Vorschläge        │>     ada           1000   ja                    ja      unbekannt                           
+        Änderungen        │      ben           1001   ja, ohne Qatlas Host  nein    unbekannt                           
+        Protokoll         │      cleo          1002   nein                  nein    unbekannt  media                    
+        Updates           │  ▾ ■ Systemkonten (3)                                                                       
+        Leitstellen       │      root          0      nein                  nein    unbekannt                           
+        Dienste           │      daemon        1      nein                  nein    unbekannt                           
+        Profile           │      nobody        65534  nein                  nein    unbekannt                           
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           ││ Weitere Gruppen: -                                                                        │
                           ││ Zugang: Administrator mit Zugang zu Qatlas Host                                           │
 ──────────────────────────││ Login: unbekannt                                                                          │
-    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+    ✲ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

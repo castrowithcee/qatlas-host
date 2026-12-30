@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│                                                                           ↯ actions  ⍰ help 
-  ▸ ◈ Backups            ▕│  Limits for new stacks                                                                      
-  ▸ ◷ Monitoring         ▐│                                                                                             
-  ▸ ▦ Software           ▐│300 new stacks are held back. Before anything changes you see how many of them start.        
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│●╔═ Change limits ══════════════════════════════════════════ × ═╗                            
+  ▸ ⌔ Security           ▕│                                                                           ↯ Actions  ? Help 
+  ▸ ▬ Backups            ▕│  Limits for new stacks                                                                      
+  ▸ ▟ Monitoring         ▐│                                                                                             
+  ▸ ⬘ Software           ▐│300 new stacks are held back. Before anything changes you see how many of them start.        
+  ▸ ◍ Network            ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│●╔═ Change limits ══════════════════════════════════════════ × ═╗                            
         Stacks           ▐│ ║ ⚠ Change the limits for new stacks?                          ║                  was: 256  
         Changes          ▐│─║                                                              ║─────────────────────────── 
         Runs             ▐│●║ After this 300 stacks start.                                 ║                            
         Containers       ▐│ ║ Stacks in total: 256 -> 400                                  ║                   was: 10  
         Proposals        ▐│━║ New stacks at once: 10 -> 300                                ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Credentials      ▐│ ║                                                              ║0, default 10               
-        Maintenance wind…▐│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Maintenance wind…▐│ ║                                   > Cancel <  [ Yes, do it ] ║                            
         Notifications    ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Webhooks         ▐│                                                                                             
         Backups          ▐│                                                                                             
        [Limits]          ▐│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● 2 unsaved changes                                                     [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● 2 unsaved changes                                                     [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

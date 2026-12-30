@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
- [◎] │╭─ /etc/demo ────────────────────────────────────────────────────────────╮
-  ▣  ││ Type: folder                                                           │
-  ◈  ││ ╔═ Change the host ════════════════════════════════════════ × ═╗       │
-  ◷  ││ ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║       │
-  ▦  ││ ║   read and write, the group read, everyone else nothing.     ║       │
-  ◌  ││ ║                                                              ║       │
-  ▤  ││ ║ This is a system path: wrong owners or permissions here can  ║k the… │
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │╭─ /etc/demo ────────────────────────────────────────────────────────────╮
+  ⌔  ││ Type: folder                                                           │
+  ▬  ││ ╔═ Change the host ════════════════════════════════════════ × ═╗       │
+  ▟  ││ ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║       │
+  ⬘  ││ ║   read and write, the group read, everyone else nothing.     ║       │
+  ◍  ││ ║                                                              ║       │
+  ➤  ││ ║ This is a system path: wrong owners or permissions here can  ║k the… │
      │╰─║ stop services and block logins on this host. Runs with sudo, ║───────╯
      │  ║ goes into the journal and can be undone.                     ║        
      │  ║ $ chown -- cleo:media /etc/demo                              ║        
      │  ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║        
      │  ║ $ [builtin] folder-acl-group /etc/demo once                  ║        
      │  ║                                                              ║        
-     │  ║                               > cancel <  [!yes, with sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
+     │  ║                               > Cancel <  [!Yes, with sudo ] ║        
+─────│  ╚══════════════════════════════════════════════════════════════╝        
+  ✲  │                                                                          
      │                                                                          
-─────│                                                                          
-  ⚙  │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

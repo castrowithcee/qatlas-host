@@ -1,13 +1,20 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Log  Zurück                  ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  mail-relay                                     ▐
-  ▣  │                                                 ▐
-  ◈  │╭───────────────────────────────────────────────╮▐
-  ◷  ││   ▾ ✗ Ein Container des Stacks ist            │▐
-  ▦  ││       ausgefallen.                            │▐
-  ◌  ││     nicht gesund: mail-relay-relay-1, seit    │▐
- [▤] ││     10-30 11:05                               │▐
+  ⊞  │ ▯ Log                        ↯ Aktionen  ? Hilfe 
+  ▭  │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen   
+  ⌔  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
+  ▬  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
+  ▟  │ Backup einspielen  Auf- oder zuklappen           
+  ⬘  │ ⊡ Prüfung  ▱ Dateien  + Freigeben                
+  ◍  │ ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü  ↻ Neu laden   
+ [➤] │ ✕ Beenden  ⇤ Zurück                              
+     │  mail-relay                                     ▐
+     │                                                 ▐
+     │╭───────────────────────────────────────────────╮▐
+     ││   ▾ ✗ Ein Container des Stacks ist            │▐
+     ││       ausgefallen.                            │▐
+     ││     nicht gesund: mail-relay-relay-1, seit    │▐
+     ││     10-30 11:05                               │▐
      ││     Sieh dir das Log des Containers an und    │▐
      ││     behebe die Ursache.                       │▐
      ││     [ Log (l) ]                               │▐
@@ -24,24 +31,17 @@
      │╭─ Container ───────────────────────────────────╮▐
      ││ Keine Container dieses Stacks. Sein Deploy    │▐
      ││ legt sie an.                                  │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Changelog ───────────────────────────────────╮▐
-     ││ Nie auf Updates geprüft, daher gibt es keine  │▐
-     ││ Release-Notes.                                │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Geheimnisse ─────────────────────────────────╮▐
-     ││ Keine Geheimnisse.                            │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Webhooks ────────────────────────────────────╮▐
-     ││ Kein Webhook-Empfänger eingerichtet. Richte   │▐
-     ││ ihn unter Deployment > Webhooks ein.          │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Freigaben ───────────────────────────────────╮▕
-     ││ Eine Freigabe gilt für den Benutzer und für   │▕
-     ││ jeden Agenten, der unter seinem Konto         │▕
-     ││ arbeitet.                                     │▕
-─────││ Keine Freigaben für diesen Stack. z gibt eine │▕
-  ⚙  ││ Aktion darauf frei.                           │▕
-  »  │╰───────────────────────────────────────────────╯▕
+     │╭─ Changelog ───────────────────────────────────╮▕
+     ││ Nie auf Updates geprüft, daher gibt es keine  │▕
+     ││ Release-Notes.                                │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Geheimnisse ─────────────────────────────────╮▕
+     ││ Keine Geheimnisse.                            │▕
+─────│╰───────────────────────────────────────────────╯▕
+  ✲  │╭─ Webhooks ────────────────────────────────────╮▕
+     ││ Kein Webhook-Empfänger eingerichtet. Richte   │▕
+  »  ││ ihn unter Deployment > Webhooks ein.          │▕
+     │╰───────────────────────────────────────────────╯▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

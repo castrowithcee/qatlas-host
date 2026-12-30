@@ -12,7 +12,7 @@ const (
 
 func uncommittedEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textAnswerChanges:    "show changes",
+		textAnswerChanges:    "Show changes",
 		textTitleLocalChange: "Uncommitted changes",
 		textSavedUncommitted: "Saved, not committed yet. %s commits the folder.",
 		textRefusedLocal:     "Refused: the stack folder has uncommitted changes.",

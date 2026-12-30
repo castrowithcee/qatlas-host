@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose  discard                ↯ actions  ⍰ help 
-  ◎  │  Add device                                      
-  ▣  │                                                  
-  ◈  │A new control station, on a server or on your own 
-  ◷  │computer, gets the hosts and groups of one that   
-  ▦  │is coupled already. It keeps a key of its own,    
-  ◌  │and each host decides itself whether it lets it   
-  ▤  │in.                                               
- [⌖] │                                                  
+  ⊞  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
+  ▭  │  Add device                                      
+  ⌔  │                                                  
+  ▬  │A new control station, on a server or on your own 
+  ▟  │computer, gets the hosts and groups of one that   
+  ⬘  │is coupled already. It keeps a key of its own,    
+  ◍  │and each host decides itself whether it lets it   
+  ➤  │in.                                               
+ [⊜] │                                                  
      │This control station                              
      │ is coupled: propose a new device              ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
@@ -41,10 +41,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                            [ discard ]  [ save ] 
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │                            [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

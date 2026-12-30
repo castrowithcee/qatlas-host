@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + add  ✐ edit  remove  ▴ move up  ▾ move down  done                       ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Backup command                                                                             
-  ▸ ▣ Security            │  The program and its arguments, in order. K and J move the entry.                           
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  ARGUMENT                                                                                   
-  ▸ ▦ Software            │  ────────                                                                                   
-  ▸ ◌ Network             │> pg_dump                                                                                    
-  ▾ ▤ Deployment          │  --clean                                                                                    
+  ▸ ⊞ Overview            │ + Add  ✎ Edit  ⌫ Remove  ⇡ Move up  ⇣ Move down  ⇤ Done                   ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Backup command                                                                             
+  ▸ ⌔ Security            │  The program and its arguments, in order. K and J move the entry.                           
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  ARGUMENT                                                                                   
+  ▸ ⬘ Software            │  ────────                                                                                   
+  ▸ ◍ Network             │> pg_dump                                                                                    
+  ▾ ➤ Deployment          │  --clean                                                                                    
         Stacks            │                                                                                             
           Overview        │                                                                                             
           Update rules    │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

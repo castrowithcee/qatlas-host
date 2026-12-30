@@ -1,7 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Search…                                                               ║p 
- [║ ──────────────────────────────────────────────────────────────────────── ║S 
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║p 
+ [║ │ ⌕ Search…                                                            │ ║  
+  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║S 
   ║   Appearance       │ Each change applies at once, without saving.        ║─ 
   ║ > General          │                                                     ║  
   ║   Schedule         │  language               > English                ▾ ▐║  
@@ -11,13 +12,12 @@
   ║                    │  start view               Deployment             ▾ ▐║  
   ║                    │  The view the program opens on. It applies from the▕║  
   ║                    │  next start.                                       ▕║  
-  ║                    │                                                    ▕║  
-  ║                    │  mouse                    on                     ▾ ▕║─╮
+  ║                    │                                                    ▕║─╮
+  ║                    │  mouse                    on                     ▾ ▕║ │
   ║                    │  Clicks and the wheel in the program. Off leaves   ▕║ │
-  ║                    │  the mouse to the terminal. The keys always work.  ▕║ │
+──║                    │  the mouse to the terminal. The keys always work.  ▕║ │
   ║                    │                                                    ▕║ │
   ║                    │                                                    ▕║ │
-──║                    │                                                    ▕║ │
   ║                                                                          ║ │
   ║ enter choose  / search  esc close                                        ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

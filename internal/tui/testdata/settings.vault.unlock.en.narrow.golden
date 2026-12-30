@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + add  ✐ edit  close           ↯ actions  ⍰ help 
-  ◎  │Settings                                        × 
-  ▣  │ ⌕ Search…                                        
-  ◈  │───────────────────────────────────────────────── 
-  ╔═ Open the vault ═════════════════════════════ × ═╗as
-  ║ Open with                                        ║  
-  ║  recovery key                                 ▾  ║  
+  ⊞  │ + Add  ✎ Edit  ⨀ Send test     ↯ Actions  ? Help 
+  ▭  │ ⌫ Remove  ↻ Reload  ⌕ Search  ⎈ Vault  ⇤ Close   
+  ⌔  │Settings                                        × 
+  ▬  │╭───────────────────────────────────────────────╮ 
+  ╔═ Open the vault ═════════════════════════════ × ═╗│ 
+  ║ Open with                                        ║╯ 
+  ║  recovery key                                 ▾  ║as
  [║ ──────────────────────────────────────────────── ║  
   ║ Passphrase or recovery key                       ║  
-  ║  ••••••••••••••••••••••••_                       ║─╮
-  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║ │
-  ║ hidden, pasted here and never stored on the      ║─╯
-  ║ server                                           ║  
-  ║                                                  ║  
-  ║                            [ discard ]  [ save ] ║  
-  ╚══════════════════════════════════════════════════╝  
+  ║  ••••••••••••••••••••••••_                       ║  
+  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║  
+  ║ hidden, pasted here and never stored on the      ║─╮
+  ║ server                                           ║ │
+  ║                                                  ║─╯
+  ║                            [ Discard ]  [ Save ] ║  
+──╚══════════════════════════════════════════════════╝  
+  ✲  │> host-hook  webhook  failed  daily   -           
      │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

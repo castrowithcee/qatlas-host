@@ -1,14 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⇩ install updates  recipe  ⇄ restart a service  ⇄ restart stack  back     ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  web.example.org                                                                            
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          ││ State         reachable                                                                  │ 
-  ▸ ▦ Software            ││ Last checked  2026-10-28 09:30:00                                                        │ 
-  ▸ ◌ Network             │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▤ Deployment          │╭─ Readings ───────────────────────────────────────────────────────────────────────────────╮ 
-    ⌖[Control]            ││ Version               v1.4.0                                                             │ 
+  ▸ ⊞ Overview            │ ⇩ Install updates  ⬘ Recipe  ⇄ Restart a service  ⇄ Restart stack         ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ✦ Update stack  ➤ Deploy stack  ⊗ Withdraw  ⟫ Group  ⊤ Way  ➤ Send a profile  ◉ Show keys   
+  ▸ ⌔ Security            │ ➜ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
+  ▸ ▬ Backups             │  web.example.org                                                                            
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◍ Network             ││ State         reachable                                                                  │ 
+  ▸ ➤ Deployment          ││ Last checked  2026-10-28 09:30:00                                                        │ 
+    ⊜[Control]            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+                          │╭─ Readings ───────────────────────────────────────────────────────────────────────────────╮ 
+                          ││ Version               v1.4.0                                                             │ 
                           ││ CPU                   12 %                                                               │ 
                           ││ Cores                 4                                                                  │ 
                           ││ Load 1/5/15 min       0.50 / 0.40 / 0.30                                                 │ 
@@ -81,10 +83,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

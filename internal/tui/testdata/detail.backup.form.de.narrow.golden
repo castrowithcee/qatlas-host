@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Backup eines Stacks                                                     
-  ▣  │                                                                          
-  ◈  │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │ Backups für diesen Stack                                                ▐
- [▤] │ an                                                                    ▾ ▐
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+  ▭  │  Backup eines Stacks                                                     
+  ⌔  │                                                                          
+  ▬  │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien
+  ▟  │  bleiben unverändert.                                                    
+  ⬘  │                                                                          
+  ◍  │ Backups für diesen Stack                                                ▐
+ [➤] │ an                                                                    ▾ ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │ aus stoppt die automatischen Backups dieses Stacks vor einem Lauf. Die  ▐
      │ Listen unten bleiben erhalten                                           ▐
@@ -15,10 +15,10 @@
      │ data/db                                                                 ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │ Volumes                                                                 ▕
-     │  [x] app-data  [x] old-volume (!)  [ ] db-data                          ▕
-     │─────────────────────────────────────────────────────────────────────────▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
+─────│  [x] app-data  [x] old-volume (!)  [ ] db-data                          ▕
+  ✲  │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

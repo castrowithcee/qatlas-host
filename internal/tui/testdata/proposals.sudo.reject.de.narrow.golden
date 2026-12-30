@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge         
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Vorschlag ablehnen                              
-  ▣  │                                                  
-  ◈  │Grund                                             
-  ◷  │ not this host_                                   
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │optional, höchstens 300 Zeichen. Der Einreicher   
- [▤] │liest ihn mit qhost proposal show                 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Vorschlag ablehnen                              
+  ⌔  │                                                  
+  ▬  │Grund                                             
+  ▟  │ not this host_                                   
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │optional, höchstens 300 Zeichen. Der Einreicher   
+ [➤] │liest ihn mit qhost proposal show                 
      │                                                  
      │                                                  
      │                                                  
@@ -21,7 +21,7 @@
   ║ $ sudo qhost proposal reject p-0005 --reason     ║  
   ║   'not this host' --output json                  ║  
   ║                                                  ║  
-  ║                  > abbrechen <  [!ja, mit sudo ] ║  
+  ║                  > Abbrechen <  [!Ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
@@ -31,10 +31,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                     [ Verwerfen ]  [ speichern ] 
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │                     [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

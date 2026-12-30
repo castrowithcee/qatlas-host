@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ committen  verwerfen  Unterschied  ⌕ Suchen  Menü  ⇄ Neu laden  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  Nicht committete Änderungen in /srv/stacks-example                                         
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│  DATEI                    ART       STACK                                                   
-  ▸ ◷ Überwachung        ▐│  ─────────────────────────────────────────────                                              
-  ▸ ▦ Software           ▐│> demo-stack/.env          geändert  demo-stack                                              
-  ▸ ◌ Netzwerk           ▐│  demo-stack/compose.yaml  geändert  demo-stack                                              
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ⊞ Übersicht          ▐│ ✓ Committen  ⌫ Verwerfen  Unterschied  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⌔ Sicherheit         ▐│  Nicht committete Änderungen in /srv/stacks-example                                         
+  ▸ ▬ Backups            ▐│                                                                                             
+  ▸ ▟ Überwachung        ▐│  DATEI                    ART       STACK                                                   
+  ▸ ⬘ Software           ▐│  ─────────────────────────────────────────────                                              
+  ▸ ◍ Netzwerk           ▐│> demo-stack/.env          geändert  demo-stack                                              
+  ▾ ➤ Deployment         ▐│  demo-stack/compose.yaml  geändert  demo-stack                                              
        [Stacks]          ▐│                                                                                             
         Änderungen       ▐│                                                                                             
         Läufe            ▐│                                                                                             
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│  Ein Commit nimmt alle Dateien der Liste. secrets.env, Datenordner und neue Dateien unter   
-    ⚙ Einstellungen       │  einem Bind-Mount, der Daten enthält, gehören dem Host und sind nie Teil davon. Neue Dateien
+    ✲ Einstellungen       │  einem Bind-Mount, der Daten enthält, gehören dem Host und sind nie Teil davon. Neue Dateien
   « Einklappen            │  in einem schreibgeschützt eingebundenen Konfigurationsordner gehören dazu.                 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  ⠋ Lauf web-shop 0:42  ● nicht committet

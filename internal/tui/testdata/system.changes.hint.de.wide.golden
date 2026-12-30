@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Menü  ⇄ Neu laden  ✕ Beenden  Zurück                                    ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Übersicht           │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Benutzer          ││   ▾ ⓘ Die Änderungen am Host sind noch nicht gelesen.                                     │
         Gruppen           ││     Sie stehen in einem Journal, das nur root lesen kann. Das Lesen läuft über sudo und   │
         Ordner            ││     ändert nichts.                                                                        │
@@ -12,12 +12,12 @@
         Leitstellen       │                                                                                             
         Dienste           │                                                                                             
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

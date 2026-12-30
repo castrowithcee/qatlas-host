@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭─ Webhooks ───────────────────────────── läuft ─╮
-  ▣  ││ Hooks: 2                                       │
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │╭─ Webhooks ───────────────────────────── läuft ─╮
+  ⌔  ││ Hooks: 2                                       │
   ╔═ Webhook-Empfänger ══════════════════════════ × ═╗─╯
   ║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480         ║  
   ║   lauschen lassen?                               ║  
@@ -14,11 +14,11 @@
   ║ HTTPS bieten.                                    ║  
   ║ Adresse: 127.0.0.1:8480 -> 0.0.0.0:8480          ║  
   ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
-  ╚══════════════════════════════════════════════════╝  
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║  
+──╚══════════════════════════════════════════════════╝  
+  ✲  │                                                  
      │                                                  
-─────│                                                  
-  ⚙  │                                                  
-  »  │                     [ Verwerfen ]  [ speichern ] 
+  »  │                                                  
+     │                     [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

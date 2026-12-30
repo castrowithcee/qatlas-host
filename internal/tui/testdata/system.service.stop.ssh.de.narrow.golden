@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Dienste                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
- [◎] │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG       
-  ▣  │  ─────────────────────────────────────────────────────────────────────── 
-  ◈  │  demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batc… 
-  ◷  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗rver    
-  ▦  │  ║ ⚠ ssh.service jetzt stoppen?                                 ║Host v… 
-  ◌  │> ║                                                              ║ure Sh… 
-  ▤  │  ║ Stoppen von SSH kann deine eigene Verbindung trennen, wenn   ║ervice  
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG       
+  ⌔  │  ─────────────────────────────────────────────────────────────────────── 
+  ▬  │  demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batc… 
+  ▟  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗rver    
+  ⬘  │  ║ ⚠ ssh.service jetzt stoppen?                                 ║Host v… 
+  ◍  │> ║                                                              ║ure Sh… 
+  ➤  │  ║ Stoppen von SSH kann deine eigene Verbindung trennen, wenn   ║ervice  
      │  ║ du über SSH verbunden bist. Auf Ubuntu ab 22.10 startet      ║        
      │  ║ ssh.socket SSH beim nächsten Zugriff wieder, niemand bleibt  ║        
      │  ║ lange ausgesperrt. Läuft mit sudo, steht im Journal und      ║        
      │  ║ lässt sich rückgängig machen.                                ║        
      │  ║ $ systemctl stop -- ssh.service                              ║        
      │  ║                                                              ║        
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
+     │  ║                              > Abbrechen <  [!Ja, mit sudo ] ║        
+─────│  ╚══════════════════════════════════════════════════════════════╝        
+  ✲  │                                                                          
      │                                                                          
-─────│                                                                          
-  ⚙  │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

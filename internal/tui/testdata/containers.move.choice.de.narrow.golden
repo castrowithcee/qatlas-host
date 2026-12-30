@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen  Zurück                         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Fremdes Projekt übernehmen                                              
-  ▣  │                                                                          
-  ◈  │Übernehmen als                                                            
-  ◷  │ eigene Quelle                                                         ▾  
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │╔════════════════════════════════════════════════╗hoben, wobei die        
- [▤] │║ > eigene Quelle                                ║                        
+  ⊞  │ Auswählen  ⇤ Verwerfen  ⇤ Zurück                     ↯ Aktionen  ? Hilfe 
+  ▭  │  Fremdes Projekt übernehmen                                              
+  ⌔  │                                                                          
+  ▬  │Übernehmen als                                                            
+  ▟  │ eigene Quelle                                                         ▾  
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │╔════════════════════════════════════════════════╗hoben, wobei die        
+ [➤] │║ > eigene Quelle                                ║                        
      │║   in die Quelle /srv/stacks-example verschoben ║                        
      │╚════════════════════════════════════════════════╝                        
      │                                                                          
@@ -31,10 +31,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
-  »  │                                             [ Verwerfen ]  [ speichern ] 
+  ✲  │                                                                          
+     │                                                                          
+  »  │                                                                          
+     │                                             [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

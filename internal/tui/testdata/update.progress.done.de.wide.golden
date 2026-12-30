@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⌕ Suchen  Log  ► mitlaufen  ≣ Zeilen umbrechen  Zeitstempel  schließen  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Update von 2 Stacks                                         beendet: 2 ok, 0 fehlgeschlagen
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  demo-stack  ok                                                                             
-  ▸ ◷ Überwachung         │    APP_VERSION 1.4.2 -> 1.5.0  erfolgreich                                                  
-  ▸ ▦ Software            │      data-dirs  1s                                                                          
-  ▸ ◌ Netzwerk            │      backup  9s                                                                             
-  ▾ ▤ Deployment          │      pull  30s                                                                              
-       [Stacks]           │      up  12s                                                                                
-        Änderungen        │    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich                                                 
-        Läufe             │  mail-relay  ok                                                                             
-        Container         │    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich                                                 
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │  Log des Laufs 20261031T100000Z-demo-stack                                                  
-        Wartungsfenster   │  step   backup                                                                             ▕
+  ▸ ⊞ Übersicht           │ ⌕ Suchen  Log  ► Mitlaufen  ‣ Zeilen umbrechen  ◷ Zeitstempel  ≣ Menü   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Schließen                                                         
+  ▸ ⌔ Sicherheit          │  Update von 2 Stacks                                         beendet: 2 ok, 0 fehlgeschlagen
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  demo-stack  ok                                                                             
+  ▸ ⬘ Software            │    APP_VERSION 1.4.2 -> 1.5.0  erfolgreich                                                  
+  ▸ ◍ Netzwerk            │      data-dirs  1s                                                                          
+  ▾ ➤ Deployment          │      backup  9s                                                                             
+       [Stacks]           │      pull  30s                                                                              
+        Änderungen        │      up  12s                                                                                
+        Läufe             │    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich                                                 
+        Container         │  mail-relay  ok                                                                             
+        Vorschläge        │    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich                                                 
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │  Log des Laufs 20261031T100000Z-demo-stack                                                  
         Benachrichtigung… │  info   backup 20261031T100001Z-0123abcd, 12.0 MiB                                         ▕
-        Webhooks          │  step   pull                                                                               ▐
+        Webhooks          │  step   pull                                                                               ▕
         Backups           │  info   pulling example/app:1.5.0                                                          ▐
         Limits            │  info   half a line                                                                        ▐
 ──────────────────────────│  step   up                                                                                 ▐
-    ⚙ Einstellungen       │  result succeeded                                                                          ▐
-  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]    Zeilen 3-9 von 9
+    ✲ Einstellungen       │  result succeeded                                                                          ▐
+  « Einklappen            │[ Mitlaufend ]  [ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]    Zeilen 4-9 von 9
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                 ⠋ Lauf web-shop 19:00:30  ● Update 2 Stacks: erfolgreich

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Address of the repository to clone                                                         
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │SSH URL                                                                                      
-  ▸ ◷ Monitoring          │ ssh://git.example.test/ops/stacks.git_                                                      
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network             │user@host:path or ssh://[user@]host[:port]/path                                              
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Address of the repository to clone                                                         
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │SSH URL                                                                                      
+  ▸ ▟ Monitoring          │ ssh://git.example.test/ops/stacks.git_                                                      
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network             │user@host:path or ssh://[user@]host[:port]/path                                              
+  ▾ ➤ Deployment          │                                                                                             
        [Stacks]           │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -22,7 +22,7 @@
                           │ ║ $ sudo qhost repo probe --output json --                     ║                            
                           │ ║   ssh://git.example.test/ops/stacks.git                      ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+    ✲ Settings            │                                                                                             
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

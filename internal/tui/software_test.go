@@ -134,7 +134,7 @@ func TestSoftwareViewShowsWhatTheRecipeTouchesAndNoSecret(t *testing.T) {
 	send(m, "enter")
 	screen := flat(m.render())
 	for _, want := range []string{"Files: /srv/qhost/stacks/test-stack/compose.yaml", "Greeting (greeting): hi",
-		"Image (image): registry.example/demo:1 (default)", "Token (token): secret, kept in the vault and never shown", "settings", "remove"} {
+		"Image (image): registry.example/demo:1 (default)", "Token (token): secret, kept in the vault and never shown", "Settings", "Remove"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the view lacks %q:\n%s", want, screen)
 		}

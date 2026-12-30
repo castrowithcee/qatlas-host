@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Backup eines Stacks                                                                        
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
-  ▸ ◷ Überwachung         │  unverändert.                                                                               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │ Backups für diesen Stack                                                                    
-  ▾ ▤ Deployment          │ aus                                                                                      ▾  
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Backup eines Stacks                                                                        
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
+  ▸ ▟ Überwachung         │  unverändert.                                                                               
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │ Backups für diesen Stack                                                                    
+  ▾ ➤ Deployment          │ aus                                                                                      ▾  
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Übersicht       │ aus stoppt die automatischen Backups dieses Stacks vor einem Lauf. Die Listen unten bleiben 
           Update-Regeln   │ erhalten                                                                                    
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

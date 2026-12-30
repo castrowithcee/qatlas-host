@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      VORSCHLAG  ART            VON  BEGRÜNDUNG         EINGEREICHT  LÄUFT AB     ZUSTAND    
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │      VORSCHLAG  ART            VON  BEGRÜNDUNG         EINGEREICHT  LÄUFT AB     ZUSTAND    
         Benutzer          │      ────────────────────────────────────────────────────────────────────────────────────── 
         Gruppen           │  [ ] h-0001     Host-Änderung  ben  Cleo needs to bu…  10-30 16:00  11-13 16:00  offen      
         Ordner            │  [ ] h-0002     Host-Änderung  ada  -                  10-30 09:00  11-13 09:00  offen      
@@ -12,17 +12,17 @@
         Leitstellen       │                                                                                             
         Dienste           │                                                                                             
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │ ╔═ Freie Befehle ausführen ════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ Die 3 Befehle von Vorschlag h-0005 als root ausführen?     ║                            
-  ▸ ◷ Überwachung         │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ Der Einreicher hat sie geschrieben und nichts prüft sie. Sie ║                            
-  ▸ ◌ Netzwerk            │ ║ laufen nacheinander, der Lauf endet beim ersten, der         ║                            
-  ▸ ▤ Deployment          │ ║ scheitert, und nichts lässt sich rückgängig machen. Das      ║                            
+  ▸ ⌔ Sicherheit          │ ╔═ Freie Befehle ausführen ════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ ⚠ Die 3 Befehle von Vorschlag h-0005 als root ausführen?     ║                            
+  ▸ ▟ Überwachung         │ ║                                                              ║                            
+  ▸ ⬘ Software            │ ║ Der Einreicher hat sie geschrieben und nichts prüft sie. Sie ║                            
+  ▸ ◍ Netzwerk            │ ║ laufen nacheinander, der Lauf endet beim ersten, der         ║                            
+  ▸ ➤ Deployment          │ ║ scheitert, und nichts lässt sich rückgängig machen. Das      ║                            
                           │ ║ läuft mit sudo.                                              ║                            
                           │ ║ $ sudo qhost proposal run h-0005 --fingerprint fp-h-0005     ║                            
                           │ ║   --confirm --output json                                    ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

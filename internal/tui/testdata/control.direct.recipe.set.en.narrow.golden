@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                        ↯ actions  ⍰ help 
-  ◎  │  Settings of a recipe                            
-  ▣  │                                                  
-  ◈  │This station does not know what is set for caddy  
-  ◷  │on the host now. The fields show the defaults,    
-  ▦  │and what you save replaces every setting there.   
-  ◌  │It runs directly, because the host permits it.    
-  ▤  │                                                  
- [⌖] │E-mail for Let's Encrypt                          
+  ⊞  │ ⇤ Discard                      ↯ Actions  ? Help 
+  ▭  │  Settings of a recipe                            
+  ⌔  │                                                  
+  ▬  │This station does not know what is set for caddy  
+  ▟  │on the host now. The fields show the defaults,    
+  ⬘  │and what you save replaces every setting there.   
+  ◍  │It runs directly, because the host permits it.    
+  ➤  │                                                  
+ [⊜] │E-mail for Let's Encrypt                          
      │ _                                                
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Let's Encrypt writes to this address when a       
@@ -35,10 +35,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                            [ discard ]  [ save ] 
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │                            [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

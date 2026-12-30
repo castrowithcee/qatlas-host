@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │      STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE          
-  ▣  │      ──────────────────────────────────────────────────────────────      
-  ◈  │> [ ] demo-stack   1.4.2        1.5.0          deployt   1 Warnung        
-  ◷  │  ╔═ Alle prüfen ════════════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Die Registries jetzt für alle Stacks abfragen?             ║        
-  ◌  │  ║                                                              ║        
- [▤] │  ║ Dafür werden die Registries der Images angefragt, die        ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │      STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE          
+  ⌔  │      ──────────────────────────────────────────────────────────────      
+  ▬  │> [ ] demo-stack   1.4.2        1.5.0          deployt   1 Warnung        
+  ▟  │  ╔═ Alle prüfen ════════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Die Registries jetzt für alle Stacks abfragen?             ║        
+  ◍  │  ║                                                              ║        
+ [➤] │  ║ Dafür werden die Registries der Images angefragt, die        ║        
      │  ║ Anfragen verlassen also den Host. Fragt die Registries jetzt ║en      
      │  ║ nach neueren Image-Versionen. Das kann Minuten dauern und    ║        
      │  ║ ändert nichts an den Stacks.                                 ║        
      │  ║ $ sudo qhost stack updates --refresh --output json           ║        
      │  ║                                                              ║        
-     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

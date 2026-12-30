@@ -156,7 +156,7 @@ acc_deploy_via_tui() {
 	tui_send a
 	tui_wait "Deploy $1?" 10
 	tui_send y
-	tui_wait 'deploy finished: 1 ok, 0 failed' $((600 + acc_turn))
+	tui_wait 'Deploy finished: 1 ok, 0 failed' $((600 + acc_turn))
 	tui_send Escape
 	run=$(next_run "$1" "$prev" "$acc_turn") || fail "no run of $1"
 	wait_for "the run $run" $((600 + acc_turn)) run_finished "$1" "$run"
@@ -231,7 +231,7 @@ acc_first_setup() {
 	step 'Deployment > Notifications: a webhook channel is added and its test message is sent'
 	own_channels
 	tui_area deployment/notify
-	tui_wait_action 'send test' 10
+	tui_wait_action 'Send test' 10
 	tui_send n
 	tui_wait 'Add a notification channel' 10
 	tui_type acceptance-hook

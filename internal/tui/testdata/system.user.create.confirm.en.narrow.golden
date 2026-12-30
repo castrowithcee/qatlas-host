@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
- [◎] │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
-  ▣  │  ╔═ Change the host ════════════════════════════════════════ × ═╗─────── 
-  ◈  │  ║ ⚠ Create the user dora with an initial password that must be ║        
-  ◷  │> ║   changed at the first login.                                ║        
-  ▦  │  ║                                                              ║        
-  ◌  │  ║ Admin and Docker rights allow practically everything on this ║ media  
-  ▤  │  ║ host. Runs with sudo, goes into the journal and can be       ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
+  ⌔  │  ╔═ Change the host ════════════════════════════════════════ × ═╗─────── 
+  ▬  │  ║ ⚠ Create the user dora with an initial password that must be ║        
+  ▟  │> ║   changed at the first login.                                ║        
+  ⬘  │  ║                                                              ║        
+  ◍  │  ║ Admin and Docker rights allow practically everything on this ║ media  
+  ➤  │  ║ host. Runs with sudo, goes into the journal and can be       ║        
      │  ║ undone.                                                      ║        
      │  ║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║        
      │  ║   dora                                                       ║        
@@ -15,10 +15,10 @@
      │╭─║ $ chage -d 0 dora                                            ║───────╮
      ││ ║ $ [builtin] authorized-keys-add dora < <ssh key              ║       │
      ││ ║   SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE>        ║       │
-     ││ ║                                                              ║       │
-     ││ ║                               > cancel <  [ yes, with sudo ] ║       │
-─────││ ╚══════════════════════════════════════════════════════════════╝       │
-  ⚙  ││ Login state and SSH keys are shown to root only.                       │
-  »  │╰────────────────────────────────────────────────────────────────────────╯
+─────││ ║                                                              ║       │
+  ✲  ││ ║                               > Cancel <  [ Yes, with sudo ] ║       │
+     ││ ╚══════════════════════════════════════════════════════════════╝       │
+  »  ││ Login state and SSH keys are shown to root only.                       │
+     │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

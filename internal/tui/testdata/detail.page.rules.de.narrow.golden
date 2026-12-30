@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✐ Update-Regeln  Backup  Compose  Prüfung  Zurück    ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Update-Regeln eines Stacks                                              
-  ▣  │                                                                          
-  ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │ Modus                                                                   ▐
->[▤] │ automatisch                                                           ▾ ▐
+  ⊞  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⊡ Prüfung      ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇥ Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                         
+  ⌔  │  Update-Regeln eines Stacks                                              
+  ▬  │                                                                          
+  ▟  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
+  ⬘  │  bleiben unverändert.                                                    
+  ◍  │                                                                          
+>[➤] │ Modus                                                                   ▐
+     │ automatisch                                                           ▾ ▐
      │─────────────────────────────────────────────────────────────────────────▐
-     │ Obergrenze                                                              ▐
+     │ Obergrenze                                                              ▕
      │ patch                                                                 ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │ Major-Sprung                                                            ▕
      │ direct                                                                ▾ ▕
-     │─────────────────────────────────────────────────────────────────────────▕
-     │ Beobachtung (Minuten)                                                   ▕
-     │ 15                                                                      ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                          
+  ✲  │                                                                         ▕
+     │                                                                         ▕
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

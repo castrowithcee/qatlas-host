@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  + übernehmen  ► start  stop  ⇄ restart  Menü  ⇄ Neu laden  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││     ✗ Die Container lassen sich nicht lesen.                                              │
-  ▸ ◈ Backups             ││     wiki-app-1: Fehler: der Dienst hat die Anfrage abgelehnt: no such container           │
-  ▸ ◷ Überwachung         ││     [ Neu laden (R) ]                                                                     │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ▯ Log  + Übernehmen  ► Start  ▮ Stop  ⇄ Restart  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⌔ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││     ✗ Die Container lassen sich nicht lesen.                                              │
+  ▸ ▟ Überwachung         ││     wiki-app-1: Fehler: der Dienst hat die Anfrage abgelehnt: no such container           │
+  ▸ ⬘ Software            ││     [ Neu laden (R) ]                                                                     │
+  ▸ ◍ Netzwerk            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

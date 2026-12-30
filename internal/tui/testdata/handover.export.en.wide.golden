@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ cancel  continue                                                        ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  ⚠ Export the stack shop for the host host-b? Read the whole effect below.                  
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  The stack stands still from the export until it runs on the other host or the handover     
-  ▸ ◷ Monitoring          │  ends. All of it goes into the archive, with its secrets and data. Compare the fingerprint  
-  ▸ ▦ Software            │  of the key first.                                                                          
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │  Fingerprint of the key of the other host                                                   
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Continue                                                      ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Export the stack shop for the host host-b? Read the whole effect below.                  
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  The stack stands still from the export until it runs on the other host or the handover     
+  ▸ ▟ Monitoring          │  ends. All of it goes into the archive, with its secrets and data. Compare the fingerprint  
+  ▸ ⬘ Software            │  of the key first.                                                                          
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │  Fingerprint of the key of the other host                                                   
         Stacks            │    SHA256:0+6sm3NzeI16bF9PQEwZWeY3EnfjzschH/5z5dwwfXI                                       
         Changes           │    Compare it with the fingerprint the other host shows. If they differ, reject the         
         Runs              │    proposal: the archive would be for another host.                                         
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

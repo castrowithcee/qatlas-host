@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Profil senden  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                     ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  web-host-traefik senden                                                                    
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │    Ebene  Rolle                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  Hosts                                                                                      
-  ▸ ◌ Netzwerk            │    web.example.org: nimmt das Profil als Vorschlag an                                       
-  ▸ ▤ Deployment          │    spare.example.org: nimmt das Profil als Vorschlag an                                     
-    ⌖[Leitstelle]         │    far.example.org: nimmt das Profil als Vorschlag an                                       
+  ▸ ⊞ Übersicht           │ Profil senden  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  web-host-traefik senden                                                                    
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │    Ebene  Rolle                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  Hosts                                                                                      
+  ▸ ◍ Netzwerk            │    web.example.org: nimmt das Profil als Vorschlag an                                       
+  ▸ ➤ Deployment          │    spare.example.org: nimmt das Profil als Vorschlag an                                     
+    ⊜[Leitstelle]         │    far.example.org: nimmt das Profil als Vorschlag an                                       
                           │                                                                                             
                           │  Inhalt des Profils                                                                         
                           │    format: 1                                                                                
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

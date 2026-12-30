@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Backup of a stack                                                                          
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
-  ▸ ◷ Monitoring          │  Default backup: data directories: data, volumes: app-data, keep the newest 3. Saving stores
-  ▸ ▦ Software            │  it as the stack's own setting.                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │ Backups for this stack                                                                      
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Backup of a stack                                                                          
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
+  ▸ ▟ Monitoring          │  Default backup: data directories: data, volumes: app-data, keep the newest 3. Saving stores
+  ▸ ⬘ Software            │  it as the stack's own setting.                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │ Backups for this stack                                                                      
         Stacks            │ on                                                                                       ▾  
           Overview        │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Update rules    │ off stops the automatic backups of this stack before a run. The lists below stay as they    
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

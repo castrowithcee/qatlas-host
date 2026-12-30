@@ -1,18 +1,18 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ➤ deploy  ⇩ update  pause      ↯ actions  ⍰ help 
-  ◎  │          STACK                    CURRENT  AVAILA
-  ▣  │          ─────────────────────────────────────── 
-  ◈  │  ▾ [ ] ■ /srv/local-example (1)   local        … 
-  ◷  │>     [ ] local-app                -        -   … 
-  ▦  │  ▾ [ ] ■ /srv/stacks-example (6)  clone        … 
-  ◌  │      [ ] demo-stack               1.4.2    1.5.… 
- [▤] │      [ ] mail-relay               3.1      up t… 
-     │      [ ] old-tool                 -        unch… 
-     │      [ ] photo-album              2.0.1    erro… 
-     │      [ ] web-shop                 5.2.0,…  6.0.… 
-─────│      [ ] wiki                     1.41.0   unch… 
-  ⚙  │                                                  
-  »  │                                                  
+  ⊞  │ ➤ Deploy  ✦ Update  ❚ Pause    ↯ Actions  ? Help 
+  ▭  │ ⬚ Check registries  ⬚ Check all  Details         
+  ⌔  │ ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu          
+  ▬  │ ↻ Reload  ✕ Quit                                 
+  ▟  │          STACK                    CURRENT  AVAILA
+  ⬘  │          ─────────────────────────────────────── 
+  ◍  │  ▾ [ ] ■ /srv/local-example (1)   local        …▐
+ [➤] │>     [ ] local-app                -        -   …▐
+     │  ▾ [ ] ■ /srv/stacks-example (6)  clone        …▐
+─────│      [ ] demo-stack               1.4.2    1.5.…▐
+  ✲  │      [ ] mail-relay               3.1      up t…▐
+     │      [ ] old-tool                 -        unch…▐
+  »  │      [ ] photo-album              2.0.1    erro…▐
+     │      [ ] web-shop                 5.2.0,…  6.0.…▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

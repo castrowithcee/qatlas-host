@@ -49,11 +49,11 @@ const (
 
 func stackChangesEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyChanges:         "changes",
-		textKeyCommit:          "commit",
-		textKeyDiff:            "diff",
-		textKeyDiscard:         "discard",
-		textAnswerRuns:         "show runs",
+		textKeyChanges:         "Changes",
+		textKeyCommit:          "Commit",
+		textKeyDiff:            "Diff",
+		textKeyDiscard:         "Discard",
+		textAnswerRuns:         "Show runs",
 		textChangesOf:          "Uncommitted changes of %s",
 		textChangesNone:        "No uncommitted changes.",
 		textChangesFolderClean: "%s has no uncommitted changes.",
@@ -102,9 +102,9 @@ func stackChangesEnglish() map[kittui.TextID]string {
 func stackChangesGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyChanges:         "Änderungen",
-		textKeyCommit:          "committen",
+		textKeyCommit:          "Committen",
 		textKeyDiff:            "Unterschied",
-		textKeyDiscard:         "verwerfen",
+		textKeyDiscard:         "Verwerfen",
 		textAnswerRuns:         "Läufe zeigen",
 		textChangesOf:          "Nicht committete Änderungen in %s",
 		textChangesNone:        "Keine nicht committeten Änderungen.",

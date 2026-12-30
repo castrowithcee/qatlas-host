@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ close                                                ↯ actions  ⍰ help 
-  ◎  │  The project legacy-blog cannot be moved into /srv/stacks-example.       
-  ▣  │                                                                          
-  ◈  │  Nothing was changed.                                                    
-  ◷  │                                                                          
-  ▦  │    folder: /srv/demo-foreign                                             
-  ◌  │    source: /srv/stacks-example                                           
- [▤] │    target folder: /srv/stacks-example/demo-foreign                       
+  ⊞  │ ⊗ Close                                                ↯ Actions  ? Help 
+  ▭  │  The project legacy-blog cannot be moved into /srv/stacks-example.       
+  ⌔  │                                                                          
+  ▬  │  Nothing was changed.                                                    
+  ▟  │                                                                          
+  ⬘  │    folder: /srv/demo-foreign                                             
+  ◍  │    source: /srv/stacks-example                                           
+ [➤] │    target folder: /srv/stacks-example/demo-foreign                       
      │    project: legacy-blog                                                  
      │    engine: system                                                        
      │                                                                          
@@ -31,10 +31,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

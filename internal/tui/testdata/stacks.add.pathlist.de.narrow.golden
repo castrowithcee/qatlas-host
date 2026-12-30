@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                    ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Stack-Ordner hinzufügen                         
-  ▣  │                                                  
-  ◈  │Ordner                                            
-  ◷  │ /srv/ex_                                         
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │> ● /srv/example/blog/                            
- [▤] │  ● /srv/example/wiki/                            
+  ⊞  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  Stack-Ordner hinzufügen                         
+  ⌔  │                                                  
+  ▬  │Ordner                                            
+  ▟  │ /srv/ex_                                         
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │> ● /srv/example/blog/                            
+ [➤] │  ● /srv/example/wiki/                            
      │absoluter Pfad. Er wird nur geprüft, vor den      
      │Fragen ändert sich nichts                         
      │Stacks                                            
@@ -15,10 +15,10 @@
      │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+  ✲  │                                                  
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

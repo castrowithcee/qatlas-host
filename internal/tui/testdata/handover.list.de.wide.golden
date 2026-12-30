@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Details  ⌕ Suchen  markieren  Menü  ⇄ Neu laden  ✕ Beenden  Zurück      ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │      ART                        VON              BEGRÜNDUNG    EINGEREICHT  ZUSTAND         
-  ▸ ▣ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │> [ ] Wartungsfenster            ana              Quiet hours…  10-30 18:00  offen           
-  ▸ ◷ Überwachung         │  [ ] Stack-Einstellungen        ana              -             10-30 17:00  offen           
-  ▸ ▦ Software            │  [ ] Stack-Einstellungen        ana              -             10-30 16:00  offen           
-  ▸ ◌ Netzwerk            │  [ ] Stack-Übergabe: Export     Leitstelle off…  -             10-30 15:00  offen           
-  ▾ ▤ Deployment          │  [ ] Stack-Übergabe: Import     Leitstelle off…  -             10-30 14:00  offen           
+  ▸ ⊞ Übersicht           │ Details  ⌕ Suchen  Markieren  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │      ART                        VON              BEGRÜNDUNG    EINGEREICHT  ZUSTAND         
+  ▸ ⌔ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups             │> [ ] Wartungsfenster            ana              Quiet hours…  10-30 18:00  offen           
+  ▸ ▟ Überwachung         │  [ ] Stack-Einstellungen        ana              -             10-30 17:00  offen           
+  ▸ ⬘ Software            │  [ ] Stack-Einstellungen        ana              -             10-30 16:00  offen           
+  ▸ ◍ Netzwerk            │  [ ] Stack-Übergabe: Export     Leitstelle off…  -             10-30 15:00  offen           
+  ▾ ➤ Deployment          │  [ ] Stack-Übergabe: Import     Leitstelle off…  -             10-30 14:00  offen           
         Stacks            │  [ ] Stack-Übergabe: Entfernen  Leitstelle off…  -             10-30 13:00  offen           
         Änderungen        │  [ ] Stack-Übergabe: ab         office           shop mit ho…  10-30 09:00  export-proposed 
         Läufe             │  [ ] Stack-Übergabe: an         office           shop mit ho…  10-30 08:00  needs-admin     
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

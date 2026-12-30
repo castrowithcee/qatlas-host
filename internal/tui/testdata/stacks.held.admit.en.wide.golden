@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││   ▾ ⚠ New stacks wait for your decision.                                                  │
-  ▸ ◈ Backups             ││     300 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the  │
-  ▸ ◷ Monitoring          ││     limit: 10 new stacks at once.                                                         │
-  ▸ ▦ Software            │╰╔═ Let new stacks start ═══════════════════════════════════ × ═╗───────────────────────────╯
-  ▸ ◌ Network             │ ║ ⚠ Let 2 new stacks in past the limit?                        ║                            
-  ▾ ▤ Deployment          │ ║                                                              ║ The other stacks run as    
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⌔ Security            ││   ▾ ⚠ New stacks wait for your decision.                                                  │
+  ▸ ▬ Backups             ││     300 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the  │
+  ▸ ▟ Monitoring          ││     limit: 10 new stacks at once.                                                         │
+  ▸ ⬘ Software            │╰╔═ Let new stacks start ═══════════════════════════════════ × ═╗───────────────────────────╯
+  ▸ ◍ Network             │ ║ ⚠ Let 2 new stacks in past the limit?                        ║                            
+  ▾ ➤ Deployment          │ ║                                                              ║ The other stacks run as    
        [Stacks]           │ ║ After this 1 stack starts. 1 of them cannot start yet, the   ║                            
         Changes           │ ║ list of stacks then says why. 298 stacks stay held back. The ║                            
         Runs              │ ║ limits stay as they are.                                     ║                            
         Containers        │ ║ new-003                                                      ║                            
         Proposals         │ ║ new-004                                                      ║                           ▐
         Credentials       │ ║                                                              ║                           ▕
-        Maintenance wind… │ ║                                   > cancel <  [ yes, do it ] ║                           ▕
+        Maintenance wind… │ ║                                   > Cancel <  [ Yes, do it ] ║                           ▕
         Notifications     │ ╚══════════════════════════════════════════════════════════════╝                           ▕
         Webhooks          │> [x] new-004  apps/new-004  starts                                                         ▕
         Backups           │  [ ] new-005  apps/new-005  starts                                                         ▕
         Limits            │  [ ] new-006  apps/new-006  starts                                                         ▕
 ──────────────────────────│  [ ] new-007  apps/new-007  starts                                                         ▕
-    ⚙ Settings            │  [ ] new-008  apps/new-008  starts                                                         ▕
+    ✲ Settings            │  [ ] new-008  apps/new-008  starts                                                         ▕
   « Collapse              │  [ ] new-009  apps/new-009  starts                                                         ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

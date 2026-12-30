@@ -35,7 +35,7 @@ func TestPromoteViewShowsTheSourceCommitAndTheVersionsInPlainWords(t *testing.T)
 	b := stackKindBackend()
 	m := proposalOpen(t, b, true, stackKindFirstRow)
 	contains(t, m, "stack promote", "stack: demo", "source: mail-relay", "release the tested version",
-		"Effect if applied now", promoteCommit, "APP_VERSION: 1.4.2 -> 1.5.0", "not from its working copy", "rolled back", "approve", "reject")
+		"Effect if applied now", promoteCommit, "APP_VERSION: 1.4.2 -> 1.5.0", "not from its working copy", "rolled back", "Approve", "Reject")
 	if len(b.proposalActs) != 0 || len(b.promotes) != 0 {
 		t.Fatalf("something changed: %v %v", b.proposalActs, b.promotes)
 	}
@@ -75,7 +75,7 @@ func TestDatadirViewShowsTheDirectoriesOwnerModeAndTheRun(t *testing.T) {
 	b := stackKindBackend()
 	m := proposalOpen(t, b, true, stackKindFirstRow+1)
 	contains(t, m, "data directories", "stack: demo", "owner: the one the finding proposes", "mode: 0750", "after the import",
-		"data/db", "logs", "owner 999:999", "mode 0750", "No existing directory is changed", "a run of the stack starts", "approve", "reject")
+		"data/db", "logs", "owner 999:999", "mode 0750", "No existing directory is changed", "a run of the stack starts", "Approve", "Reject")
 	if len(b.proposalActs) != 0 {
 		t.Fatalf("something changed: %v", b.proposalActs)
 	}

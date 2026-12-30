@@ -72,8 +72,8 @@ func freeEnglish() map[kittui.TextID]string {
 		textFreeHeadCommands: "Commands of the submitter, as written",
 		textFreeSwitchOff:    "Running is off: turn on Free proposals under Settings > Host.",
 		textFreeWhat:         "Yes goes on to the question that names the number of commands. Nothing runs before you answer that one.",
-		textFreeAnswerRun:    "run",
-		textFreeKeyRun:       "run",
+		textFreeAnswerRun:    "Run",
+		textFreeKeyRun:       "Run",
 
 		textTitleFreeRun: "Run free commands",
 		textAskFreeRun:   "Run the %d commands of proposal %s as root?",
@@ -118,8 +118,8 @@ func freeGerman() map[kittui.TextID]string {
 		textFreeHeadCommands: "Befehle des Einreichers, wie geschrieben",
 		textFreeSwitchOff:    "Das Ausführen ist aus: Schalte Freie Vorschläge unter Einstellungen > Host ein.",
 		textFreeWhat:         "Ja führt zur Rückfrage mit der Zahl der Befehle. Vorher läuft nichts.",
-		textFreeAnswerRun:    "ausführen",
-		textFreeKeyRun:       "ausführen",
+		textFreeAnswerRun:    "Ausführen",
+		textFreeKeyRun:       "Ausführen",
 
 		textTitleFreeRun: "Freie Befehle ausführen",
 		textAskFreeRun:   "Die %d Befehle von Vorschlag %s als root ausführen?",

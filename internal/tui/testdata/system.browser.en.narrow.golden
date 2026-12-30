@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✐ edit  + new  ✎ rename  ❐ copy  delete  back          ↯ actions  ⍰ help 
- [◎] │  root / etc                                                              
-  ▣  │  NAME                         SIZE  MODIFIED          RIGHTS     OWNER   
-  ◈  │  ─────────────────────────────────────────────────────────────────────   
-  ◷  │> demo-app/                          2026-11-02 09:00  rwxr-xr-x  root    
-  ▦  │  hosts                        20 B  2026-11-02 09:00  rw-r--r--  root    
-  ◌  │  motd -> /srv/media/motd.txt        2026-11-02 09:00  rwxrwxrwx  root    
-  ▤  │  secret-demo                  21 B  2026-11-02 09:00  rw-------  root    
-     │  vault-demo/                        2026-11-02 09:00  rwx------  root    
-     │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ✎ Edit  + New  ✐ Rename  ❐ Copy  ⌫ Delete              ↯ Actions  ? Help 
+ [▭] │ i Permissions  Open  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back          
+  ⌔  │  root / etc                                                              
+  ▬  │    NAME                         SIZE  MODIFIED          RIGHTS     OWNER 
+  ▟  │    ───────────────────────────────────────────────────────────────────── 
+  ⬘  │> ▱ demo-app/                          2026-11-02 09:00  rwxr-xr-x  root  
+  ◍  │  ▯ hosts                        20 B  2026-11-02 09:00  rw-r--r--  root  
+  ➤  │  ▯ motd -> /srv/media/motd.txt        2026-11-02 09:00  rwxrwxrwx  root  
+     │  ▯ secret-demo                  21 B  2026-11-02 09:00  rw-------  root  
+     │  ▱ vault-demo/                        2026-11-02 09:00  rwx------  root  
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

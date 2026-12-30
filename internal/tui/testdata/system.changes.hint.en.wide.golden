@@ -1,23 +1,23 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ menu  ⇄ reload  ✕ quit  back                                              ↯ actions  ⍰ help 
-  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Overview            │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                          ↯ Actions  ? Help 
+  ▾ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Users             ││   ▾ ⓘ The changes of the host are not read yet.                                           │
         Groups            ││     They are in a journal that only root can read. Reading it runs through sudo and       │
         Folders           ││     changes nothing.                                                                      │
-        Proposals         ││     [ reload (R) ]                                                                        │
+        Proposals         ││     [ Reload (R) ]                                                                        │
        [Changes]          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Log               │                                                                                             
         Updates           │                                                                                             
         Control stations  │                                                                                             
         Services          │                                                                                             
         Profiles          │                                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

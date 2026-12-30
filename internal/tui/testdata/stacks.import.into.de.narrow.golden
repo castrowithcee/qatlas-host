@@ -1,13 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ abbrechen  ja, ausführen   ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ⚠ Soll es mit dem Stack demo-stack weitergehen,▐
-  ▣  │    im Ordner /srv/stacks-example/demo-stack,    ▐
-  ◈  │    nachdem du gelesen hast, was er auf diesem   ▐
-  ◷  │    Host darf?                                   ▐
-  ▦  │                                                 ▐
-  ◌  │  Bisher wurde nichts geändert. Jeder kann ein   ▐
- [▤] │  Archiv erzeugen, und sein Stack läuft mit den  ▐
+  ⊞  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✓ Ja, ausführen                                  
+  ⌔  │  ⚠ Soll es mit dem Stack demo-stack weitergehen,▐
+  ▬  │    im Ordner /srv/stacks-example/demo-stack,    ▐
+  ▟  │    nachdem du gelesen hast, was er auf diesem   ▐
+  ⬘  │    Host darf?                                   ▐
+  ◍  │                                                 ▐
+ [➤] │  Bisher wurde nichts geändert. Jeder kann ein   ▐
+     │  Archiv erzeugen, und sein Stack läuft mit den  ▐
      │  Rechten, die seine Dateien verlangen. Lies jede▐
      │  Zeile, vor allem die Warnungen. Blättere mit   ▐
      │  den Pfeiltasten.                               ▐
@@ -15,7 +16,7 @@
      │    Stack demo-stack, Ordner /srv/stacks-        ▐
      │    example/demo-stack                           ▐
      │    Der Ordner kommt in einem Commit in die      ▐
-     │    Quelle /srv/stacks-example, der nach         ▐
+     │    Quelle /srv/stacks-example, der nach         ▕
      │    ssh://git.example.test/ops/stacks.git gepusht▕
      │    wird.                                        ▕
      │    Archiv /home/ada/demo-stack.tar.age, 5.0 MiB,▕
@@ -30,11 +31,10 @@
      │    Jeder kann ein Archiv erzeugen. Lies jede    ▕
      │    Zeile, bevor du bestätigst.                  ▕
      │    !! web: privileged true (volle Kontrolle über▕
-     │    diesen Host)                                 ▕
-     │    !! web bindet /var/run/docker.sock ein, das  ▕
+─────│    diesen Host)                                 ▕
+  ✲  │    !! web bindet /var/run/docker.sock ein, das  ▕
      │    den Socket der Container-Engine erreicht     ▕
-─────│    (volle Kontrolle über diesen Host)           ▕
-  ⚙  │    ! db bindet den Ordner /etc/hosts dieses     ▕
-  »  │    Hosts ein (nur lesend)                       ▕
+  »  │    (volle Kontrolle über diesen Host)           ▕
+     │    ! db bindet den Ordner /etc/hosts dieses     ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

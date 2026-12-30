@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ resolve  menu  ⇄ reload  ✕ quit  back                                     ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  stack handover: in                                      m-00000000000000000000000000000002 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  stack            shop                                                                      
-  ▸ ◷ Monitoring          │  other host       host-a                                                                    
-  ▸ ▦ Software            │  station          office                                                                    
-  ▸ ◌ Network             │  state            needs-admin                                                               
-  ▾ ▤ Deployment          │  key fingerprint  SHA256:demodemodemodemodemodemodemodemodemodemodem                        
+  ▸ ⊞ Overview            │ ✓ Resolve  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                               ↯ Actions  ? Help 
+  ▸ ▭ Host                │  stack handover: in                                      m-00000000000000000000000000000002 
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  stack            shop                                                                      
+  ▸ ▟ Monitoring          │  other host       host-a                                                                    
+  ▸ ⬘ Software            │  station          office                                                                    
+  ▸ ◍ Network             │  state            needs-admin                                                               
+  ▾ ➤ Deployment          │  key fingerprint  SHA256:demodemodemodemodemodemodemodemodemodemodem                        
         Stacks            │  SHA-256          abababababababababababababababababababababababababababababababab          
         Changes           │  received         2.0 KiB of 2.0 KiB                                                        
         Runs              │  created          10-30 08:00                                                               
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ instance  + add  remove  menu  ⇄ reload  ✕ quit  back                     ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  Several deploy services exist and none is the default. I chooses the instance whose        
-  ▸ ▣ Security           ▐│  settings this page shows.                                                                  
-  ▸ ◈ Backups            ▐│                                                                                             
-  ▸ ◷ Monitoring         ▐│                                                                                             
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│                                                                                             
-        Stacks           ▐│                                                                                             
-        Changes          ▐│                                                                                             
-        Runs             ▐│                                                                                             
-        Containers       ▐│                                                                                             
-        Proposals        ▐│                                                                                             
-       [Credentials]     ▐│                                                                                             
-        Maintenance wind…▐│                                                                                             
-        Notifications    ▕│                                                                                             
-        Webhooks         ▕│                                                                                             
+  ▸ ⊞ Overview            │ ⊜ Instance  + Add  ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Several deploy services exist and none is the default. I chooses the instance whose        
+  ▸ ⌔ Security            │  settings this page shows.                                                                  
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
+        Stacks            │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+       [Credentials]      │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

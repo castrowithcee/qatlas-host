@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  menu  ⇄ reload  ✕ quit  back                                      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Remove a webhook                                                                           
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  ID                                                                                         
-  ▸ ◷ Monitoring          │  ──────────                                                                                 
-  ▸ ▦ Software            │> h-a1b2c3d0                                                                                 
-  ▸ ◌ Network             │  h-a1b2c3d1                                                                                 
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ Choose  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                  ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Remove a webhook                                                                           
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  ID                                                                                         
+  ▸ ▟ Monitoring          │  ──────────                                                                                 
+  ▸ ⬘ Software            │> h-a1b2c3d0                                                                                 
+  ▸ ◍ Network             │  h-a1b2c3d1                                                                                 
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
          [Overview]       │                                                                                             
           Update rules    │                                                                                             
@@ -58,7 +58,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

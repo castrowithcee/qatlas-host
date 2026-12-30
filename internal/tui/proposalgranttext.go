@@ -60,7 +60,7 @@ func proposalGrantEnglish() map[kittui.TextID]string {
 		textPropGrantNotSetUp:      "not set up",
 		textPropGrantUnknown:       "unknown, the stack settings could not be read",
 		textPropGrantPush:          "!! An update started with this grant commits and pushes to the source of the stack.",
-		textKeyGrantExpiry:         "expiry",
+		textKeyGrantExpiry:         "Expiry",
 		textTitleGrantExpiry:       "Expiry of the grant",
 		textFieldGrantExpires:      "expires",
 		textHintGrantExpires:       "last day the grant holds, as YYYY-MM-DD. Empty keeps the expiry asked for",

@@ -128,7 +128,7 @@ func TestFirewallPageSaysWhenNoneIsFoundAndOffersNoHardening(t *testing.T) {
 			t.Errorf("the page lacks %q:\n%s", w, screen)
 		}
 	}
-	if strings.Contains(screen, "harden SSH") {
+	if strings.Contains(screen, "Harden SSH") {
 		t.Errorf("the firewall page offers the SSH hardening:\n%s", screen)
 	}
 }

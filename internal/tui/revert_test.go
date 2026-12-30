@@ -110,7 +110,7 @@ func TestGoldenOverviewRevertOverdue(t *testing.T) {
 
 func TestUnfinishedChangeLeadsToTheJournalAndIsNotConfirmed(t *testing.T) {
 	m, f := ordersModel(t, i18n.English, wideWidth, unfinishedOrder())
-	if !strings.Contains(toldNotice(m), "did not finish") || strings.Contains(toldNotice(m), "confirm") {
+	if !strings.Contains(toldNotice(m), "did not finish") || strings.Contains(toldNotice(m), "Confirm") {
 		t.Errorf("notice %q", toldNotice(m))
 	}
 	screen := flat(m.render())

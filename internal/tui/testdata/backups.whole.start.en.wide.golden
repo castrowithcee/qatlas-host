@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ read the state  menu  ⇄ reload  ✕ quit  back                              ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Restore an old server onto this one, step by step from its backup. Reading its state needs 
-  ▸ ▣ Security            │  your sudo password.                                                                        
-  ▾ ◈ Backups             │                                                                                             
+  ▸ ⊞ Overview            │ Read the state  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                          ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Restore an old server onto this one, step by step from its backup. Reading its state needs 
+  ▸ ⌔ Security            │  your sudo password.                                                                        
+  ▾ ▬ Backups             │                                                                                             
         Targets           │                                                                                             
         Regular backup    │                                                                                             
        [Restore a host]   │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Adresse des zu klonenden Repositorys            
-  ▣  │                                                  
-  ◈  │SSH-URL                                           
-  ◷  │ ssh://git.example.test/ops/stacks.git_           
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │user@host:pfad oder ssh://[user@]host[:port]/pfad 
- [▤] │                                                  
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Adresse des zu klonenden Repositorys            
+  ⌔  │                                                  
+  ▬  │SSH-URL                                           
+  ▟  │ ssh://git.example.test/ops/stacks.git_           
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │user@host:pfad oder ssh://[user@]host[:port]/pfad 
+ [➤] │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -22,7 +22,7 @@
   ║ $ sudo qhost repo probe --output json --         ║  
   ║   ssh://git.example.test/ops/stacks.git          ║  
   ║                                                  ║  
-  ║                  > abbrechen <  [ ja, mit sudo ] ║  
+  ║                  > Abbrechen <  [ Ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
@@ -31,10 +31,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                     [ Verwerfen ]  [ speichern ] 
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │                     [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

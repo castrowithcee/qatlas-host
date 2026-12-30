@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Changes                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
- [◎] │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⓘ The changes of the host are not read yet.                        │
-  ◈  ││     They are in a journal that only root can read. Reading it runs     │
-  ◷  ││     through sudo and changes nothing.                                  │
-  ▦  ││     [ reload (R) ]                                                     │
-  ◌  │╰────────────────────────────────────────────────────────────────────────╯
-  ▤  │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
+ [▭] │╭────────────────────────────────────────────────────────────────────────╮
+  ⌔  ││   ▾ ⓘ The changes of the host are not read yet.                        │
+  ▬  ││     They are in a journal that only root can read. Reading it runs     │
+  ▟  ││     through sudo and changes nothing.                                  │
+  ⬘  ││     [ Reload (R) ]                                                     │
+  ◍  │╰────────────────────────────────────────────────────────────────────────╯
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -28,7 +28,7 @@ const (
 
 func pairEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		TextKeyPair:           "pair with a host",
+		TextKeyPair:           "Pair with a host",
 		textTitleStationPair:  "Pair with a host",
 		textFieldStationToken: "Token",
 		textHintStationToken:  "The whole line that starts with qhost-pair-.",
@@ -53,7 +53,7 @@ func pairEnglish() map[kittui.TextID]string {
 
 func pairGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		TextKeyPair:           "mit Host koppeln",
+		TextKeyPair:           "Mit Host koppeln",
 		textTitleStationPair:  "Mit einem Host koppeln",
 		textFieldStationToken: "Token",
 		textHintStationToken:  "Die ganze Zeile, die mit qhost-pair- beginnt.",

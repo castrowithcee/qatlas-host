@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  stack action                                                                        p-0024 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  from       ana (1001)                                                                      
-  ▸ ◷ Monitoring          │  submitted  10-30 11:00                                                                     
-  ▸ ▦ Software            │  expires    11-13 11:00                                                                     
-  ▸ ◌ Network             │  state      open                                                                            
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                     ↯ Actions  ? Help 
+  ▸ ▭ Host                │  stack action                                                                        p-0024 
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  from       ana (1001)                                                                      
+  ▸ ▟ Monitoring          │  submitted  10-30 11:00                                                                     
+  ▸ ⬘ Software            │  expires    11-13 11:00                                                                     
+  ▸ ◍ Network             │  state      open                                                                            
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │  Proposed                                                                                   
         Changes           │    stack: demo                                                                              
         Runs              │    action: cancel                                                                           
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

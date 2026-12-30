@@ -15,7 +15,7 @@ func TestTheFileBrowserShowsItsActionsInTheFooterAndAClickRunsThem(t *testing.T)
 	toFolderPage(t, m)
 	m.mouseOn = true
 	screen := m.render()
-	if !strings.Contains(screen, " new ") || !strings.Contains(screen, " edit ") {
+	if !strings.Contains(screen, " New ") || !strings.Contains(screen, " Edit ") {
 		t.Fatalf("the footer does not show the actions of the browser\n%s", screen)
 	}
 	if strings.Contains(screen, "esc up") {
@@ -24,7 +24,7 @@ func TestTheFileBrowserShowsItsActionsInTheFooterAndAClickRunsThem(t *testing.T)
 	if formOpen(m) {
 		t.Fatal("a form is open before the click")
 	}
-	clickOn(t, m, " new ")
+	clickOn(t, m, " New ")
 	if !formOpen(m) {
 		t.Fatalf("a click on New did not open the form the key opens\n%s", m.render())
 	}
@@ -77,32 +77,30 @@ func TestAClickOnAContainerButtonActsLikeItsKey(t *testing.T) {
 	m.mouseOn = true
 	selectContainer(t, m, "demo-stack-app-1")
 	screen := m.render()
-	if !strings.Contains(barText(m), " log ") || strings.Count(barText(m), "restart") != 1 {
+	if !strings.Contains(barText(m), " Log ") || strings.Count(barText(m), "Restart") != 1 {
 		t.Fatalf("the actions do not stand once, in the footer\n%s", screen)
 	}
-	for _, want := range []string{" log ", " restart ", " stop "} {
+	for _, want := range []string{" Log ", " Restart ", " Stop "} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the footer misses %q\n%s", want, screen)
 		}
 	}
-	clickOn(t, m, " stop ")
+	clickOn(t, m, " Stop ")
 	if m.modal == nil || m.modal.kind != modalAsk {
 		t.Fatalf("a click on stop did not ask like the key\n%s", m.render())
 	}
 }
 
-func TestTheContainerFooterKeepsTheFirstOnANarrowScreen(t *testing.T) {
+func TestTheContainerBarWrapsOnANarrowScreen(t *testing.T) {
 	m := newTestModel(t, i18n.English, containersBackend(), 40, 24)
 	m.euid = func() int { return 0 }
 	send(m, "go:containers")
 	selectContainer(t, m, "legacy-blog-web-1")
 	m.mouseOn = true
 	screen := m.render()
-	if !strings.Contains(screen, " log ") || strings.Contains(screen, " adopt ") || !strings.Contains(screen, " actions ") {
-		t.Fatalf("a narrow footer does not keep the most important action and the action overview\n%s", screen)
+	if !strings.Contains(screen, " Log ") || !strings.Contains(screen, "Adopt") || !strings.Contains(screen, " Actions ") {
+		t.Fatalf("a narrow bar does not keep every action and the action overview\n%s", screen)
 	}
-	send(m, "k", "/", "a", "d", "o", "p", "t")
-	contains(t, m, "adopt")
 }
 
 // The main actions of a page stand first in the action bar at the top; one the room has no place for is in the action
@@ -127,7 +125,7 @@ func TestEveryMainActionIsInTheActionBarOrTheActionOverview(t *testing.T) {
 				t.Errorf("%s: %s is neither in the action bar nor in the action overview\n%s", st.name, b.Action, bar)
 			}
 		}
-		if !strings.Contains(bar, "actions") {
+		if !strings.Contains(bar, "Actions") {
 			t.Errorf("%s: the bar lost the action overview\n%s", st.name, bar)
 		}
 	}
@@ -136,13 +134,13 @@ func TestEveryMainActionIsInTheActionBarOrTheActionOverview(t *testing.T) {
 // The header names the product without a way back, which is a button of the action bar that a click and esc both take.
 func TestBackIsAButtonOfTheActionBarOnly(t *testing.T) {
 	for _, back := range []func(*testing.T, *Model){
-		func(t *testing.T, m *Model) { clickOn(t, m, "back ") },
+		func(t *testing.T, m *Model) { clickOn(t, m, "Back ") },
 		func(_ *testing.T, m *Model) { send(m, "esc") },
 	} {
 		m := newTestModel(t, i18n.English, containersBackend(), wideWidth, 40)
 		m.mouseOn = true
 		send(m, "go:runs")
-		if h := headerLine(m); !strings.Contains(h, "Qatlas Host") || strings.Contains(h, "back") {
+		if h := headerLine(m); !strings.Contains(h, "Qatlas Host") || strings.Contains(h, "Back") {
 			t.Fatalf("header %q, want the product without a way back", h)
 		}
 		before := m.focus()
@@ -175,8 +173,21 @@ func TestBackStaysInANarrowActionBar(t *testing.T) {
 				keys = append(keys, m.text.Lookup(h.Label))
 			}
 		}
-		if len(keys) > 1 || len(keys) == 1 && !strings.Contains(barText(m), " "+keys[0]+" ") {
+		if len(keys) > 1 || len(keys) == 1 && !strings.Contains(barText(m), " "+strings.ToUpper(keys[0][:1])+keys[0][1:]) {
 			t.Errorf("%s: the action bar lacks the way back %v\n%s", st.name, keys, barText(m))
 		}
+	}
+}
+
+func TestAClickOnAButtonInTheSecondRowOfTheBarActs(t *testing.T) {
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
+	m.mouseOn = true
+	x, y := cellOf(t, m, "+ Add")
+	if y != 3 {
+		t.Fatalf("add stands in line %d, not in the second row of the bar:\n%s", y, m.render())
+	}
+	clickAt(m, x, y)
+	if m.set.form == nil && m.modal == nil {
+		t.Fatalf("the click did not act:\n%s", m.render())
 	}
 }

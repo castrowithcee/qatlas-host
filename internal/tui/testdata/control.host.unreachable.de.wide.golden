@@ -1,14 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe  Weg  ⌾ Schlüssel zeigen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück   ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││   ▾ ✗ Der Host antwortet nicht.                                                           │
-  ▸ ◈ Backups             ││     Der Host-Key, den der Host gezeigt hat, ist nicht der, der beim Koppeln gespeichert   │
-  ▸ ◷ Überwachung         ││     wurde. Es wurde nichts gesendet: Die Verbindung endete, bevor sich dieser Host        │
-  ▸ ▦ Software            ││     angemeldet hat. Der Host kann neu installiert worden sein, oder jemand sitzt          │
-  ▸ ◌ Netzwerk            ││     dazwischen.                                                                           │
-  ▸ ▤ Deployment          ││     Nächster Schritt: Finde heraus, warum sich der Schlüssel geändert hat. Traust du der  │
-    ⌖[Leitstelle]         ││     Änderung, koppele den Host unter Host > Leitstellen neu. Wenn nicht, nutze den Host   │
+  ▸ ⊞ Übersicht           │ ⟫ Gruppe  ⊤ Weg  ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
+  ▸ ⌔ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││   ▾ ✗ Der Host antwortet nicht.                                                           │
+  ▸ ▟ Überwachung         ││     Der Host-Key, den der Host gezeigt hat, ist nicht der, der beim Koppeln gespeichert   │
+  ▸ ⬘ Software            ││     wurde. Es wurde nichts gesendet: Die Verbindung endete, bevor sich dieser Host        │
+  ▸ ◍ Netzwerk            ││     angemeldet hat. Der Host kann neu installiert worden sein, oder jemand sitzt          │
+  ▸ ➤ Deployment          ││     dazwischen.                                                                           │
+    ⊜[Leitstelle]         ││     Nächster Schritt: Finde heraus, warum sich der Schlüssel geändert hat. Traust du der  │
+                          ││     Änderung, koppele den Host unter Host > Leitstellen neu. Wenn nicht, nutze den Host   │
                           ││     nicht, bis du es weißt.                                                               │
                           ││     [ Neu laden (R) ]                                                                     │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -30,15 +31,14 @@
                           │╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Der Host hat nicht geantwortet, seine Stacks sind daher nicht bekannt.                   │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────╮▐
+                          │╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Adresse                                 db.example.org                                   │▕
                           ││ Port                                    2222                                             │▕
                           ││ Über qrelay                             -                                                │▕
                           ││ Zuletzt genutzter Weg                   -                                                │▕
                           ││ Typ des Host-Keys                       ssh-ed25519                                      │▕
-                          ││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
-──────────────────────────││ Rolle                                   lesen                                            │▕
-    ⚙ Einstellungen       ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
-  « Einklappen            ││ Gruppe                                  -                                                │▕
+──────────────────────────││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
+    ✲ Einstellungen       ││ Rolle                                   lesen                                            │▕
+  « Einklappen            ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

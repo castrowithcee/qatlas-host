@@ -39,9 +39,9 @@ const (
 
 func detailNetworkActEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyNetJoin:      "join network",
-		textKeyNetLeave:     "end join",
-		textKeyNetAdopt:     "keep join",
+		textKeyNetJoin:      "Join network",
+		textKeyNetLeave:     "End join",
+		textKeyNetAdopt:     "Keep join",
 		textTitleNetJoin:    "Join the proxy network",
 		textTitleNetLeave:   "End the join",
 		textTitleNetAdopt:   "Keep the join",

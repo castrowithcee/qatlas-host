@@ -1,13 +1,13 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗        
-  ▣  │  ║ ⚠ Den Deploy-Dienst für die rootless Engine von demo_ops     ║──      
-  ◈  │> ║   jetzt einrichten?                                          ║        
-  ◷  │  ║                                                              ║        
-  ▦  │  ║ Er läuft als demo_ops mit eigener Unit, eigenem Kanal und    ║        
-  ◌  │  ║ eigenem Zustand, nutzt nur die Engine dieses Benutzers und   ║        
- [▤] │  ║ startet beim Boot. Es wird kein Benutzer angelegt und keine  ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗        
+  ⌔  │  ║ ⚠ Den Deploy-Dienst für die rootless Engine von demo_ops     ║──      
+  ▬  │> ║   jetzt einrichten?                                          ║        
+  ▟  │  ║                                                              ║        
+  ⬘  │  ║ Er läuft als demo_ops mit eigener Unit, eigenem Kanal und    ║        
+  ◍  │  ║ eigenem Zustand, nutzt nur die Engine dieses Benutzers und   ║        
+ [➤] │  ║ startet beim Boot. Es wird kein Benutzer angelegt und keine  ║        
      │  ║ Gruppe geändert.                                             ║en      
      │  ║ ! demo_ops is an administrator: the damage of a taken-over   ║        
      │  ║   instance is not limited.                                   ║        
@@ -15,10 +15,10 @@
      │  ║ $ loginctl enable-linger demo_ops                            ║        
      │  ║ $ write /etc/tmpfiles.d/qhost-deploy-demo_ops.conf (mode     ║        
      │  ║   0644)                                                      ║        
-     │  ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║        
-     │  ║                                                              ║        
-─────│  ║                             > abbrechen <  [ ja, ausführen ] ║        
-  ⚙  │  ╚══════════════════════════════════════════════════════════════╝        
-  »  │                                                                          
+─────│  ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║        
+  ✲  │  ║                                                              ║        
+     │  ║                             > Abbrechen <  [ Ja, ausführen ] ║        
+  »  │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,14 +1,14 @@
 Qatlas Host  v1.2.3   Deployment > Stacks > Overview    
 -----+--------------------------------------------------
-  H || log  update  back                  actions  help 
-  S #|  demo-stack                                     #
-  B #|                                                 |
-  M #|  mode      automatic                            |
-  S #|  state     deployed                             |
-  N #|  findings  1 warning                            |
- [D]#|                                                 |
------|+- Image versions ------------------------------+|
-  S  || APP_VERSION  example/app                      ||
- >>  ||   1.4.2 -> 1.5.0  update available            ||
+  H || Log  Update                        Actions  Help 
+  S #| Back to before update  Clear settings  Back      
+  B #|  demo-stack                                     #
+  M #|                                                 |
+  S #|  mode      automatic                            |
+  N #|  state     deployed                             |
+ [D]#|  findings  1 warning                            |
+-----|                                                 |
+  S  |+- Image versions ------------------------------+|
+ >>  || APP_VERSION  example/app                      ||
 -----+--------------------------------------------------
                                      | Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + add  ✐ edit  remove  ▴ move up  ▾ move down  done                       ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Compose files                                                                              
-  ▸ ▣ Security            │  A later file overrides an earlier one, and K and J change the order.                       
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  FILE                                                                                       
-  ▸ ▦ Software            │  ─────────────────                                                                          
-  ▸ ◌ Network             │> compose.yaml                                                                               
-  ▾ ▤ Deployment          │  compose.prod.yaml                                                                          
+  ▸ ⊞ Overview            │ + Add  ✎ Edit  ⌫ Remove  ⇡ Move up  ⇣ Move down  ⇤ Done                   ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Compose files                                                                              
+  ▸ ⌔ Security            │  A later file overrides an earlier one, and K and J change the order.                       
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  FILE                                                                                       
+  ▸ ⬘ Software            │  ─────────────────                                                                          
+  ▸ ◍ Network             │> compose.yaml                                                                               
+  ▾ ➤ Deployment          │  compose.prod.yaml                                                                          
         Stacks            │                                                                                             
           Overview        │                                                                                             
           Update rules    │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

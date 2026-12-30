@@ -41,7 +41,7 @@ const (
 
 func aclEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyACL: "access list",
+		textKeyACL: "Access list",
 
 		textFolderACLHead:        "Extra rights (ACL) for single users and groups:",
 		textFolderACLDefaultHead: "New files and folders inside get these extra rights:",

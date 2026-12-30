@@ -380,7 +380,7 @@ scenario_tui() {
 	tui_side_pick Host
 	tui_side_pick Security
 	tui_side_pick Backups
-	tui_wait 'add target' 10
+	tui_wait 'Add target' 10
 	tui_side_pick Monitoring
 	# Monitoring opens on Usage, which draws the load in charts.
 	tui_wait '7 days' 30
@@ -390,7 +390,7 @@ scenario_tui() {
 	tui_wait 'Your own VPN (WireGuard hub)' 10
 	tui_side_pick Deployment
 	for name in demo-stack demo-cache demo-paused demo-pinned; do tui_wait "$name" 30; done
-	tui_wait_action deploy 10
+	tui_wait_action Deploy 10
 	tui_side_focused || fail "the sidebar lost the focus to a page it opened: $(tui_full)"
 	log 'scenario: interface open, stacks listed'
 
@@ -412,7 +412,7 @@ scenario_tui() {
 	tui_send Enter
 	tui_wait 'Update demo-cache?' 15
 	tui_send n
-	tui_wait_action deploy 10
+	tui_wait_action Deploy 10
 	log 'scenario: the command line asked before the update and n cancelled it'
 
 	step 'the detail of demo-cache lists the major notes as an excerpt, and * asks with it and says what the check proves'
@@ -436,7 +436,7 @@ scenario_tui() {
 	tui_excerpt 'Update demo-cache to major' 14
 	tui_send n
 	tui_send Escape
-	tui_wait_action deploy 10
+	tui_wait_action Deploy 10
 	[ "$(stack_images demo-cache)" = "$image:1.0.1" ] || fail "demo-cache changed by the major question: $(stack_images demo-cache)"
 	log 'scenario: the major question of demo-cache was cancelled'
 
@@ -455,7 +455,7 @@ scenario_tui() {
 	[ "$(stack_run_count demo-cache)" = "$runs_before" ] || fail 'the question already started a run'
 
 	step 'a click on the answer runs the update as y does and opens its progress; while it runs the Runs area lists the run and opens its log, which follows it'
-	tui_click 'yes, do it'
+	tui_click 'Yes, do it'
 	tui_wait 'Update of demo-cache' 15
 	tui_area deployment/runs
 	# The list is read again on R. The run lasts a few seconds, long enough for a poll every 0.3 seconds.
@@ -467,7 +467,7 @@ scenario_tui() {
 		sleep 0.3
 	done
 	tui_send Home Enter
-	tui_wait 'following' 10
+	tui_wait 'Following' 10
 	tui_screen | grep -qE '^ +demo-cache +running +[0-9]{8}T' || fail "the opened log is not that of the running update: $(tui_screen)"
 	tui_wait 'step ' 10
 	log 'scenario: live run log of the update:'
@@ -534,7 +534,7 @@ scenario_tui() {
 	tui_wait 'Update 2 stacks?' 15
 	tui_wait '  demo-pinned' 15
 	# The question offers yes only once the changelogs of both stacks are read; an earlier y is ignored.
-	tui_wait_action 'yes, do it' 60
+	tui_wait_action 'Yes, do it' 60
 	log 'scenario: update question of two stacks:'
 	tui_excerpt 'Update 2 stacks' 14
 	[ "$(stack_images demo-paused)" = "$image:1.0.0" ] && [ "$(stack_images demo-pinned)" = "$image:1.0.0" ] ||
@@ -581,7 +581,7 @@ scenario_tui() {
 	[ "$(running_containers demo-cache)" -gt 0 ] || fail 'the question already stopped demo-cache'
 	[ -z "$(stack_field demo-cache stopped)" ] || fail 'the question already marked demo-cache as stopped'
 	tui_send y
-	tui_wait 'stop finished: 1 ok, 0 failed' 120
+	tui_wait 'Stop finished: 1 ok, 0 failed' 120
 	[ "$(running_containers demo-cache)" -eq 0 ] || fail 'demo-cache still runs after the stop in the interface'
 	[ -n "$(stack_field demo-cache stopped)" ] || fail "status does not show demo-cache as stopped: $(qd --output json status)"
 	qd stack list | grep demo-cache | grep -q 'stopped since' || fail "stack list does not show demo-cache as stopped: $(qd stack list)"
@@ -627,7 +627,7 @@ scenario_tui() {
 	tui_wait 'Start demo-cache?' 15
 	[ -n "$(stack_field demo-cache stopped)" ] || fail 'the question already lifted the stopped mark'
 	tui_send y
-	tui_wait 'start finished: 1 ok, 0 failed' 120
+	tui_wait 'Start finished: 1 ok, 0 failed' 120
 	[ -z "$(stack_field demo-cache stopped)" ] || fail "status still shows demo-cache as stopped: $(qd --output json status)"
 	[ "$(running_containers demo-cache)" -gt 0 ] || fail 'demo-cache does not run after the start in the interface'
 	stack_healthy demo-cache || fail 'demo-cache is not healthy after the start'
@@ -701,7 +701,7 @@ scenario_tui() {
 	tui_send Tab
 	tui_send Space Down Enter
 	tui_send C-s
-	tui_wait 'period: last 1 h' 10
+	tui_wait 'Period: last 1 h' 10
 	tui_wait 'demo tick' 10
 	tui_send /
 	tui_type 'demo tick'
@@ -775,16 +775,16 @@ scenario_tui() {
 	}
 	tui_screen | grep -qE " $foreign +ok " || fail "the Containers area does not show $foreign as ok before the stop: $(tui_screen)"
 
-	ct_action S Stop stop
+	ct_action S Stop Stop
 	ct_expect stopped exited
 	log "scenario: the stop through the Containers area left $foreign stopped in the list and exited in docker"
 
-	ct_action s Start start
+	ct_action s Start Start
 	ct_expect ok running
 	log "scenario: the start through the Containers area left $foreign ok in the list and running in docker"
 
 	started=$(docker exec "$host" docker inspect -f '{{.State.StartedAt}}' "$foreign")
-	ct_action C-r Restart restart
+	ct_action C-r Restart Restart
 	ct_expect ok running
 	[ "$(docker exec "$host" docker inspect -f '{{.State.StartedAt}}' "$foreign")" != "$started" ] ||
 		fail "the restart did not restart $foreign: $(tui_screen)"
@@ -898,7 +898,7 @@ scenario_tui() {
 	tui_settings_close
 	tui_wait 'STARTED' 10
 	tui_cursor_shown
-	tui_wait_action menu 10
+	tui_wait_action Menu 10
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 

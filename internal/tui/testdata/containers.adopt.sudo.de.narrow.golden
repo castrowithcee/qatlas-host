@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ abbrechen  ja, ausführen                           ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ⚠ Das Repository /srv/demo-foreign als lokalen Stack-Ordner übernehmen? 
-  ▣  │                                                                          
-  ◈  │  Ja nimmt die unten aufgeführten Änderungen vor.                         
-  ◷  │                                                                          
-  ▦  │    Ordner: /srv/demo-foreign                                             
-  ◌  │    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)      
- [▤] │                                                                          
+  ⊞  │ ⊗ Abbrechen  ✓ Ja, ausführen                         ↯ Aktionen  ? Hilfe 
+  ▭  │  ⚠ Das Repository /srv/demo-foreign als lokalen Stack-Ordner übernehmen? 
+  ⌔  │                                                                          
+  ▬  │  Ja nimmt die unten aufgeführten Änderungen vor.                         
+  ▟  │                                                                          
+  ⬘  │    Ordner: /srv/demo-foreign                                             
+  ◍  │    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)      
+ [➤] │                                                                          
      │  Fremdes Projekt                                                         
      │    Projekt: legacy-blog                                                  
      │    Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml              
@@ -31,10 +31,10 @@
      │    $ sudo qhost source add --expect-effect                               
      │      sha256:example-effect-for-tests-only-0000000000000000000000000000   
      │      --yes --output json -- /srv/demo-foreign                            
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

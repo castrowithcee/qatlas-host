@@ -71,7 +71,7 @@ func TestTheMajorPreviewSaysWhatTheCheckProves(t *testing.T) {
 			checkWith(b, c.check)
 			m := newTestModel(t, i18n.English, b, wideWidth, 80)
 			send(m, "enter", "N")
-			if screen := shown(m); !strings.Contains(screen, c.want) || !strings.Contains(screen, "yes") {
+			if screen := shown(m); !strings.Contains(screen, c.want) || !strings.Contains(screen, "Yes") {
 				t.Errorf("the question lacks %q or its yes answer:\n%s", c.want, m.render())
 			}
 		})
@@ -97,7 +97,7 @@ func TestTheMajorJumpAllowsYesWithUnreadNotesAndShowsTheLink(t *testing.T) {
 	m := newTestModel(t, i18n.English, b, wideWidth, 80)
 	send(m, "enter", "N")
 	screen := shown(m)
-	for _, want := range []string{"Release notes not read.", "release notes not found", "more at https://example.invalid/app/releases", "yes"} {
+	for _, want := range []string{"Release notes not read.", "release notes not found", "more at https://example.invalid/app/releases", "Yes"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the unread notes lack %q:\n%s", want, m.render())
 		}
@@ -109,7 +109,7 @@ func TestTheMajorJumpAllowsYesWithUnreadNotesAndShowsTheLink(t *testing.T) {
 	m = newTestModel(t, i18n.English, b, wideWidth, 80)
 	send(m, "enter", "N")
 	screen = shown(m)
-	for _, want := range []string{"the service is busy", "Release notes not read.", "yes"} {
+	for _, want := range []string{"the service is busy", "Release notes not read.", "Yes"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the failed read lacks %q:\n%s", want, m.render())
 		}

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + hinzufügen  ✐ ändern  entfernen  fertig            ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Compose-Dateien                                                         
-  ▣  │  Eine spätere Datei überschreibt eine frühere, und K und J ändern die    
-  ◈  │  Reihenfolge.                                                            
-  ◷  │                                                                          
-  ▦  │  DATEI                                                                   
-  ◌  │  ─────────────────                                                       
- [▤] │> compose.yaml                                                            
+  ⊞  │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ⇡ Nach oben     ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇣ Nach unten  ⇤ Fertig                                                   
+  ⌔  │  Compose-Dateien                                                         
+  ▬  │  Eine spätere Datei überschreibt eine frühere, und K und J ändern die    
+  ▟  │  Reihenfolge.                                                            
+  ⬘  │                                                                          
+  ◍  │  DATEI                                                                   
+ [➤] │  ─────────────────                                                       
+     │> compose.yaml                                                            
      │  compose.prod.yaml                                                       
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

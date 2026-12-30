@@ -66,8 +66,8 @@ var vpnTexts = map[kittui.TextID][2]string{
 		"The state of the hub could not be read just now. The values above are from the last time it worked.",
 		"Der Zustand der Zentrale ließ sich gerade nicht lesen. Die Werte oben stammen vom letzten erfolgreichen Lesen.",
 	},
-	textKeyVPNSetup:   {"set up hub", "Zentrale einrichten"},
-	textKeyVPNRemove:  {"remove hub", "Zentrale entfernen"},
+	textKeyVPNSetup:   {"Set up hub", "Zentrale einrichten"},
+	textKeyVPNRemove:  {"Remove hub", "Zentrale entfernen"},
 	textTitleVPNSetup: {"Set up the hub", "Zentrale einrichten"},
 	textLeadVPNSetup: {
 		"This makes this host the hub of your own WireGuard network. Before anything runs, you see every command and confirm it. " +

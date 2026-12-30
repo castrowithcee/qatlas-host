@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ✐ edit  + new  ✎ rename  ❐ copy  delete  open  ⌕ search  history  back    ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  /srv/stacks-example                                                                        
-  ▸ ▣ Security           ▐│  NAME         SIZE  MODIFIED          RIGHTS     OWNER                                      
-  ▸ ◈ Backups            ▐│  ─────────────────────────────────────────────────────                                      
-  ▸ ◷ Monitoring         ▐│> .git/              2026-11-02 09:00  rwxrwxr-x  ada                                        
-  ▸ ▦ Software           ▐│  .qatlas/           2026-11-02 09:00  rwxrwxr-x  ada                                        
-  ▸ ◌ Network            ▐│  demo-stack/        2026-11-02 09:00  rwxrwxr-x  ada                                        
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ⊞ Overview           ▐│ ✎ Edit  + New  ✐ Rename  ❐ Copy  ⌫ Delete  Open  ⌕ Search  ◷ History      ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▸ ⌔ Security           ▐│  /srv/stacks-example                                                                        
+  ▸ ▬ Backups            ▐│    NAME         SIZE  MODIFIED          RIGHTS     OWNER                                    
+  ▸ ▟ Monitoring         ▐│    ─────────────────────────────────────────────────────                                    
+  ▸ ⬘ Software           ▐│> ▱ .git/              2026-11-02 09:00  rwxrwxr-x  ada                                      
+  ▸ ◍ Network            ▐│  ▱ .qatlas/           2026-11-02 09:00  rwxrwxr-x  ada                                      
+  ▾ ➤ Deployment         ▐│  ▱ demo-stack/        2026-11-02 09:00  rwxrwxr-x  ada                                      
        [Stacks]          ▐│                                                                                             
         Changes          ▐│                                                                                             
         Runs             ▐│                                                                                             
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

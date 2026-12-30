@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
-  ◎  │      STACK        CURRENT      AVAILABLE      STATE     FINDINGS         
-  ▣  │      ─────────────────────────────────────────────────────────────       
-  ◈  │> ╔═ deploy ═════════════════════════════════════════════════ × ═╗        
-  ◷  │  ║ ⚠ Deploy demo-stack?                                         ║        
-  ▦  │  ║                                                              ║        
-  ◌  │  ║ Starts a run at once: it pulls the images first while the    ║        
- [▤] │  ║ stack keeps running, then a stack with backup rules is       ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │      STACK        CURRENT      AVAILABLE      STATE     FINDINGS         
+  ⌔  │      ─────────────────────────────────────────────────────────────       
+  ▬  │> ╔═ Deploy ═════════════════════════════════════════════════ × ═╗        
+  ▟  │  ║ ⚠ Deploy demo-stack?                                         ║        
+  ⬘  │  ║                                                              ║        
+  ◍  │  ║ Starts a run at once: it pulls the images first while the    ║        
+ [➤] │  ║ stack keeps running, then a stack with backup rules is       ║        
      │  ║ stopped and backed up, and the run starts and checks the     ║s       
      │  ║ stack and rolls back if a later step fails. Without backup   ║        
      │  ║ rules the stack keeps running and only changed containers    ║        
      │  ║ are recreated.                                               ║        
      │  ║ $ sudo qhost stack deploy --output json -- demo-stack        ║        
      │  ║                                                              ║        
-     │  ║                               > cancel <  [ yes, with sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
+     │  ║                               > Cancel <  [ Yes, with sudo ] ║        
+─────│  ╚══════════════════════════════════════════════════════════════╝        
+  ✲  │                                                                          
      │                                                                          
-─────│                                                                          
-  ⚙  │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

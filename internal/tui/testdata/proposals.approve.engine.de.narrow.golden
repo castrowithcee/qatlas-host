@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ mit Remote  ⊗ abbrechen  ja, ausführen               ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ⚠ Begründung: „The demo stacks live in this folder and should be       ▐
-  ▣  │    deployed from it.“ Vorschlag p-0005 freigeben und diese Änderungen an▐
-  ◈  │    /srv/files-example anwenden?                                         ▐
-  ◷  │                                                                         ▐
-  ▦  │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten ▐
-  ◌  │  Änderungen vor, so wie das Hinzufügen des Ordners von Hand. Direkt     ▐
- [▤] │  davor werden der Vorschlag und seine Wirkung neu gelesen, und nichts   ▕
+  ⊞  │ ⟜ Mit Remote  ⊗ Abbrechen  ✓ Ja, ausführen           ↯ Aktionen  ? Hilfe 
+  ▭  │  ⚠ Begründung: „The demo stacks live in this folder and should be       ▐
+  ⌔  │    deployed from it.“ Vorschlag p-0005 freigeben und diese Änderungen an▐
+  ▬  │    /srv/files-example anwenden?                                         ▐
+  ▟  │                                                                         ▐
+  ⬘  │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten ▐
+  ◍  │  Änderungen vor, so wie das Hinzufügen des Ordners von Hand. Direkt     ▐
+ [➤] │  davor werden der Vorschlag und seine Wirkung neu gelesen, und nichts   ▕
      │  wird angewendet, wenn eines von beiden vom Gezeigten abweicht. Das     ▕
      │  Ergebnis bleibt am Vorschlag. Der Ordner gehört zur Engine             ▕
      │  rootless:alice. Container dieser Stacks laufen bereits, ein Deploy     ▕
@@ -15,10 +15,10 @@
      │  belegen. Qatlas Host warnt nur.                                        ▕
      │                                                                         ▕
      │    Ordner: /srv/files-example                                           ▕
-     │    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die    ▕
-     │    aufgeführten Dateien)                                                ▕
-─────│    Engine: rootless:alice                                               ▕
-  ⚙  │    Container des Ordners laufen in der Engine system, nicht in          ▕
-  »  │    rootless:alice. Ein Deploy würde in rootless:alice eine zweite Gruppe▕
+─────│    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die    ▕
+  ✲  │    aufgeführten Dateien)                                                ▕
+     │    Engine: rootless:alice                                               ▕
+  »  │    Container des Ordners laufen in der Engine system, nicht in          ▕
+     │    rootless:alice. Ein Deploy würde in rootless:alice eine zweite Gruppe▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

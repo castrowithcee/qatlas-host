@@ -162,7 +162,7 @@ func moveUncheckedID(what string) kittui.TextID { return kittui.TextID("movechec
 
 func moveCheckEnglish() map[kittui.TextID]string {
 	t := map[kittui.TextID]string{
-		textKeyMoveCheck:      "move check",
+		textKeyMoveCheck:      "Move check",
 		textTitleMoveCheck:    "Move check",
 		textAskMoveCheck:      "What does moving the stack %s to another host take along, and what stops it?",
 		textWhatMoveCheck:     "This only reads: nothing is changed, copied or started.",

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │ Modus                                                                                      ▐
-  ▸ ◌ Netzwerk            │ automatisch                                                                              ▾ ▐
-  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▐
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Update-Regeln eines Stacks                                                                 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │ Modus                                                                                      ▐
+  ▸ ◍ Netzwerk            │ automatisch                                                                              ▾ ▐
+  ▾ ➤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▐
         Stacks            │ Obergrenze                                                                                 ▐
           Übersicht       │ patch                                                                                    ▾ ▐
          [Update-Regeln]  │────────────────────────────────────────────────────────────────────────────────────────────▐
@@ -19,7 +19,7 @@
         Container         │━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
         Vorschläge        │ ║ Commit: 222222222222                                         ║cke Migrationen nach Major-▐
         Zugangsdaten      │ ║                                                              ║n grün ist, erkennt deren  ▐
-        Wartungsfenster   │ ║                                                > schließen < ║                           ▐
+        Wartungsfenster   │ ║                                                > Schließen < ║                           ▐
         Benachrichtigung… │ ╚══════════════════════════════════════════════════════════════╝                           ▐
         Webhooks          │ 30m                                                                                        ▐
         Backups           │────────────────────────────────────────────────────────────────────────────────────────────▐
@@ -34,7 +34,7 @@
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │                                                                                            ▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

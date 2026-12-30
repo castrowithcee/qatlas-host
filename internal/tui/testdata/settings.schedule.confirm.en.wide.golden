@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Secu║   Appearance       │ Changes here take effect once you save them.                                ║          
-  ▸ ◈ Back║   General          │                                                                             ║          
-  ▸ ◷ Moni║ > Schedule      ●  │ ●Anchor                                         > 02:30_        was: 01:00 ▐║          
-  ▸ ▦ Soft║   Host channels ╔═ Change the schedule ════════════════════════════════════ × ═╗low             ▐║          
-  ▸ ◌ Netw║   Storage       ║ ⚠ Change the schedule of the host?                           ║                ▐║          
-  ▾ ▤ Depl║   Areas         ║                                                              ║                ▐║          
-       [St║                 ║ The maintenance window follows the deployment place within   ║                ▐║          
+  ▸ ⊞ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ▭ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ⌔ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Appearance       │ Changes here take effect once you save them.                                ║          
+  ▸ ▟ Moni║   General          │                                                                             ║          
+  ▸ ⬘ Soft║ > Schedule      ╔═ Change the schedule ════════════════════════════════════ × ═╗     was: 01:00 ▐║          
+  ▸ ◍ Netw║   Host channels ║ ⚠ Change the schedule of the host?                           ║low             ▐║          
+  ▾ ➤ Depl║   Storage       ║                                                              ║                ▐║          
+       [St║   Areas         ║ The maintenance window follows the deployment place within   ║                ▐║          
         Ch║                 ║ seconds.                                                     ║                ▐║          
-        Ru║                 ║ Anchor: 01:00 -> 02:30                                       ║                ▕║          
+        Ru║                 ║ Anchor: 01:00 -> 02:30                                       ║                ▐║          
         Co║                 ║                                                              ║                ▕║          
-        Pr║                 ║                                   > cancel <  [ yes, do it ] ║                ▕║          
+        Pr║                 ║                                   > Cancel <  [ Yes, do it ] ║                ▕║          
         Cr║                 ╚══════════════════════════════════════════════════════════════╝                ▕║          
-        Ma║                    │  how long the deployment place stays open, 1m to 12h, such as 2h           ▕║          
-        No║                    │                                                                            ▕║          
+        Ma║                    │  Duration                                         2h                       ▕║          
+        No║                    │  how long the deployment place stays open, 1m to 12h, such as 2h           ▕║          
         We║                                                                                                  ║          
-──────────║ ● 1 unsaved change                                                         [ discard ]  [ save ] ║          
-    ⚙ Sett║                                                                                                  ║          
+──────────║ ● 1 unsaved change                                                         [ Discard ]  [ Save ] ║          
+    ✲ Sett║                                                                                                  ║          
   « Collap║ esc close                                                                                        ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

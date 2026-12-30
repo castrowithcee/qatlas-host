@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
-  ◎  │  Backup of a stack                                                       
-  ▣  │                                                                          
-  ◈  │  Backup of the stack demo-stack. Update rules, check and compose files   
-  ◷  │  ╔═ Backup of a stack ══════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Save the backup of the stack demo-stack?                   ║        
-  ◌  │ O║                                                              ║       ▕
- [▤] │ n║ A commit with the new settings is created in the stack       ║     ▾ ▕
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  Backup of a stack                                                       
+  ⌔  │                                                                          
+  ▬  │  Backup of the stack demo-stack. Update rules, check and compose files   
+  ▟  │  ╔═ Backup of a stack ══════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Save the backup of the stack demo-stack?                   ║        
+  ◍  │ O║                                                              ║       ▕
+ [➤] │ n║ A commit with the new settings is created in the stack       ║     ▾ ▕
      │──║ repository and pushed to its remote. The backup acts on the  ║───────▕
      │●K║ next update, the setting for another database on the next    ║       ▕
      │ 4║ regular backup.                                              ║was: 3 ▕
      │━━║ backup.retention.keep: 3 -> 4                                ║━━━━━━━▕
      │ t║                                                              ║is set ▕
-     │ M║                                   > cancel <  [ yes, do it ] ║       ▐
+     │ M║                                   > Cancel <  [ Yes, do it ] ║       ▐
      │ 3╚══════════════════════════════════════════════════════════════╝       ▐
-     │─────────────────────────────────────────────────────────────────────────▐
+─────│─────────────────────────────────────────────────────────────────────────▐
+  ✲  │                                                                         ▐
      │                                                                         ▐
-─────│                                                                         ▐
-  ⚙  │                                                                          
-  »  │● 1 unsaved change                                   [ discard ]  [ save ]
+  »  │                                                                          
+     │● 1 unsaved change                                   [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

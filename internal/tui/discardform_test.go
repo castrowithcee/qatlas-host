@@ -25,7 +25,7 @@ func TestFormTabRunsOverFieldsThenButtons(t *testing.T) {
 	if len(seen) < 2 || seen[0] != string(actBack) || seen[1] != string(actSave) {
 		t.Fatalf("buttons reached in order %v", seen)
 	}
-	contains(t, m, "save", "discard")
+	contains(t, m, "Save", "Discard")
 }
 
 func TestEnterOnSaveSavesAndEnterOnDiscardClosesAnUnchangedForm(t *testing.T) {

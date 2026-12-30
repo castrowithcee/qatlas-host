@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup    
 ──╔═ Aktionen ═══════════════════════════════════ × ═╗──
-  ║  ⌕ _Suchen…                                      ║e 
-  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║  
+  ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║e 
+  ║ ┃ ⌕ _Suchen…                                   ┃ ║  
+  ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║  
   ║                                                  ║  
-  ║ Dieser Bildschirm                                ║  
-  ║ >   Öffnen oder bestätigen                 enter ║t.
+  ║ Dieser Bildschirm                                ║t.
+  ║ >   Öffnen oder bestätigen                 enter ║  
   ║ >   Öffnet die Auswahl des Feldes oder übernimmt ║  
-  ║ >   den markierten Eintrag.                      ║  
- [║     nächstes Feld                            tab ║  
-  ║     Wechselt zum nächsten Feld des Formulars.    ║━ 
-  ║     voriges Feld                       shift+tab ║  
+ [║ >   den markierten Eintrag.                      ║  
+  ║   ⇥ Nächstes Feld                            tab ║━ 
+  ║     Wechselt zum nächsten Feld des Formulars.    ║  
+  ║     Voriges Feld                       shift+tab ║  
   ║     Wechselt zum vorigen Feld des Formulars.     ║  
-  ║     speichern                             ctrl+s ║  
+  ║   ⬕ Speichern                             ctrl+s ║  
   ║     Speichert Ihre Änderungen.                   ║  
-  ║     markieren                              space ║  
-  ║     Öffnet die Auswahl des Feldes.               ║─ 
+  ║     Markieren                              space ║─ 
+  ║     Öffnet die Auswahl des Feldes.               ║  
   ║                                                  ║  
   ║ Überall                                          ║  
-  ║   ⍰ Hilfe                                   ?/F9 ║  
-  ║     Öffnet die Hilfe mit Themen und den Tasten   ║─ 
+  ║   ? Hilfe                                   ?/F9 ║─ 
+  ║     Öffnet die Hilfe mit Themen und den Tasten   ║  
   ║     dieses Bildschirms.                          ║  
-  ║     Befehle                                    : ║  
-  ║     Öffnet eine Seite oder führt eine Aktion     ║─ 
+  ║   ⟨ Befehle                                    : ║─ 
+  ║     Öffnet eine Seite oder führt eine Aktion     ║  
   ║     aus, jeweils über den Namen.                 ║  
-  ║     Seitenleiste                               | ║  
-  ║     Klappt die Seitenleiste zu einem Streifen    ║─ 
+  ║   ◧ Seitenleiste                               | ║─ 
+  ║     Klappt die Seitenleiste zu einem Streifen    ║  
   ║     mit Icons ein oder wieder aus.               ║  
-  ║     laufende Arbeit                           F3 ║  
-  ║     Listet die laufende Arbeit und wie die       ║─ 
+  ║   ⊠ Laufende Arbeit                           F3 ║─ 
+  ║     Listet die laufende Arbeit und wie die       ║  
   ║     letzte Arbeit endete.                        ║  
-  ║     Meldungen                                  ! ║  
-  ║     Zeigt die Meldungen mit ihren Details.       ║─ 
+  ║   ♫ Meldungen                                  ! ║─ 
+  ║     Zeigt die Meldungen mit ihren Details.       ║  
   ║   ✕ Beenden                               ctrl+c ║  
   ║     Beendet das Programm sofort, ohne Rückfrage. ║  
-  ║     Zurück                                   esc ║  
+  ║   ⇤ Zurück                                   esc ║  
   ║     Geht einen Schritt zurück oder schließt, was ║  
   ║     offen ist.                                   ║  
-  ║   ↯ Aktionen                     k/F4/ctrl+space ║  
-  ║     Listet die Aktionen dieses Bildschirms und   ║  
+  ║   ↯ Aktionen                     ctrl+space/k/F4 ║  
+──║     Listet die Aktionen dieses Bildschirms und   ║  
   ║     die überall gültigen auf, jede mit Taste und ║  
   ║     einem Satz.                                  ║  
-──║                                                  ║  
-  ║ enter ausführen  esc/F4 Schließen                ║  
-  ╚══════════════════════════════════════════════════╝  
-─────┴──────────────────────────────────────────────────
+  ║                                                  ║  
+  ║ enter ausführen  esc/ctrl+space Schließen        ║  
+──╚══════════════════════════════════════════════════╝──
                                     ⠋ Lauf web-shop 0:42

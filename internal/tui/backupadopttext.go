@@ -30,7 +30,7 @@ func init() {
 }
 
 var backupAdoptTexts = map[kittui.TextID][2]string{
-	textKeyBkAdopt: {"take over", "übernehmen"},
+	textKeyBkAdopt: {"Take over", "Übernehmen"},
 	textBkfNone:    {"No other backup was found to take over.", "Es wurde kein anderes Backup zum Übernehmen gefunden."},
 	textBkfIsOn: {
 		"The regular backup of Qatlas Host is on. Switch it off first. A backup is taken over only while it is off.",

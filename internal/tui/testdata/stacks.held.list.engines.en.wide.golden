@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ held back stacks  ➤ deploy  ⇩ update  pause  ⌕ check registries           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  ⚠ 1 new stack in /srv/stacks-example (system) is held back and waits for your decision.    
-  ▸ ▣ Security            │  Over the limit: 256 stacks in total.                                                       
-  ▸ ◈ Backups             │  ⚠ 12 new stacks in /home/alice/stacks-example (rootless:alice) are held back and wait for  
-  ▸ ◷ Monitoring          │  your decision. Over the limit: 256 stacks in total, 10 new stacks at once.                 
-  ▸ ▦ Software            │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
-  ▸ ◌ Network             │║           STACK                    CURRENT  AVAILABLE  MODE    STATE     FINDINGS         ║
-  ▾ ▤ Deployment          │║           ──────────────────────────────────────────────────────────────────────────────  ║
-       [Stacks]           │║   ▾ [ ] ■ /srv/stacks-example (2)  clone                                 polled 2026-10…  ║
-        Changes           │║ >     [ ] mail-relay               -        -          manual  deployed  none             ║
-        Runs              │║       [ ] wiki                     -        -          none    deployed  none             ║
-        Containers        │╚═══════════════════════════════════════════════════════════════════════════════════════════╝
-        Proposals         │╭─ Engine rootless:alice ───────────────────────────────────────────────────────────────────╮
-        Credentials       ││           STACK                           CURRENT  AVAILABLE  STATE     FINDINGS          │
-        Maintenance wind… ││           ──────────────────────────────────────────────────────────────────────────────  │
-        Notifications     ││   ▾ [ ] ■ /home/alice/stacks-example (2)  local                         polled 2026-10-…  │
-        Webhooks          ││       [ ] photo-album                     -        -          pending   none              │
-        Backups           ││       [ ] wiki                            -        -          deployed  none              │
-        Limits            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ⊞ Overview            │ ⊠ Held back stacks  ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Check registries       ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⬚ Check all  Details  ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit             
+  ▸ ⌔ Security            │  ⚠ 1 new stack in /srv/stacks-example (system) is held back and waits for your decision.    
+  ▸ ▬ Backups             │  Over the limit: 256 stacks in total.                                                       
+  ▸ ▟ Monitoring          │  ⚠ 12 new stacks in /home/alice/stacks-example (rootless:alice) are held back and wait for  
+  ▸ ⬘ Software            │  your decision. Over the limit: 256 stacks in total, 10 new stacks at once.                 
+  ▸ ◍ Network             │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
+  ▾ ➤ Deployment          │║           STACK                    CURRENT  AVAILABLE  MODE    STATE     FINDINGS         ║
+       [Stacks]           │║           ──────────────────────────────────────────────────────────────────────────────  ║
+        Changes           │║   ▾ [ ] ■ /srv/stacks-example (2)  clone                                 polled 2026-10…  ║
+        Runs              │║ >     [ ] mail-relay               -        -          manual  deployed  none             ║
+        Containers        │║       [ ] wiki                     -        -          none    deployed  none             ║
+        Proposals         │╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+        Credentials       │╭─ Engine rootless:alice ───────────────────────────────────────────────────────────────────╮
+        Maintenance wind… ││           STACK                           CURRENT  AVAILABLE  STATE     FINDINGS          │
+        Notifications     ││           ──────────────────────────────────────────────────────────────────────────────  │
+        Webhooks          ││   ▾ [ ] ■ /home/alice/stacks-example (2)  local                         polled 2026-10-…  │
+        Backups           ││       [ ] photo-album                     -        -          pending   none              │
+        Limits            ││       [ ] wiki                            -        -          deployed  none              │
+                          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

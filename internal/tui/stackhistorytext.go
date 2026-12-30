@@ -22,7 +22,7 @@ const (
 
 func stackHistoryEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyHistory:       "history",
+		textKeyHistory:       "History",
 		textColDate:          "Date",
 		textColAuthor:        "Author",
 		textColSubject:       "Subject",

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ + add  import  menu  ⇄ reload  ✕ quit                                     ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  No stack folders yet. n adds one.                                                          
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│                                                                                             
-  ▸ ◷ Monitoring         ▐│                                                                                             
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│                                                                                             
-       [Stacks]          ▐│                                                                                             
-        Changes          ▐│                                                                                             
-        Runs             ▐│                                                                                             
-        Containers       ▐│                                                                                             
-        Proposals        ▐│                                                                                             
-        Credentials      ▐│                                                                                             
-        Maintenance wind…▐│                                                                                             
-        Notifications    ▕│                                                                                             
-        Webhooks         ▕│                                                                                             
+  ▸ ⊞ Overview            │ + Add  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit                                 ↯ Actions  ? Help 
+  ▸ ▭ Host                │  No stack folders yet. n adds one.                                                          
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
+       [Stacks]           │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

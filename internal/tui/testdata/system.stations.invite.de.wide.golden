@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  Leitstelle einladen                                                                        
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  Leitstelle einladen                                                                        
         Benutzer          │                                                                                             
         Gruppen           │Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden: Er darf dann über   
         Ordner            │SSH Fragen stellen, so weit es die gewählte Rolle erlaubt. Erst nach deiner Bestätigung mit  
@@ -12,12 +12,12 @@
        [Leitstellen]      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Dienste           │Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern und Bindestriche, höchstens 32. Leer  
         Profile           │erzeugt eine.                                                                                
-  ▸ ▣ Sicherheit          │Rolle                                                                                        
-  ▸ ◈ Backups             │ lesen                                                                                    ▾  
-  ▸ ◷ Überwachung         │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software            │Freigabe                                                                                     
-  ▸ ◌ Netzwerk            │ Jede Änderung freigeben                                                                  ▾  
-  ▸ ▤ Deployment          │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⌔ Sicherheit          │Rolle                                                                                        
+  ▸ ▬ Backups             │ lesen                                                                                    ▾  
+  ▸ ▟ Überwachung         │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⬘ Software            │Freigabe                                                                                     
+  ▸ ◍ Netzwerk            │ Jede Änderung freigeben                                                                  ▾  
+  ▸ ➤ Deployment          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │Gültig für                                                                                   
                           │ 1h                                                                                          
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

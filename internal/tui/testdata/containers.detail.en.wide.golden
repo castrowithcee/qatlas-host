@@ -1,24 +1,25 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  ⇄ restart  stop  ► start  ⌾ stack detail  menu  ⇄ reload  back       ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  demo-stack-app-1                                                                           
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  group                             own stack demo-stack                                     
-  ▸ ◷ Monitoring          │  state                             ok (running)                                             
-  ▸ ▦ Software            │  image                             example.invalid/app:1.4.2                                
-  ▸ ◌ Network             │  uptime                            3h2m                                                     
-  ▾ ▤ Deployment          │  restarts                          0                                                        
-        Stacks            │  restarts by Qatlas Host (7 days)  0                                                        
-        Changes           │                                                                                             
-        Runs              │╭─ Health check ───────────────────────────────────────────────────────────────────────────╮ 
-       [Containers]       ││ no health check                                                                          │ 
-        Proposals         │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Credentials       │╭─ Ports ──────────────────────────────────────────────────────────────────────────────────╮ 
-        Maintenance wind… ││ 127.0.0.1:8080->8080/tcp                                                                 │ 
-        Notifications     ││ 9000/tcp                                                                                 │ 
-        Webhooks          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Backups           │╭─ Mounts ─────────────────────────────────────────────────────────────────────────────────╮ 
-        Limits            ││ bind /srv/example/data:/data                                                             │ 
+  ▸ ⊞ Overview            │ ▯ Log  ⇄ Restart  ▮ Stop  ► Start  ◉ Stack detail  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⌔ Security            │  demo-stack-app-1                                                                           
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  group                             own stack demo-stack                                     
+  ▸ ⬘ Software            │  state                             ok (running)                                             
+  ▸ ◍ Network             │  image                             example.invalid/app:1.4.2                                
+  ▾ ➤ Deployment          │  uptime                            3h2m                                                     
+        Stacks            │  restarts                          0                                                        
+        Changes           │  restarts by Qatlas Host (7 days)  0                                                        
+        Runs              │                                                                                             
+       [Containers]       │╭─ Health check ───────────────────────────────────────────────────────────────────────────╮ 
+        Proposals         ││ no health check                                                                          │ 
+        Credentials       │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+        Maintenance wind… │╭─ Ports ──────────────────────────────────────────────────────────────────────────────────╮ 
+        Notifications     ││ 127.0.0.1:8080->8080/tcp                                                                 │ 
+        Webhooks          ││ 9000/tcp                                                                                 │ 
+        Backups           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+        Limits            │╭─ Mounts ─────────────────────────────────────────────────────────────────────────────────╮ 
+                          ││ bind /srv/example/data:/data                                                             │ 
                           ││ volume demo-config:/config (read-only)                                                   │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │╭─ Networks ───────────────────────────────────────────────────────────────────────────────╮ 
@@ -32,9 +33,8 @@
                           ││ APP_MODE                                                                                 │ 
                           ││ DB_PASSWORD                                                                              │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  Settings of the channel                                                                    
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Webhook URL                                                                                  
-  ▸ ◷ Monitoring         ▐│ (entered, hidden)                                                                           
-  ▸ ▦ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network            ▐│S╔═ Add a notification channel ═════════════════════════════ × ═╗                            
-  ▾ ▤ Deployment         ▐│ ║ ⚠ Add the channel deploy-hook (webhook)?                     ║                            
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Settings of the channel                                                                    
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Webhook URL                                                                                  
+  ▸ ▟ Monitoring         ▐│ (entered, hidden)                                                                           
+  ▸ ⬘ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network            ▐│S╔═ Add a notification channel ═════════════════════════════ × ═╗                            
+  ▾ ➤ Deployment         ▐│ ║ ⚠ Add the channel deploy-hook (webhook)?                     ║                            
         Stacks           ▐│━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Changes          ▐│h║ The service stores the secret parts and never shows them     ║                            
         Runs             ▐│S║ again.                                                       ║                            
         Containers       ▐│ ║                                                              ║                         ▾  
-        Proposals        ▐│─║                                   > cancel <  [ yes, do it ] ║─────────────────────────── 
+        Proposals        ▐│─║                                   > Cancel <  [ Yes, do it ] ║─────────────────────────── 
         Credentials      ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Maintenance wind…▐│                                                                                             
        [Notifications]   ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,14 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe  Weg  ⌾ Schlüssel zeigen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück   ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││   ▾ ✗ Der Host antwortet nicht.                                                           │
-  ▸ ◈ Backups             ││     Beide Wege sind gescheitert: Es gibt keine direkte Verbindung, und qrelay lässt diese │
-  ▸ ◷ Überwachung         ││     Leitstelle nicht verbinden: Ihr Benutzer hat nicht das Recht oder nicht den Zugang    │
-  ▸ ▦ Software            ││     zum Client von qrelay. qrelay meldete: no right assigned to this user                 │
-  ▸ ◌ Netzwerk            ││     Nächster Schritt: Der Host-Dienst verbindet als Benutzer qhost, der qrelay nicht      │
-  ▸ ▤ Deployment          ││     nutzen darf, und Qatlas Host kann das von hier aus nicht vergeben. Ein Administrator  │
-    ⌖[Leitstelle]         ││     dieses Servers nimmt den Benutzer in die Gruppe von qrelay auf, ordnet das Recht zu   │
+  ▸ ⊞ Übersicht           │ ⟫ Gruppe  ⊤ Weg  ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
+  ▸ ⌔ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││   ▾ ✗ Der Host antwortet nicht.                                                           │
+  ▸ ▟ Überwachung         ││     Beide Wege sind gescheitert: Es gibt keine direkte Verbindung, und qrelay lässt diese │
+  ▸ ⬘ Software            ││     Leitstelle nicht verbinden: Ihr Benutzer hat nicht das Recht oder nicht den Zugang    │
+  ▸ ◍ Netzwerk            ││     zum Client von qrelay. qrelay meldete: no right assigned to this user                 │
+  ▸ ➤ Deployment          ││     Nächster Schritt: Der Host-Dienst verbindet als Benutzer qhost, der qrelay nicht      │
+    ⊜[Leitstelle]         ││     nutzen darf, und Qatlas Host kann das von hier aus nicht vergeben. Ein Administrator  │
+                          ││     dieses Servers nimmt den Benutzer in die Gruppe von qrelay auf, ordnet das Recht zu   │
                           ││     und startet den Host-Dienst neu. Dann drücke R.                                       │
                           ││     [ Neu laden (R) ]                                                                     │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -30,15 +31,14 @@
                           │╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Der Host hat nicht geantwortet, seine Stacks sind daher nicht bekannt.                   │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────╮▐
+                          │╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Adresse                                 db.example.org                                   │▕
                           ││ Port                                    2222                                             │▕
                           ││ Über qrelay                             bob/db/ssh                                       │▕
                           ││ Zuletzt genutzter Weg                   -                                                │▕
                           ││ Typ des Host-Keys                       ssh-ed25519                                      │▕
-                          ││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
-──────────────────────────││ Rolle                                   lesen                                            │▕
-    ⚙ Einstellungen       ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
-  « Einklappen            ││ Gruppe                                  -                                                │▕
+──────────────────────────││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
+    ✲ Einstellungen       ││ Rolle                                   lesen                                            │▕
+  « Einklappen            ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

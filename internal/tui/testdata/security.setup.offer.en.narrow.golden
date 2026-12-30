@@ -1,13 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Security › First setup          
 ─────┬──────────────────────────────────────────────────
-  ◉  │ turn on firewall  skip  back   ↯ actions  ⍰ help 
-  ◎  │╭─ First setup ─────────────────────────────────╮ 
- [▣] ││ Administrator with SSH key: demo-admin        │ 
-  ◈  ││ Login with the key tested: done               │ 
-  ◷  ││ SSH: keys only, no login as root: done        │ 
-  ▦  ││ Password of root locked: done                 │ 
-  ◌  ││ SSH port (optional): 24680                    │ 
-  ▤  ││ Firewall: open                                │ 
+  ⊞  │ Turn on firewall  ⇥ Skip       ↯ Actions  ? Help 
+  ▭  │ ▯ Setup file  ▞ Shipped profile  ≣ Menu          
+ [⌔] │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ▬  │╭─ First setup ─────────────────────────────────╮ 
+  ▟  ││ Administrator with SSH key: demo-admin        │ 
+  ⬘  ││ Login with the key tested: done               │ 
+  ◍  ││ SSH: keys only, no login as root: done        │ 
+  ➤  ││ Password of root locked: done                 │ 
+     ││ SSH port (optional): 24680                    │ 
+     ││ Firewall: open                                │ 
      ││ Automatic security updates: open              │ 
      ││ Blocking of failed logins: open               │ 
      ││ Parts of Qatlas Host: open                    │ 
@@ -21,12 +23,10 @@
      │  your login keeps working.                       
      │                                                  
      │  Then confirm it from a new SSH login: without   
-     │  that, Qatlas Host turns the firewall off again  
-     │  after 10m.                                      
+─────│  that, Qatlas Host turns the firewall off again  
+  ✲  │  after 10m.                                      
      │                                                  
-     │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

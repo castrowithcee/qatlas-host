@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Update rules of a stack                                                                    
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │●Mode                                                                                       ▐
-  ▸ ◌ Network             │ manual                                                                   ▾  was: automatic ▐
-  ▾ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Update rules of a stack                                                                    
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │●Mode                                                                                       ▐
+  ▸ ◍ Network             │ manual                                                                   ▾  was: automatic ▐
+  ▾ ➤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
         Stacks            │ automatic updates in the maintenance window, manual only on request                        ▐
           Overview        │ Ceiling                                                                                    ▐
          [Update rules]   │ patch                                                                                    ▾ ▐
@@ -22,7 +22,7 @@
         Maintenance wind… │ ║ $ sudo qhost stack settings set --file - --output json --    ║                           ▐
         Notifications     │─║   demo-stack                                                 ║───────────────────────────▐
         Webhooks          │ ║                                                              ║                           ▐
-        Backups           │ ║                               > cancel <  [ yes, with sudo ] ║                         ▾ ▐
+        Backups           │ ║                               > Cancel <  [ Yes, with sudo ] ║                         ▾ ▐
         Limits            │─╚══════════════════════════════════════════════════════════════╝───────────────────────────▐
                           │ Interval (seconds)                                                                         ▐
                           │ 60                                                                                         ▐
@@ -34,7 +34,7 @@
                           │ APP_VERSION → example/app                                                                  ▕
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● 1 unsaved change                                                      [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Ordner                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
- [◎] │╭─ /etc/demo ────────────────────────────────────────────────────────────╮
-  ▣  ││ ╔═ Host ändern ════════════════════════════════════════════ × ═╗       │
-  ◈  ││ ║ ⚠ /etc/demo ändern: Besitzer cleo, Gruppe media. Der         ║       │
-  ◷  ││ ║   Besitzer darf lesen und schreiben, die Gruppe lesen, alle  ║       │
-  ▦  ││ ║   anderen nichts.                                            ║       │
-  ◌  ││ ║                                                              ║       │
-  ▤  ││ ║ Das ist ein Systempfad: Falsche Besitzer oder Rechte können  ║ den … │
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │╭─ /etc/demo ────────────────────────────────────────────────────────────╮
+  ⌔  ││ ╔═ Host ändern ════════════════════════════════════════════ × ═╗       │
+  ▬  ││ ║ ⚠ /etc/demo ändern: Besitzer cleo, Gruppe media. Der         ║       │
+  ▟  ││ ║   Besitzer darf lesen und schreiben, die Gruppe lesen, alle  ║       │
+  ⬘  ││ ║   anderen nichts.                                            ║       │
+  ◍  ││ ║                                                              ║       │
+  ➤  ││ ║ Das ist ein Systempfad: Falsche Besitzer oder Rechte können  ║ den … │
      │╰─║ hier Dienste stoppen und Anmeldungen auf diesem Host         ║───────╯
      │  ║ blockieren. Läuft mit sudo, steht im Journal und lässt sich  ║        
      │  ║ rückgängig machen.                                           ║        
@@ -15,10 +15,10 @@
      │  ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║        
      │  ║ $ [builtin] folder-acl-group /etc/demo once                  ║        
      │  ║                                                              ║        
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-─────│                                                                          
-  ⚙  │                                                                          
+─────│  ║                              > Abbrechen <  [!Ja, mit sudo ] ║        
+  ✲  │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

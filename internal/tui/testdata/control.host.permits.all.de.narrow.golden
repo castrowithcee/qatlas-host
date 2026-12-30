@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Zurück                       ↯ Aktionen  ⍰ Hilfe 
-  ◎  ││ Schlüssel dieser Leitstelle, den der Admin    │▕
-  ▣  ││ des Hosts zum Einschalten einer Gruppe unter  │▕
-  ◈  ││ Host > Leitstellen > Berechtigungen eingibt:  │▕
-  ◷  ││ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu │▕
-  ▦  ││ 98765                                         │▕
-  ◌  │╰───────────────────────────────────────────────╯▕
-  ▤  │╭─ Vorschläge ──────────────────────────────────╮▕
- [⌖] ││ Auf dem Host ändert sich nichts, bis dort ein │▕
+  ⊞  │ ⇩ Updates einspielen         ↯ Aktionen  ? Hilfe 
+  ▭  │ ⬘ Rezept  ⇄ Einen Dienst neu starten             
+  ⌔  │ ⇄ Stack neu starten  ✦ Stack aktualisieren       
+  ▬  │ ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe      
+  ▟  │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen       
+  ⬘  │ ➜ Stacks umziehen  ≣ Menü  ↻ Neu laden           
+  ◍  │ ✕ Beenden  ⇤ Zurück                              
+  ➤  │╭─ Vorschläge ──────────────────────────────────╮▕
+ [⊜] ││ Auf dem Host ändert sich nichts, bis dort ein │▕
      ││ Admin einen Vorschlag übernimmt.              │▕
      ││                                               │▕
      ││ Direkte Aktionen:                             │▕
@@ -26,19 +26,19 @@
      ││   Eine Datei, die es schreiben würde, wurde   │▕
      ││   auf dem Host von Hand geändert, deshalb     │▕
      ││   blieb alles, wie es war. Ein Admin dort     │▕
-     ││   entscheidet.                                │▐
-     ││                                               │▐
-     ││ 10-28 10:00  offen: Den Stack web aktualisie… │▐
-     ││ 10-28 09:00  offen: Den Dienst demo-app.serv… │▐
+     ││   entscheidet.                                │▕
+     ││                                               │▕
+     ││ 10-28 10:00  offen: Den Stack web aktualisie… │▕
+     ││ 10-28 09:00  offen: Den Dienst demo-app.serv… │▕
      ││ 10-27 09:00  übernommen: Alle verfügbaren Up… │▐
      ││ 10-26 09:00  übernommen: Den Stack blog (roo… │▐
      ││ 10-26 09:00  abgelehnt: Das Rezept fail2ban … │▐
      ││   Grund des Admins: Not before the            │▐
      ││   maintenance window.                         │▐
-     ││ 10-25 09:00  zurückgezogen: Alle verfügbaren… │▐
-     ││ 10-24 09:00  fehlgeschlagen: Den Dienst work… │▐
-─────││ Warum eine Änderung fehlschlug, zeigt nur der │▐
-  ⚙  ││ Host selbst.                                  │▐
-  »  │╰───────────────────────────────────────────────╯▐
+─────││ 10-25 09:00  zurückgezogen: Alle verfügbaren… │▐
+  ✲  ││ 10-24 09:00  fehlgeschlagen: Den Dienst work… │▐
+     ││ Warum eine Änderung fehlschlug, zeigt nur der │▐
+  »  ││ Host selbst.                                  │▐
+     │╰───────────────────────────────────────────────╯▐
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
-  ▣  │      ─────────────────────────────────────────── 
-  ◈  │  [x] demo-stack   1.4.2    1.5.0      deployt  … 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
+  ⌔  │      ─────────────────────────────────────────── 
+  ▬  │  [x] demo-stack   1.4.2    1.5.0      deployt  … 
   ╔═ Beenden ════════════════════════════════════ × ═╗… 
   ║ ⚠ Trotzdem beenden?                              ║… 
   ║                                                  ║… 
  [║ Das Beenden verliert oder bricht ab, was hier    ║… 
   ║ steht.                                           ║… 
-  ║ Stacks, die die Aktion deploy noch nicht         ║  
+  ║ Stacks, die die Aktion Deploy noch nicht         ║  
   ║ gestartet hat: 1. Ohne die Oberfläche starten    ║  
   ║ sie nicht.                                       ║  
   ║                                                  ║  
   ║                         > Bleiben <  [!Beenden ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                         ⠋ Deploy 1/2: demo-stack 0:00 +1

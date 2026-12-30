@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  ⌕ search  menu  ⇄ reload  ✕ quit  back                            ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Choose the profile. Ticked hosts: 1                                                        
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  You see its text before anything is sent.                                                  
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │  PROFILE           FROM            LAYER  ABOUT                                             
-  ▸ ◌ Network             │  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▤ Deployment          │> secure-base       shipped         Base   Secure base host: hardened SSH, firewall with no… 
-    ⌖[Control]            │  web-host-traefik  shipped         Role   Web host with Docker and Traefik: ports 22, 80 a… 
+  ▸ ⊞ Overview            │ Choose  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                        ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Choose the profile. Ticked hosts: 1                                                        
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  You see its text before anything is sent.                                                  
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │  PROFILE           FROM            LAYER  ABOUT                                             
+  ▸ ◍ Network             │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ➤ Deployment          │> secure-base       shipped         Base   Secure base host: hardened SSH, firewall with no… 
+    ⊜[Control]            │  web-host-traefik  shipped         Role   Web host with Docker and Traefik: ports 22, 80 a… 
                           │  web-host-caddy    shipped         Role   Web host with Docker and Caddy: ports 22, 80 and… 
                           │  test-server       shipped         Role   Test server: runs the tests of your projects wit… 
                           │  roles/web.yaml    Git repository  -                                                        
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

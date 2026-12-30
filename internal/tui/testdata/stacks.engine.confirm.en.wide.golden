@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ with a remote  ⊗ cancel  yes, do it                                       ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  ⚠ Start a git repository in /srv/files-example and take it over?                          ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │  Yes looks at the folder once more and makes the changes listed below only if its list is  ▐
-  ▸ ◷ Monitoring          │  unchanged. The folder belongs to the engine rootless:alice. Containers of these stacks    ▐
-  ▸ ▦ Software            │  already run, so deploying would create duplicate containers and take their ports twice.   ▐
-  ▸ ◌ Network             │  Qatlas Host only warns.                                                                   ▐
-  ▾ ▤ Deployment          │                                                                                            ▐
+  ▸ ⊞ Overview            │ ⟜ With a remote  ⊗ Cancel  ✓ Yes, do it                                   ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Start a git repository in /srv/files-example and take it over?                          ▐
+  ▸ ⌔ Security            │                                                                                            ▐
+  ▸ ▬ Backups             │  Yes looks at the folder once more and makes the changes listed below only if its list is  ▐
+  ▸ ▟ Monitoring          │  unchanged. The folder belongs to the engine rootless:alice. Containers of these stacks    ▐
+  ▸ ⬘ Software            │  already run, so deploying would create duplicate containers and take their ports twice.   ▐
+  ▸ ◍ Network             │  Qatlas Host only warns.                                                                   ▐
+  ▾ ➤ Deployment          │                                                                                            ▐
        [Stacks]           │    folder: /srv/files-example                                                              ▐
         Changes           │    case: files (files without a repository: a first commit takes the listed files)         ▐
         Runs              │    engine: rootless:alice                                                                  ▐
@@ -34,7 +34,7 @@
                           │                                                                                            ▐
                           │  Changes after yes                                                                         ▐
 ──────────────────────────│    A git repository is started with branch main and a first commit of the listed files as  ▕
-    ⚙ Settings            │    qhost. It is taken over as a local stack folder.                                        ▕
+    ✲ Settings            │    qhost. It is taken over as a local stack folder.                                        ▕
   « Collapse              │    A .gitignore is created with the 2 paths left out in a block marked by Qatlas Host, and ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

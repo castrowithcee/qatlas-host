@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Schritt 13 von 18: Offene Ports der Firewall                                               
-  ▸ ▣ Sicherheit          │  Öffnet die Ports, die auf dem alten Server für alle offen waren. Kein Port wird            
-  ▾ ◈ Backups             │  geschlossen, und dein SSH-Zugang bleibt.                                                   
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Schritt 13 von 18: Offene Ports der Firewall                                               
+  ▸ ⌔ Sicherheit          │  Öffnet die Ports, die auf dem alten Server für alle offen waren. Kein Port wird            
+  ▾ ▬ Backups             │  geschlossen, und dein SSH-Zugang bleibt.                                                   
         Ziele             │                                                                                             
         Regelmäßiges Bac… │  Mache besser zuerst diese Schritte:                                                        
        [Host wiederhers…] │    Aufträge, eigene Units und Systemwerte                                                   
-  ▸ ◷ Überwachung         │    Stacks mit ihren Daten                                                                   
-  ▸ ▦ Software            │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │          EINTRAG                        GUT ZU WISSEN                                       
+  ▸ ▟ Überwachung         │    Stacks mit ihren Daten                                                                   
+  ▸ ⬘ Software            │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │          EINTRAG                        GUT ZU WISSEN                                       
                           │          ─────────────────────────────────────────────────────────────                      
                           │ ╔═ Schritt wiederherstellen ═══════════════════════════════ × ═╗                            
                           │>║ ⚠ Offene Ports der Firewall: die angehakten Einträge (1)     ║ offen                      
@@ -22,7 +22,7 @@
                           │ ║ $ sudo qhost backup restore-firewall disk 89abcdef --output  ║                            
                           │ ║   json --confirm                                             ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │  war auf dem alten Server offen                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⌕ Suchen  ► mitlaufen  Zeitraum  ≣ Zeilen umbrechen  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  legacy-blog-db-1                                                                           
-  ▸ ▣ Sicherheit          │Noch keine Zeilen.                                                                           
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ◷ Zeitstempel    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⬕ Log speichern  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                   
+  ▸ ⌔ Sicherheit          │  legacy-blog-db-1                                                                           
+  ▸ ▬ Backups             │Noch keine Zeilen.                                                                           
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │[ Mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

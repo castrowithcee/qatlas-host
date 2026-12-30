@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Settings of Qatlas Argus                                                                   
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Qatlas Argus is set up with these settings. Saving shows what changes and the exact commands 
-  ▸ ◷ Monitoring          │before anything runs.                                                                        
-  ▾ ▦ Software            │                                                                                             
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Settings of Qatlas Argus                                                                   
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Qatlas Argus is set up with these settings. Saving shows what changes and the exact commands 
+  ▸ ▟ Monitoring          │before anything runs.                                                                        
+  ▾ ⬘ Software            │                                                                                             
        [Recipes]          │User                                                                                         
         Routes            │ the administrator who confirms                                                           ▾  
-  ▸ ◌ Network             │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ▤ Deployment          │The program goes to ~/.local/bin of this user and runs with the rights of this user, never   
+  ▸ ◍ Network             │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ➤ Deployment          │The program goes to ~/.local/bin of this user and runs with the rights of this user, never   
                           │of root.                                                                                     
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+    ✲ Settings            │                                                                                             
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

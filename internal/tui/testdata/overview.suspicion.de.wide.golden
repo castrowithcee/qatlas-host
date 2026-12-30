@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht           │ öffnen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                            ↯ Aktionen  ⍰ Hilfe 
+  ▾ ⊞ Übersicht           │ Öffnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                        ↯ Aktionen  ? Hilfe 
        [Übersicht]        │  Host ──────────────────────────────────────────────────────────────────────────────────────
         Vorschläge        │> Host-Dienst        erreichbar                                                              
-  ▸ ◎ Host                │  Vorschläge         -                                                                       
-  ▸ ▣ Sicherheit          │  Sicherheit ────────────────────────────────────────────────────────────────────────────────
-  ▸ ◈ Backups             │  Einbruchsverdacht  ⚠ deploy von 203.0.113.9                                                
-  ▸ ◷ Überwachung         │  Offene Funde       ⚠ 5                                                                     
-  ▸ ▦ Software            │  Überwachung ───────────────────────────────────────────────────────────────────────────────
-  ▸ ◌ Netzwerk            │╭─ CPU ───────────────────────╮ ╭─ Last ─────────────────────╮ ╭─ Arbeitsspeicher ──────────╮
-  ▸ ▤ Deployment          ││            42 %             │ │            1.00            │ │            25 %            │
+  ▸ ▭ Host                │  Vorschläge         -                                                                       
+  ▸ ⌔ Sicherheit          │  Sicherheit ────────────────────────────────────────────────────────────────────────────────
+  ▸ ▬ Backups             │  Einbruchsverdacht  ⚠ deploy von 203.0.113.9                                                
+  ▸ ▟ Überwachung         │  Offene Funde       ⚠ 5                                                                     
+  ▸ ⬘ Software            │  Überwachung ───────────────────────────────────────────────────────────────────────────────
+  ▸ ◍ Netzwerk            │╭─ CPU ───────────────────────╮ ╭─ Last ─────────────────────╮ ╭─ Arbeitsspeicher ──────────╮
+  ▸ ➤ Deployment          ││            42 %             │ │            1.00            │ │            25 %            │
                           ││                             │ │          4 Kerne           │ │        2.0/8.0 GiB         │
                           │╰─────────────────────────────╯ ╰────────────────────────────╯ ╰────────────────────────────╯
                           │╭─ Swap ─────────────────────────────────────╮ ╭─ /srv/example ─────────────────────────────╮
@@ -34,7 +34,7 @@
                           │  demo-stack         10-30 14:02  erfolgreich                                                
                           │  web-shop           10-30 12:00  zurückgerollt                                              
 ──────────────────────────│  photo-album        10-29 03:10  Rollback fehlgeschlagen                                    
-    ⚙ Einstellungen       │  demo-stack         10-29 02:00  fehlgeschlagen                                             
+    ✲ Einstellungen       │  demo-stack         10-29 02:00  fehlgeschlagen                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

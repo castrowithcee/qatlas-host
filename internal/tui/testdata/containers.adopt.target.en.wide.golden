@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Adopt a foreign project                                                                    
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Take over as                                                                                 
-  ▸ ◷ Monitoring          │ a source of its own                                                                      ▾  
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network             │a source of its own. No stack folder of this engine can take it, as there is none or each is 
-  ▾ ▤ Deployment          │itself a stack in its root folder: add an empty one under Stacks > Add a stack folder        
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Adopt a foreign project                                                                    
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Take over as                                                                                 
+  ▸ ▟ Monitoring          │ a source of its own                                                                      ▾  
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network             │a source of its own. No stack folder of this engine can take it, as there is none or each is 
+  ▾ ➤ Deployment          │itself a stack in its root folder: add an empty one under Stacks > Add a stack folder        
         Stacks            │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+    ✲ Settings            │                                                                                             
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

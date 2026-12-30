@@ -1,47 +1,47 @@
 ◆ ╔═ Actions ════════════════════════════════════ × ═╗  
-──║  ⌕ _Search…                                      ║──
-  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║p 
-  ║                                                  ║ND
-  ║ This screen                                     ▐║─ 
-  ║ > ⌕ check all                                  K▐║… 
-  ║ >   Looks for newer images of all stacks of     ▐║… 
+──║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║──
+  ║ ┃ ⌕ _Search…                                   ┃ ║p 
+  ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║  
+  ║                                                  ║  
+  ║ This screen                                     ▐║  
+  ║ > ⬚ Check all                                  K▐║ND
+  ║ >   Looks for newer images of all stacks of     ▐║─ 
   ║ >   every engine at the registries.             ▐║… 
-  ║   + add                                        n▐║… 
- [║     Creates a new item.                         ▐║… 
-  ║     import                                     Q▐║… 
-  ║     Sets up a stack from the encrypted archive  ▐║  
-  ║     of an export on another host: asks for the  ▐║  
+ [║   + Add                                        n▐║… 
+  ║     Creates a new item.                         ▐║… 
+  ║   ⇓ Import                                     Q▐║… 
+  ║     Sets up a stack from the encrypted archive  ▐║… 
+  ║     of an export on another host: asks for the  ▐║… 
   ║     file, its passphrase and the new folder,    ▐║  
   ║     reads the archive and shows a preview of    ▐║  
   ║     what the stack may do on this host, then    ▐║  
   ║     asks again. It also works on an empty page. ▐║  
-  ║     next field                               tab▐║  
+  ║   ⇥ Next field                               tab▐║  
   ║     Moves the focus to the next part of the     ▐║  
   ║     screen.                                     ▐║  
-  ║     previous field                     shift+tab▐║  
-  ║     Moves the focus to the previous part of the ▐║  
+  ║     Previous field                     shift+tab▐║  
+  ║     Moves the focus to the previous part of the ▕║  
   ║     screen.                                     ▕║  
   ║   Stack row                                     ▕║  
-  ║   ➤ deploy                                     a▕║  
+  ║   ➤ Deploy                                     a▕║  
   ║     Rolls out the stack from its repository     ▕║  
   ║     right away.                                 ▕║  
-  ║   ⇩ update                                     u▕║  
+  ║   ✦ Update                                     u▕║  
   ║     Moves the stack to the newest versions its  ▕║  
   ║     rules allow.                                ▕║  
-  ║     pause                                      p▕║  
+  ║   ❚ Pause                                      p▕║  
   ║     Stops the stack from being updated until you▕║  
   ║     lift the pause.                             ▕║  
-  ║   ⌕ check registries                           G▕║  
+  ║   ⬚ Check registries                           G▕║  
   ║     Looks for newer images of the stack at the  ▕║  
   ║     registries.                                 ▕║  
-  ║     open or confirm                        enter▕║  
+  ║     Open or confirm                        enter▕║  
   ║     Opens the stack.                            ▕║  
-  ║   ⌕ search                                     /▕║  
-  ║     Searches the text or list in view.          ▕║  
-  ║     tick                                   space▕║  
+  ║   ⌕ Search                                     /▕║  
+──║     Searches the text or list in view.          ▕║  
+  ║     Tick                                   space▕║  
   ║     Ticks or unticks the selected entry.        ▕║  
-──║   ► unpause                                    P▕║  
-  ║     Lets the stack be updated again.            ▕║  
+  ║   ► Unpause                                    P▕║  
   ║                                                  ║  
-──║ enter run  esc/F4 close                          ║──
+──║ enter run  esc/ctrl+space close                  ║──
   ╚══════════════════════════════════════════════════╝42

@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Vorschläge                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben  ⊘ ablehnen  Details  ⌕ Suchen  Zurück     ↯ Aktionen  ⍰ Hilfe 
- [◎] │      VORSCHLAG  ART           VON  BEGRÜNDUNG    EINGEREICHT  ZUSTAND    
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │> [ ] h-0001     Host-Änderu…  ben  Cleo needs …  10-30 16:00  offen      
-  ◷  │  [ ] h-0002     Host-Änderu…  ada  -             10-30 09:00  offen      
-  ▦  │  [ ] h-0003     Host-Änderu…  ada  -             10-29 12:00  angewendet 
-  ◌  │  [ ] h-0004     Host-Änderu…  ben  -             10-28 08:00  abgelehnt  
-  ▤  │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ✓ Freigeben  ⊘ Ablehnen  Details  ⌕ Suchen           ↯ Aktionen  ? Hilfe 
+ [▭] │ Markieren  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                      
+  ⌔  │      VORSCHLAG  ART           VON  BEGRÜNDUNG    EINGEREICHT  ZUSTAND    
+  ▬  │      ─────────────────────────────────────────────────────────────────── 
+  ▟  │> [ ] h-0001     Host-Änderu…  ben  Cleo needs …  10-30 16:00  offen      
+  ⬘  │  [ ] h-0002     Host-Änderu…  ada  -             10-30 09:00  offen      
+  ◍  │  [ ] h-0003     Host-Änderu…  ada  -             10-29 12:00  angewendet 
+  ➤  │  [ ] h-0004     Host-Änderu…  ben  -             10-28 08:00  abgelehnt  
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -46,10 +46,10 @@ const (
 )
 
 var multiTexts = map[kittui.TextID][2]string{
-	textKeyMultiOpen:     {"adopt several", "mehrere übernehmen"},
-	textKeyMultiAll:      {"tick movable", "bewegliche markieren"},
-	textKeyMultiRun:      {"move ticked", "markierte verschieben"},
-	textKeyMultiPreview:  {"preview", "Vorschau"},
+	textKeyMultiOpen:     {"Adopt several", "Mehrere übernehmen"},
+	textKeyMultiAll:      {"Tick movable", "Bewegliche markieren"},
+	textKeyMultiRun:      {"Move ticked", "Markierte verschieben"},
+	textKeyMultiPreview:  {"Preview", "Vorschau"},
 	textTitleMulti:       {"Move projects into a source", "Projekte in eine Quelle verschieben"},
 	textFieldMultiTarget: {"Move into", "Verschieben nach"},
 	textHintMultiTarget:  {"the source that takes every ticked project. The table then shows which projects can go there", "die Quelle, die jedes markierte Projekt aufnimmt. Die Tabelle zeigt dann, welche Projekte dorthin können"},

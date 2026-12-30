@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose  discard                ↯ actions  ⍰ help 
-  ◎  │  Install updates                                 
-  ▣  │                                                  
-  ◈  │Installs updates directly, because the host       
-  ◷  │permits it. The reason only goes with a proposal. 
-  ▦  │                                                  
-  ◌  │Updates                                           
-  ▤  │ all updates                                   ▾  
- [⌖] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ⊞  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
+  ▭  │  Install updates                                 
+  ⌔  │                                                  
+  ▬  │Installs updates directly, because the host       
+  ▟  │permits it. The reason only goes with a proposal. 
+  ⬘  │                                                  
+  ◍  │Updates                                           
+  ➤  │ all updates                                   ▾  
+ [⊜] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │The host is never restarted.                      
      │Reason (optional)                                 
      │ empty                                            
@@ -35,10 +35,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

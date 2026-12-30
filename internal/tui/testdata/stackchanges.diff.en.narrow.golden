@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⌕ search  ≣ wrap lines  back   ↯ actions  ⍰ help 
-  ◎  │  demo-stack/.env                                 
-  ▣  │  diff --git a/demo-stack/.env b/demo-stack/.env  
-  ◈  │  index 1111111..2222222 100644                   
-  ◷  │  --- a/demo-stack/.env                           
-  ▦  │  +++ b/demo-stack/.env                           
-  ◌  │  @@ -1 +1 @@                                     
- [▤] │  -APP_VERSION=1.4.2                              
+  ⊞  │ ⌕ Search  ‣ Wrap lines         ↯ Actions  ? Help 
+  ▭  │ ≔ Line numbers  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back 
+  ⌔  │  demo-stack/.env                                 
+  ▬  │  diff --git a/demo-stack/.env b/demo-stack/.env  
+  ▟  │  index 1111111..2222222 100644                   
+  ⬘  │  --- a/demo-stack/.env                           
+  ◍  │  +++ b/demo-stack/.env                           
+ [➤] │  @@ -1 +1 @@                                     
+     │  -APP_VERSION=1.4.2                              
      │  +APP_VERSION=1.5.0                              
      │                                                  
      │                                                  
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │[ search ]  [ wrap lines off ]      lines 1-7 of 7
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │[ Search ]  [ Wrap lines off ]      lines 1-7 of 7
 ─────┴──────────────────────────────────────────────────
                       ⠋ Run web-shop 0:42  ● uncommitted

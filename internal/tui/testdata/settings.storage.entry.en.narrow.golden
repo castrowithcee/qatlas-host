@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ details  ⇄ reload  close       ↯ actions  ⍰ help 
-  ◎  │Settings                                        × 
-  ▣  │ ⌕ Search…                                        
-  ╔═ Stored data ════════════════════════════════ × ═╗─ 
-  ║ What this store holds and how long it keeps it.  ║as
-  ║                                                  ║  
-  ║ Service       Host                               ║  
+  ⊞  │ Details  ↻ Reload  ⌕ Search    ↯ Actions  ? Help 
+  ▭  │ ⌦ Clean up  ⇤ Close                              
+  ⌔  │Settings                                        × 
+  ╔═ Stored data ════════════════════════════════ × ═╗╮ 
+  ║ What this store holds and how long it keeps it.  ║│ 
+  ║                                                  ║╯ 
+  ║ Service       Host                               ║as
  [║ Name          Usage history                      ║  
-  ║ Size          3.0 MiB                            ║N 
-  ║ Oldest entry  2026-10-02 03:04                   ║─ 
-  ║ Retention     365d                               ║  
-  ║               1000 entries                       ║  
+  ║ Size          3.0 MiB                            ║  
+  ║ Oldest entry  2026-10-02 03:04                   ║  
+  ║ Retention     365d                               ║N 
+  ║               1000 entries                       ║─ 
   ║               raw 24h, minutes 7d                ║  
-  ║                                                  ║… 
-  ║                          > close <  [ clean up ] ║  
-  ╚══════════════════════════════════════════════════╝  
+  ║                                                  ║  
+  ║                          > Close <  [ Clean up ] ║  
+──╚══════════════════════════════════════════════════╝… 
+  ✲  │      Stack handovers             10 B  own rule  
      │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Update-Regeln eines Stacks                                              
-  ▣  │                                                                          
-  ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │  ╔═ Update-Regeln eines Stacks ═════════════════════════════ × ═╗        
-  ◌  │ M║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║       ▐
- [▤] │ a║                                                              ║     ▾ ▐
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  Update-Regeln eines Stacks                                              
+  ⌔  │                                                                          
+  ▬  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
+  ▟  │  bleiben unverändert.                                                    
+  ⬘  │  ╔═ Update-Regeln eines Stacks ═════════════════════════════ × ═╗        
+  ◍  │ M║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║       ▐
+ [➤] │ a║                                                              ║     ▾ ▐
      │──║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║───────▐
      │●O║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║       ▐
      │ m║ Update.                                                      ║ patch ▕
      │━━║ ! update.ceiling: "patch" -> "major"                         ║━━━━━━━▕
      │ d║                                                              ║ folgt ▕
-     │ i║                             > abbrechen <  [!ja, ausführen ] ║r      ▕
+     │ i║                             > Abbrechen <  [!Ja, ausführen ] ║r      ▕
      │ S╚══════════════════════════════════════════════════════════════╝       ▕
-     │ Major-Sprung                                                            ▕
-     │ direct                                                                ▾ ▕
-─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                          
-  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────│ Major-Sprung                                                            ▕
+  ✲  │ direct                                                                ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+  »  │                                                                          
+     │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,14 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group  way  ⌾ show keys  back  ↯ actions  ⍰ help 
-  ◎  │  web.example.org                                ▐
-  ▣  │                                                 ▐
-  ◈  │╭─ State ───────────────────────────────────────╮▐
-  ◷  ││ State         reachable                       │▐
-  ▦  ││ Last checked  2026-10-28 09:30:00             │▐
-  ◌  │╰───────────────────────────────────────────────╯▐
-  ▤  │╭─ Readings ────────────────────────────────────╮▐
- [⌖] ││ Version               v1.4.0                  │▐
+  ⊞  │ ⟫ Group  ⊤ Way  ◉ Show keys    ↯ Actions  ? Help 
+  ▭  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+  ⌔  │  web.example.org                                ▐
+  ▬  │                                                 ▐
+  ▟  │╭─ State ───────────────────────────────────────╮▐
+  ⬘  ││ State         reachable                       │▐
+  ◍  ││ Last checked  2026-10-28 09:30:00             │▐
+  ➤  │╰───────────────────────────────────────────────╯▐
+ [⊜] │╭─ Readings ────────────────────────────────────╮▐
+     ││ Version               v1.4.0                  │▐
      ││ CPU                   12 %                    │▐
      ││ Cores                 4                       │▐
      ││ Load 1/5/15 min       0.50 / 0.40 / 0.30      │▐
@@ -50,11 +51,10 @@
      ││ offer to keep its backup keys. After its      │▐
      ││ update, remove this station on that host and  │▐
      ││ invite it again.                              │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Proposals ───────────────────────────────────╮▐
-     ││ This station has the role read on the host,   │▐
-─────││ so it can only look. To propose changes, an   │▕
-  ⚙  ││ administrator of that host removes this       │▕
-  »  ││ station under Host > Control stations and     │▕
+─────│╰───────────────────────────────────────────────╯▐
+  ✲  │╭─ Proposals ───────────────────────────────────╮▕
+     ││ This station has the role read on the host,   │▕
+  »  ││ so it can only look. To propose changes, an   │▕
+     ││ administrator of that host removes this       │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

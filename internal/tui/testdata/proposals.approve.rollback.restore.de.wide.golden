@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Rückweg                                                                             p-0030 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Begründung: The update of the demo app broke the login.                                    
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  von          ana (1001)                                                                    
-  ▸ ◌ Netzwerk            │  eingereicht  10-30 18:00                                                                   
-  ▾ ▤ Deployment          │ ╔═ Vorschlag freigeben ════════════════════════════════════ × ═╗                            
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Rückweg                                                                             p-0030 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Begründung: The update of the demo app broke the login.                                    
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  von          ana (1001)                                                                    
+  ▸ ◍ Netzwerk            │  eingereicht  10-30 18:00                                                                   
+  ▾ ➤ Deployment          │ ╔═ Vorschlag freigeben ════════════════════════════════════ × ═╗                            
         Stacks            │ ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║                            
         Änderungen        │ ║   Vorschlag p-0030 freigeben und den Stack demo              ║                            
         Läufe             │ ║   zurücksetzen? Danach ist er festgehalten.                  ║                            
@@ -27,14 +27,14 @@
                           │ ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║                            
                           │ ║   --restore-data --confirm --output json                     ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  Change /srv/media                                                                          
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▾ ▭ Host                │  Change /srv/media                                                                          
         Users             │                                                                                             
         Groups            │Owner, group and what each may do. Read lets them open and list it, read and write also      
        [Folders]          │change what it holds.                                                                        
@@ -12,12 +12,12 @@
         Control stations  │ Group                                                                                       
         Services          │ media                                                                                    ▾  
         Profiles          │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▣ Security            │●Owner may                                                                                   
-  ▸ ◈ Backups             │ read                                                                ▾  was: read and write  
-  ▸ ◷ Monitoring          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ▦ Software            │ nothing, read, or read and write.                                                           
-  ▸ ◌ Network             │ Group may                                                                                   
-  ▸ ▤ Deployment          │ read                                                                                     ▾  
+  ▸ ⌔ Security            │●Owner may                                                                                   
+  ▸ ▬ Backups             │ read                                                                ▾  was: read and write  
+  ▸ ▟ Monitoring          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⬘ Software            │ nothing, read, or read and write.                                                           
+  ▸ ◍ Network             │ Group may                                                                                   
+  ▸ ➤ Deployment          │ read                                                                                     ▾  
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │ Everyone else may                                                                           
                           │ nothing                                                                                  ▾  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● 1 unsaved change                                                      [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

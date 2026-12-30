@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│ ╔═ Versionen übernehmen ═══════════════════════════════════ × ═╗                           ▐
-  ▸ ▣ Sicherheit         ▐│ ║ ⚠ Die Image-Versionen von demo-stack auf die setzen, die     ║                           ▐
-  ▸ ◈ Backups            ▐│ ║   mail-relay betreibt?                                       ║                           ▐
-  ▸ ◷ Überwachung        ▐│ ║                                                              ║                           ▐
-  ▸ ▦ Software           ▐│ ║ Der Stack wird gestoppt, gesichert, wenn er Backup-Regeln    ║                           ▐
-  ▸ ◌ Netzwerk           ▐│ ║ hat, seine .env bekommt die neuen Versionen in einem Commit, ║                           ▕
-  ▾ ▤ Deployment         ▐│╭║ der gepusht wird, und der Stack startet und wird geprüft.    ║──────────────────────────╮▕
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ╔═ Versionen übernehmen ═══════════════════════════════════ × ═╗                           ▐
+  ▸ ⌔ Sicherheit         ▐│ ║ ⚠ Die Image-Versionen von demo-stack auf die setzen, die     ║                           ▐
+  ▸ ▬ Backups            ▐│ ║   mail-relay betreibt?                                       ║                           ▐
+  ▸ ▟ Überwachung        ▐│ ║                                                              ║                           ▐
+  ▸ ⬘ Software           ▐│ ║ Der Stack wird gestoppt, gesichert, wenn er Backup-Regeln    ║                           ▐
+  ▸ ◍ Netzwerk           ▐│ ║ hat, seine .env bekommt die neuen Versionen in einem Commit, ║                           ▕
+  ▾ ➤ Deployment         ▐│╭║ der gepusht wird, und der Stack startet und wird geprüft.    ║──────────────────────────╮▕
         Stacks           ▐││║ Ein fehlschlagender Lauf wird zurückgenommen. Gesetzt werden ║                          │▕
          [Übersicht]     ▐││║ nur die Images, die beide Stacks betreiben.                  ║                          │▕
           Update-Regeln  ▐│╰║ Quelle mail-relay bei Commit 89abcdef0123: letzter Lauf      ║──────────────────────────╯▕
@@ -16,9 +16,9 @@
           Prüfung        ▕│╰║ (Einstellung promote.compare_images ist aus).                ║──────────────────────────╯▕
         Änderungen       ▕│╭║ APP_VERSION: 1.4.2 -> 1.5.0                                  ║──────────────────────────╮▕
         Läufe            ▕││║                                                              ║                          │▕
-        Container        ▕││║                             > abbrechen <  [ ja, ausführen ] ║                          │▕
+        Container        ▕││║                             > Abbrechen <  [ Ja, ausführen ] ║                          │▕
 ──────────────────────────││╚══════════════════════════════════════════════════════════════╝                          │▕
-    ⚙ Einstellungen       ││     Adds a dark theme.                                                                   │▕
+    ✲ Einstellungen       ││     Adds a dark theme.                                                                   │▕
   « Einklappen            ││                                                                                          │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

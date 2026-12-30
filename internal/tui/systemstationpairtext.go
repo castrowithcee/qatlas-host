@@ -41,7 +41,7 @@ const (
 
 func stationPairEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyInvite:          "invite station",
+		textKeyInvite:          "Invite station",
 		textTitleStationInvite: "Invite a control station",
 		textTitleStationToken:  "Pairing token",
 

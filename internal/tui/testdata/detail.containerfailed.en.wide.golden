@@ -1,29 +1,31 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  clear settings  ⌕ check registries  ✐ update rules  backup  back     ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  mail-relay                                                                                ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ◷ Monitoring          ││   ▾ ✗ A container of the stack failed.                                                   │▐
-  ▸ ▦ Software            ││     unhealthy: mail-relay-relay-1, since 10-30 11:05                                     │▐
-  ▸ ◌ Network             ││     Look at the log of the container and repair the cause.                               │▐
-  ▾ ▤ Deployment          ││     [ log (l) ]                                                                          │▐
-        Stacks            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-         [Overview]       │  mode      manual                                                                          ▐
-          Update rules    │  state     container failed                                                                ▐
-          Backup          │  findings  none                                                                            ▐
-          Compose         │  Failure   unhealthy: mail-relay-relay-1, since 10-30 11:05                                ▐
-          Check           │                                                                                            ▐
-        Changes           │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
-        Runs              ││ RELAY_VERSION  example/relay                                                             │▐
-        Containers        ││   3.1  up to date                                                                        │▐
-        Proposals         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Credentials       │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
-        Maintenance wind… ││ No containers of this stack. Deploying it creates them.                                  │▐
-        Notifications     │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Webhooks          │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-        Backups           ││ Never checked for updates, so there are no release notes.                                │▐
-        Limits            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+  ▸ ⊞ Overview            │ ▯ Log  ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup     ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  Open or close  ⊡ Checks  ▱ Files  
+  ▸ ⌔ Security            │ + Grant  ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                           
+  ▸ ▬ Backups             │  mail-relay                                                                                ▐
+  ▸ ▟ Monitoring          │                                                                                            ▐
+  ▸ ⬘ Software            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ◍ Network             ││   ▾ ✗ A container of the stack failed.                                                   │▐
+  ▾ ➤ Deployment          ││     unhealthy: mail-relay-relay-1, since 10-30 11:05                                     │▐
+        Stacks            ││     Look at the log of the container and repair the cause.                               │▐
+         [Overview]       ││     [ Log (l) ]                                                                          │▐
+          Update rules    │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+          Backup          │  mode      manual                                                                          ▐
+          Compose         │  state     container failed                                                                ▐
+          Check           │  findings  none                                                                            ▐
+        Changes           │  Failure   unhealthy: mail-relay-relay-1, since 10-30 11:05                                ▐
+        Runs              │                                                                                            ▐
+        Containers        │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+        Proposals         ││ RELAY_VERSION  example/relay                                                             │▐
+        Credentials       ││   3.1  up to date                                                                        │▐
+        Maintenance wind… │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Notifications     │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
+        Webhooks          ││ No containers of this stack. Deploying it creates them.                                  │▐
+        Backups           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Limits            │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ Never checked for updates, so there are no release notes.                                │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▐
                           ││ No secrets.                                                                              │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
@@ -37,11 +39,9 @@
                           │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▐
                           ││ No backups.                                                                              │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ succeeded  10-28 03:10  poll  31s                                                        │▐
-                          ││   20261028T031000Z-0000000e                                                              │▐
-──────────────────────────││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▐
-    ⚙ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  « Collapse              │╭─ Functions ──────────────────────────────────────────────────────────────────────────────╮▕
+                          │╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────││ succeeded  10-28 03:10  poll  31s                                                        │▕
+    ✲ Settings            ││   20261028T031000Z-0000000e                                                              │▕
+  « Collapse              ││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

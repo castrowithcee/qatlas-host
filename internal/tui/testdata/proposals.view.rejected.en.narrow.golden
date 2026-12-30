@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
-  ◎  │  stack folder                                                     p-0002 
-  ▣  │                                                                          
-  ◈  │  from       ben (1002)                                                   
-  ◷  │  submitted  10-28 08:00                                                  
-  ▦  │  expires    11-11 08:00                                                  
-  ◌  │  state      rejected                                                     
- [▤] │    reason: the folder holds another project                              
+  ⊞  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
+  ▭  │  stack folder                                                     p-0002 
+  ⌔  │                                                                          
+  ▬  │  from       ben (1002)                                                   
+  ▟  │  submitted  10-28 08:00                                                  
+  ⬘  │  expires    11-11 08:00                                                  
+  ◍  │  state      rejected                                                     
+ [➤] │    reason: the folder holds another project                              
      │                                                                          
      │  Proposed                                                                
      │    path: /srv/repo-example                                               
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

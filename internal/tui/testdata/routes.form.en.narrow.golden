@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Software › Routes                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                ↯ actions  ⍰ help 
-  ◎  │  Add a route                                                             
-  ▣  │                                                                          
-  ◈  │This sends the requests for the domain over HTTPS to one service of one   
-  ◷  │stack, or to a port on this host. A stack service gets a network of its   
- [▦] │own with the proxy, so no other app can reach it through the proxy. The   
-  ◌  │domain must point at this host.                                           
-  ▤  │                                                                          
+  ⊞  │ ⇤ Discard                                              ↯ Actions  ? Help 
+  ▭  │  Add a route                                                             
+  ⌔  │                                                                          
+  ▬  │This sends the requests for the domain over HTTPS to one service of one   
+  ▟  │stack, or to a port on this host. A stack service gets a network of its   
+ [⬘] │own with the proxy, so no other app can reach it through the proxy. The   
+  ◍  │domain must point at this host.                                           
+  ➤  │                                                                          
      │Domain                                                                   ▐
      │ _                                                                       ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
@@ -15,10 +15,10 @@
      │Goes to                                                                  ▐
      │ a service of a stack                                                  ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
-     │Stack                                                                    ▕
-     │ empty                                                                   ▕
-─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+─────│Stack                                                                    ▕
+  ✲  │ empty                                                                   ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

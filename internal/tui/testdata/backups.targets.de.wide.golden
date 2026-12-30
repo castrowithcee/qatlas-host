@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Ziel hinzufügen  ⌖ prüfen  Stände  ⌾ Schlüssel zeigen  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │                                                                                             
-  ▸ ▣ Sicherheit          │  NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG  VERWAHRT VON            
-  ▾ ◈ Backups             │  ───────────────────────────────────────────────────────────────────────────────            
-       [Ziele]            │> disk     Ordner  restic    /mnt/backup/restic           keine      -                       
-        Regelmäßiges Bac… │  offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort   -                       
-        Host wiederherst… │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ + Ziel hinzufügen  ⬚ Prüfen  ⇈ Stände  ◉ Schlüssel zeigen  ⌫ Entfernen  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                    
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▾ ▬ Backups             │  NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG  VERWAHRT VON            
+       [Ziele]            │  ───────────────────────────────────────────────────────────────────────────────            
+        Regelmäßiges Bac… │> disk     Ordner  restic    /mnt/backup/restic           keine      -                       
+        Host wiederherst… │  offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort   -                       
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

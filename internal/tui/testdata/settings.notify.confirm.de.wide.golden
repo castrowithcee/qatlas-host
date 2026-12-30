@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  Einstellungen des Kanals                                                                   
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Webhook-URL                                                                                  
-  ▸ ◷ Überwachung        ▐│ (eingegeben, verborgen)                                                                     
-  ▸ ▦ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Netzwerk           ▐│S╔═ Benachrichtigungskanal anlegen ═════════════════════════ × ═╗                            
-  ▾ ▤ Deployment         ▐│ ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║                            
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Einstellungen des Kanals                                                                   
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Webhook-URL                                                                                  
+  ▸ ▟ Überwachung        ▐│ (eingegeben, verborgen)                                                                     
+  ▸ ⬘ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Netzwerk           ▐│S╔═ Benachrichtigungskanal anlegen ═════════════════════════ × ═╗                            
+  ▾ ➤ Deployment         ▐│ ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║                            
         Stacks           ▐│━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Änderungen       ▐│v║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║                            
         Läufe            ▐│L║ wieder.                                                      ║                            
         Container        ▐│ ║                                                              ║                         ▾  
-        Vorschläge       ▐│─║                             > abbrechen <  [ ja, ausführen ] ║─────────────────────────── 
+        Vorschläge       ▐│─║                             > Abbrechen <  [ Ja, ausführen ] ║─────────────────────────── 
         Zugangsdaten     ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Wartungsfenster  ▐│                                                                                             
        [Benachrichtigun…]▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

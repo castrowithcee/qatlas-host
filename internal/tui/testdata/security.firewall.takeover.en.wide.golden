@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + take over firewall  ✐ port reason  zone  menu  ⇄ reload  ✕ quit         ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Security            ││   ▾ ⓘ Qatlas Host can take over the firewall of nftables.                                │ 
+  ▸ ⊞ Overview            │ + Take over firewall  ✎ Port reason  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit     ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Security            ││   ▾ ⓘ Qatlas Host can take over the firewall of nftables.                                │ 
         Assessment        ││     It takes two steps, each with its own question. Step 1 turns ufw on with the rules   │ 
         SSH               ││     below while nftables stays on. Step 2 turns nftables off. If you do not log in anew  │ 
         Firewall          ││     and confirm within 10m, Qatlas Host takes the step back. Each step can also be       │ 
 >        [Rules and por…] ││     undone on Host > Changes.                                                            │ 
-          Blocked addres… ││     [ take over firewall (n) ]                                                           │ 
+          Blocked addres… ││     [ Take over firewall (n) ]                                                           │ 
         Unusual activity  │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
         First setup       │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◈ Backups             ││ Firewall: nftables                                                                       │ 
-  ▸ ◷ Monitoring          ││ Who leads it: another tool leads it, Qatlas Host only assesses it                        │ 
-  ▸ ▦ Software            ││ Rules: read                                                                              │ 
-  ▸ ◌ Network             ││ Docker uses: Docker is not installed                                                     │ 
-  ▸ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▬ Backups             ││ Firewall: nftables                                                                       │ 
+  ▸ ▟ Monitoring          ││ Who leads it: another tool leads it, Qatlas Host only assesses it                        │ 
+  ▸ ⬘ Software            ││ Rules: read                                                                              │ 
+  ▸ ◍ Network             ││ Docker uses: Docker is not installed                                                     │ 
+  ▸ ➤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │╭─ Taking the firewall over into ufw ─────────────────────── every rule can be taken over ─╮ 
                           ││ nftables inet filter input (both): tcp dport 22 accept                                   │ 
                           ││   -> ufw allow 22/tcp                                                                    │ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Speicher aufräumen                                                                  p-0040 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Begründung: disk is filling up                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  von          ana (1001)                                                                    
-  ▸ ◌ Netzwerk            │  eingereicht  10-30 15:00                                                                   
-  ▾ ▤ Deployment          │  läuft ab     11-13 15:00                                                                   
+  ▸ ⊞ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Speicher aufräumen                                                                  p-0040 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Begründung: disk is filling up                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  von          ana (1001)                                                                    
+  ▸ ◍ Netzwerk            │  eingereicht  10-30 15:00                                                                   
+  ▾ ➤ Deployment          │  läuft ab     11-13 15:00                                                                   
         Stacks            │  Zustand      offen                                                                         
         Änderungen        │                                                                                             
         Läufe             │  Vorgeschlagen                                                                              
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

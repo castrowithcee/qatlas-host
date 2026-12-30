@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ log  ⇩ update  back to before update  back             ↯ actions  ⍰ help 
-  ◎  │  demo-stack                                                             ▐
-  ▣  │                                                                         ▐
-  ◈  │  mode      automatic                                                    ▐
-  ◷  │  state     deployed                                                     ▐
-  ▦  │  findings  1 warning                                                    ▐
-  ◌  │                                                                         ▕
- [▤] │╭─ Image versions ──────────────────────────────────────────────────────╮▕
+  ⊞  │ ▯ Log  ✦ Update  ↶ Back to before update               ↯ Actions  ? Help 
+  ▭  │ ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup           
+  ⌔  │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  Open or close  
+  ▬  │ ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export  ⌃ Collapse all       
+  ▟  │ ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                           
+  ⬘  │  demo-stack                                                             ▐
+  ◍  │                                                                         ▐
+ [➤] │  mode      automatic                                                    ▐
+     │  state     deployed                                                     ▕
+     │  findings  1 warning                                                    ▕
+     │                                                                         ▕
+     │╭─ Image versions ──────────────────────────────────────────────────────╮▕
      ││ APP_VERSION  example/app                                              │▕
      ││   1.4.2 -> 1.5.0  update available                                    │▕
      │╰───────────────────────────────────────────────────────────────────────╯▕
-     │╭─ Containers ──────────────────────────────────────────────────────────╮▕
-     ││ demo-stack-app-1  ok                                                  │▕
+─────│╭─ Containers ──────────────────────────────────────────────────────────╮▕
+  ✲  ││ demo-stack-app-1  ok                                                  │▕
      ││   example.invalid/app:1.4.2  3h2m                                     │▕
-     ││   shell command: curl --fail --silent --show-error http://localhost:… │▕
+  »  ││   shell command: curl --fail --silent --show-error http://localhost:… │▕
      ││   last result 2030-01-02 03:04:06, exit code 1: line 1                │▕
-     ││ demo-stack-db-1  unhealthy                                            │▕
-─────││   example.invalid/db:16  1m                                           │▕
-  ⚙  ││   command: pg_isready -h localhost                                    │▕
-  »  ││   last result 2030-01-02 03:04:06, exit code 1: localhost:5432 - no … │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

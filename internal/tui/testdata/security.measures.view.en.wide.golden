@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ ⊗ close  approve                                                          ↯ actions  ⍰ help 
+  ▾ ⊞ Overview            │ ⊗ Close  ✓ Approve                                                        ↯ Actions  ? Help 
         Overview          │  ⚠ Why proposed: “Suspicion of a break-in: deploy logged in from 203.0.113.9.” Proposal h-  
        [Proposals (2)]    │    0100 from Qatlas Host itself                                                             
-  ▸ ◎ Host                │                                                                                             
-  ▸ ▣ Security            │  Yes goes on to the question that shows the commands. Nothing is applied before you answer  
-  ▸ ◈ Backups             │  that one.                                                                                  
-  ▸ ◷ Monitoring          │  why proposed: Suspicion of a break-in: deploy logged in from 203.0.113.9.                  
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │  from       Qatlas Host itself                                                              
-  ▸ ▤ Deployment          │  submitted  10-30 16:00                                                                     
+  ▸ ▭ Host                │                                                                                             
+  ▸ ⌔ Security            │  Yes goes on to the question that shows the commands. Nothing is applied before you answer  
+  ▸ ▬ Backups             │  that one.                                                                                  
+  ▸ ▟ Monitoring          │  why proposed: Suspicion of a break-in: deploy logged in from 203.0.113.9.                  
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │  from       Qatlas Host itself                                                              
+  ▸ ➤ Deployment          │  submitted  10-30 16:00                                                                     
                           │  expires    10-30 00:00                                                                     
                           │  state      open                                                                            
                           │  Occasion   Suspicion of a break-in, see Security > Unusual activity                        
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

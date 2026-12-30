@@ -44,11 +44,11 @@ func TestCancelRunIsOfferedOnlyWithAnActiveRun(t *testing.T) {
 		t.Fatalf("offered on a stack without an active run:\n%s", m.render())
 	}
 	toActiveStack(m)
-	contains(t, m, "cancel run")
+	contains(t, m, "Cancel run")
 	send(m, "enter")
-	contains(t, m, "cancel run")
+	contains(t, m, "Cancel run")
 	send(m, "esc", "home", "enter")
-	if strings.Contains(m.render(), "cancel run") {
+	if strings.Contains(m.render(), "Cancel run") {
 		t.Fatalf("offered in the detail of a stack without an active run:\n%s", m.render())
 	}
 	send(m, "x")

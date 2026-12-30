@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
        [Benutzer]         │      ─────────────────────────────────────────────────────────────────────                  
         Gruppen           │  ▾ ■ Benutzer (3)                                                                           
         Ordner            │      ada           1000   ja                    ja      unbekannt                           
@@ -12,16 +12,16 @@
         Leitstellen       │      daemon        1      nein                  nein    unbekannt                           
         Dienste           │      nobody        65534  nein                  nein    unbekannt                           
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ Erledigt: cleo sperren: Danach ist kein Login mehr möglich,  ║                            
-  ▸ ◷ Überwachung         │ ║ weder mit Passwort noch mit SSH-Schlüssel.                   ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Netzwerk            │ ║ Journaleintrag 20261102T090000-0001. Host > Änderungen nimmt ║                            
-  ▸ ▤ Deployment          │ ║ ihn zurück.                                                  ║                            
+  ▸ ⌔ Sicherheit          │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ Erledigt: cleo sperren: Danach ist kein Login mehr möglich,  ║                            
+  ▸ ▟ Überwachung         │ ║ weder mit Passwort noch mit SSH-Schlüssel.                   ║                            
+  ▸ ⬘ Software            │ ║                                                              ║                            
+  ▸ ◍ Netzwerk            │ ║ Journaleintrag 20261102T090000-0001. Host > Änderungen nimmt ║                            
+  ▸ ➤ Deployment          │ ║ ihn zurück.                                                  ║                            
                           │ ║                                                              ║                            
                           │ ║ Prüfung: bestanden.                                          ║                            
                           │ ║                                                              ║                            
-                          │ ║                                                > schließen < ║                            
+                          │ ║                                                > Schließen < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           ││ Weitere Gruppen: media                                                                    │
                           ││ Zugang: kein Administrator                                                                │
 ──────────────────────────││ Login: unbekannt                                                                          │
-    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+    ✲ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

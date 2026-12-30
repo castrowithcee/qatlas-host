@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Compose-Dateien eines Stacks                                                               
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung bleiben           
-  ▸ ◷ Überwachung         │  unverändert.                                                                               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │●Dateien                                                                                     
-  ▾ ▤ Deployment          │ compose.prod.yaml, compose.yaml                    vorher: compose.yaml, compose.prod.yaml  
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Compose-Dateien eines Stacks                                                               
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung bleiben           
+  ▸ ▟ Überwachung         │  unverändert.                                                                               
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │●Dateien                                                                                     
+  ▾ ➤ Deployment          │ compose.prod.yaml, compose.yaml                    vorher: compose.yaml, compose.prod.yaml  
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Übersicht       │ in Merge-Reihenfolge, relativ zum Stack-Ordner. Leer nutzt die Dateien, die Compose selbst  
           Update-Regeln   │ findet                                                                                      
@@ -21,7 +21,7 @@
         Zugangsdaten      │ ║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║                            
         Wartungsfenster   │ ║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║                            
         Benachrichtigung… │ ║                                                              ║                            
-        Webhooks          │ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Webhooks          │ ║                             > Abbrechen <  [ Ja, ausführen ] ║                            
         Backups           │ ╚══════════════════════════════════════════════════════════════╝                            
         Limits            │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ➤ deploy  ⇩ update  pause  ⊗ Lauf abbrechen          ↯ Aktionen  ⍰ Hilfe 
-  ◎  │      STACK                 VERSION       VERFÜGBAR     ZUSTAND   BEFUNDE 
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │> [ ] a-running-media-srv   1.4.2         1.5.0         läuft     keine   
-  ◷  │  [ ] b-rollback-media-srv  2.0.1         aktuell       Rollback  keine   
-  ▦  │  [ ] c-unreadable-media    -             -             unlesbar  keine   
-  ◌  │  [ ] d-removed-media-srv   3.1           4.0.0 (neue…  entfernt  keine   
- [▤] │  [ ] e-stopped-media-srv   1.0           Fehler        gestoppt  keine   
+  ⊞  │ ➤ Deploy  ✦ Update  ❚ Pause  ⊗ Lauf abbrechen        ↯ Aktionen  ? Hilfe 
+  ▭  │ ⬚ Registries prüfen  ⬚ Alle prüfen  Details  ⌕ Suchen  Markieren         
+  ⌔  │ + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden                   
+  ▬  │      STACK                 VERSION       VERFÜGBAR     ZUSTAND   BEFUNDE 
+  ▟  │      ─────────────────────────────────────────────────────────────────── 
+  ⬘  │> [ ] a-running-media-srv   1.4.2         1.5.0         läuft     keine   
+  ◍  │  [ ] b-rollback-media-srv  2.0.1         aktuell       Rollback  keine   
+ [➤] │  [ ] c-unreadable-media    -             -             unlesbar  keine   
+     │  [ ] d-removed-media-srv   3.1           4.0.0 (neue…  entfernt  keine   
+     │  [ ] e-stopped-media-srv   1.0           Fehler        gestoppt  keine   
      │  [ ] f-paused-media-srv    latest        n. v.         pausiert  keine   
      │  [ ] g-pinned-media-srv    1.41.0, 16.…  ungeprüft     gepinnt   keine   
      │  [ ] h-down-media-srv      1.41.0, 16.…  ungeprüft     Ausfall   keine   
      │  [ ] i-failed-media-srv    1.41.0, 16.…  ungeprüft     Fehler    keine   
      │  [ ] j-pending-media-srv   1.41.0, 16.…  ungeprüft     offen     keine   
-     │  [ ] k-deployed-media-srv  1.41.0, 16.…  ungeprüft     deployt   keine   
-     │  [ ] l-new-media-srv       1.41.0, 16.…  ungeprüft     neu       keine   
+─────│  [ ] k-deployed-media-srv  1.41.0, 16.…  ungeprüft     deployt   keine   
+  ✲  │  [ ] l-new-media-srv       1.41.0, 16.…  ungeprüft     neu       keine   
      │  [ ] m-dirs-media-srv      1.41.0, 16.…  ungeprüft     Ordner    keine   
-     │                                                                          
-─────│                                                                          
-  ⚙  │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                  ⠋ Lauf a-running-media-srv 0:42

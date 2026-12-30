@@ -22,7 +22,7 @@ func TestFollowRemoteAsRootPreviewsThenFollows(t *testing.T) {
 	m := newTestModel(t, i18n.English, b, pageWidth, 40)
 	m.euid = func() int { return 0 }
 	onFolder(t, m, stackDir)
-	contains(t, m, "follow remote")
+	contains(t, m, "Follow remote")
 	send(m, "o", "y")
 	says(t, m, "Follow the remote of "+stackDir+" and leave 1 local commit(s) behind?", "local tweak", "Deployed again: web")
 	if len(b.follows) != 1 || b.follows[0].Head != "" {

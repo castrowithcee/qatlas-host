@@ -1,13 +1,19 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Log  Zurück                  ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  mail-relay                                     ▐
-  ▣  │                                                 ▐
-  ◈  │  Modus        manuell                           ▐
-  ◷  │  Zustand      beobachtet bis 12:00              ▐
-  ▦  │  Befunde      keine                             ▐
-  ◌  │  Beobachtung  Update bbbbbbbbbbbb bis 12:00, no…▐
- [▤] │  Update       APP_VERSION von 1.0.0 auf 2.0.0   ▐
+  ⊞  │ ▯ Log                        ↯ Aktionen  ? Hilfe 
+  ▭  │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen   
+  ⌔  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
+  ▬  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
+  ▟  │ Backup einspielen  ⊡ Prüfung  ▱ Dateien          
+  ⬘  │ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü   
+  ◍  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
+ [➤] │  mail-relay                                     ▐
+     │                                                 ▐
+     │  Modus        manuell                           ▐
+     │  Zustand      beobachtet bis 12:00              ▐
+     │  Befunde      keine                             ▐
+     │  Beobachtung  Update bbbbbbbbbbbb bis 12:00, no…▐
+     │  Update       APP_VERSION von 1.0.0 auf 2.0.0   ▐
      │    Ein Ausfall bis zum Ende bekommt einen       ▐
      │    Neustart. Hält er an, rollt Qatlas Host das  ▐
      │    Update mit dem Backup zurück, und Daten seit ▐
@@ -26,22 +32,16 @@
      │╭─ Changelog ───────────────────────────────────╮▐
      ││ Nie auf Updates geprüft, daher gibt es keine  │▐
      ││ Release-Notes.                                │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Geheimnisse ─────────────────────────────────╮▐
-     ││ Keine Geheimnisse.                            │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Webhooks ────────────────────────────────────╮▐
-     ││ Kein Webhook-Empfänger eingerichtet. Richte   │▐
-     ││ ihn unter Deployment > Webhooks ein.          │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Freigaben ───────────────────────────────────╮▐
-     ││ Eine Freigabe gilt für den Benutzer und für   │▐
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Geheimnisse ─────────────────────────────────╮▕
+     ││ Keine Geheimnisse.                            │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Webhooks ────────────────────────────────────╮▕
+     ││ Kein Webhook-Empfänger eingerichtet. Richte   │▕
+─────││ ihn unter Deployment > Webhooks ein.          │▕
+  ✲  │╰───────────────────────────────────────────────╯▕
+     │╭─ Freigaben ───────────────────────────────────╮▕
+  »  ││ Eine Freigabe gilt für den Benutzer und für   │▕
      ││ jeden Agenten, der unter seinem Konto         │▕
-     ││ arbeitet.                                     │▕
-     ││ Keine Freigaben für diesen Stack. z gibt eine │▕
-     ││ Aktion darauf frei.                           │▕
-─────│╰───────────────────────────────────────────────╯▕
-  ⚙  │╭─ Backups ─────────────────────────────────────╮▕
-  »  ││ Keine Backups.                                │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:00

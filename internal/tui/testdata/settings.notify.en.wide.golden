@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ + add  ✐ edit  ⌖ send test  remove  follow host  menu  ⇄ reload  back     ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  This instance sends through its own channels below, not through those of the host.         
-  ▸ ▣ Security           ▐│  NAME      TYPE     EVENTS              REPORT  TARGET                                      
-  ▸ ◈ Backups            ▐│  ────────────────────────────────────────────────────────────────────────────────────────   
-  ▸ ◷ Monitoring         ▐│> ops-hook  webhook  failed,rolled-back          -                                           
-  ▸ ▦ Software           ▐│  ops-mail  smtp     all                         mail.example.test:587 -> ops@example.test   
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ⊞ Overview           ▐│ + Add  ✎ Edit  ⨀ Send test  ⌫ Remove  Follow host  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⌔ Security           ▐│  This instance sends through its own channels below, not through those of the host.         
+  ▸ ▬ Backups            ▐│  NAME      TYPE     EVENTS              REPORT  TARGET                                      
+  ▸ ▟ Monitoring         ▐│  ────────────────────────────────────────────────────────────────────────────────────────   
+  ▸ ⬘ Software           ▐│> ops-hook  webhook  failed,rolled-back          -                                           
+  ▸ ◍ Network            ▐│  ops-mail  smtp     all                         mail.example.test:587 -> ops@example.test   
+  ▾ ➤ Deployment         ▐│                                                                                             
         Stacks           ▐│                                                                                             
         Changes          ▐│                                                                                             
         Runs             ▐│                                                                                             
@@ -18,7 +18,7 @@
        [Notifications]   ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

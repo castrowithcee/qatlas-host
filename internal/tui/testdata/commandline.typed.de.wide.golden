@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3       ╔═ Befehle ════════════════════════════════════════════════ × ═╗                            
-──────────────────────────┬─║  ⌕ res_                                                      ║────────────────────────────
-  ▸ ▣ Sicherheit         ▕│ ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║etails  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◈ Backups            ▐│ ║                                                              ║AND   BEFUNDE               
-  ▸ ◷ Überwachung        ▐│ ║ > do wiederaufnehmen            Die markierten oder …      g ║─────────────────           
-  ▸ ▦ Software           ▐│>║   do stack neu starten          Die Container der ma… ctrl+r ║oyt   1 Warnung             
-  ▸ ◌ Netzwerk           ▕│ ║   do backup einspielen          Ein Backup des Stack…      o ║n     keine                 
-  ▾ ▤ Deployment         ▕│ ║   do auslastung zeitraum        Den Zeitraum der gez…      W ║ernt  keine                 
-       [Stacks]          ▕│ ║   go einstellungen host-kanäle  Die Einstellungen be…        ║back  1 Fehler              
-──────────────────────────│ ║   go netzwerk adressen          Die Seite Adressen d…        ║t     keine                 
-    ⚙ Einstellungen       │ ║   do ihres nehmen               Die markierte Konfli…      > ║nnt   2 Warnungen           
-  « Einklappen            │ ║                                                              ║                            
+──────────────────────────┬─║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║────────────────────────────
+  ▸ ⌔ Sicherheit         ▕│ ║ ┃ ⌕ res_                                                   ┃ ║        ↯ Aktionen  ? Hilfe 
+  ▸ ▬ Backups            ▐│ ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║Neu laden  ✕ Beenden        
+  ▸ ▟ Überwachung        ▐│ ║                                                              ║AND   BEFUNDE               
+  ▸ ⬘ Software           ▐│ ║ > do wiederaufnehmen            Die markierten oder …      g▐║─────────────────           
+  ▸ ◍ Netzwerk           ▕│>║   do stack neu starten          Die Container der ma… ctrl+r▐║oyt   1 Warnung             
+  ▾ ➤ Deployment         ▕│ ║   do backup einspielen          Ein Backup des Stack…      o▐║n     keine                 
+       [Stacks]          ▕│ ║   do auslastung zeitraum        Den Zeitraum der gez…      W▐║ernt  keine                 
+──────────────────────────│ ║   go einstellungen host-kanäle  Die Einstellungen be…       ▐║back  1 Fehler              
+    ✲ Einstellungen       │ ║   go netzwerk adressen          Die Seite Adressen d…       ▕║t     keine                 
+  « Einklappen            │ ║                                                              ║nnt   2 Warnungen           
 ──────────────────────────┴─║ enter Öffnen oder bestätigen  esc Zurück                     ║────────────────────────────
                             ╚══════════════════════════════════════════════════════════════╝        ⠋ Lauf web-shop 0:42

@@ -117,7 +117,7 @@ func TestLogFilterSurvivesRewrittenLog(t *testing.T) {
 	timersOf[m].fire(t, m)
 	screen := m.render()
 	if got := m.log.view.Filter(); got.Count != 2 || m.log.view.Len() != 1 || !strings.Contains(screen, "fresh line") ||
-		strings.Contains(screen, "restart") {
+		strings.Contains(screen, "Restart") {
 		t.Fatalf("filter %+v, lines %d:\n%s", got, m.log.view.Len(), screen)
 	}
 }

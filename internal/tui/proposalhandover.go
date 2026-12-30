@@ -322,8 +322,8 @@ var proposalHandoverTexts = map[kittui.TextID][2]string{
 		"Hier endet nur ein Import, der auf einen Administrator wartet. Andere Übergaben enden von selbst oder über die Leitstelle.",
 	},
 	textKeyHovResolve: {
-		"resolve",
-		"beenden",
+		"Resolve",
+		"Übergabe klären",
 	},
 	textFieldHovOutcome: {
 		"Outcome",

@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-> ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ⚠ 2 Vorschläge nacheinander freigeben?                                                     
-  ▾ ▣ Sicherheit          │                                                                                             
+> ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ 2 Vorschläge nacheinander freigeben?                                                     
+  ▾ ⌔ Sicherheit          │                                                                                             
         Bewertung         │  Jeder wird als root in der gezeigten Reihenfolge angewendet. Lehnt eine Schutzregel einen  
         SSH               │  ab, ändert er nichts, und die anderen laufen trotzdem. Jeder andere Fehler hält den Rest   
         Firewall          │  an.                                                                                        
@@ -10,11 +10,11 @@
           Gesperrte Adre… │    Von Qatlas Host selbst                                                                   
        [Auffälligkeiten]  │    Begründung des Absenders: Suspicion of a break-in: deploy logged in from 203.0.113.9.    
         Ersteinrichtung   │    Lock deploy: no login is possible any more, with a password or an SSH key.               
-  ▸ ◈ Backups             │  Host · Host-Änderung · h-0101                                                              
-  ▸ ◷ Überwachung         │    Von Qatlas Host selbst                                                                   
-  ▸ ▦ Software            │    Begründung des Absenders: Suspicion of a break-in: deploy logged in from 203.0.113.9.    
-  ▸ ◌ Netzwerk            │    End the login session 42 of deploy that began at 2030-01-02 03:04:05 (UTC): the login is 
-  ▸ ▤ Deployment          │    cut off and every program it started ends, also one left running in the background such  
+  ▸ ▬ Backups             │  Host · Host-Änderung · h-0101                                                              
+  ▸ ▟ Überwachung         │    Von Qatlas Host selbst                                                                   
+  ▸ ⬘ Software            │    Begründung des Absenders: Suspicion of a break-in: deploy logged in from 203.0.113.9.    
+  ▸ ◍ Netzwerk            │    End the login session 42 of deploy that began at 2030-01-02 03:04:05 (UTC): the login is 
+  ▸ ➤ Deployment          │    cut off and every program it started ends, also one left running in the background such  
                           │    as tmux. Every other session of deploy stays. Services of deploy stay too, unless this   
                           │    was the last session: then the system stops them as after every logout, except with      
                           │    lingering. deploy can log in again. This cannot be undone.                               
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

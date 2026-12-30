@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Sicherheit          ││   ▾ ⓘ Qatlas Host kann die Firewall von nftables übernehmen.                             │ 
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Sicherheit          ││   ▾ ⓘ Qatlas Host kann die Firewall von nftables übernehmen.                             │ 
         Bewertung         ││     Das geht in zwei Schritten, jeder mit eigener Rückfrage. Schritt 1 schaltet ufw mit  │ 
         SSH               ││     den Regeln unten ein, während nftables an bleibt. Schritt 2 schaltet nftables ab.    │ 
         Firewall          ││     Meldest du dich nicht neu an und bestätigst innerhalb von 10m, nimmt Qatlas Host den │ 
@@ -10,11 +10,11 @@
           Gesperrte Adre… ││╔═ Host ändern ════════════════════════════════════════════ × ═╗                          │ 
         Auffälligkeiten   ││║ ⚠ Firewall von nftables übernehmen, Schritt 1 von 2: ufw mit ║                          │ 
         Ersteinrichtung   │╰║   den gezeigten Regeln einschalten?                          ║──────────────────────────╯ 
-  ▸ ◈ Backups             │╭║                                                              ║──────────────────────────╮ 
-  ▸ ◷ Überwachung         ││║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                          │ 
-  ▸ ▦ Software            ││║ machen.                                                      ║rtet sie nur              │ 
-  ▸ ◌ Netzwerk            ││║ Qatlas Host schaltet ufw ein und legt die Regeln von         ║                          │ 
-  ▸ ▤ Deployment          ││║ nftables als ufw-Regeln an, je für alle, über IPv4 und IPv6, ║                          │ 
+  ▸ ▬ Backups             │╭║                                                              ║──────────────────────────╮ 
+  ▸ ▟ Überwachung         ││║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                          │ 
+  ▸ ⬘ Software            ││║ machen.                                                      ║rtet sie nur              │ 
+  ▸ ◍ Netzwerk            ││║ Qatlas Host schaltet ufw ein und legt die Regeln von         ║                          │ 
+  ▸ ➤ Deployment          ││║ nftables als ufw-Regeln an, je für alle, über IPv4 und IPv6, ║                          │ 
                           │╰║ mit dem Kommentar "taken over from ...". nftables bleibt an, ║──────────────────────────╯ 
                           │╭║ darum muss eine Verbindung vorerst beide Firewalls           ║el lässt sich übernehmen ─╮ 
                           ││║ passieren. Noch wird nichts abgeschaltet.                    ║                          │ 
@@ -27,14 +27,14 @@
                           │ ║ $ ufw --force enable                                         ║ darum keine Ports. Du      
                           │ ║ $ systemctl enable --now ufw.service                         ║ewahrt die Notiz in einer   
                           │ ║                                                              ║                            
-                          │╭║                              > abbrechen <  [ ja, mit sudo ] ║────────────────────── 1 ─╮ 
+                          │╭║                              > Abbrechen <  [ Ja, mit sudo ] ║────────────────────── 1 ─╮ 
                           ││╚══════════════════════════════════════════════════════════════╝                          │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

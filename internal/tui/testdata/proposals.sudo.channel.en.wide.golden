@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  ⚠ Approve proposal p-0013 and add the channel deploy-hook (webhook)?                       
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Yes runs the command shown. It marks the proposal as approved and then adds the channel    
-  ▸ ◷ Monitoring          │  with the secret parts you entered, the way qhost notify add adds it. The secret parts go   
-  ▸ ▦ Software            │  to the command on standard input only, never into the command line, and are never kept on  
-  ▸ ◌ Network             │  the proposal. It refuses and applies nothing if the proposal is not the one you see.       
-  ▾ ▤ Deployment          │    The channel would be added. No channel of this name exists now. The proposal holds no    
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Approve proposal p-0013 and add the channel deploy-hook (webhook)?                       
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Yes runs the command shown. It marks the proposal as approved and then adds the channel    
+  ▸ ▟ Monitoring          │  with the secret parts you entered, the way qhost notify add adds it. The secret parts go   
+  ▸ ⬘ Software            │  to the command on standard input only, never into the command line, and are never kept on  
+  ▸ ◍ Network             │  the proposal. It refuses and applies nothing if the proposal is not the one you see.       
+  ▾ ➤ Deployment          │    The channel would be added. No channel of this name exists now. The proposal holds no    
         Stacks            │    secret parts: you enter them on approving.                                               
         Changes           │                                                                                             
         Runs              │    $ sudo qhost proposal approve p-0013 --fingerprint fp-p-0013 --confirm --output json     
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

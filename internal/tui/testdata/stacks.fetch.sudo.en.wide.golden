@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
-  ▸ ▣ Security           ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups            ▐│> ▾ [ ] ■ /srv/stacks-example (6)  clone                                 polled 2026-10-30 … 
-  ▸ ◷ Monitoring         ▐│      [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
-  ▸ ▦ Software           ▐│ ╔═ Stack folders ══════════════════════════════════════════ × ═╗nding   none                
-  ▸ ◌ Network            ▐│ ║ ⚠ Fetch the stack folder /srv/stacks-example now?            ║moved   none                
-  ▾ ▤ Deployment         ▐│ ║                                                              ║llback  1 error             
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
+  ▸ ⌔ Security           ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups            ▐│> ▾ [ ] ■ /srv/stacks-example (6)  clone                                 polled 2026-10-30 … 
+  ▸ ▟ Monitoring         ▐│      [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
+  ▸ ⬘ Software           ▐│ ╔═ Stack folders ══════════════════════════════════════════ × ═╗nding   none                
+  ▸ ◍ Network            ▐│ ║ ⚠ Fetch the stack folder /srv/stacks-example now?            ║moved   none                
+  ▾ ➤ Deployment         ▐│ ║                                                              ║llback  1 error             
        [Stacks]          ▐│ ║ Updates the remote-tracking branch. The working copy stays   ║nning   none                
         Changes          ▐│ ║ as it is.                                                    ║nned    2 warnings          
         Runs             ▐│ ║ $ sudo qhost repo fetch --dir /srv/stacks-example --output   ║                            
         Containers       ▐│ ║   json                                                       ║                            
         Proposals        ▐│ ║                                                              ║                            
-        Credentials      ▐│ ║                               > cancel <  [ yes, with sudo ] ║                            
+        Credentials      ▐│ ║                               > Cancel <  [ Yes, with sudo ] ║                            
         Maintenance wind…▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Notifications    ▕│                                                                                             
         Webhooks         ▕│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
 ──────────────────────────││ address: ssh://git.example.test/ops/stacks.git                                            │
-    ⚙ Settings            ││ last poll: Fri 2026-10-30 14:30                                                           │
+    ✲ Settings            ││ last poll: Fri 2026-10-30 14:30                                                           │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

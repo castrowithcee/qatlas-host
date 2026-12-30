@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group  way  menu  ⇄ reload  ✕ quit  back                                  ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││   ▾ ⚠ This control station waits for the admission.                                       │
-  ▸ ◈ Backups             ││     This host came with the list of another control station and has not let this one in   │
-  ▸ ◷ Monitoring          ││     yet. The state above is the last one that list named. Only the host decides.          │
-  ▸ ▦ Software            ││     Next step: An administrator of the host compares the key of this control station and  │
-  ▸ ◌ Network             ││     applies the proposal there under Overview > Proposals. The next query then gets in, R │
-  ▸ ▤ Deployment          ││     asks now.                                                                             │
-    ⌖[Control]            ││     [ reload (R) ]                                                                        │
+  ▸ ⊞ Overview            │ ⟫ Group  ⊤ Way  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                          ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⌔ Security            ││   ▾ ⚠ This control station waits for the admission.                                       │
+  ▸ ▬ Backups             ││     This host came with the list of another control station and has not let this one in   │
+  ▸ ▟ Monitoring          ││     yet. The state above is the last one that list named. Only the host decides.          │
+  ▸ ⬘ Software            ││     Next step: An administrator of the host compares the key of this control station and  │
+  ▸ ◍ Network             ││     applies the proposal there under Overview > Proposals. The next query then gets in, R │
+  ▸ ➤ Deployment          ││     asks now.                                                                             │
+    ⊜[Control]            ││     [ Reload (R) ]                                                                        │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │  db.example.org:2222                                                                        
                           │                                                                                             
@@ -28,7 +28,7 @@
                           ││ Group                           -                                                        │ 
                           ││ Host key fingerprint                                                                     │ 
 ──────────────────────────││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │ 
-    ⚙ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+    ✲ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

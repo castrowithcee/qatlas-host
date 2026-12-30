@@ -69,7 +69,7 @@ const (
 
 func vaultStateEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyVault:          "vault",
+		textKeyVault:          "Vault",
 		textVaultOpenMachine:  "Vault: open. It encrypts the credentials of the host and opens by itself after a restart.",
 		textVaultOpenStrict:   "Vault: open, strict. After a restart only a person opens it. {vault} changes how it opens, the passphrase or the recovery key.",
 		textVaultLocked:       "Vault: LOCKED, %s. The credentials of the host cannot be used, so its channels cannot send. {vault} opens it with the passphrase or the recovery key.",

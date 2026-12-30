@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ► markierte starten lassen  ► alle starten lassen  so lassen            ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││   ▾ ⚠ Neue Stacks warten auf deine Entscheidung.                                          │
-  ▸ ◈ Backups             ││     300 neue Stacks sind seit Fr 2026-10-30 14:00 angehalten, keiner davon läuft. Über    │
-  ▸ ◷ Überwachung         ││     der Grenze: 10 neue Stacks auf einmal.                                                │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Netzwerk            │  Angehaltene neue Stacks in /srv/stacks-example                                             
-  ▾ ▤ Deployment          │  Lass sie einmalig starten, hebe die Grenze an oder lass sie, wie sie sind. Die übrigen     
-       [Stacks]           │  Stacks laufen weiter wie bisher.                                                           
-        Änderungen        │                                                                                             
-        Läufe             │      STACK    ORDNER        NACH DEM ZULASSEN                                               
-        Container         │      ──────────────────────────────────────────────────────────────────────                 
-        Vorschläge        │  [-] alle (300)                                                                            ▐
-        Zugangsdaten      │  [ ] new-001  apps/new-001  kann nicht starten: nicht lesbar                               ▕
-        Wartungsfenster   │  [ ] new-002  apps/new-002  kann nicht starten: nicht committete Änderungen                ▕
-        Benachrichtigung… │> [x] new-003  apps/new-003  kann nicht starten: Name schon vergeben                        ▕
-        Webhooks          │  [ ] new-004  apps/new-004  startet                                                        ▕
-        Backups           │  [ ] new-005  apps/new-005  startet                                                        ▕
-        Limits            │  [ ] new-006  apps/new-006  startet                                                        ▕
-──────────────────────────│  [ ] new-007  apps/new-007  startet                                                        ▕
-    ⚙ Einstellungen       │  [ ] new-008  apps/new-008  startet                                                        ▕
-  « Einklappen            │  [ ] new-009  apps/new-009  startet                                                        ▕
+  ▸ ⊞ Übersicht           │ ✓ Markierte starten lassen  ✓ Alle starten lassen  ✎ Grenze anheben     ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ Markieren  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ So lassen                            
+  ▸ ⌔ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││   ▾ ⚠ Neue Stacks warten auf deine Entscheidung.                                          │
+  ▸ ▟ Überwachung         ││     300 neue Stacks sind seit Fr 2026-10-30 14:00 angehalten, keiner davon läuft. Über    │
+  ▸ ⬘ Software            ││     der Grenze: 10 neue Stacks auf einmal.                                                │
+  ▸ ◍ Netzwerk            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ➤ Deployment          │  Angehaltene neue Stacks in /srv/stacks-example                                             
+       [Stacks]           │  Lass sie einmalig starten, hebe die Grenze an oder lass sie, wie sie sind. Die übrigen     
+        Änderungen        │  Stacks laufen weiter wie bisher.                                                           
+        Läufe             │                                                                                             
+        Container         │      STACK    ORDNER        NACH DEM ZULASSEN                                               
+        Vorschläge        │      ──────────────────────────────────────────────────────────────────────                 
+        Zugangsdaten      │  [-] alle (300)                                                                            ▐
+        Wartungsfenster   │  [ ] new-001  apps/new-001  kann nicht starten: nicht lesbar                               ▕
+        Benachrichtigung… │  [ ] new-002  apps/new-002  kann nicht starten: nicht committete Änderungen                ▕
+        Webhooks          │> [x] new-003  apps/new-003  kann nicht starten: Name schon vergeben                        ▕
+        Backups           │  [ ] new-004  apps/new-004  startet                                                        ▕
+        Limits            │  [ ] new-005  apps/new-005  startet                                                        ▕
+──────────────────────────│  [ ] new-006  apps/new-006  startet                                                        ▕
+    ✲ Einstellungen       │  [ ] new-007  apps/new-007  startet                                                        ▕
+  « Einklappen            │  [ ] new-008  apps/new-008  startet                                                        ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

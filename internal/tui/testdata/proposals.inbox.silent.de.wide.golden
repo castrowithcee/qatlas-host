@@ -1,15 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht           │ freigeben  ⊘ ablehnen  filtern  Details  ⌕ Suchen  markieren  Zurück    ↯ Aktionen  ⍰ Hilfe 
-        Übersicht         │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-       [Vorschläge (3)]   ││     ⚠ Nicht jeder Dienst liefert seine Vorschläge.                                        │
-  ▸ ◎ Host                ││     Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge fehlen: no answer  │
-  ▸ ▣ Sicherheit          ││     [ Neu laden (R) ]                                                                     │
-  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Überwachung         │      BEREICH              ART              VON  BEGRÜNDUNG          LÄUFT AB     ZUSTAND    
-  ▸ ▦ Software            │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Netzwerk            │> [ ] Host                 Host-Änderung    ada  -                   11-13 09:00  offen      
-  ▸ ▤ Deployment          │  [ ] Deployment (system)  Wartungsfenster  ana  -                   11-13 12:00  offen      
+  ▾ ⊞ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ▿ Filtern  Details  ⌕ Suchen  Markieren        ↯ Aktionen  ? Hilfe 
+        Übersicht         │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                    
+       [Vorschläge (3)]   │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▭ Host                ││     ⚠ Nicht jeder Dienst liefert seine Vorschläge.                                        │
+  ▸ ⌔ Sicherheit          ││     Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge fehlen: no answer  │
+  ▸ ▬ Backups             ││     [ Neu laden (R) ]                                                                     │
+  ▸ ▟ Überwachung         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ⬘ Software            │      BEREICH              ART              VON  BEGRÜNDUNG          LÄUFT AB     ZUSTAND    
+  ▸ ◍ Netzwerk            │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ➤ Deployment          │> [ ] Host                 Host-Änderung    ada  -                   11-13 09:00  offen      
+                          │  [ ] Deployment (system)  Wartungsfenster  ana  -                   11-13 12:00  offen      
                           │  [ ] Host                 Host-Änderung    ben  Cleo needs to bui…  11-13 16:00  offen      
                           │  [ ] Host                 Host-Änderung    ada  -                   11-12 12:00  angewendet 
                           │  [ ] Host                 Host-Änderung    ben  -                   11-11 08:00  abgelehnt  
@@ -33,8 +34,7 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
+                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ close                        ↯ actions  ⍰ help 
-  ◎  │  /srv/reject-example cannot be taken over.       
-  ▣  │                                                  
-  ◈  │  Nothing was changed.                            
-  ◷  │                                                  
-  ▦  │    folder: /srv/reject-example                   
-  ◌  │    case: reject (the folder cannot be taken      
- [▤] │    over)                                         
+  ⊞  │ ⊗ Close                        ↯ Actions  ? Help 
+  ▭  │  /srv/reject-example cannot be taken over.       
+  ⌔  │                                                  
+  ▬  │  Nothing was changed.                            
+  ▟  │                                                  
+  ⬘  │    folder: /srv/reject-example                   
+  ◍  │    case: reject (the folder cannot be taken      
+ [➤] │    over)                                         
      │    reason: the folder is a repository whose      
      │    origin is no SSH address                      
      │    what to do: Set an SSH origin, or choose      
@@ -15,10 +15,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

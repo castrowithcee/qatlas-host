@@ -47,7 +47,7 @@ scenario_tui_sudo() {
 	tui_send y
 	tui_wait "[sudo] password for $admin" 30
 	tui_send C-c
-	tui_wait 'deploy finished: 0 ok, 1 failed' 30
+	tui_wait 'Deploy finished: 0 ok, 1 failed' 30
 	{ tui_screen | tr -s ' \n' '  '; tui_toast; } | grep -qiE 'interrupted|did not run it' ||
 		fail "the interface does not say that sudo was interrupted: $(tui_screen)"
 	tui_has 'qhost-exit' && fail "the interface ended with the Ctrl-C at the password prompt: $(tui_screen)"
@@ -69,7 +69,7 @@ scenario_tui_sudo() {
 	[ "$(tui_screen | grep -cF "[sudo] password for $admin")" = 1 ] || fail "an old sudo prompt shows after the handover: $(tui_screen)"
 	tui_type "$sa_login"
 	tui_send Enter
-	tui_wait 'deploy finished: 1 ok, 0 failed' 240
+	tui_wait 'Deploy finished: 1 ok, 0 failed' 240
 	tui_send Escape
 	sa_run=$(next_run demo-cache "$prev_run") || fail 'the deploy through sudo started no run of demo-cache'
 	wait_for "the run $sa_run" 240 run_finished demo-cache "$sa_run"
@@ -96,7 +96,7 @@ scenario_tui_sudo() {
 	tui_wait_noecho 30
 	tui_type "$sa_login"
 	tui_send Enter
-	tui_wait 'restart finished: 1 ok, 0 failed' 60
+	tui_wait 'Restart finished: 1 ok, 0 failed' 60
 	tui_send Escape
 	[ "$(docker exec "$host" docker inspect -f '{{.State.StartedAt}}' "$sa_single")" != "$sa_started" ] ||
 		fail "the restart through sudo did not restart $sa_single"
@@ -696,7 +696,7 @@ scenario_tui_secrets() {
 	tui_send Escape
 	tui_wait 'CURRENT' 10
 	tui_area deployment/creds
-	tui_wait_action remove 10
+	tui_wait_action Remove 10
 	tui_send n
 	tui_wait 'Set a credential' 10
 	tui_send Tab
@@ -829,7 +829,7 @@ scenario_tui_stack_files() {
 	tui_wait 'Done: Write the edited file' 60
 	tui_send Enter
 	tui_wait 'secrets.env saved' 15
-	tui_has 'deploy now' || fail "the question does not offer to deploy now: $(tui_screen)"
+	tui_has 'Deploy now' || fail "the question does not offer to deploy now: $(tui_screen)"
 	[ "$(docker exec "$host" cat "$sf_secrets")" = "DEMO_SECRET=$sf_new" ] || fail "$sf_secrets does not hold the new value"
 	[ "$(docker exec "$host" stat -c %U:%a "$sf_secrets")" = root:600 ] || fail "$sf_secrets has the wrong owner or mode after the write"
 	sf_prev=$(newest_run demo-stack)
@@ -837,7 +837,7 @@ scenario_tui_stack_files() {
 	tui_wait 'Deploy demo-stack?' 15
 	tui_has 'sudo qhost stack deploy' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
-	tui_wait 'deploy finished: 1 ok, 0 failed' 240
+	tui_wait 'Deploy finished: 1 ok, 0 failed' 240
 	tui_send Escape
 	sf_run=$(next_run demo-stack "$sf_prev") || fail 'the deploy through sudo started no run of demo-stack'
 	wait_for "the run $sf_run" 240 run_finished demo-stack "$sf_run"
@@ -1141,7 +1141,7 @@ scenario_tui_stack_network() {
 	tui_has 'sudo qhost stack network join' || fail "the question does not show the command: $(tui_screen)"
 	tui_excerpt 'Join the service app' 12
 	tui_send y
-	tui_wait 'deploy now' 60
+	tui_wait 'Deploy now' 60
 	tui_send n
 	tui_wait 'Qatlas Host file' 15
 	out=$(qd --output json stack network show demo-stack) || fail "stack network show failed: $out"
@@ -1157,7 +1157,7 @@ scenario_tui_stack_network() {
 	tui_has 'sudo qhost stack network leave' || fail "the question does not show the command: $(tui_screen)"
 	tui_excerpt 'End the join of the stack' 12
 	tui_send y
-	tui_wait 'close' 60
+	tui_wait 'Close' 60
 	tui_has 'external: true' || fail "the result does not show the lines for the compose file: $(tui_screen)"
 	tui_send Enter
 	tui_wait 'No join' 15

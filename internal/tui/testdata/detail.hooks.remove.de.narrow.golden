@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  demo-stack                                     ▐
-  ▣  │                                                 ▐
-  ◈  │  Modus    automatisch, Webhook                  ▐
-  ◷  │  Zustand  deployt                               ▐
-  ▦  │  Befunde  1 Warnung                             ▐
-  ◌  │                                                 ▐
- [▤] │╭─ Image-Versionen ─────────────────────────────╮▐
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  demo-stack                                     ▐
+  ⌔  │                                                 ▐
+  ▬  │  Modus    automatisch, Webhook                  ▐
+  ▟  │  Zustand  deployt                               ▐
+  ⬘  │  Befunde  1 Warnung                             ▐
+  ◍  │                                                 ▐
+ [➤] │╭─ Image-Versionen ─────────────────────────────╮▐
      ││ APP_VERSION  example/app                      │▐
      ││   1.4.2 -> 1.5.0  Update verfügbar            │▐
      │╰───────────────────────────────────────────────╯▐
@@ -33,7 +33,7 @@
   ║ Sekunden nicht mehr. Das lässt sich nicht        ║╯▐
   ║ rückgängig machen.                               ║╮▐
   ║                                                  ║│▐
-  ║                 > abbrechen <  [!ja, ausführen ] ║│▐
+  ║                 > Abbrechen <  [!Ja, ausführen ] ║│▐
   ╚══════════════════════════════════════════════════╝╯▐
      │╭─ Freigaben ───────────────────────────────────╮▐
      ││ Eine Freigabe gilt für den Benutzer und für   │▐
@@ -55,10 +55,10 @@
      ││   20261030T140200Z-0000000c                   │▕
      ││ fehlgeschlagen  10-29 02:00  poll  850ms      │▕
      ││   20261029T020000Z-00000010                   │▕
-     ││   compose pull failed: registry unreachable   │▕
-     │╰───────────────────────────────────────────────╯▕
-─────│╭─ Funktionen ──────────────────────────────────╮▕
-  ⚙  ││ Deploy  geht                                  │▕
-  »  ││   Compose starts the stack from compose.yaml  │▕
+─────││   compose pull failed: registry unreachable   │▕
+  ✲  │╰───────────────────────────────────────────────╯▕
+     │╭─ Funktionen ──────────────────────────────────╮▕
+  »  ││ Deploy  geht                                  │▕
+     ││   Compose starts the stack from compose.yaml  │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Protokoll                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Dienst  Menü  ⇄ Neu laden  ✕ Beenden  Zurück         ↯ Aktionen  ⍰ Hilfe 
- [◎] │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││   ▾ ✗ Das Aktionsprotokoll dieses Deploy-Dienstes lässt sich nicht     │
-  ◈  ││       lesen.                                                           │
-  ◷  ││     Der Deploy-Dienst der Engine rootless:alice ist nicht eingerichtet │
-  ▦  ││     oder läuft nicht.                                                  │
-  ◌  ││     [ Neu laden (R) ]                                                  │
-  ▤  │╰────────────────────────────────────────────────────────────────────────╯
+  ⊞  │ ⊜ Dienst  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück   ↯ Aktionen  ? Hilfe 
+ [▭] │╭────────────────────────────────────────────────────────────────────────╮
+  ⌔  ││   ▾ ✗ Das Aktionsprotokoll dieses Deploy-Dienstes lässt sich nicht     │
+  ▬  ││       lesen.                                                           │
+  ▟  ││     Der Deploy-Dienst der Engine rootless:alice ist nicht eingerichtet │
+  ⬘  ││     oder läuft nicht.                                                  │
+  ◍  ││     [ Neu laden (R) ]                                                  │
+  ➤  │╰────────────────────────────────────────────────────────────────────────╯
      │  Dienst: Deploy, Engine rootless:alice                                   
      │                                                                          
      │                                                                          
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

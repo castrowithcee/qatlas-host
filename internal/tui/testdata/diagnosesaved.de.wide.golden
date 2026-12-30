@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Überwachung        ▕│ ⌕ Suchen  ► mitlaufen  Zeitraum  ≣ Zeilen umbrechen  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▸ ▦ Software           ▐│  Dienstlog                                                                       alle Stufen
-  ▸ ◌ Netzwerk           ▐│  INFO service started version=1.2.3             ╭─────────────────────────────────────────╮ 
-  ▾ ▤ Deployment         ▐│  DEBUG poll tick                                │ ✓ Diagnosepaket gespeichert unter       │ 
-        Stacks           ▕│  WARN maintenance window without a bound source │   /home/demo/qhost/qhost-diagnose-demo- │ 
-        Änderungen       ▕│  ERROR registry unreachable                     │   20261030-170000.tar.gz. Es enthält    │ 
-       [Läufe]           ▕│                                                 │   Hostnamen und Pfade: prüfe es, bevor  │ 
+  ▸ ▟ Überwachung        ▕│ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ◷ Zeitstempel    ↯ Aktionen  ? Hilfe 
+  ▸ ⬘ Software           ▐│ ⬕ Log speichern  ▿ Stufe  ⬘ Diagnose  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              
+  ▸ ◍ Netzwerk           ▐│  Dienstlog                                      ╭─────────────────────────────────────────╮n
+  ▾ ➤ Deployment         ▐│  INFO service started version=1.2.3             │ ✓ Diagnosepaket gespeichert unter       │ 
+        Stacks           ▕│  DEBUG poll tick                                │   /home/demo/qhost/qhost-diagnose-demo- │ 
+        Änderungen       ▕│  WARN maintenance window without a bound source │   20261030-170000.tar.gz. Es enthält    │ 
+       [Läufe]           ▕│  ERROR registry unreachable                     │   Hostnamen und Pfade: prüfe es, bevor  │ 
 ──────────────────────────│                                                 │   du es weitergibst.                    │ 
-    ⚙ Einstellungen       │                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
-  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [╰─────────────────────────────────────────╯4
+    ✲ Einstellungen       │                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+  « Einklappen            │[ Mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [╰─────────────────────────────────────────╯4
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                  ⠋ Lauf web-shop 3:00:00

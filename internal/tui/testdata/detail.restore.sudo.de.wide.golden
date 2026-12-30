@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
-  ▸ ◷ Überwachung         │  Zustand  deployt                                                                          ▐
-  ▸ ▦ Software            │  Befunde  1 Warnung                                                                        ▐
-  ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  demo-stack                                                                                ▐
+  ▸ ⌔ Sicherheit          │                                                                                            ▐
+  ▸ ▬ Backups             │  Modus    automatisch                                                                      ▐
+  ▸ ▟ Überwachung         │  Zustand  deployt                                                                          ▐
+  ▸ ⬘ Software            │  Befunde  1 Warnung                                                                        ▐
+  ▸ ◍ Netzwerk            │                                                                                            ▐
+  ▾ ➤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
         Stacks            ││ APP_VERSION  example/app                                                                 │▐
          [Übersicht]      ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
           Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
@@ -23,7 +23,7 @@
         Benachrichtigung… ││║ $ sudo qhost stack backup restore --yes --output json --     ║                          │▕
         Webhooks          ││║   demo-stack 20261023T031000Z-4567cdef                       ║                          │▕
         Backups           ││║                                                              ║                          │▕
-        Limits            ││║                              > abbrechen <  [!ja, mit sudo ] ║                          │▕
+        Limits            ││║                              > Abbrechen <  [!Ja, mit sudo ] ║                          │▕
                           │╰╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▕
                           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
                           ││ API_SIGNING_KEY                                                                          │▕
@@ -34,7 +34,7 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
-    ⚙ Einstellungen       ││ arbeitet.                                                                                │▕
+    ✲ Einstellungen       ││ arbeitet.                                                                                │▕
   « Einklappen            ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

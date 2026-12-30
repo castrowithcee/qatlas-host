@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
-  ▸ ▣ Secu╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
-  ▸ ◈ Back║  ⌕ Search…                                                                                       ║          
-  ▸ ◷ Moni║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▦ Soft║   Appearance       │ [ add ]  [ edit ]  [ send test ]  [ remove ]  [ vault ]                     ║          
-  ▸ ◌ Netw║   General          │                                                                             ║          
-  ▾ ▤ Depl║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
-       [St║ > Host channels    │ │   ▾ ⚠ Credentials of the host lie unencrypted.                           │║          
-        Ch║   Storage          │ │     Credentials without a vault: 2. $ sets up a vault that encrypts      │║          
-        Ru║   Areas            │ │     them.                                                                │║          
-        Co║                    │ │     [ vault ($) ]                                                        │║          
-        Pr║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
-        Cr║                 ╔═ Done ═══════════════════════════════════════════════════ × ═╗                 ║          
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ⌔ Secu╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
+  ▸ ▬ Back║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+  ▸ ▟ Moni║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ⬘ Soft║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◍ Netw║   Appearance       │ [ Add ]  [ Edit ]  [ Send test ]  [ Remove ]  [ Vault ]                     ║          
+  ▾ ➤ Depl║   General          │                                                                             ║          
+       [St║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+        Ch║ > Host channels    │ │   ▾ ⚠ Credentials of the host lie unencrypted.                           │║          
+        Ru║   Storage          │ │     Credentials without a vault: 2. $ sets up a vault that encrypts      │║          
+        Co║   Areas            │ │     them.                                                                │║          
+        Pr║                    │ │     [ Vault ($) ]                                                        │║          
+        Cr║                 ╔═ Done ═══════════════════════════════════════════════════ × ═╗────────────────╯║          
         Ma║                 ║ The vault is set up.                                         ║                 ║          
         No║                 ║                                                              ║                 ║          
         We║                 ║ Recovery key: recovery-demo-key-0123456789                   ║                 ║          
         Ba║                 ║ It is shown only now. Keep it where the server does not hold ║                 ║          
         Li║                 ║ it.                                                          ║                 ║          
           ║                 ║                                                              ║                 ║          
-          ║                 ║                                                    > close < ║                 ║          
+          ║                 ║                                                    > Close < ║                 ║          
           ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
@@ -32,9 +32,9 @@
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                                                                                                  ║          
-          ║ n add  e edit  t send test  delete/d remove  $ vault  R reload  / search  esc close              ║          
+          ║ n Add  e Edit  t Send test  delete/d Remove  $ Vault  R reload  / search  esc close              ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

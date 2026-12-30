@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Fenster zurücksetzen                                             p-0032 
-  ▣  │                                                                          
-  ◈  │  von          ana (1001)                                                 
-  ◷  │  eingereicht  10-30 13:00                                                
-  ▦  │  läuft ab     11-13 13:00                                                
-  ◌  │  Zustand      offen                                                      
- [▤] │                                                                          
+  ⊞  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                                                      
+  ⌔  │  Fenster zurücksetzen                                             p-0032 
+  ▬  │                                                                          
+  ▟  │  von          ana (1001)                                                 
+  ⬘  │  eingereicht  10-30 13:00                                                
+  ◍  │  läuft ab     11-13 13:00                                                
+ [➤] │  Zustand      offen                                                      
+     │                                                                          
      │  Vorgeschlagen                                                           
      │    Kein weiterer Inhalt: Der Vorschlag bittet darum, das eigene          
      │    Wartungsfenster dieser Engine zu entfernen.                           
      │                                                                          
      │  Wirkung bei Anwendung jetzt                                             
      │    Das eigene Wartungsfenster dieser Engine (mon,thu 02:30 / 2h / UTC)   
-     │    wird entfernt. Ihre Wartungsläufe folgen dann dem Fenster des Hosts,  
-     │    oder dem Standardfenster, solange der Host keines hat. Das Fenster    
+─────│    wird entfernt. Ihre Wartungsläufe folgen dann dem Fenster des Hosts,  
+  ✲  │    oder dem Standardfenster, solange der Host keines hat. Das Fenster    
      │    des Hosts bleibt unberührt.                                           
-─────│                                                                          
-  ⚙  │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

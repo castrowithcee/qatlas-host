@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ commit  all ready  folder  files  ⌕ search  tick  menu  ⇄ reload  back    ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security           ▐││     ✗ Not every folder gives its changes.                                                 │
-  ▸ ◈ Backups            ▐││     The changes of /srv/local-example could not be read: cannot open the repository       │
-  ▸ ◷ Monitoring         ▐││     [ reload (R) ]                                                                        │
-  ▸ ▦ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Network            ▐│      STACK                FOLDER               FILES  STATE                                 
-  ▾ ▤ Deployment         ▐│      ──────────────────────────────────────────────────────────────                         
-        Stacks           ▐│  [ ] ▸ demo-stack         /srv/stacks-example  2      ready                                 
-       [Changes]         ▐│  [ ] ▸ mail-relay         /srv/stacks-example  1      ready                                 
-        Runs             ▐│  [ ] ▸ shop, shop-worker  /srv/stacks-example  1      ready                                 
-        Containers       ▐│> [ ] ▸ wiki               /srv/stacks-example  1      run under way                         
-        Proposals        ▐│  [ ] ▸ Other files        /srv/stacks-example  1      ready                                 
-        Credentials      ▐│                                                                                             
+  ▸ ⊞ Overview           ▐│ ✓ Commit  ☐ All ready  ∓ Folder  Files  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⌔ Security           ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups            ▐││     ✗ Not every folder gives its changes.                                                 │
+  ▸ ▟ Monitoring         ▐││     The changes of /srv/local-example could not be read: cannot open the repository       │
+  ▸ ⬘ Software           ▐││     [ Reload (R) ]                                                                        │
+  ▸ ◍ Network            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ➤ Deployment         ▐│      STACK                FOLDER               FILES  STATE                                 
+        Stacks           ▐│      ──────────────────────────────────────────────────────────────                         
+       [Changes]         ▐│  [ ] ▸ demo-stack         /srv/stacks-example  2      ready                                 
+        Runs             ▐│  [ ] ▸ mail-relay         /srv/stacks-example  1      ready                                 
+        Containers       ▐│  [ ] ▸ shop, shop-worker  /srv/stacks-example  1      ready                                 
+        Proposals        ▐│> [ ] ▸ wiki               /srv/stacks-example  1      run under way                         
+        Credentials      ▐│  [ ] ▸ Other files        /srv/stacks-example  1      ready                                 
         Maintenance wind…▐│                                                                                             
         Notifications    ▕│╭─ wiki ──────────────────────────────────────────────────────────────────── run under way ─╮
         Webhooks         ▕││ /srv/stacks-example                                                                       │
 ──────────────────────────││ invented detail of run-active                                                             │
-    ⚙ Settings            ││ N opens the folder, where a change is discarded and a conflict settled.                   │
+    ✲ Settings            ││ N opens the folder, where a change is discarded and a conflict settled.                   │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                   ⠋ Run web-shop 19:00:30  ● uncommitted

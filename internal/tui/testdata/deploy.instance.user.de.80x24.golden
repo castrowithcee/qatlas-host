@@ -1,24 +1,24 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │      STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE          
-  ▣  │      ──────────────────────────────────────────────────────────────      
-  ◈  │> [ ] demo-stack   1.4.2        1.5.0          deployt   1 Warnung        
-  ◷  │  ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗        
-  ▦  │  ║ Benutzer der rootless Engine (mit Engine: demo_ops, bob)     ║        
-  ◌  │  ║                                                              ║        
- [▤] │  ║  _                                                           ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │      STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE          
+  ⌔  │      ──────────────────────────────────────────────────────────────      
+  ▬  │> [ ] demo-stack   1.4.2        1.5.0          deployt   1 Warnung        
+  ▟  │  ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ Benutzer der rootless Engine (mit Engine: demo_ops, bob)     ║        
+  ◍  │  ║                                                              ║        
+ [➤] │  ║  _                                                           ║        
      │  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║en      
      │  ║   demo_ops                                                   ║        
      │  ║   bob                                                        ║        
      │  ║                                                              ║        
-     │  ║                           [ abbrechen ]  > Schritte zeigen < ║        
+     │  ║                           [ Abbrechen ]  > Schritte zeigen < ║        
      │  ║ tab Übernehmen                                               ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

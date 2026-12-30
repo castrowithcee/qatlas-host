@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Import a stack                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │A stack is set up here from the archive that 'export' wrote on another host. Qatlas Host     
-  ▸ ◷ Monitoring          │reads the whole archive first and shows you what the import would do. Nothing is changed     
-  ▸ ▦ Software            │before you confirm.                                                                          
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │File                                                                                         
+  ▸ ⊞ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Import a stack                                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │A stack is set up here from the archive that 'export' wrote on another host. Qatlas Host     
+  ▸ ▟ Monitoring          │reads the whole archive first and shows you what the import would do. Nothing is changed     
+  ▸ ⬘ Software            │before you confirm.                                                                          
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │File                                                                                         
        [Stacks]           │ _                                                                                           
         Changes           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Runs              │Absolute path of the archive, a file that ends in .tar.age.                                  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

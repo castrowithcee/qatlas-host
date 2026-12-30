@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                        ↯ actions  ⍰ help 
-  ◎  │  Propose to restart a service                    
-  ▣  │                                                  
-  ◈  │Proposes to restart one service: it stops and     
-  ◷  │starts again when an administrator of the host    
-  ▦  │applies the proposal.                             
-  ◌  │                                                  
-  ▤  │Service                                           
- [⌖] │ _                                                
+  ⊞  │ ⇤ Discard                      ↯ Actions  ? Help 
+  ▭  │  Propose to restart a service                    
+  ⌔  │                                                  
+  ▬  │Proposes to restart one service: it stops and     
+  ▟  │starts again when an administrator of the host    
+  ⬘  │applies the proposal.                             
+  ◍  │                                                  
+  ➤  │Service                                           
+ [⊜] │ _                                                
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │The full name of the service, such as             
      │nginx.service. It does not restart the host.      
@@ -21,10 +21,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

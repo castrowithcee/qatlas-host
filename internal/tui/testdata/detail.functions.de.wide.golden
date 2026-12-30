@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▕
-  ▸ ▣ Sicherheit         ▐││ erfolgreich  10-30 14:02  update  48s                                                    │▕
-  ▸ ◈ Backups            ▐││   20261030T140200Z-0000000c                                                              │▕
-  ▸ ◷ Überwachung        ▐││ fehlgeschlagen  10-29 02:00  poll  850ms                                                 │▕
-  ▸ ▦ Software           ▐││   20261029T020000Z-00000010                                                              │▕
-  ▸ ◌ Netzwerk           ▐││   compose pull failed: registry unreachable                                              │▕
-  ▾ ▤ Deployment         ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  ▸ ⊞ Übersicht          ▐│ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor  ⌫ Einstellungen entfernen    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ⬚ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ⌔ Sicherheit         ▐│ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien           
+  ▸ ▬ Backups            ▐│ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen  ⌄ Alle ausklappen  ≣ Menü        
+  ▸ ▟ Überwachung        ▐│ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⬘ Software           ▐││   20261029T020000Z-00000010                                                              │▕
+  ▸ ◍ Netzwerk           ▐││   compose pull failed: registry unreachable                                              │▕
+  ▾ ➤ Deployment         ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
         Stacks           ▐│╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────╮▕
          [Übersicht]     ▐││ Deploy  geht                                                                             │▕
           Update-Regeln  ▐││   Compose starts the stack from compose.yaml                                             │▕
@@ -16,13 +16,13 @@
           Prüfung        ▐││ Rollback mit Daten  geht                                                                 │▕
         Änderungen       ▐││   a failed run goes back to the previous commit and restores the backup it made before   │▕
         Läufe            ▐││   the change                                                                             │▕
-        Container        ▐││ Backup  geht                                                                             │▐
-        Vorschläge       ▐││   a backup saves the data directories data/db                                            │▐
-        Zugangsdaten     ▕││ Geheimnisse schwärzen  geht                                                              │▐
+        Container        ▐││ Backup  geht                                                                             │▕
+        Vorschläge       ▐││   a backup saves the data directories data/db                                            │▕
+        Zugangsdaten     ▕││ Geheimnisse schwärzen  geht                                                              │▕
         Wartungsfenster  ▕││   the values of secrets.env (2 key(s)) are redacted in logs and messages                 │▐
         Benachrichtigung…▕││ secrets-env-not-ignored  Warnung                                                         │▐
 ──────────────────────────││   secrets.env is not listed in .gitignore                                                │▐
-    ⚙ Einstellungen       ││   Zu tun: Add the line 'secrets.env' to the .gitignore.                                  │▐
+    ✲ Einstellungen       ││   Zu tun: Add the line 'secrets.env' to the .gitignore.                                  │▐
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

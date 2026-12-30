@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
-  ▸ ▣ Security           ▐│                                                                                            ▐
-  ▸ ◈ Backups            ▐│  mode      automatic                                                                       ▐
-  ▸ ◷ Monitoring         ▐│  state     deployed                                                                        ▐
-  ▸ ▦ Software           ▐│ ╔═ End the join ═══════════════════════════════════════════ × ═╗                           ▐
-  ▸ ◌ Network            ▐│ ║ ⚠ End the join of the stack demo-stack to its proxy network? ║                           ▕
-  ▾ ▤ Deployment         ▐│╭║                                                              ║──────────────────────────╮▕
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  demo-stack                                                                                ▐
+  ▸ ⌔ Security           ▐│                                                                                            ▐
+  ▸ ▬ Backups            ▐│  mode      automatic                                                                       ▐
+  ▸ ▟ Monitoring         ▐│  state     deployed                                                                        ▐
+  ▸ ⬘ Software           ▐│ ╔═ End the join ═══════════════════════════════════════════ × ═╗                           ▐
+  ▸ ◍ Network            ▐│ ║ ⚠ End the join of the stack demo-stack to its proxy network? ║                           ▕
+  ▾ ➤ Deployment         ▐│╭║                                                              ║──────────────────────────╮▕
         Stacks           ▐││║ The running containers of the stack are disconnected from    ║                          │▕
          [Overview]      ▐││║ the network immediately, and the network is removed. The     ║                          │▕
           Update rules   ▐│╰║ service keeps its other networks.                            ║──────────────────────────╯▕
           Backup         ▐│╭║                                                              ║──────────────────────────╮▕
-          Compose        ▕││║                                   > cancel <  [!yes, do it ] ║                          │▕
+          Compose        ▕││║                                   > Cancel <  [!Yes, do it ] ║                          │▕
           Check          ▕│╰╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▕
         Changes          ▕│╭─ Network ────────────────────────────────────────────────────────────────────────────────╮▕
         Runs             ▕││ qhost-proxy-demo-stack  Qatlas Host file                                                 │▕
         Containers       ▕││ Services: app                                                                            │▕
 ──────────────────────────││ File: /var/lib/qhost/join/demo-stack.yaml                                                │▕
-    ⚙ Settings            ││ To keep the join in the compose file instead, merge these lines into it:                 │▕
+    ✲ Settings            ││ To keep the join in the compose file instead, merge these lines into it:                 │▕
   « Collapse              ││   services:                                                                              │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

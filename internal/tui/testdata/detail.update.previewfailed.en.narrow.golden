@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                ↯ actions  ⍰ help 
-  ◎  │  Tag filters                                                             
-  ▣  │                                                                          
-  ◈  │Variable                                                                  
-  ◷  │ APP_VERSION                                                           ▾  
-  ▦  │───────────────────────────────────────────────────────────────────────── 
-  ◌  │Pattern                                                                   
- [▤] │ ^1_                                                                      
+  ⊞  │ ⇤ Discard                                              ↯ Actions  ? Help 
+  ▭  │  Tag filters                                                             
+  ⌔  │                                                                          
+  ▬  │Variable                                                                  
+  ▟  │ APP_VERSION                                                           ▾  
+  ⬘  │───────────────────────────────────────────────────────────────────────── 
+  ◍  │Pattern                                                                   
+ [➤] │ ^1_                                                                      
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │a regular expression, e.g. ^[0-9.]+$                                      
      │Template                                                                  
@@ -15,10 +15,10 @@
      │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
-─────│                                                   [ discard ]  [ apply ] 
-  ⚙  │                                                                          
-  »  │  No preview: the registry did not answer                                 
+─────│                                                                          
+  ✲  │                                                                          
+     │                                                   [ Discard ]  [ Apply ] 
+  »  │                                                                          
+     │  No preview: the registry did not answer                                 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

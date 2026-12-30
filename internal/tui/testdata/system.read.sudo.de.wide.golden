@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  /etc/secret-demo                                                                           
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  /etc/secret-demo                                                                           
         Benutzer          │  /etc/secret-demo wird gelesen...                                                           
         Gruppen           │                                                                                             
        [Ordner]           │                                                                                             
@@ -12,15 +12,15 @@
         Leitstellen       │                                                                                             
         Dienste           │                                                                                             
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │ ╔═ Als root lesen ═════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ ⚠ Nur root darf /etc/secret-demo lesen. Mit sudo lesen?      ║                            
-  ▸ ◌ Netzwerk            │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║                            
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │ ╔═ Als root lesen ═════════════════════════════════════════ × ═╗                            
+  ▸ ⬘ Software            │ ║ ⚠ Nur root darf /etc/secret-demo lesen. Mit sudo lesen?      ║                            
+  ▸ ◍ Netzwerk            │ ║                                                              ║                            
+  ▸ ➤ Deployment          │ ║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║                            
                           │ ║ $ sudo qhost host file --output json -- /etc/secret-demo     ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

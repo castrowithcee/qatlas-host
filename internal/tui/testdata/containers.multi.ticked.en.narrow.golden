@@ -1,16 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ tick movable  move ticked  preview  ⌕ search  back     ↯ actions  ⍰ help 
-  ◎  │  Target source: /srv/stacks-example                                      
-  ▣  │      FOLDER                 ENGINE  RUNNING  STATE                       
-  ◈  │      ─────────────────────────────────────────────────────────────────── 
-  ◷  │> [x] /srv/demo-foreign      system        1  movable                     
-  ▦  │  [ ] -                      system        1  not possible: the containe… 
-  ◌  │  [x] /srv/old-shop-example  system        1  movable, downtime           
- [▤] │  [ ] /srv/tidy-app-example  system        0  other-filesystem: differen… 
-     │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ☐ Tick movable  ➜ Move ticked  Preview  ⌕ Search       ↯ Actions  ? Help 
+  ▭  │ Tick  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                   
+  ⌔  │  Target source: /srv/stacks-example                                      
+  ▬  │      FOLDER                 ENGINE  RUNNING  STATE                       
+  ▟  │      ─────────────────────────────────────────────────────────────────── 
+  ⬘  │> [x] /srv/demo-foreign      system        1  movable                     
+  ◍  │  [ ] -                      system        1  not possible: the containe… 
+ [➤] │  [x] /srv/old-shop-example  system        1  movable, downtime           
+     │  [ ] /srv/tidy-app-example  system        0  other-filesystem: differen… 
      │                                                                          
      │                                                                          
      │                                                                          
@@ -34,7 +32,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

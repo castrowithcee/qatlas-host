@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Schlüssel des Repositorys von old                                                          
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▾ ◈ Backups             │Tippe den Schlüssel der Backups, den du beim Anlegen des Repositorys gesichert hast. Qatlas  
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Schlüssel des Repositorys von old                                                          
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▾ ▬ Backups             │Tippe den Schlüssel der Backups, den du beim Anlegen des Repositorys gesichert hast. Qatlas  
        [Ziele]            │Host öffnet das Repository damit, legt ihn verschlüsselt auf diesem Host ab und zeigt ihn    
         Regelmäßiges Bac… │hier nie an. Passt er nicht, wird nichts eingerichtet.                                       
         Host wiederherst… │                                                                                             
-  ▸ ◷ Überwachung         │Schlüssel                                                                                    
-  ▸ ▦ Software            │ _                                                                                           
-  ▸ ◌ Netzwerk            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ▤ Deployment          │der Schlüssel mit allen Gruppen und Bindestrichen                                            
+  ▸ ▟ Überwachung         │Schlüssel                                                                                    
+  ▸ ⬘ Software            │ _                                                                                           
+  ▸ ◍ Netzwerk            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ➤ Deployment          │der Schlüssel mit allen Gruppen und Bindestrichen                                            
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

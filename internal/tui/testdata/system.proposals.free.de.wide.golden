@@ -1,23 +1,23 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ausführen  ⊘ ablehnen  Details  ⌕ Suchen  markieren  Menü  Zurück       ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      VORSCHLAG  ART            VON  BEGRÜNDUNG         EINGEREICHT  LÄUFT AB     ZUSTAND    
-        Benutzer          │      ────────────────────────────────────────────────────────────────────────────────────── 
-        Gruppen           │  [ ] h-0001     Host-Änderung  ben  Cleo needs to bu…  10-30 16:00  11-13 16:00  offen      
-        Ordner            │  [ ] h-0002     Host-Änderung  ada  -                  10-30 09:00  11-13 09:00  offen      
-       [Vorschläge]       │  [ ] h-0003     Host-Änderung  ada  -                  10-29 12:00  11-12 12:00  angewendet 
-        Änderungen        │  [ ] h-0004     Host-Änderung  ben  -                  10-28 08:00  11-11 08:00  abgelehnt  
-        Protokoll         │> [ ] h-0005     freie Befehle  ben  -                  10-30 18:00  11-13 18:00  offen      
-        Updates           │                                                                                             
+  ▸ ⊞ Übersicht           │ ✓ Ausführen  ⊘ Ablehnen  Details  ⌕ Suchen  Markieren  ≣ Menü           ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+        Benutzer          │      VORSCHLAG  ART            VON  BEGRÜNDUNG         EINGEREICHT  LÄUFT AB     ZUSTAND    
+        Gruppen           │      ────────────────────────────────────────────────────────────────────────────────────── 
+        Ordner            │  [ ] h-0001     Host-Änderung  ben  Cleo needs to bu…  10-30 16:00  11-13 16:00  offen      
+       [Vorschläge]       │  [ ] h-0002     Host-Änderung  ada  -                  10-30 09:00  11-13 09:00  offen      
+        Änderungen        │  [ ] h-0003     Host-Änderung  ada  -                  10-29 12:00  11-12 12:00  angewendet 
+        Protokoll         │  [ ] h-0004     Host-Änderung  ben  -                  10-28 08:00  11-11 08:00  abgelehnt  
+        Updates           │> [ ] h-0005     freie Befehle  ben  -                  10-30 18:00  11-13 18:00  offen      
         Leitstellen       │                                                                                             
         Dienste           │                                                                                             
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

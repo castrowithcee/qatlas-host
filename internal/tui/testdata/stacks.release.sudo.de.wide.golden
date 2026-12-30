@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups            ▐│> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
-  ▸ ◷ Überwachung        ▐│ ╔═ Stack-Ordner ═══════════════════════════════════════════ × ═╗ployt   1 Warnung           
-  ▸ ▦ Software           ▐│ ║ ⚠ Den Stack-Ordner /srv/stacks-example lösen?                ║fen     keine               
-  ▸ ◌ Netzwerk           ▐│ ║                                                              ║tfernt  keine               
-  ▾ ▤ Deployment         ▐│ ║ Qatlas Host rollt nicht mehr daraus aus. Nichts wird         ║llback  1 Fehler            
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ⌔ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups            ▐│> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
+  ▸ ▟ Überwachung        ▐│ ╔═ Stack-Ordner ═══════════════════════════════════════════ × ═╗ployt   1 Warnung           
+  ▸ ⬘ Software           ▐│ ║ ⚠ Den Stack-Ordner /srv/stacks-example lösen?                ║fen     keine               
+  ▸ ◍ Netzwerk           ▐│ ║                                                              ║tfernt  keine               
+  ▾ ➤ Deployment         ▐│ ║ Qatlas Host rollt nicht mehr daraus aus. Nichts wird         ║llback  1 Fehler            
        [Stacks]          ▐│ ║ gelöscht und kein Container gestoppt. Die Rechte, der        ║uft     keine               
         Änderungen       ▐│ ║ Eintrag im systemd-Drop-in und der Deploy-Schlüssel bleiben. ║pinnt   2 Warnungen         
         Läufe            ▐│ ║ $ sudo qhost source remove --yes --output json --            ║                            
         Container        ▐│ ║   /srv/stacks-example                                        ║                            
         Vorschläge       ▐│ ║                                                              ║                            
-        Zugangsdaten     ▐│ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+        Zugangsdaten     ▐│ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
         Wartungsfenster  ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
 ──────────────────────────││ Adresse: ssh://git.example.test/ops/stacks.git                                            │
-    ⚙ Einstellungen       ││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
+    ✲ Einstellungen       ││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-> ▸ ◉ Overview            │ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  ⚠ Approve 2 proposals, one after another?                                                  
-  ▾ ▣ Security            │                                                                                             
+> ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Approve 2 proposals, one after another?                                                  
+  ▾ ⌔ Security            │                                                                                             
         Assessment        │  Each one is applied as root in the order shown. One that a safety rule refuses changes     
         SSH               │  nothing, and the others still run. Any other failure stops the rest.                       
         Firewall          │  Host · host change · h-0100                                                                
@@ -10,11 +10,11 @@
           Blocked addres… │    Reason of the submitter: Suspicion of a break-in: deploy logged in from 203.0.113.9.     
        [Unusual activity] │    Lock deploy: no login is possible any more, with a password or an SSH key.               
         First setup       │  Host · host change · h-0101                                                                
-  ▸ ◈ Backups             │    From Qatlas Host itself                                                                  
-  ▸ ◷ Monitoring          │    Reason of the submitter: Suspicion of a break-in: deploy logged in from 203.0.113.9.     
-  ▸ ▦ Software            │    End the login session 42 of deploy that began at 2030-01-02 03:04:05 (UTC): the login is 
-  ▸ ◌ Network             │    cut off and every program it started ends, also one left running in the background such  
-  ▸ ▤ Deployment          │    as tmux. Every other session of deploy stays. Services of deploy stay too, unless this   
+  ▸ ▬ Backups             │    From Qatlas Host itself                                                                  
+  ▸ ▟ Monitoring          │    Reason of the submitter: Suspicion of a break-in: deploy logged in from 203.0.113.9.     
+  ▸ ⬘ Software            │    End the login session 42 of deploy that began at 2030-01-02 03:04:05 (UTC): the login is 
+  ▸ ◍ Network             │    cut off and every program it started ends, also one left running in the background such  
+  ▸ ➤ Deployment          │    as tmux. Every other session of deploy stays. Services of deploy stay too, unless this   
                           │    was the last session: then the system stops them as after every logout, except with      
                           │    lingering. deploy can log in again. This cannot be undone.                               
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ period  previous value  next value  menu  ⇄ reload  ✕ quit  back          ↯ actions  ⍰ help 
-  ▸ ◎ Host                │ [CPU] Load  Memory  Swap  Disk  GPU  Network                                                
-  ▸ ▣ Security            │  Live [1 hour] 24 hours  7 days                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▾ ◷ Monitoring          │    CPU  42 %   peak 88 %                                                                    
+  ▸ ⊞ Overview            │ ▿ Period  Previous value  Next value  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back    ↯ Actions  ? Help 
+  ▸ ▭ Host                │ [CPU] Load  Memory  Swap  Disk  GPU  Network                                                
+  ▸ ⌔ Security            │  Live [1 hour] 24 hours  7 days                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▾ ▟ Monitoring          │    CPU  42 %   peak 88 %                                                                    
        [Usage]            │                                                                                             
         Logs              │                                                                                             
         Alerts            │                                                                                             
-  ▸ ▦ Software            │                                                                                     ⣀⣰⣶     
-  ▸ ◌ Network             │                                                                                  ⣤⣴⣶⣿⣿⣿     
-  ▸ ▤ Deployment          │                                                                               ⢠⣤⣿⣿⣿⣿⣿⣿⣿     
+  ▸ ⬘ Software            │                                                                                     ⣀⣰⣶     
+  ▸ ◍ Network             │                                                                                  ⣤⣴⣶⣿⣿⣿     
+  ▸ ➤ Deployment          │                                                                               ⢠⣤⣿⣿⣿⣿⣿⣿⣿     
                           │                                                                           ⣀⣰⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     
                           │                                                                        ⢠⣤⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     
                           │                                                                     ⢠⣤⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     
@@ -34,7 +34,7 @@
                           │           ⣤⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     
                           │        ⣤⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     
 ──────────────────────────│    ⣀⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     
-    ⚙ Settings            │    -1 h                                                                             now     
+    ✲ Settings            │    -1 h                                                                             now     
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

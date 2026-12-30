@@ -147,7 +147,7 @@ func TestRefusedDeployLeadsToTheChanges(t *testing.T) {
 	b.errs["deploy:demo-stack"] = control.NewError(control.CodeLocalChanges, "the stack has local changes")
 	m, _ := uncommittedModel(t, i18n.English, b, true, wideWidth)
 	send(m, "a", "y")
-	containsFlat(t, m, "the stack has local changes", "show changes")
+	containsFlat(t, m, "the stack has local changes", "Show changes")
 	send(m, "e")
 	wantChangesPage(t, m, "demo-stack")
 
@@ -155,7 +155,7 @@ func TestRefusedDeployLeadsToTheChanges(t *testing.T) {
 	f.reports, f.runErr = func([]string) string { return "" }, errors.New("exit status 1")
 	f.stderr = "qhost: local-changes: the stack has local changes in the working copy\n"
 	send(sudo, "a", "y")
-	containsFlat(t, sudo, "show changes")
+	containsFlat(t, sudo, "Show changes")
 	send(sudo, "e")
 	wantChangesPage(t, sudo, "demo-stack")
 
@@ -163,7 +163,7 @@ func TestRefusedDeployLeadsToTheChanges(t *testing.T) {
 	o.reports, o.runErr = func([]string) string { return "" }, errors.New("exit status 1")
 	o.stderr = "qhost: run-active: a run is under way\n"
 	send(other, "a", "y")
-	if strings.Contains(flat(other.render()), "show changes") {
+	if strings.Contains(flat(other.render()), "Show changes") {
 		t.Fatalf("another refusal offers the changes:\n%s", other.render())
 	}
 }
@@ -181,13 +181,13 @@ func TestRefusedUpdateLeadsToTheChanges(t *testing.T) {
 
 // A refused change of settings or of a proposal tells the refusal with the answer, from the service and through sudo.
 func TestRefusedSettingLeadsToTheChanges(t *testing.T) {
-	for name, err := range map[string]error{"service": control.NewError(control.CodeLocalChanges, "commit or discard them first"),
+	for name, err := range map[string]error{"Service": control.NewError(control.CodeLocalChanges, "commit or discard them first"),
 		"sudo": sudoFailed("commit or discard them first", control.CodeLocalChanges)} {
 		t.Run(name, func(t *testing.T) {
 			m, _ := uncommittedModel(t, i18n.English, uncommittedBackend(), true, wideWidth)
 			m.set.busy = true
 			m.settingFailed(settingMsg{gen: m.set.gen, name: "demo-stack", err: err})
-			containsFlat(t, m, "Uncommitted changes", "commit or discard them", "show changes")
+			containsFlat(t, m, "Uncommitted changes", "commit or discard them", "Show changes")
 			send(m, "e")
 			wantChangesPage(t, m, "demo-stack")
 		})

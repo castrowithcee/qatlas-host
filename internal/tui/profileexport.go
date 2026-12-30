@@ -163,7 +163,7 @@ const (
 
 func profileExportEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyProfileExport:        "export host",
+		textKeyProfileExport:        "Export host",
 		textTitleProfileExport:      "This host as a profile",
 		textAskProfileExport:        "Save this profile to a file?",
 		textWhatProfileExport:       "The comment lines at the top name what the profile does not carry. Data and secrets are a matter of the backup.",

@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  demo-stack                                     ▐
-  ▣  │                                                 ▐
-  ◈  │  Modus    automatisch                           ▐
-  ◷  │  Zustand  deployt                               ▐
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  demo-stack                                     ▐
+  ⌔  │                                                 ▐
+  ▬  │  Modus    automatisch                           ▐
+  ▟  │  Zustand  deployt                               ▐
   ╔═ Beitritt beenden ═══════════════════════════ × ═╗ ▕
   ║ ⚠ Den Beitritt des Stacks demo-stack zu seinem   ║ ▕
  [║   Proxy-Netz beenden?                            ║╮▕
@@ -13,12 +13,12 @@
   ║ vom Netz getrennt, und das Netz wird entfernt.   ║╯▕
   ║ Der Dienst behält seine anderen Netze.           ║╮▕
   ║                                                  ║│▕
-  ║                 > abbrechen <  [!ja, ausführen ] ║│▕
+  ║                 > Abbrechen <  [!Ja, ausführen ] ║│▕
   ╚══════════════════════════════════════════════════╝╯▕
-     │╭─ Netz ────────────────────────────────────────╮▕
-     ││ qhost-proxy-demo-stack  Datei von Qatlas Host │▕
-─────││ Dienste: app                                  │▕
-  ⚙  ││ Datei: /var/lib/qhost/join/demo-stack.yaml    │▕
-  »  ││ Um den Beitritt stattdessen in der Compose-   │▕
+─────│╭─ Netz ────────────────────────────────────────╮▕
+  ✲  ││ qhost-proxy-demo-stack  Datei von Qatlas Host │▕
+     ││ Dienste: app                                  │▕
+  »  ││ Datei: /var/lib/qhost/join/demo-stack.yaml    │▕
+     ││ Um den Beitritt stattdessen in der Compose-   │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -275,7 +275,7 @@ func TestQuitDuringARolloutNamesWhatIsLost(t *testing.T) {
 	h := startHeld(t, pageBackend(), "demo-stack", "mail-relay", "shop")
 	h.say(t, `{"index":1,"state":"running"}`+"\n")
 	send(h.m, "q")
-	containsFlat(t, h.m, "Quit anyway?", "Under way: Commit 2/3: mail-relay", "Stacks the action commit has not started yet: 1")
+	containsFlat(t, h.m, "Quit anyway?", "Under way: Commit 2/3: mail-relay", "Stacks the action Commit has not started yet: 1")
 	notes := strings.Join(h.m.goingOn(), "\n")
 	if !strings.Contains(notes, "Commit 2/3: mail-relay") || !strings.Contains(notes, "did not start on: shop, shop-worker") {
 		t.Fatalf("notes %q", notes)

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✐ Update-Regeln  Backup  Compose  Prüfung  Zurück    ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Compose-Dateien eines Stacks                                            
-  ▣  │                                                                          
-  ◈  │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │ Dateien                                                                  
->[▤] │ compose.yaml, compose.prod.yaml                                          
+  ⊞  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⊡ Prüfung      ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇥ Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                         
+  ⌔  │  Compose-Dateien eines Stacks                                            
+  ▬  │                                                                          
+  ▟  │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung
+  ⬘  │  bleiben unverändert.                                                    
+  ◍  │                                                                          
+>[➤] │ Dateien                                                                  
+     │ compose.yaml, compose.prod.yaml                                          
      │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
-  »  │                                             [ Verwerfen ]  [ speichern ] 
+  ✲  │                                                                          
+     │                                                                          
+  »  │                                                                          
+     │                                             [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

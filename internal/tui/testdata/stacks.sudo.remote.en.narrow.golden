@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  put and push         ↯ actions  ⍰ help 
-  ◎  │                                                 ▕
-  ▣  │    folder: /srv/local-example                   ▕
-  ◈  │    address: ssh://git.example.test/ops/local-   ▕
-  ◷  │    example.git                                  ▕
-  ▦  │    branch: main                                 ▕
-  ◌  │    commit: 111111111111                         ▕
- [▤] │                                                 ▕
+  ⊞  │ ⊗ Cancel  ✓ Put and push       ↯ Actions  ? Help 
+  ▭  │                                                 ▕
+  ⌔  │    folder: /srv/local-example                   ▕
+  ▬  │    address: ssh://git.example.test/ops/local-   ▕
+  ▟  │    example.git                                  ▕
+  ⬘  │    branch: main                                 ▕
+  ◍  │    commit: 111111111111                         ▕
+ [➤] │                                                 ▕
      │  Paths that differ (12)                         ▐
      │    demo/compose.yaml                            ▐
      │    demo/.env                                    ▐
@@ -31,10 +31,10 @@
      │    $ sudo qhost source remote --fingerprint     ▐
      │      SHA256:ExampleFingerprintForTestsOnly000000▐
      │      0000 --expect-state different              ▐
-     │      --expect-commit                            ▐
-     │      1111111111111111111111111111111111111111   ▐
-─────│      --yes --output json -- /srv/local-example  ▐
-  ⚙  │      ssh://git.example.test/ops/local-example.gi▐
-  »  │      t                                          ▐
+─────│      --expect-commit                            ▐
+  ✲  │      1111111111111111111111111111111111111111   ▐
+     │      --yes --output json -- /srv/local-example  ▐
+  »  │      ssh://git.example.test/ops/local-example.gi▐
+     │      t                                          ▐
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

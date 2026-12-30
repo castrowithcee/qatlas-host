@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ approve  ⊘ reject  ✐ expiry  menu  ⇄ reload  ✕ quit  back                 ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  standing grant                                                                      p-0020 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  from       ana (1001)                                                                      
-  ▸ ◷ Monitoring          │  submitted  10-30 18:00                                                                     
-  ▸ ▦ Software            │  expires    11-13 18:00                                                                     
-  ▸ ◌ Network             │  state      open                                                                            
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ ✓ Approve  ⊘ Reject  ✎ Expiry  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  standing grant                                                                      p-0020 
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  from       ana (1001)                                                                      
+  ▸ ▟ Monitoring          │  submitted  10-30 18:00                                                                     
+  ▸ ⬘ Software            │  expires    11-13 18:00                                                                     
+  ▸ ◍ Network             │  state      open                                                                            
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │  Proposed                                                                                   
         Changes           │    ana (uid 1001) may update the stack demo without sudo, as a standing permission.         
         Runs              │    expiry asked for: after the end of 2030-01-31 (UTC)                                      
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                        ↯ actions  ⍰ help 
-  ◎  │  Import a stack                                  
-  ▣  │                                                  
-  ◈  │A stack is set up here from the archive that      
-  ◷  │'export' wrote on another host. Qatlas Host reads 
-  ▦  │the whole archive first and shows you what the    
-  ◌  │import would do. Nothing is changed before you    
- [▤] │confirm.                                          
+  ⊞  │ ⇤ Discard                      ↯ Actions  ? Help 
+  ▭  │  Import a stack                                  
+  ⌔  │                                                  
+  ▬  │A stack is set up here from the archive that      
+  ▟  │'export' wrote on another host. Qatlas Host reads 
+  ⬘  │the whole archive first and shows you what the    
+  ◍  │import would do. Nothing is changed before you    
+ [➤] │confirm.                                          
      │                                                  
      │File                                              
      │ _                                                
@@ -31,10 +31,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

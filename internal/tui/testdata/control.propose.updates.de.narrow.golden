@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Vorschlag: Updates einspielen                   
-  ▣  │                                                  
-  ◈  │Schlägt vor, den Host zu aktualisieren, sobald    
-  ◷  │ein Admin dort den Vorschlag übernimmt.           
-  ▦  │Sicherheitsupdates allein stehen nicht zur Wahl,  
-  ◌  │weil sie nur direkt laufen und der Host das nicht 
-  ▤  │erlaubt.                                          
- [⌖] │                                                  
+  ⊞  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
+  ▭  │  Vorschlag: Updates einspielen                   
+  ⌔  │                                                  
+  ▬  │Schlägt vor, den Host zu aktualisieren, sobald    
+  ▟  │ein Admin dort den Vorschlag übernimmt.           
+  ⬘  │Sicherheitsupdates allein stehen nicht zur Wahl,  
+  ◍  │weil sie nur direkt laufen und der Host das nicht 
+  ➤  │erlaubt.                                          
+ [⊜] │                                                  
      │Updates                                           
      │ alle Updates                                  ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
@@ -21,10 +21,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+  ✲  │                                                  
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

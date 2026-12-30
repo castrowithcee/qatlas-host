@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME         GID    MITGLIEDER                                                         
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │      NAME         GID    MITGLIEDER                                                         
         Benutzer          │      ──────────────────────────────                                                         
        [Gruppen]          │  ▾ ■ Gruppen (5)                                                                            
         Ordner            │      ada          1000   ada                                                                
@@ -12,16 +12,16 @@
         Leitstellen       │  ▾ ■ Systemgruppen (8)                                                                      
         Dienste           │      root         0      root                                                               
         Profile           │      daemon       1      daemon                                                             
-  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ ben zur Gruppe docker hinzufügen.                          ║                            
-  ▸ ◷ Überwachung         │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ Mitglieder der Gruppe docker nutzen Docker, und das ist      ║                            
-  ▸ ◌ Netzwerk            │>║ praktisch root. Pakete oder Dienste können von einer         ║                            
-  ▸ ▤ Deployment          │ ║ Systemgruppe dieser Änderung abhängen. Läuft mit sudo, steht ║                            
+  ▸ ⌔ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ ⚠ ben zur Gruppe docker hinzufügen.                          ║                            
+  ▸ ▟ Überwachung         │ ║                                                              ║                            
+  ▸ ⬘ Software            │ ║ Mitglieder der Gruppe docker nutzen Docker, und das ist      ║                            
+  ▸ ◍ Netzwerk            │>║ praktisch root. Pakete oder Dienste können von einer         ║                            
+  ▸ ➤ Deployment          │ ║ Systemgruppe dieser Änderung abhängen. Läuft mit sudo, steht ║                            
                           │ ║ im Journal und lässt sich rückgängig machen.                 ║                            
                           │ ║ $ gpasswd -a ben docker                                      ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Auffälligkeiten                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Verdacht klären  Programme vergleichen  Zurück       ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────────────────────────────╮
- [▣] ││   ▾ ⚠ Der letzte Vergleich der Programmdateien ist unvollständig.      │
-  ◈  ││     Lauf vom 2026-10-27 03:10: einige Programme ließen sich nicht      │
-  ◷  ││     lesen.                                                             │
-  ▦  ││     [ Programme vergleichen (G) ]                                      │
-  ◌  │╰────────────────────────────────────────────────────────────────────────╯
-  ▤  │╭────────────────────────────────────────────────────────────────────────╮
+  ⊞  │ ⌦ Verdacht klären  ∓ Programme vergleichen           ↯ Aktionen  ? Hilfe 
+  ▭  │ ✎ Automatische Reaktion  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+ [⌔] │ ⇤ Zurück                                                                 
+  ▬  │╭────────────────────────────────────────────────────────────────────────╮
+  ▟  ││   ▾ ⚠ Der letzte Vergleich der Programmdateien ist unvollständig.      │
+  ⬘  ││     Lauf vom 2026-10-27 03:10: einige Programme ließen sich nicht      │
+  ◍  ││     lesen.                                                             │
+  ➤  ││     [ Programme vergleichen (G) ]                                      │
+     │╰────────────────────────────────────────────────────────────────────────╯
+     │╭────────────────────────────────────────────────────────────────────────╮
      ││     ⚠ Der Vergleich der Programmdateien ist alt.                       │
      ││     Das ist 84 Stunden her, der tägliche Vergleich scheint zu fehlen.  │
      ││     [ Programme vergleichen (G) ]                                      │
      │╰────────────────────────────────────────────────────────────────────────╯
      │  ZEIT              WAS GESCHAH  BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
-     │  ─────────────────────────────────────────────────────────────────────── 
-     │> 2026-10-30 09:30  EINBRUCHSV…  deploy    203.0.113.9 (v…               ▐
-     │  2026-10-30 09:40  neuer Dien…  root      /etc/systemd/s…               ▐
-     │  2026-10-30 03:00  Programm v…            /usr/bin/demo …               ▐
-─────│  2026-10-29 11:00  neuer Cron…  ben       /etc/cron.d/de…               ▕
-  ⚙  │  2026-10-29 10:00  neues Kont…  demo0     /etc/passwd                   ▕
-  »  │  Automatische Reaktion: aus.                                             
+─────│  ─────────────────────────────────────────────────────────────────────── 
+  ✲  │> 2026-10-30 09:30  EINBRUCHSV…  deploy    203.0.113.9 (v…               ▐
+     │  2026-10-30 09:40  neuer Dien…  root      /etc/systemd/s…               ▕
+  »  │  2026-10-30 03:00  Programm v…            /usr/bin/demo …               ▕
+     │  Automatische Reaktion: aus.                                             
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

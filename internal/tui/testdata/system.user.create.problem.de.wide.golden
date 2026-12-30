@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  Neuer Benutzer                                                                             
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  Neuer Benutzer                                                                             
        [Benutzer]         │                                                                                             
         Gruppen           │Der Benutzer muss das Startpasswort beim ersten Login ändern.                                
         Ordner            │                                                                                             
@@ -12,12 +12,12 @@
         Leitstellen       │[!] Diesen Benutzer gibt es schon. Wähle einen anderen Namen. Korrigiere das Feld.           
         Dienste           │Startpasswort                                                                                
         Profile           │ (eingegeben, verborgen)                                                                     
-  ▸ ▣ Sicherheit          │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │Wiederholen                                                                                  
-  ▸ ◷ Überwachung         │ (eingegeben, verborgen)                                                                     
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Netzwerk            │[!] Die beiden Passwörter sind verschieden. Korrigiere das Feld.                             
-  ▸ ▤ Deployment          │Admin                                                                                        
+  ▸ ⌔ Sicherheit          │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups             │Wiederholen                                                                                  
+  ▸ ▟ Überwachung         │ (eingegeben, verborgen)                                                                     
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Netzwerk            │[!] Die beiden Passwörter sind verschieden. Korrigiere das Feld.                             
+  ▸ ➤ Deployment          │Admin                                                                                        
                           │ nein                                                                                     ▾  
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │Docker                                                                                       
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

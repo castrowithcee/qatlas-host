@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ open step  discard progress  menu  ⇄ reload  ✕ quit  back                 ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  From the snapshot 89abcdef of the target disk.                                             
-  ▸ ▣ Security            │                                                                                             
-  ▾ ◈ Backups             │  STEP                                        STATE       RESULT                             
+  ▸ ⊞ Overview            │ Open step  ⌫ Discard progress  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  From the snapshot 89abcdef of the target disk.                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▾ ▬ Backups             │  STEP                                        STATE       RESULT                             
         Targets           │  ──────────────────────────────────────────────────────────────────────────────────────     
         Regular backup    │   1  Connect the backup target with its key  ✓ done                                         
        [Restore a host]   │   2  Choose the snapshot                     ✓ done                                         
-  ▸ ◷ Monitoring          │   3  Compare the old server with this one    ✓ done                                         
-  ▸ ▦ Software            │   4  Make sure that the old server is off    ✓ done                                         
-  ▸ ◌ Network             │   5  Package sources and packages            ✓ done      1 to look at                       
-  ▸ ▤ Deployment          │   6  Software recipes and Docker             ✗ failed    the package lists did not load     
+  ▸ ▟ Monitoring          │   3  Compare the old server with this one    ✓ done                                         
+  ▸ ⬘ Software            │   4  Make sure that the old server is off    ✓ done                                         
+  ▸ ◍ Network             │   5  Package sources and packages            ✓ done      1 to look at                       
+  ▸ ➤ Deployment          │   6  Software recipes and Docker             ✗ failed    the package lists did not load     
                           │   7  Accounts and groups                       left out                                     
                           │   8  Files of the accounts and services        open                                         
                           │   9  Jobs, own units and system settings       open                                         
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  Pair with a host                                                                           
+  ▸ ⊞ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▾ ▭ Host                │  Pair with a host                                                                           
         Users             │                                                                                             
         Groups            │Paste the token that the other host made. It stays hidden, is never stored and never part of 
         Folders           │a command line. Nothing is sent until you confirm with sudo.                                 
@@ -12,12 +12,12 @@
        [Control stations] │The whole line that starts with qhost-pair-.                                                 
         Services          │Person in qrelay                                                                             
         Profiles          │ empty                                                                                       
-  ▸ ▣ Security            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │Machine in qrelay                                                                            
-  ▸ ◷ Monitoring          │ empty                                                                                       
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network             │Service in qrelay                                                                            
-  ▸ ▤ Deployment          │ ssh                                                                                         
+  ▸ ⌔ Security            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups             │Machine in qrelay                                                                            
+  ▸ ▟ Monitoring          │ empty                                                                                       
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network             │Service in qrelay                                                                            
+  ▸ ➤ Deployment          │ ssh                                                                                         
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │Only over qrelay                                                                             
                           │ no                                                                                       ▾  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

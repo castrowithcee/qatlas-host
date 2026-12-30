@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  ⚠ Commit 4 changes one after the other and roll each out?                                 ▐
-  ▸ ▣ Security           ▐│                                                                                            ▐
-  ▸ ◈ Backups            ▐│  Each entry gets a commit of its own, which is pushed where the folder has a remote. The   ▐
-  ▸ ◷ Monitoring         ▐│  next one starts when its run has ended. A stack that fails is taken back and the rest goes▐
-  ▸ ▦ Software           ▐│  on. After a push that fails the rest of that folder does not start. An entry that changed ▐
-  ▸ ◌ Network            ▐│  meanwhile is left out.                                                                    ▐
-  ▾ ▤ Deployment         ▐│                                                                                            ▐
+  ▸ ⊞ Overview           ▐│ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  ⚠ Commit 4 changes one after the other and roll each out?                                 ▐
+  ▸ ⌔ Security           ▐│                                                                                            ▐
+  ▸ ▬ Backups            ▐│  Each entry gets a commit of its own, which is pushed where the folder has a remote. The   ▐
+  ▸ ▟ Monitoring         ▐│  next one starts when its run has ended. A stack that fails is taken back and the rest goes▐
+  ▸ ⬘ Software           ▐│  on. After a push that fails the rest of that folder does not start. An entry that changed ▐
+  ▸ ◍ Network            ▐│  meanwhile is left out.                                                                    ▐
+  ▾ ➤ Deployment         ▐│                                                                                            ▐
         Stacks           ▐│  demo-stack  /srv/stacks-example                                                           ▐
        [Changes]         ▐│    demo-stack/.env  modified                                                               ▐
         Runs             ▐│    demo-stack/compose.yaml  modified                                                       ▐
@@ -18,7 +18,7 @@
         Notifications    ▕│  shop, shop-worker  /srv/stacks-example                                                    ▕
         Webhooks         ▕│    shared/app.env  modified                                                                ▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Settings            │  Other files  /srv/stacks-example                                                          ▕
+    ✲ Settings            │  Other files  /srv/stacks-example                                                          ▕
   « Collapse              │    README.md  modified                                                                     ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                   ⠋ Run web-shop 19:00:30  ● uncommitted

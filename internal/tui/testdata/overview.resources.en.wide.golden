@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ open  menu  ⇄ reload  ✕ quit  back                                        ↯ actions  ⍰ help 
+  ▾ ⊞ Overview            │ Open  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                    ↯ Actions  ? Help 
        [Overview]         │  Host ──────────────────────────────────────────────────────────────────────────────────────
         Proposals         │> Host service    reachable                                                                  
-  ▸ ◎ Host                │  Proposals       -                                                                          
-  ▸ ▣ Security            │  Attention                                                                                  
-  ▸ ◈ Backups             │  critical        ⚠ Disk space /srv at 96.5 % (limit 95 %), since 03-04 09:30                
-  ▸ ◷ Monitoring          │  warning         ⚠ disk /var full in 3.2 days (limit 7), since 03-04 10:30                  
-  ▸ ▦ Software            │  warning         ⚠ CPU load at 1.7x (limit 1.5x), since 03-04 11:30                         
-  ▸ ◌ Network             │  Monitoring ────────────────────────────────────────────────────────────────────────────────
-  ▸ ▤ Deployment          │╭─ CPU ───────────────────────╮ ╭─ Load ─────────────────────╮ ╭─ Memory ───────────────────╮
+  ▸ ▭ Host                │  Proposals       -                                                                          
+  ▸ ⌔ Security            │  Attention                                                                                  
+  ▸ ▬ Backups             │  critical        ⚠ Disk space /srv at 96.5 % (limit 95 %), since 03-04 09:30                
+  ▸ ▟ Monitoring          │  warning         ⚠ disk /var full in 3.2 days (limit 7), since 03-04 10:30                  
+  ▸ ⬘ Software            │  warning         ⚠ CPU load at 1.7x (limit 1.5x), since 03-04 11:30                         
+  ▸ ◍ Network             │  Monitoring ────────────────────────────────────────────────────────────────────────────────
+  ▸ ➤ Deployment          │╭─ CPU ───────────────────────╮ ╭─ Load ─────────────────────╮ ╭─ Memory ───────────────────╮
                           ││            42 %             │ │            1.00            │ │            25 %            │
                           ││                             │ │          4 cores           │ │        2.0/8.0 GiB         │
                           │╰─────────────────────────────╯ ╰────────────────────────────╯ ╰────────────────────────────╯
@@ -34,7 +34,7 @@
                           │  web-shop        10-30 15:00  running                                                       
                           │  demo-stack      10-30 14:02  succeeded                                                     
 ──────────────────────────│  web-shop        10-30 12:00  rolled back                                                   
-    ⚙ Settings            │  photo-album     10-29 03:10  rollback failed                                               
+    ✲ Settings            │  photo-album     10-29 03:10  rollback failed                                               
   « Collapse              │  demo-stack      10-29 02:00  failed                                                        
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Limits             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Instanz  Zone  Menü          ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ Neue Stacks warten auf deine             │
-  ◈  ││       Entscheidung.                            │
-  ◷  ││     12 neue Stacks sind angehalten. Entscheide │
-  ▦  ││     darüber in Deployment > Stacks.            │
-  ◌  │╰────────────────────────────────────────────────╯
->[▤] │  Instanz: system                                 
+  ⊞  │ ⊜ Instanz  ⇥ Zone  ≣ Menü    ↯ Aktionen  ? Hilfe 
+  ▭  │ ↻ Neu laden  ✕ Beenden                           
+  ⌔  │╭────────────────────────────────────────────────╮
+  ▬  ││   ▾ ⚠ Neue Stacks warten auf deine             │
+  ▟  ││       Entscheidung.                            │
+  ⬘  ││     12 neue Stacks sind angehalten. Entscheide │
+  ◍  ││     darüber in Deployment > Stacks.            │
+>[➤] │╰────────────────────────────────────────────────╯
+     │  Instanz: system                                 
      │╭─ system ───────────────────────────────────────╮
      ││ Diese Version des Deploy-Dienstes hat keine    │
      ││ Grenzen zum Einstellen.                        │
@@ -22,9 +23,8 @@
      │    Überschreiten neue Stacks aus Git eine Grenze,
      │    startet keiner davon, bis du entscheidest.    
      │    Bekannte Stacks laufen weiter.                
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
-─────┴──────────────────────────────────────────────────
-                                                        
+     │                                                  

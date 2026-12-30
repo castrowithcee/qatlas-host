@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Monitoring         ▕│ save log  ⌕ search  ► follow  period  ≣ wrap lines  timestamps  back      ↯ actions  ⍰ help 
-  ▸ ▦ Software           ▐│  web-shop                                                 running  20261030T150000Z-0000000b
-  ▸ ◌ Network            ▐│  step check                                                                                 
-  ▾ ▤ Deployment         ▐│  info compose file is valid                                                                 
-        Stacks           ▕│  step backup                                                                                
-        Changes          ▕│  info backup 20261030T150001Z-0123abcd, 48.0 MiB                                            
-       [Runs]            ▕│  step deploy                                                                                
-──────────────────────────│  info pull example/shop:5.2.0                                                               
-    ⚙ Settings            │                                                                                             
-  « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]                 lines 1-6 of 6
+  ▸ ▟ Monitoring         ▕│ ⬕ Save log  ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps      ↯ Actions  ? Help 
+  ▸ ⬘ Software           ▐│ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▸ ◍ Network            ▐│  web-shop                                                 running  20261030T150000Z-0000000b
+  ▾ ➤ Deployment         ▐│  step check                                                                                 
+        Stacks           ▕│  info compose file is valid                                                                 
+        Changes          ▕│  step backup                                                                                
+       [Runs]            ▕│  info backup 20261030T150001Z-0123abcd, 48.0 MiB                                            
+──────────────────────────│  step deploy                                                                                
+    ✲ Settings            │  info pull example/shop:5.2.0                                                               
+  « Collapse              │[ Following ]  [ Search ]  [ Period: all ]  [ Wrap lines off ]                 lines 1-6 of 6
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

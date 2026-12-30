@@ -1,29 +1,32 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  Einstellungen entfernen  ⌕ Registries prüfen  Zurück               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  mail-relay                                                                                ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ◷ Überwachung         ││   ▾ ✗ Ein Container des Stacks ist ausgefallen.                                          │▐
-  ▸ ▦ Software            ││     nicht gesund: mail-relay-relay-1, seit 10-30 11:05                                   │▐
-  ▸ ◌ Netzwerk            ││     Sieh dir das Log des Containers an und behebe die Ursache.                           │▐
-  ▾ ▤ Deployment          ││     [ Log (l) ]                                                                          │▐
-        Stacks            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-         [Übersicht]      │  Modus    manuell                                                                          ▐
-          Update-Regeln   │  Zustand  Container ausgefallen                                                            ▐
-          Backup          │  Befunde  keine                                                                            ▐
-          Compose         │  Ausfall  nicht gesund: mail-relay-relay-1, seit 10-30 11:05                               ▐
-          Prüfung         │                                                                                            ▐
-        Änderungen        │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
-        Läufe             ││ RELAY_VERSION  example/relay                                                             │▐
-        Container         ││   3.1  aktuell                                                                           │▐
-        Vorschläge        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Zugangsdaten      │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
-        Wartungsfenster   ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
+  ▸ ⊞ Übersicht           │ ▯ Log  ⌫ Einstellungen entfernen  ⬚ Registries prüfen  ✎ Update-Regeln  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen             
+  ▸ ⌔ Sicherheit          │ Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien  + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü   
+  ▸ ▬ Backups             │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ▟ Überwachung         │  mail-relay                                                                                ▐
+  ▸ ⬘ Software            │                                                                                            ▐
+  ▸ ◍ Netzwerk            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▾ ➤ Deployment          ││   ▾ ✗ Ein Container des Stacks ist ausgefallen.                                          │▐
+        Stacks            ││     nicht gesund: mail-relay-relay-1, seit 10-30 11:05                                   │▐
+         [Übersicht]      ││     Sieh dir das Log des Containers an und behebe die Ursache.                           │▐
+          Update-Regeln   ││     [ Log (l) ]                                                                          │▐
+          Backup          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+          Compose         │  Modus    manuell                                                                          ▐
+          Prüfung         │  Zustand  Container ausgefallen                                                            ▐
+        Änderungen        │  Befunde  keine                                                                            ▐
+        Läufe             │  Ausfall  nicht gesund: mail-relay-relay-1, seit 10-30 11:05                               ▐
+        Container         │                                                                                            ▐
+        Vorschläge        │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+        Zugangsdaten      ││ RELAY_VERSION  example/relay                                                             │▐
+        Wartungsfenster   ││   3.1  aktuell                                                                           │▐
         Benachrichtigung… │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Webhooks          │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-        Backups           ││ Nie auf Updates geprüft, daher gibt es keine Release-Notes.                              │▐
+        Webhooks          │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
+        Backups           ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
         Limits            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ Nie auf Updates geprüft, daher gibt es keine Release-Notes.                              │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Keine Geheimnisse.                                                                       │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
@@ -35,13 +38,10 @@
                           ││ arbeitet.                                                                                │▐
                           ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ Keine Backups.                                                                           │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▐
-                          ││ erfolgreich  10-28 03:10  poll  31s                                                      │▐
-──────────────────────────││   20261028T031000Z-0000000e                                                              │▕
-    ⚙ Einstellungen       ││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▕
-  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Keine Backups.                                                                           │▕
+──────────────────────────│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+    ✲ Einstellungen       │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▕
+  « Einklappen            ││ erfolgreich  10-28 03:10  poll  31s                                                      │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

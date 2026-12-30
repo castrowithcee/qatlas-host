@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht           │ öffnen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                            ↯ Aktionen  ⍰ Hilfe 
+  ▾ ⊞ Übersicht           │ Öffnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                        ↯ Aktionen  ? Hilfe 
        [Übersicht]        │  Host ──────────────────────────────────────────────────────────────────────────────────────
         Vorschläge        │> Host-Dienst                      erreichbar                                                
-  ▸ ◎ Host                │  Vorschläge                       -                                                         
-  ▸ ▣ Sicherheit          │  Sicherheit ────────────────────────────────────────────────────────────────────────────────
-  ▸ ◈ Backups             │╭─ Kritische Befunde ─────────╮ ╭─ Wichtige Befunde ─────────╮ ╭─ Hinweise ─────────────────╮
-  ▸ ◷ Überwachung         ││              1              │ │             2              │ │             0              │
-  ▸ ▦ Software            │╰─────────────────────────────╯ ╰────────────────────────────╯ ╰────────────────────────────╯
-  ▸ ◌ Netzwerk            │  Prüfungen, die root brauchen,    ⚠ Sicherheit > Bewertung öffnen und R drücken             
-  ▸ ▤ Deployment          │  liefen nicht                                                                               
+  ▸ ▭ Host                │  Vorschläge                       -                                                         
+  ▸ ⌔ Sicherheit          │  Sicherheit ────────────────────────────────────────────────────────────────────────────────
+  ▸ ▬ Backups             │╭─ Kritische Befunde ─────────╮ ╭─ Wichtige Befunde ─────────╮ ╭─ Hinweise ─────────────────╮
+  ▸ ▟ Überwachung         ││              1              │ │             2              │ │             0              │
+  ▸ ⬘ Software            │╰─────────────────────────────╯ ╰────────────────────────────╯ ╰────────────────────────────╯
+  ▸ ◍ Netzwerk            │  Prüfungen, die root brauchen,    ⚠ Sicherheit > Bewertung öffnen und R drücken             
+  ▸ ➤ Deployment          │  liefen nicht                                                                               
                           │  Überwachung ───────────────────────────────────────────────────────────────────────────────
                           │╭─ CPU ───────────────────────╮ ╭─ Last ─────────────────────╮ ╭─ Arbeitsspeicher ──────────╮
                           ││            42 %             │ │            1.00            │ │            25 %            │
@@ -34,7 +34,7 @@
                           │  wiki                             ⚠ Warnungen                                               
                           │  Letzte Läufe                                                                               
 ──────────────────────────│  web-shop                         10-30 15:00  läuft                                        
-    ⚙ Einstellungen       │  demo-stack                       10-30 14:02  erfolgreich                                  
+    ✲ Einstellungen       │  demo-stack                       10-30 14:02  erfolgreich                                  
   « Einklappen            │  web-shop                         10-30 12:00  zurückgerollt                                
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

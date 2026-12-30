@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ wählen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                            ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  Backup einspielen                                                                          
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│  BACKUP                     ERSTELLT     GRÖßE                                              
-  ▸ ◷ Überwachung        ▐│  ────────────────────────────────────────────────                                           
-  ▸ ▦ Software           ▐│> 20261023T031000Z-4567cdef  10-23 03:10  11.0 MiB                                           
-  ▸ ◌ Netzwerk           ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ⊞ Übersicht          ▐│ Wählen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Backup einspielen                                                                          
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│  BACKUP                     ERSTELLT     GRÖßE                                              
+  ▸ ▟ Überwachung        ▐│  ────────────────────────────────────────────────                                           
+  ▸ ⬘ Software           ▐│> 20261023T031000Z-4567cdef  10-23 03:10  11.0 MiB                                           
+  ▸ ◍ Netzwerk           ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│                                                                                             
         Stacks           ▐│                                                                                             
          [Übersicht]     ▐│                                                                                             
           Update-Regeln  ▐│                                                                                             
@@ -18,7 +18,7 @@
         Läufe            ▕│                                                                                             
         Container        ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

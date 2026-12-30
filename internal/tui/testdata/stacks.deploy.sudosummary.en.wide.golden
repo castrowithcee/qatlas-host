@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ close  show log                                                         ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  deploy finished: 1 ok, 0 failed                                                            
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  demo-stack  ok                                                                             
-  ▸ ◷ Monitoring          │    run 20261030T160000Z-0123abcd started at commit 0123456789ab                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ ⊗ Close  ▯ Show log                                                       ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Deploy finished: 1 ok, 0 failed                                                            
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  demo-stack  ok                                                                             
+  ▸ ▟ Monitoring          │    run 20261030T160000Z-0123abcd started at commit 0123456789ab                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
        [Stacks]           │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                      ⠋ Run web-shop 0:42  ● Deploy demo-stack: succeeded

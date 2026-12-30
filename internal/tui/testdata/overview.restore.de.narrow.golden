@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Übersicht › Übersicht                                   
 ─────┬──────────────────────────────────────────────────────────────────────────
- [◉] │ Menü  ⇄ Neu laden  ✕ Beenden  Zurück                 ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Host ───────────────────────────────────────────────────────────────────
-  ▣  │> Wiederherstellung dieses  weitermachen                                  
-  ◈  │  Hosts ist nicht fertig                                                  
-  ◷  │  Host-Dienst               -                                             
-  ▦  │  Überwachung ────────────────────────────────────────────────────────────
-  ◌  │  Die Auslastung des Hosts kann nicht gelesen werden.                     
-  ▤  │  Deployment ─────────────────────────────────────────────────────────────
+ [⊞] │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             ↯ Aktionen  ? Hilfe 
+  ▭  │  Host ───────────────────────────────────────────────────────────────────
+  ⌔  │> Wiederherstellung dieses  weitermachen                                  
+  ▬  │  Hosts ist nicht fertig                                                  
+  ▟  │  Host-Dienst               -                                             
+  ⬘  │  Überwachung ────────────────────────────────────────────────────────────
+  ◍  │  Die Auslastung des Hosts kann nicht gelesen werden.                     
+  ➤  │  Deployment ─────────────────────────────────────────────────────────────
      │╭─ Laufend ────────────╮ ╭─ Gestoppt ───────────╮ ╭─ Pausiert ───────────╮
      ││          4           │ │          0           │ │          1           │
      │╰──────────────────────╯ ╰──────────────────────╯ ╰──────────────────────╯
@@ -15,10 +15,10 @@
      ││          3           │ │          2           │ │          -           │
      │╰──────────────────────╯ ╰──────────────────────╯ ╰──────────────────────╯
      │╭─ Vorschläge ───────────────────────────────────────────────────────────╮
-     ││                                   0                                    │
-     │╰────────────────────────────────────────────────────────────────────────╯
-─────│  Hinweise                                                                
-  ⚙  │  photo-album               Rollback                                      
-  »  │  demo-stack                ⚠ Warnungen                                   
+─────││                                   0                                    │
+  ✲  │╰────────────────────────────────────────────────────────────────────────╯
+     │  Hinweise                                                                
+  »  │  photo-album               Rollback                                      
+     │  demo-stack                ⚠ Warnungen                                   
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

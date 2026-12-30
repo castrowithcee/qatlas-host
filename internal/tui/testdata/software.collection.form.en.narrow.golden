@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
-  ◎  │  Set up Web host                                                         
-  ▣  │                                                                          
-  ◈  │Choose the reverse proxy and set it up. Saving shows every step and the   
-  ◷  │exact commands before anything runs.                                      
- [▦] │                                                                          
-  ◌  │Reverse proxy                                                             
-  ▤  │ Traefik                                                               ▾  
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+  ▭  │  Set up Web host                                                         
+  ⌔  │                                                                          
+  ▬  │Choose the reverse proxy and set it up. Saving shows every step and the   
+  ▟  │exact commands before anything runs.                                      
+ [⬘] │                                                                          
+  ◍  │Reverse proxy                                                             
+  ➤  │ Traefik                                                               ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │The proxy sends each domain to one of your apps over HTTPS. Traefik and   
      │Caddy do the same and use the same ports 80 and 443, so only one is set   
@@ -15,10 +15,10 @@
      │E-mail for Let's Encrypt                                                  
      │ empty                                                                    
      │───────────────────────────────────────────────────────────────────────── 
-     │Read stack labels                                                         
-     │ on                                                                       
-─────│───────────────────────────────────────────────────────────────────────── 
-  ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+─────│Read stack labels                                                         
+  ✲  │ on                                                                       
+     │───────────────────────────────────────────────────────────────────────── 
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

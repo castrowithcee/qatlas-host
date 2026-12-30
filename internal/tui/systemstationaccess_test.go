@@ -23,12 +23,12 @@ func accessModel(t *testing.T, lang i18n.Lang, extra ...string) (*Model, *fakeRo
 
 func TestStationAccessIsShownOnlyWithAnInstanceThatHasASwitch(t *testing.T) {
 	m, _ := accessModel(t, i18n.English)
-	if strings.Contains(flat(m.render()), "stacks access") {
+	if strings.Contains(flat(m.render()), "Stacks access") {
 		t.Fatalf("a switch is shown without an instance that has one:\n%s", m.render())
 	}
 	m, _ = accessModel(t, i18n.English, "rootless:alice")
 	send(m, "R")
-	contains(t, m, "rootless:alice", "stacks access", "no administrator")
+	contains(t, m, "rootless:alice", "Stacks access", "no administrator")
 	if strings.Contains(flat(m.render()), "root-user") {
 		t.Fatal("an instance of an administrator has a switch")
 	}

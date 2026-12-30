@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ entfernen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭─ Qatlas Argus ───────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▣ Sicherheit          ││ Installiert Qatlas Argus (qargus) für einen Benutzer. Es macht eine Codebasis und ihre   │ 
-  ▸ ◈ Backups             ││ Tests sichtbar und führt die Tests auf diesem Host aus. Qatlas Host prüft die Signatur   │ 
-  ▸ ◷ Überwachung         ││ des Releases. qargus aktualisiert sich selbst und richtet seinen Dienst selbst ein.      │ 
-  ▾ ▦ Software            ││                                                                                          │ 
+  ▸ ⊞ Übersicht           │ ⌫ Entfernen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │╭─ Qatlas Argus ───────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ⌔ Sicherheit          ││ Installiert Qatlas Argus (qargus) für einen Benutzer. Es macht eine Codebasis und ihre   │ 
+  ▸ ▬ Backups             ││ Tests sichtbar und führt die Tests auf diesem Host aus. Qatlas Host prüft die Signatur   │ 
+  ▸ ▟ Überwachung         ││ des Releases. qargus aktualisiert sich selbst und richtet seinen Dienst selbst ein.      │ 
+  ▾ ⬘ Software            ││                                                                                          │ 
        [Rezepte]          ││ Installiert und von Qatlas Host geführt. Entfernen entfernt nur das Programm und die     │ 
         Routen            ││ Handbuchseite, die Qatlas Host installiert hat. Das Werkzeug aktualisiert sich selbst.   │ 
-  ▸ ◌ Netzwerk            ││                                                                                          │ 
-  ▸ ▤ Deployment          ││ Repository: castrowithcee/qatlas-argus                                                   │ 
+  ▸ ◍ Netzwerk            ││                                                                                          │ 
+  ▸ ➤ Deployment          ││ Repository: castrowithcee/qatlas-argus                                                   │ 
                           ││ Benutzer: ben                                                                            │ 
                           ││ Programm: /home/ben/.local/bin/qargus                                                    │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

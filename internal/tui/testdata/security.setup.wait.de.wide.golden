@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Menü  ⇄ Neu laden  ✕ Beenden  Zurück                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Sicherheit          ││ Administrator mit SSH-Schlüssel: demo-admin                                              │ 
+  ▸ ⊞ Übersicht           │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Sicherheit          ││ Administrator mit SSH-Schlüssel: demo-admin                                              │ 
         Bewertung         ││ Anmeldung mit dem Schlüssel getestet: offen                                              │ 
         SSH               ││ SSH: nur Schlüssel, keine Anmeldung als root: offen                                      │ 
         Firewall          ││ Passwort von root gesperrt: offen                                                        │ 
@@ -10,11 +10,11 @@
           Gesperrte Adre… │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
         Auffälligkeiten   │                                                                                             
        [Ersteinrichtung]  │  Nächster Schritt                                                                           
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Teste jetzt die Anmeldung: Öffne auf deinem Rechner ein neues Terminal und melde dich mit  
-  ▸ ▦ Software            │  deinem Schlüssel als demo-admin an, zum Beispiel ssh demo-admin@<dieser Host>. Qatlas Host 
-  ▸ ◌ Netzwerk            │  wartet hier und geht weiter, sobald diese Anmeldung klappt.                                
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Teste jetzt die Anmeldung: Öffne auf deinem Rechner ein neues Terminal und melde dich mit  
+  ▸ ⬘ Software            │  deinem Schlüssel als demo-admin an, zum Beispiel ssh demo-admin@<dieser Host>. Qatlas Host 
+  ▸ ◍ Netzwerk            │  wartet hier und geht weiter, sobald diese Anmeldung klappt.                                
+  ▸ ➤ Deployment          │                                                                                             
                           │  Bei der ersten Anmeldung muss demo-admin ein neues Passwort wählen. SSH schließt danach    
                           │  eventuell die Verbindung, dann melde dich noch einmal an.                                  
                           │                                                                                             
@@ -26,7 +26,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

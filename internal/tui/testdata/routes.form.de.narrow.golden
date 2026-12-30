@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Software › Routen                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Route anlegen                                                           
-  ▣  │                                                                          
-  ◈  │Die Anfragen für die Domain gehen über HTTPS an einen Dienst eines Stacks 
-  ◷  │oder an einen Port auf diesem Host. Ein Dienst eines Stacks bekommt ein   
- [▦] │eigenes Netz mit dem Proxy, damit keine andere App ihn über den Proxy     
-  ◌  │erreicht. Die Domain muss auf diesen Host zeigen.                         
-  ▤  │                                                                          
+  ⊞  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
+  ▭  │  Route anlegen                                                           
+  ⌔  │                                                                          
+  ▬  │Die Anfragen für die Domain gehen über HTTPS an einen Dienst eines Stacks 
+  ▟  │oder an einen Port auf diesem Host. Ein Dienst eines Stacks bekommt ein   
+ [⬘] │eigenes Netz mit dem Proxy, damit keine andere App ihn über den Proxy     
+  ◍  │erreicht. Die Domain muss auf diesen Host zeigen.                         
+  ➤  │                                                                          
      │Domain                                                                   ▐
      │ _                                                                       ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
@@ -15,10 +15,10 @@
      │Ziel                                                                     ▐
      │ ein Dienst eines Stacks                                               ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
-     │Stack                                                                    ▕
-     │ leer                                                                    ▕
-─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+─────│Stack                                                                    ▕
+  ✲  │ leer                                                                    ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ wählen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                            ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Webhook entfernen                                                                          
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  ID                                                                                         
-  ▸ ◷ Überwachung         │  ──────────                                                                                 
-  ▸ ▦ Software            │> h-a1b2c3d0                                                                                 
-  ▸ ◌ Netzwerk            │  h-a1b2c3d1                                                                                 
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ Wählen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Webhook entfernen                                                                          
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  ID                                                                                         
+  ▸ ▟ Überwachung         │  ──────────                                                                                 
+  ▸ ⬘ Software            │> h-a1b2c3d0                                                                                 
+  ▸ ◍ Netzwerk            │  h-a1b2c3d1                                                                                 
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
          [Übersicht]      │                                                                                             
           Update-Regeln   │                                                                                             
@@ -58,7 +58,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

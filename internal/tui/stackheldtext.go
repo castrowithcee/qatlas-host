@@ -57,12 +57,12 @@ const (
 )
 
 var heldTexts = map[kittui.TextID][2]string{
-	textKeyHeld:      {"held back stacks", "angehaltene Stacks"},
-	textKeyHeldNext:  {"next source", "nächste Quelle"},
-	textKeyHeldLeave: {"leave as it is", "so lassen"},
-	textKeyAdmit:     {"let ticked start", "markierte starten lassen"},
-	textKeyAdmitAll:  {"let all start", "alle starten lassen"},
-	textKeyRaise:     {"raise limit", "Grenze anheben"},
+	textKeyHeld:      {"Held back stacks", "Angehaltene Stacks"},
+	textKeyHeldNext:  {"Next source", "Nächste Quelle"},
+	textKeyHeldLeave: {"Leave as it is", "So lassen"},
+	textKeyAdmit:     {"Let ticked start", "Markierte starten lassen"},
+	textKeyAdmitAll:  {"Let all start", "Alle starten lassen"},
+	textKeyRaise:     {"Raise limit", "Grenze anheben"},
 
 	textHeldWaits:    {"%d new stacks in %s are held back and wait for your decision.", "%d neue Stacks in %s sind angehalten und warten auf deine Entscheidung."},
 	textHeldWaitsOne: {"1 new stack in %s is held back and waits for your decision.", "1 neuer Stack in %s ist angehalten und wartet auf deine Entscheidung."},

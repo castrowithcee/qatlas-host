@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Webhook entfernen                                                h-0060 
-  ▣  │                                                                          
-  ◈  │  von          ana (1001)                                                 
-  ◷  │  eingereicht  10-30 15:00                                                
-  ▦  │  läuft ab     11-13 15:00                                                
-  ◌  │  Zustand      offen                                                      
- [▤] │                                                                          
+  ⊞  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                                                      
+  ⌔  │  Webhook entfernen                                                h-0060 
+  ▬  │                                                                          
+  ▟  │  von          ana (1001)                                                 
+  ⬘  │  eingereicht  10-30 15:00                                                
+  ◍  │  läuft ab     11-13 15:00                                                
+ [➤] │  Zustand      offen                                                      
+     │                                                                          
      │  Vorgeschlagen                                                           
      │    Webhook h-0a1b2c3d: Stack demo, Instanz system                        
      │                                                                          
      │  Wirkung bei Anwendung jetzt                                             
      │    Der Webhook h-0a1b2c3d des Stacks demo wird aus dem Webhook-Empfänger 
      │    entfernt. Seine geheime Adresse liefert danach binnen zehn Sekunden   
-     │    404 und lässt sich nicht zurückholen. Ein Mensch kann einen neuen     
-     │    Webhook anlegen.                                                      
+─────│    404 und lässt sich nicht zurückholen. Ein Mensch kann einen neuen     
+  ✲  │    Webhook anlegen.                                                      
      │    WARNUNG: Die geheime Adresse dieses Webhooks funktioniert für den     
-─────│    Stack demo danach nicht mehr. Weitere Webhooks des Stacks, die        
-  ⚙  │    bleiben: 1.                                                           
-  »  │                                                                          
+  »  │    Stack demo danach nicht mehr. Weitere Webhooks des Stacks, die        
+     │    bleiben: 1.                                                           
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Log  ⇩ update  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  demo-stack                                     ▐
-  ▣  │                                                 ▐
-  ◈  │  Modus    automatisch                           ▐
-  ◷  │  Zustand  deployt                               ▐
-  ▦  │  Befunde  1 Warnung                             ▐
-  ◌  │                                                 ▕
- [▤] │╭─ Image-Versionen ─────────────────────────────╮▕
-     ││ APP_VERSION  example/app                      │▕
-     ││   1.4.2 -> 1.5.0  Update verfügbar            │▕
-     │╰───────────────────────────────────────────────╯▕
-     │╭─ Container ───────────────────────────────────╮▕
-     ││ Keine Container dieses Stacks. Sein Deploy    │▕
-     ││ legt sie an.                                  │▕
-     │╰───────────────────────────────────────────────╯▕
-     │╭─ Chan╭────────────────────────────────────────╮▕
-     ││ APP_V│ ✓ Backup 20261023T031000Z-4567cdef für │▕
-─────││   Que│   den Stack demo-stack eingespielt.    │▕
-  ⚙  ││   ▾ 1│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-  »  ││     A╰────────────────────────────────────────╯▕
+  ⊞  │ ▯ Log  ✦ Update              ↯ Aktionen  ? Hilfe 
+  ▭  │ ↶ Zurück auf Stand davor                         
+  ⌔  │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen   
+  ▬  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
+  ▟  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
+  ⬘  │ Backup einspielen  Auf- oder zuklappen           
+  ◍  │ ⊡ Prüfung  ▱ Dateien  + Freigeben                
+ [➤] │ ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen     
+     │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden           
+     │ ✕ Beenden  ⇤ Zurück                              
+     │  demo-stack                                     ▐
+     │                                                 ▕
+     │  Modus    automatisch                           ▕
+     │  Zustand  deployt                               ▕
+     │  Befunde  1 Warnung                             ▕
+─────│       ╭────────────────────────────────────────╮▕
+  ✲  │╭─ Imag│ ✓ Backup 20261023T031000Z-4567cdef für │▕
+     ││ APP_V│   den Stack demo-stack eingespielt.    │▕
+  »  ││   1.4│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+     │╰──────╰────────────────────────────────────────╯▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

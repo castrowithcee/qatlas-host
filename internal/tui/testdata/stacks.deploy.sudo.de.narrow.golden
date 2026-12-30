@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │      STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE          
-  ▣  │      ──────────────────────────────────────────────────────────────      
-  ◈  │> ╔═ deploy ═════════════════════════════════════════════════ × ═╗        
-  ◷  │  ║ ⚠ Deploy von demo-stack starten?                             ║        
-  ▦  │  ║                                                              ║        
-  ◌  │  ║ Startet sofort einen Lauf: er lädt zuerst die Images,        ║        
- [▤] │  ║ während der Stack weiterläuft, dann wird ein Stack mit       ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │      STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE          
+  ⌔  │      ──────────────────────────────────────────────────────────────      
+  ▬  │> ╔═ Deploy ═════════════════════════════════════════════════ × ═╗        
+  ▟  │  ║ ⚠ Deploy von demo-stack starten?                             ║        
+  ⬘  │  ║                                                              ║        
+  ◍  │  ║ Startet sofort einen Lauf: er lädt zuerst die Images,        ║        
+ [➤] │  ║ während der Stack weiterläuft, dann wird ein Stack mit       ║        
      │  ║ Backup-Regeln gestoppt und gesichert, und der Lauf startet   ║en      
      │  ║ und prüft den Stack und macht bei einem später               ║        
      │  ║ fehlgeschlagenen Schritt einen Rollback. Ohne Backup-Regeln  ║        
@@ -15,10 +15,10 @@
      │  ║ neu erzeugt.                                                 ║        
      │  ║ $ sudo qhost stack deploy --output json -- demo-stack        ║        
      │  ║                                                              ║        
-     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-─────│                                                                          
-  ⚙  │                                                                          
+─────│  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
+  ✲  │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

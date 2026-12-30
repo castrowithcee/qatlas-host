@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Menü  ⇄ Neu laden  ✕ Beenden  Zurück                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Stack-Ordner                                                                        p-0002 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  von          ben (1002)                                                                    
-  ▸ ◷ Überwachung         │  eingereicht  10-28 08:00                                                                   
-  ▸ ▦ Software            │  läuft ab     11-11 08:00                                                                   
-  ▸ ◌ Netzwerk            │  Zustand      abgelehnt                                                                     
-  ▾ ▤ Deployment          │    Grund: the folder holds another project                                                  
+  ▸ ⊞ Übersicht           │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Stack-Ordner                                                                        p-0002 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  von          ben (1002)                                                                    
+  ▸ ▟ Überwachung         │  eingereicht  10-28 08:00                                                                   
+  ▸ ⬘ Software            │  läuft ab     11-11 08:00                                                                   
+  ▸ ◍ Netzwerk            │  Zustand      abgelehnt                                                                     
+  ▾ ➤ Deployment          │    Grund: the folder holds another project                                                  
         Stacks            │                                                                                             
         Änderungen        │  Vorgeschlagen                                                                              
         Läufe             │    Pfad: /srv/repo-example                                                                  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

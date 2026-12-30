@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + hinzufügen  Schließen      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │Einstellungen                                   × 
-  ▣  │ ⌕ Suchen…                                        
-  ◈  │───────────────────────────────────────────────── 
-  ╔═ Tresor öffnen ══════════════════════════════ × ═╗› 
-  ║ Öffnen mit                                       ║  
-  ║  Wiederherstellungsschlüssel                  ▾  ║  
- [║ ──────────────────────────────────────────────── ║  
+  ⊞  │ + Hinzufügen  ✎ Ändern       ↯ Aktionen  ? Hilfe 
+  ▭  │ ⨀ Test senden  ⌫ Entfernen  ↻ Neu laden          
+  ⌔  │ ⌕ Suchen  ⎈ Tresor  ⇤ Schließen                  
+  ▬  │Einstellungen                                   × 
+  ╔═ Tresor öffnen ══════════════════════════════ × ═╗╮ 
+  ║ Öffnen mit                                       ║│ 
+  ║  Wiederherstellungsschlüssel                  ▾  ║╯ 
+ [║ ──────────────────────────────────────────────── ║› 
   ║ Passphrase oder Wiederherstellungsschlüssel      ║  
-  ║  ••••••••••••••••••••••••_                       ║─╮
-  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║ │
-  ║ verborgen, hier eingefügt und nie auf dem Server ║─╯
-  ║ gespeichert                                      ║  
-  ║                                                  ║  
-  ║                     [ Verwerfen ]  [ speichern ] ║  
-  ╚══════════════════════════════════════════════════╝  
-     │                                                  
-─────│                                                  
-  ⚙  │                                                  
+  ║  ••••••••••••••••••••••••_                       ║  
+  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║  
+  ║ verborgen, hier eingefügt und nie auf dem Server ║  
+  ║ gespeichert                                      ║─╮
+  ║                                                  ║ │
+  ║                     [ Verwerfen ]  [ Speichern ] ║─╯
+──╚══════════════════════════════════════════════════╝  
+  ✲  │  ─────────────────────────────────────────────   
+     │> host-hook  webhook  failed      täglich  -      
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

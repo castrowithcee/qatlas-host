@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Vorschlag: Stack ausrollen                      
-  ▣  │                                                  
-  ◈  │Schlägt vor, einen Stack aus seinem Repository    
-  ◷  │auszurollen. Auf dem Host geschieht nichts, bis   
-  ▦  │dort ein Admin den Vorschlag freigibt.            
-  ◌  │                                                  
-  ▤  │Stack                                             
- [⌖] │ shop, gestört                                 ▾  
+  ⊞  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
+  ▭  │  Vorschlag: Stack ausrollen                      
+  ⌔  │                                                  
+  ▬  │Schlägt vor, einen Stack aus seinem Repository    
+  ▟  │auszurollen. Auf dem Host geschieht nichts, bis   
+  ⬘  │dort ein Admin den Vorschlag freigibt.            
+  ◍  │                                                  
+  ➤  │Stack                                             
+ [⊜] │ shop, gestört                                 ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Stacks, die der Host gemeldet hat, mit ihrer      
      │Engine, wenn sie nicht system ist.                
@@ -21,10 +21,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+  ✲  │                                                  
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ erneut versuchen  auslassen  nächster Schritt  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Schritt 6 von 18: Software-Rezepte und Docker                                              
-  ▸ ▣ Sicherheit          │  Richtet Docker und die Werkzeuge ein, die Qatlas Host installiert hatte, mit ihren alten   
-  ▾ ◈ Backups             │  Einstellungen.                                                                             
-        Ziele             │                                                                                             
-        Regelmäßiges Bac… │  Der Schritt ist gescheitert: the package lists did not load                                
-       [Host wiederhers…] │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ Erneut versuchen  ⇥ Auslassen  ⇥ Nächster Schritt  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⌔ Sicherheit          │  Schritt 6 von 18: Software-Rezepte und Docker                                              
+  ▾ ▬ Backups             │  Richtet Docker und die Werkzeuge ein, die Qatlas Host installiert hatte, mit ihren alten   
+        Ziele             │  Einstellungen.                                                                             
+        Regelmäßiges Bac… │                                                                                             
+       [Host wiederhers…] │  Der Schritt ist gescheitert: the package lists did not load                                
+  ▸ ▟ Überwachung         │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

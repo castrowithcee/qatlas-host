@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ log  ⇩ update  back to before update  back             ↯ actions  ⍰ help 
-  ◎  │  demo-stack                                                             ▐
-  ▣  │                                                                         ▐
-  ◈  │  mode      automatic                                                    ▐
-  ◷  │  state     deployed                                                     ▐
-  ▦  │  findings  1 warning                                                    ▐
-  ◌  │                                                                         ▕
- [▤] │╭─ Image versions ──────────────────────────────────────────────────────╮▕
+  ⊞  │ ▯ Log  ✦ Update  ↶ Back to before update               ↯ Actions  ? Help 
+  ▭  │ ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup           
+  ⌔  │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  Open or close  
+  ▬  │ ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export  ⌃ Collapse all       
+  ▟  │ ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                           
+  ⬘  │  demo-stack                                                             ▐
+  ◍  │                                                                         ▐
+ [➤] │  mode      automatic                                                    ▐
+     │  state     deployed                                                     ▕
+     │  findings  1 warning                                                    ▕
+     │                                                                         ▕
+     │╭─ Image versions ──────────────────────────────────────────────────────╮▕
      ││ APP_VERSION  example/app                                              │▕
      ││   1.4.2 -> 1.5.0  update available                                    │▕
-     │╰───────────────────────────────────────────────────────────────────────╯▕
-     │╭─ Containers ──────────────────────────────────────────────────────────╮▕
-     ││ No containers of this stack. Deploying it creates them.               │▕
-     │╰───────────────────────────────────────────────────────────────────────╯▕
-     │╭─ Changelog ────────────────╭──────────────────────────────────────────╮▕
-     ││ APP_VERSION  1.4.2 -> 1.5.0│ ● The stack demo-stack has no settings.  │▕
-     ││   source example/app       │   It is already deploy only. Nothing was │▕
-─────││   ▾ 1.5.0  Spring release  │   removed.                               │▕
-  ⚙  ││     Adds a dark theme.     │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-  »  ││                            ╰──────────────────────────────────────────╯▕
+     │╰────────────────────────────╭──────────────────────────────────────────╮▕
+─────│╭─ Containers ───────────────│ ● The stack demo-stack has no settings.  │▕
+  ✲  ││ No containers of this stack│   It is already deploy only. Nothing was │▕
+     │╰────────────────────────────│   removed.                               │▕
+  »  │╭─ Changelog ────────────────│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+     ││ APP_VERSION  1.4.2 -> 1.5.0╰──────────────────────────────────────────╯▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
        [Users]            │      ───────────────────────────────────────────────────────────────────                    
         Groups            │  ▾ ■ Users (3)                                                                              
         Folders           │      ada        1000   yes                       yes     unknown                            
@@ -12,16 +12,16 @@
         Control stations  │      daemon     1      no                        no      unknown                            
         Services          │      nobody     65534  no                        no      unknown                            
         Profiles          │                                                                                             
-  ▸ ▣ Security            │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ Done: Lock cleo: no login is possible any more, with a       ║                            
-  ▸ ◷ Monitoring          │ ║ password or an SSH key.                                      ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Network             │ ║ Journal entry 20261102T090000-0001. Host > Changes takes it  ║                            
-  ▸ ▤ Deployment          │ ║ back.                                                        ║                            
+  ▸ ⌔ Security            │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ Done: Lock cleo: no login is possible any more, with a       ║                            
+  ▸ ▟ Monitoring          │ ║ password or an SSH key.                                      ║                            
+  ▸ ⬘ Software            │ ║                                                              ║                            
+  ▸ ◍ Network             │ ║ Journal entry 20261102T090000-0001. Host > Changes takes it  ║                            
+  ▸ ➤ Deployment          │ ║ back.                                                        ║                            
                           │ ║                                                              ║                            
                           │ ║ Check: passed.                                               ║                            
                           │ ║                                                              ║                            
-                          │ ║                                                    > close < ║                            
+                          │ ║                                                    > Close < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           ││ Further groups: media                                                                     │
                           ││ Access: no administrator                                                                  │
 ──────────────────────────││ Login: unknown                                                                            │
-    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
+    ✲ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

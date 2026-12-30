@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Search…                                                               ║p 
-  ║ ──────────────────────────────────────────────────────────────────────── ║  
-  ║   Ap╔═ Set up the vault ═══════════════════════════════════════ × ═╗     ║  
-  ║   Ge║ Passphrase                                                   ║     ║  
-  ║   Sc║  (entered, hidden)                                           ║     ║  
-  ║ > Ho╔═ Change the vault ═══════════════════════════════════════ × ═╗────╮║  
-  ║   St║ ⚠ Set up the vault with this passphrase?                     ║.   │║  
- [║   Ar║                                                              ║ a  │║  
-  ║     ║ The credentials of the host move into the vault and are      ║    │║  
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║p 
+  ║ │ ⌕ Search…                                                            │ ║  
+  ║ ╰───╔═ Set up the vault ═══════════════════════════════════════ × ═╗───╯ ║  
+  ║   Ap║ Passphrase                                                   ║     ║  
+  ║   Ge║  (entered, hidden)                                           ║     ║  
+  ║   Sc╔═ Change the vault ═══════════════════════════════════════ × ═╗     ║  
+  ║ > Ho║ ⚠ Set up the vault with this passphrase?                     ║────╮║  
+ [║   St║                                                              ║.   │║  
+  ║   Ar║ The credentials of the host move into the vault and are      ║ a  │║  
   ║     ║ removed unencrypted. The recovery key is shown once. Keep it ║    │║  
-  ║     ║ where the server does not hold it.                           ║────╯║  
-  ║     ║ $ sudo qhost vault setup --stdin --output json               ║     ║  
+  ║     ║ where the server does not hold it.                           ║    │║  
+  ║     ║ $ sudo qhost vault setup --stdin --output json               ║────╯║  
   ║     ║                                                              ║     ║  
-  ║     ║                               > cancel <  [ yes, with sudo ] ║     ║  
+  ║     ║                               > Cancel <  [ Yes, with sudo ] ║     ║  
   ║     ╚══════════════════════════════════════════════════════════════╝     ║  
-  ║     ║                                        [ discard ]  [ save ] ║     ║  
+──║     ║                                        [ Discard ]  [ Save ] ║     ║  
   ║     ╚══════════════════════════════════════════════════════════════╝     ║  
-──║                    │                                                     ║  
+  ║                    │                                                     ║  
   ║                                                                          ║  
-  ║ n add  e edit  t send test  delete/d remove  R reload  esc close         ║  
+  ║ n Add  e Edit  t Send test  delete/d Remove  R reload  esc close         ║  
 ──╚══════════════════════════════════════════════════════════════════════════╝──
                                                              ⠋ Run web-shop 0:42

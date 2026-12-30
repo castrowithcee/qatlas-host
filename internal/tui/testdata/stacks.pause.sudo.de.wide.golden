@@ -1,18 +1,18 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
-  ▸ ▣ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────           
-  ▸ ◈ Backups             │  [x] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
-  ▸ ◷ Überwachung         │> [x] mail-relay   3.1          aktuell        man · major   offen     keine                 
-  ▸ ▦ Software            │  [ ] old-tool     -            ungeprüft      -             entfernt  keine                 
-  ▸ ◌ Netzwerk            │  [ ] photo-album  2.0.1        Fehler         auto · major  Rollback  1 Fehler              
-  ▾ ▤ Deployment          │  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     keine                 
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ⌔ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────           
+  ▸ ▬ Backups             │  [x] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
+  ▸ ▟ Überwachung         │> [x] mail-relay   3.1          aktuell        man · major   offen     keine                 
+  ▸ ⬘ Software            │  [ ] old-tool     -            ungeprüft      -             entfernt  keine                 
+  ▸ ◍ Netzwerk            │  [ ] photo-album  2.0.1        Fehler         auto · major  Rollback  1 Fehler              
+  ▾ ➤ Deployment          │  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     keine                 
        [Stacks]           │  [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt   2 Warnungen           
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
         Container         │                                                                                             
-        Vorschläge        │ ╔═ pause ══════════════════════════════════════════════════ × ═╗                            
+        Vorschläge        │ ╔═ Pause ══════════════════════════════════════════════════ × ═╗                            
         Zugangsdaten      │ ║ ⚠ Pause für 2 Stacks setzen?                                 ║                            
         Wartungsfenster   │ ║                                                              ║                            
         Benachrichtigung… │ ║ Das Wartungsfenster startet keinen Lauf des Stacks, bis du   ║                            
@@ -22,7 +22,7 @@
                           │ ║ $ sudo qhost stack pause --output json -- demo-stack         ║                            
                           │ ║ $ sudo qhost stack pause --output json -- mail-relay         ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

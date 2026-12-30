@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ menu  ⇄ reload  ✕ quit  back                                              ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  stack handover: out                                     m-00000000000000000000000000000004 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  stack       blog                                                                           
-  ▸ ◷ Monitoring          │  other host  host-c                                                                         
-  ▸ ▦ Software            │  station     office                                                                         
-  ▸ ◌ Network             │  state       needs-admin                                                                    
-  ▾ ▤ Deployment          │  created     10-30 07:00                                                                    
+  ▸ ⊞ Overview            │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                          ↯ Actions  ? Help 
+  ▸ ▭ Host                │  stack handover: out                                     m-00000000000000000000000000000004 
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  stack       blog                                                                           
+  ▸ ▟ Monitoring          │  other host  host-c                                                                         
+  ▸ ⬘ Software            │  station     office                                                                         
+  ▸ ◍ Network             │  state       needs-admin                                                                    
+  ▾ ➤ Deployment          │  created     10-30 07:00                                                                    
         Stacks            │  expires     10-31 07:00                                                                    
         Changes           │                                                                                             
         Runs              │  Waits for an administrator                                                                 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

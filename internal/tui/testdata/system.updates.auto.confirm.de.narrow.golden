@@ -1,13 +1,13 @@
 ◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║────────
-  ◉  │  ║   mit Neustart, wenn ein Update ihn braucht?                 ║⍰ Hilfe 
- [◎] │╭─║                                                              ║───────╮
-  ▣  ││ ║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║       │
-  ◈  ││ ║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║ alten │
-  ◷  ││ ║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║ind.   │
-  ▦  ││ ║ steht im Journal und lässt sich rückgängig machen.           ║       │
-  ◌  │╰─║ Sie starten jeden Sonntag um 05:00 (UTC), im Platz „Updates ▐║───────╯
-  ▤  │  ║ des Hosts“ des Zeitplans.                                   ▐║        
+  ⊞  │  ║   mit Neustart, wenn ein Update ihn braucht?                 ║? Hilfe 
+ [▭] │╭─║                                                              ║───────╮
+  ⌔  ││ ║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║       │
+  ▬  ││ ║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║ alten │
+  ▟  ││ ║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║ind.   │
+  ⬘  ││ ║ steht im Journal und lässt sich rückgängig machen.           ║       │
+  ◍  │╰─║ Sie starten jeden Sonntag um 05:00 (UTC), im Platz „Updates ▐║───────╯
+  ➤  │  ║ des Hosts“ des Zeitplans.                                   ▐║        
      │  ║ Qatlas Host schreibt drei eigene Dateien. Dateien des       ▐║        
      │  ║ Systems, etwa die Einstellungen des Pakets, bleiben         ▐║        
      │  ║ unverändert:                                                ▐║        
@@ -15,10 +15,10 @@
      │> ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▕║        
      │  ║   f                                                         ▕║        
      │  ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║e vert… 
-     │  ║   onf                                                       ▕║        
-     │  ║ Das Paket unattended-upgrades ist nicht installiert. Es wird▕║        
-─────│  ║ jetzt aus den Paketquellen dieses Hosts installiert.        ▕║        
-  ⚙  │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▕║        
-  »  │  ║                                                              ║        
-─────┴──║                              > abbrechen <  [!ja, mit sudo ] ║────────
+─────│  ║   onf                                                       ▕║        
+  ✲  │  ║ Das Paket unattended-upgrades ist nicht installiert. Es wird▕║        
+     │  ║ jetzt aus den Paketquellen dieses Hosts installiert.        ▕║        
+  »  │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▕║        
+     │  ║                                                              ║        
+─────┴──║                              > Abbrechen <  [!Ja, mit sudo ] ║────────
         ╚══════════════════════════════════════════════════════════════╝hop 0:42

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │      HOST                 STATE         KEY SWAP 
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │      HOST                 STATE         KEY SWAP 
   ╔═ Propose the device to the hosts ════════════ × ═╗─ 
   ║ ⚠ Propose the device laptop with the role read?  ║  
   ║   Hosts that get the proposal: 2.                ║  
@@ -41,10 +41,10 @@
   ║ stations, and you pair the device with it.       ║  
   ║ $ sudo qhost control device propose --stdin      ║  
   ║   --output json --role=read --confirm            ║  
-  ║                                                  ║  
-  ║                   > cancel <  [ yes, with sudo ] ║  
-──╚══════════════════════════════════════════════════╝  
-  ⚙  │  every 5 minutes only fixed read questions and   
-  »  │  changes nothing on its own.                     
+──║                                                  ║  
+  ║                   > Cancel <  [ Yes, with sudo ] ║  
+  ╚══════════════════════════════════════════════════╝  
+  »  │  every 5 minutes only fixed read questions and   
+     │  changes nothing on its own.                     
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

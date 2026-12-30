@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ► let ticked start  ► let all start  ✐ raise limit  tick  leave as it is  ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││   ▾ ⚠ New stacks wait for your decision.                                                  │
-  ▸ ◈ Backups             ││     300 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the  │
-  ▸ ◷ Monitoring          ││     limit: 10 new stacks at once.                                                         │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Network             │  New stacks held back in /srv/stacks-example                                                
-  ▾ ▤ Deployment          │  Let them start once, raise the limit or leave them as they are. The other stacks run as    
-       [Stacks]           │  before.                                                                                    
-        Changes           │                                                                                             
-        Runs              │      STACK    FOLDER        WHEN LET IN                                                     
-        Containers        │      ────────────────────────────────────────────────────────                               
-        Proposals         │  [-] all (300)                                                                             ▐
-        Credentials       │  [ ] new-001  apps/new-001  cannot start: not readable                                     ▕
-        Maintenance wind… │  [ ] new-002  apps/new-002  cannot start: uncommitted changes                              ▕
-        Notifications     │> [x] new-003  apps/new-003  cannot start: name already taken                               ▕
-        Webhooks          │  [ ] new-004  apps/new-004  starts                                                         ▕
-        Backups           │  [ ] new-005  apps/new-005  starts                                                         ▕
-        Limits            │  [ ] new-006  apps/new-006  starts                                                         ▕
-──────────────────────────│  [ ] new-007  apps/new-007  starts                                                         ▕
-    ⚙ Settings            │  [ ] new-008  apps/new-008  starts                                                         ▕
-  « Collapse              │  [ ] new-009  apps/new-009  starts                                                         ▕
+  ▸ ⊞ Overview            │ ✓ Let ticked start  ✓ Let all start  ✎ Raise limit  Tick  ⌕ Search        ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Leave as it is                                                  
+  ▸ ⌔ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││   ▾ ⚠ New stacks wait for your decision.                                                  │
+  ▸ ▟ Monitoring          ││     300 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the  │
+  ▸ ⬘ Software            ││     limit: 10 new stacks at once.                                                         │
+  ▸ ◍ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ➤ Deployment          │  New stacks held back in /srv/stacks-example                                                
+       [Stacks]           │  Let them start once, raise the limit or leave them as they are. The other stacks run as    
+        Changes           │  before.                                                                                    
+        Runs              │                                                                                             
+        Containers        │      STACK    FOLDER        WHEN LET IN                                                     
+        Proposals         │      ────────────────────────────────────────────────────────                               
+        Credentials       │  [-] all (300)                                                                             ▐
+        Maintenance wind… │  [ ] new-001  apps/new-001  cannot start: not readable                                     ▕
+        Notifications     │  [ ] new-002  apps/new-002  cannot start: uncommitted changes                              ▕
+        Webhooks          │> [x] new-003  apps/new-003  cannot start: name already taken                               ▕
+        Backups           │  [ ] new-004  apps/new-004  starts                                                         ▕
+        Limits            │  [ ] new-005  apps/new-005  starts                                                         ▕
+──────────────────────────│  [ ] new-006  apps/new-006  starts                                                         ▕
+    ✲ Settings            │  [ ] new-007  apps/new-007  starts                                                         ▕
+  « Collapse              │  [ ] new-008  apps/new-008  starts                                                         ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

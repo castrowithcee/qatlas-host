@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⌕ search  ► follow  period  ≣ wrap lines  back         ↯ actions  ⍰ help 
-  ◎  │  demo-stack                                                all containers
-  ▣  │  demo-stack-app-1 app started on port 8080                               
-  ◈  │  demo-stack-db-1  database system is ready                               
-  ◷  │  demo-stack-app-1 GET /health 200                                        
-  ▦  │  demo-stack-db-1  checkpoint complete                                    
-  ◌  │  demo-stack-app-1 token is ***                                           
- [▤] │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines             ↯ Actions  ? Help 
+  ▭  │ ◷ Timestamps  ⬕ Save log  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back               
+  ⌔  │  demo-stack                                                all containers
+  ▬  │  demo-stack-app-1 app started on port 8080                               
+  ▟  │  demo-stack-db-1  database system is ready                               
+  ⬘  │  demo-stack-app-1 GET /health 200                                        
+  ◍  │  demo-stack-db-1  checkpoint complete                                    
+ [➤] │  demo-stack-app-1 token is ***                                           
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
-  »  │[ following ]  [ search ]  [ period: all ]                  lines 1-5 of 5
+  ✲  │                                                                          
+     │                                                                          
+  »  │                                                                          
+     │[ Following ]  [ Search ]  [ Period: all ]                  lines 1-5 of 5
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

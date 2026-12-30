@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  Berechtigung einschalten                                                                   
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  Berechtigung einschalten                                                                   
         Benutzer          │                                                                                             
         Gruppen           │Die Leitstelle darf dann die Aktionen dieser Gruppe auf diesem Host ohne Freigabe ausführen. 
         Ordner            │Erst nach deiner Bestätigung mit sudo passiert etwas.                                        
@@ -12,12 +12,12 @@
        [Leitstellen]      │Lies ihn auf der Leitstelle selbst ab: station_key in der Ausgabe von 'qhost control         
         Dienste           │allowed'. Nimm ihn nicht von diesem Host, dessen hinterlegter Schlüssel getauscht sein       
         Profile           │könnte.                                                                                      
-  ▸ ▣ Sicherheit          │Letzter Tag                                                                                  
-  ▸ ◈ Backups             │ leer                                                                                        
-  ▸ ◷ Überwachung         │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │Letzter Tag                                                                                  
+  ▸ ▬ Backups             │ leer                                                                                        
+  ▸ ▟ Überwachung         │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

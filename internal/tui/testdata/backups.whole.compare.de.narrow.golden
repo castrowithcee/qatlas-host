@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Teile wählen  ⊗ schließen  Plan übernehmen           ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ⚠ Der Stand 89abcdef des Ziels disk im Vergleich mit diesem Server     ▐
-  ▣  │                                                                         ▐
- [◈] │  Mögliche Konflikte: 1, Hinweise: 1. Kein Befund verhindert eine        ▐
-  ◷  │  Wiederherstellung.                                                     ▐
-  ▦  │                                                                         ▐
-  ◌  │  Befunde                                                                ▐
-  ▤  │    Möglicher Konflikt: Der Spitzenverbrauch an Speicher war 9.2 GiB in  ▐
+  ⊞  │ ☐ Teile wählen  ⊗ Schließen  ✓ Plan übernehmen       ↯ Aktionen  ? Hilfe 
+  ▭  │  ⚠ Der Stand 89abcdef des Ziels disk im Vergleich mit diesem Server     ▐
+  ⌔  │                                                                         ▐
+ [▬] │  Mögliche Konflikte: 1, Hinweise: 1. Kein Befund verhindert eine        ▐
+  ▟  │  Wiederherstellung.                                                     ▐
+  ⬘  │                                                                         ▐
+  ◍  │  Befunde                                                                ▐
+  ➤  │    Möglicher Konflikt: Der Spitzenverbrauch an Speicher war 9.2 GiB in  ▐
      │    90 Tagen, dieser Server hat 4.0 GiB: Es reicht womöglich nicht.      ▐
      │      Was du tun kannst: Füge Speicher oder Swap hinzu oder starte       ▐
      │      weniger Stacks gleichzeitig.                                       ▐
@@ -15,10 +15,10 @@
      │    Wiederherstellung an den alten Ort die Teile von /etc aus, die zu    ▐
      │    jenem Server gehören.                                                ▐
      │      Was du tun kannst: Übernimm, was du aus den ausgelassenen Teilen   ▐
-     │      brauchst, von Hand, oder stelle sie in einen anderen Ordner wieder ▕
-     │      her.                                                               ▕
-─────│                                                                         ▕
-  ⚙  │  Was passt                                                              ▕
-  »  │    - disk /: up to 3.0 GiB saved, 80.0 GiB free                         ▕
+─────│      brauchst, von Hand, oder stelle sie in einen anderen Ordner wieder ▕
+  ✲  │      her.                                                               ▕
+     │                                                                         ▕
+  »  │  Was passt                                                              ▕
+     │    - disk /: up to 3.0 GiB saved, 80.0 GiB free                         ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:00

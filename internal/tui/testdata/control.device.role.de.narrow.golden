@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Rolle des neuen Geräts                          
-  ▣  │                                                  
-  ◈  │Vergleiche Namen und Schlüssel mit dem, was das   
-  ◷  │neue Gerät selbst zeigt. Als Nächstes fragt diese 
-  ▦  │Leitstelle ihre Hosts, wie das Gerät dort steht,  
-  ◌  │dafür kann sudo dein Passwort verlangen.          
-  ▤  │Vorgeschlagen wird erst, wenn du bestätigst.      
- [⌖] │                                                  
+  ⊞  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
+  ▭  │  Rolle des neuen Geräts                          
+  ⌔  │                                                  
+  ▬  │Vergleiche Namen und Schlüssel mit dem, was das   
+  ▟  │neue Gerät selbst zeigt. Als Nächstes fragt diese 
+  ⬘  │Leitstelle ihre Hosts, wie das Gerät dort steht,  
+  ◍  │dafür kann sudo dein Passwort verlangen.          
+  ➤  │Vorgeschlagen wird erst, wenn du bestätigst.      
+ [⊜] │                                                  
      │Neues Gerät                                       
      │ laptop                                           
      │───────────────────────────────────────────────── 
@@ -41,10 +41,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+  ✲  │                                                  
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Vault des alten Servers öffnen                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▾ ◈ Backups             │Der Vault kommt mit seiner alten Passphrase verschlossen zurück. Qatlas Host gibt sie nur an 
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Vault des alten Servers öffnen                                                             
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▾ ▬ Backups             │Der Vault kommt mit seiner alten Passphrase verschlossen zurück. Qatlas Host gibt sie nur an 
         Ziele             │den Befehl weiter und behält sie nie.                                                        
         Regelmäßiges Bac… │                                                                                             
        [Host wiederhers…] │Öffnen mit                                                                                   
-  ▸ ◷ Überwachung         │ Passphrase                                                                               ▾  
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Netzwerk            │den Wiederherstellungsschlüssel hast du beim Anlegen des Vaults gesichert                    
-  ▸ ▤ Deployment          │Passphrase oder Schlüssel                                                                    
+  ▸ ▟ Überwachung         │ Passphrase                                                                               ▾  
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk            │den Wiederherstellungsschlüssel hast du beim Anlegen des Vaults gesichert                    
+  ▸ ➤ Deployment          │Passphrase oder Schlüssel                                                                    
                           │ leer                                                                                        
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

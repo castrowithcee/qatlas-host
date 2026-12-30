@@ -56,7 +56,7 @@ func TestRegularBackupPageShowsTheLastRunAndTheSnapshots(t *testing.T) {
 	m, _ := regularModel(t, i18n.English, pageWidth, 40, regularOn())
 	screen := shown(m)
 	for _, want := range []string{"switched on", "Target: disk", "Time: sun 01:00 UTC", "ended well at 2026-03-04 01:00",
-		"took 12m34s", "read 48.0 GiB", "312.0 MiB of it new data", "Weekly check: ended well", "read 5% of the data and restored 5 of 5", "a1b2c3d4", "switch on", "run now", "switch off"} {
+		"took 12m34s", "read 48.0 GiB", "312.0 MiB of it new data", "Weekly check: ended well", "read 5% of the data and restored 5 of 5", "a1b2c3d4", "Switch on", "Run now", "Switch off"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the page lacks %q:\n%s", want, screen)
 		}

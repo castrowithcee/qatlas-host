@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │╭─ Webhooks ─────────────────────────────────────╮
-  ▣  ││ The webhook receiver is not set up. It lets a  │
-  ◈  ││ call of a secret address make Qatlas Host      │
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │╭─ Webhooks ─────────────────────────────────────╮
+  ⌔  ││ The webhook receiver is not set up. It lets a  │
+  ▬  ││ call of a secret address make Qatlas Host      │
   ╔═ Webhook receiver ═══════════════════════════ × ═╗ │
   ║ ⚠ Set up the webhook receiver on 127.0.0.1:8480? ║ │
   ║                                                  ║ │
@@ -14,11 +14,11 @@
   ║ $ sudo qhost hook-service setup --confirm --yes  ║─ 
   ║   --output json                                  ║  
   ║                                                  ║  
-  ║                   > cancel <  [ yes, with sudo ] ║  
-  ╚══════════════════════════════════════════════════╝  
+  ║                   > Cancel <  [ Yes, with sudo ] ║  
+──╚══════════════════════════════════════════════════╝  
+  ✲  │                                                  
      │                                                  
-─────│                                                  
-  ⚙  │                                                  
-  »  │                            [ discard ]  [ save ] 
+  »  │                                                  
+     │                            [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -65,7 +65,7 @@ func TestBackupsStandBetweenSecurityAndNetwork(t *testing.T) {
 	if i := slices.Index(ids, areaBackups); i < 1 || ids[i-1] != areaSecurity {
 		t.Fatalf("areas %v, want Backups right after Security", ids)
 	}
-	if screen := flat(m.render()); !strings.Contains(screen, "No target yet") || !strings.Contains(screen, "add target") {
+	if screen := flat(m.render()); !strings.Contains(screen, "No target yet") || !strings.Contains(screen, "Add target") {
 		t.Fatalf("the empty area lacks its sentence or key:\n%s", screen)
 	}
 }
@@ -74,7 +74,7 @@ func TestBackupTargetListShowsNoSecretAndOffersTheActions(t *testing.T) {
 	m, _ := backupModel(t, i18n.English, wideWidth, 40, testBackupTargets(t), placeholderBackupKey)
 	screen := shown(m)
 	for _, want := range []string{"disk folder restic /mnt/backup/restic none", "offsite SFTP restic sftp:u100@192.0.2.10:restic password",
-		"check", "show key", "remove"} {
+		"Check", "Show key", "Remove"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the list lacks %q:\n%s", want, screen)
 		}

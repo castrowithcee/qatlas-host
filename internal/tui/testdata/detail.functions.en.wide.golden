@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ log  ⇩ update  back to before update  clear settings  back                ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮▕
-  ▸ ▣ Security           ▐││ succeeded  10-30 14:02  update  48s                                                      │▕
-  ▸ ◈ Backups            ▐││   20261030T140200Z-0000000c                                                              │▕
-  ▸ ◷ Monitoring         ▐││ failed  10-29 02:00  poll  850ms                                                         │▕
-  ▸ ▦ Software           ▐││   20261029T020000Z-00000010                                                              │▕
-  ▸ ◌ Network            ▐││   compose pull failed: registry unreachable                                              │▕
-  ▾ ▤ Deployment         ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  ▸ ⊞ Overview           ▐│ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
+  ▸ ⌔ Security           ▐│ Restore backup  Open or close  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export           
+  ▸ ▬ Backups            ▐│ ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                              
+  ▸ ▟ Monitoring         ▐││ failed  10-29 02:00  poll  850ms                                                         │▕
+  ▸ ⬘ Software           ▐││   20261029T020000Z-00000010                                                              │▕
+  ▸ ◍ Network            ▐││   compose pull failed: registry unreachable                                              │▕
+  ▾ ➤ Deployment         ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
         Stacks           ▐│╭─ Functions ──────────────────────────────────────────────────────────────────────────────╮▕
          [Overview]      ▐││ Deploy  works                                                                            │▕
           Update rules   ▐││   Compose starts the stack from compose.yaml                                             │▕
@@ -16,13 +16,13 @@
           Check          ▐││ Rollback with data  works                                                                │▕
         Changes          ▐││   a failed run goes back to the previous commit and restores the backup it made before   │▕
         Runs             ▐││   the change                                                                             │▕
-        Containers       ▐││ Backup  works                                                                            │▐
-        Proposals        ▐││   a backup saves the data directories data/db                                            │▐
+        Containers       ▐││ Backup  works                                                                            │▕
+        Proposals        ▐││   a backup saves the data directories data/db                                            │▕
         Credentials      ▕││ Redact secrets  works                                                                    │▐
         Maintenance wind…▕││   the values of secrets.env (2 key(s)) are redacted in logs and messages                 │▐
         Notifications    ▕││ secrets-env-not-ignored  warning                                                         │▐
 ──────────────────────────││   secrets.env is not listed in .gitignore                                                │▐
-    ⚙ Settings            ││   To do: Add the line 'secrets.env' to the .gitignore.                                   │▐
+    ✲ Settings            ││   To do: Add the line 'secrets.env' to the .gitignore.                                   │▐
   « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

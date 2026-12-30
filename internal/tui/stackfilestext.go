@@ -21,7 +21,7 @@ const (
 
 func stackFilesEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyFiles:           "files",
+		textKeyFiles:           "Files",
 		textStackFilesNoFolder: "The service names no stack folder for %s.",
 		textStackFileLocked: "%s is only read here: .git belongs to Git, and .qatlas/qhost holds the settings of the stacks, " +
 			"which the forms of the stack detail change.",
@@ -32,8 +32,8 @@ func stackFilesEnglish() map[kittui.TextID]string {
 		textTitleSecretsSaved: "secrets.env saved",
 		textAskDeploySecrets:  "The change of %s takes effect when the stack %s is deployed next. Deploy it now?",
 		textWhatDeploySecrets: "Deploying starts a run of the stack, which creates its containers again with the new values.",
-		textAnswerDeployNow:   "deploy now",
-		textAnswerLater:       "later",
+		textAnswerDeployNow:   "Deploy now",
+		textAnswerLater:       "Later",
 		textSecretsNextDeploy: "The change of %s takes effect when its stack is deployed next.",
 	}
 }
@@ -51,8 +51,8 @@ func stackFilesGerman() map[kittui.TextID]string {
 		textTitleSecretsSaved: "secrets.env gespeichert",
 		textAskDeploySecrets:  "Die Änderung an %s wirkt erst, wenn der Stack %s das nächste Mal ausgerollt wird. Jetzt ausrollen?",
 		textWhatDeploySecrets: "Das Ausrollen startet einen Lauf des Stacks, der seine Container mit den neuen Werten neu erstellt.",
-		textAnswerDeployNow:   "jetzt ausrollen",
-		textAnswerLater:       "später",
+		textAnswerDeployNow:   "Jetzt ausrollen",
+		textAnswerLater:       "Später",
 		textSecretsNextDeploy: "Die Änderung an %s wirkt erst beim nächsten Ausrollen ihres Stacks.",
 	}
 }

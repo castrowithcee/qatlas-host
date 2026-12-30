@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  SERVICE             STATE    AT BOOT      DESCRIPTION                                      
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │  SERVICE             STATE    AT BOOT      DESCRIPTION                                      
         Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │  demo-batch.service  failed   when needed  Demo nightly batch job                           
         Folders           │  demo-web.service    running  yes          Demo web server                                  
@@ -12,17 +12,17 @@
         Control stations  │                                                                                             
        [Services]         │                                                                                             
         Profiles          │                                                                                             
-  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ Stop ssh.service now?                                      ║                            
-  ▸ ◷ Monitoring          │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ Stopping SSH can end your own connection if you are          ║                            
-  ▸ ◌ Network             │ ║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║                            
-  ▸ ▤ Deployment          │ ║ starts SSH again at the next connection, so nobody is locked ║                            
+  ▸ ⌔ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ ⚠ Stop ssh.service now?                                      ║                            
+  ▸ ▟ Monitoring          │ ║                                                              ║                            
+  ▸ ⬘ Software            │ ║ Stopping SSH can end your own connection if you are          ║                            
+  ▸ ◍ Network             │ ║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║                            
+  ▸ ➤ Deployment          │ ║ starts SSH again at the next connection, so nobody is locked ║                            
                           │ ║ out for long. Runs with sudo, goes into the journal and can  ║                            
                           │ ║ be undone.                                                   ║                            
                           │ ║ $ systemctl stop -- ssh.service                              ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

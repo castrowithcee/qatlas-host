@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose  menu  ⇄ reload  back   ↯ actions  ⍰ help 
-  ◎  │  Remove a webhook                                
-  ▣  │                                                  
-  ◈  │  ID                                              
-  ◷  │  ──────────                                      
-  ▦  │> h-a1b2c3d0                                      
-  ◌  │  h-a1b2c3d1                                      
- [▤] │                                                  
-     │                                                  
-     │                                                  
+  ⊞  │ Choose  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                   
+  ⌔  │  Remove a webhook                                
+  ▬  │                                                  
+  ▟  │  ID                                              
+  ⬘  │  ──────────                                      
+  ◍  │> h-a1b2c3d0                                      
+ [➤] │  h-a1b2c3d1                                      
      │                                                  
      │                                                  
      │                                                  
@@ -58,7 +56,9 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

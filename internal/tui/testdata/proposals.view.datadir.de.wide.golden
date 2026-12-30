@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Datenordner                                                                         p-0021 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  von          ana (1001)                                                                    
-  ▸ ◷ Überwachung         │  eingereicht  10-30 14:00                                                                   
-  ▸ ▦ Software            │  läuft ab     11-13 14:00                                                                   
-  ▸ ◌ Netzwerk            │  Zustand      offen                                                                         
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Datenordner                                                                         p-0021 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  von          ana (1001)                                                                    
+  ▸ ▟ Überwachung         │  eingereicht  10-30 14:00                                                                   
+  ▸ ⬘ Software            │  läuft ab     11-13 14:00                                                                   
+  ▸ ◍ Netzwerk            │  Zustand      offen                                                                         
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │  Vorgeschlagen                                                                              
         Änderungen        │    Stack: demo                                                                              
         Läufe             │    Besitzer: der, den der Befund vorschlägt                                                 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

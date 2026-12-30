@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
-  ▣  │      ─────────────────────────────────────────── 
-  ╔═ restart ════════════════════════════════════ × ═╗… 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
+  ⌔  │      ─────────────────────────────────────────── 
+  ╔═ Restart ════════════════════════════════════ × ═╗… 
   ║ ⚠ demo-stack neu starten (restart)?              ║… 
   ║                                                  ║… 
   ║ Startet die Container des Stacks neu und prüft   ║… 
  [║ den Stack. Ein über Qatlas Host gestoppter Stack ║… 
   ║ wird abgelehnt. Starte ihn stattdessen.          ║… 
   ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
-  ╚══════════════════════════════════════════════════╝  
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║  
+──╚══════════════════════════════════════════════════╝  
+  ✲  │                                                  
      │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

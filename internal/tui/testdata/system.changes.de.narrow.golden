@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Änderungen                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ rückgängig  ⌕ Suchen  Menü  ⇄ Neu laden  Zurück      ↯ Aktionen  ⍰ Hilfe 
- [◎] │  ZEIT              VON   ÄNDERUNG         ERGEBNIS            RÜCKGÄNGIG 
-  ▣  │  ─────────────────────────────────────────────────────────────────────── 
-  ◈  │> 2026-11-02 09:00  ada   Change /srv/me…  erledigt            möglich    
-  ◷  │  2026-11-01 17:00  ada   Delete the use…  erledigt            -          
-  ▦  │  2026-11-01 08:00  root  Lock cleo: no …  rückgängig gemacht  -          
-  ◌  │                                                                          
-  ▤  │                                                                          
+  ⊞  │ Rückgängig  ⌕ Suchen  ≣ Menü  ↻ Neu laden            ↯ Aktionen  ? Hilfe 
+ [▭] │ ✕ Beenden  ⇤ Zurück                                                      
+  ⌔  │  ZEIT              VON   ÄNDERUNG         ERGEBNIS            RÜCKGÄNGIG 
+  ▬  │  ─────────────────────────────────────────────────────────────────────── 
+  ▟  │> 2026-11-02 09:00  ada   Change /srv/me…  erledigt            möglich    
+  ⬘  │  2026-11-01 17:00  ada   Delete the use…  erledigt            -          
+  ◍  │  2026-11-01 08:00  root  Lock cleo: no …  rückgängig gemacht  -          
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │╭─ 20261102T090000.000000Z-a1b2c3 ───────────────────────────────────────╮
-     ││ Rückgängig: Restore the previous owner, group and permissions of the   │
-     ││ folder /srv/media.                                                     │
-─────││ $ chown -h -- 1000:1000 /srv/media                                     │
-  ⚙  ││ $ chmod -- 0755 /srv/media                                             │
-  »  │╰────────────────────────────────────────────────────────────────────────╯
+─────││ Rückgängig: Restore the previous owner, group and permissions of the   │
+  ✲  ││ folder /srv/media.                                                     │
+     ││ $ chown -h -- 1000:1000 /srv/media                                     │
+  »  ││ $ chmod -- 0755 /srv/media                                             │
+     │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

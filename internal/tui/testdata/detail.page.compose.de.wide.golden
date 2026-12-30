@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✐ Update-Regeln  Backup  Compose  Prüfung  Zone  Menü  Zurück           ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Compose-Dateien eines Stacks                                                               
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung bleiben           
-  ▸ ◷ Überwachung         │  unverändert.                                                                               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │ Dateien                                                                                     
-  ▾ ▤ Deployment          │ compose.yaml, compose.prod.yaml                                                             
-        Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
-          Übersicht       │                                                                                             
+  ▸ ⊞ Übersicht           │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⊡ Prüfung  ⇥ Zone  ≣ Menü         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⌔ Sicherheit          │  Compose-Dateien eines Stacks                                                               
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung bleiben           
+  ▸ ⬘ Software            │  unverändert.                                                                               
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │ Dateien                                                                                     
+        Stacks            │ compose.yaml, compose.prod.yaml                                                             
+          Übersicht       │──────────────────────────────────────────────────────────────────────────────────────────── 
           Update-Regeln   │                                                                                             
           Backup          │                                                                                             
 >        [Compose]        │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

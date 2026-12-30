@@ -31,7 +31,7 @@ const (
 
 func checkSuggestEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyCheckProbe:      "ask once",
+		textKeyCheckProbe:      "Ask once",
 		textFieldSuggest:       "Suggested check",
 		textHintSuggest:        "Choose a suggestion to fill the fields above with it. Nothing is saved until you save the form.",
 		textSuggestNone:        "none",
@@ -59,7 +59,7 @@ func checkSuggestEnglish() map[kittui.TextID]string {
 
 func checkSuggestGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyCheckProbe:      "einmal abfragen",
+		textKeyCheckProbe:      "Einmal abfragen",
 		textFieldSuggest:       "Vorgeschlagene Prüfung",
 		textHintSuggest:        "Wähle einen Vorschlag, um die Felder oben damit zu füllen. Erst das Speichern des Formulars übernimmt ihn.",
 		textSuggestNone:        "keiner",

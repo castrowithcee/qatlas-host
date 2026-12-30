@@ -70,7 +70,7 @@ func firewallTakeoverEnglish() map[kittui.TextID]string {
 			"Step 2 turns %s off. If you do not log in anew and confirm within %s, Qatlas Host takes the step back. Each step can also be undone on Host > Changes.",
 		textFwTakePlesk: "Plesk leads this firewall now. After the takeover Qatlas Host leads it through ufw, and the firewall of Plesk must not be used any more, " +
 			"because what it sets up would come on top of ufw.",
-		textKeyFwTakeover:  "take over firewall",
+		textKeyFwTakeover:  "Take over firewall",
 		textAskFwTakeSetup: "Take over the firewall from %s, step 1 of 2: turn ufw on with the rules shown?",
 		textAskFwTakeSetupWhat: "Qatlas Host turns ufw on with the rules of %s as ufw rules, each for everyone, over IPv4 and IPv6, with the comment \"taken over from ...\". " +
 			"%s stays on, so for now a connection must pass both firewalls. Nothing is turned off yet.",

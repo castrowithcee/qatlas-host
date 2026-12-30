@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
-  ◎  │  channel removal                                                  p-0050 
-  ▣  │                                                                          
-  ◈  │  why proposed: the channel is not read any more                          
-  ◷  │                                                                          
-  ▦  │  from       ana (1001)                                                   
-  ◌  │  submitted  10-30 15:00                                                  
- [▤] │  expires    11-13 15:00                                                  
+  ⊞  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
+  ▭  │  channel removal                                                  p-0050 
+  ⌔  │                                                                          
+  ▬  │  why proposed: the channel is not read any more                          
+  ▟  │                                                                          
+  ⬘  │  from       ana (1001)                                                   
+  ◍  │  submitted  10-30 15:00                                                  
+ [➤] │  expires    11-13 15:00                                                  
      │  state      open                                                         
      │                                                                          
      │  Proposed                                                                
@@ -18,7 +18,7 @@
      │    stored for it, such as an address or a token. They cannot be brought  
      │    back. It sent to: the address kept in the credential store, which is  
 ─────│    not shown here. A person can add the channel again.                   
-  ⚙  │    WARNING: Afterwards these events reach no channel: failed.            
+  ✲  │    WARNING: Afterwards these events reach no channel: failed.            
+     │                                                                          
   »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
-                                                                                
+     │                                                                          

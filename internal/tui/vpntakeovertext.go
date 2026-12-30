@@ -30,7 +30,7 @@ const (
 )
 
 var vpnTakeOverTexts = map[kittui.TextID][2]string{
-	textKeyVPNTakeOver: {"take over WireGuard", "WireGuard übernehmen"},
+	textKeyVPNTakeOver: {"Take over WireGuard", "WireGuard übernehmen"},
 	textVPNFound:       {"Found on this host", "Auf diesem Host gefunden"},
 	textVPNFoundLead: {
 		"Qatlas Host found VPNs that it does not lead. Looking changes nothing, and a private key is never read or shown. NetBird and Tailscale have their own panels.",

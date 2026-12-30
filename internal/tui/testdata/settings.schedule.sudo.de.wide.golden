@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Sich║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
-  ▸ ◈ Back║   Allgemein        │                                                                             ║          
-  ▸ ◷ Über║ > Zeitplan      ●  │ ●Anker                                          > 02:30_                   ▐║          
-  ▸ ▦ Soft║   Host-Kanäle   ╔═ Zeitplan ändern ════════════════════════════════════════ × ═╗1:00            ▐║          
-  ▸ ◌ Netz║   Speicher      ║ ⚠ Den Zeitplan des Hosts ändern?                             ║                ▐║          
-  ▾ ▤ Depl║   Bereiche      ║                                                              ║                ▐║          
-       [St║                 ║ Das Wartungsfenster folgt dem Platz des Deployments          ║                ▐║          
+  ▸ ⊞ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ▭ Host║ │ ⌕ Suchen…                                                                                    │ ║          
+  ▸ ⌔ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+  ▸ ▟ Über║   Allgemein        │                                                                             ║          
+  ▸ ⬘ Soft║ > Zeitplan      ╔═ Zeitplan ändern ════════════════════════════════════════ × ═╗                ▐║          
+  ▸ ◍ Netz║   Host-Kanäle   ║ ⚠ Den Zeitplan des Hosts ändern?                             ║1:00            ▐║          
+  ▾ ➤ Depl║   Speicher      ║                                                              ║                ▐║          
+       [St║   Bereiche      ║ Das Wartungsfenster folgt dem Platz des Deployments          ║                ▐║          
         Än║                 ║ innerhalb von Sekunden.                                      ║                ▐║          
-        Lä║                 ║ Anker: 01:00 -> 02:30                                        ║                ▐║          
+        Lä║                 ║ Anker: 01:00 -> 02:30                                        ║                ▕║          
         Co║                 ║ $ sudo qhost schedule set --anchor 02:30 --output json       ║                ▕║          
         Vo║                 ║                                                              ║                ▕║          
-        Zu║                 ║                              > abbrechen <  [ ja, mit sudo ] ║                ▕║          
+        Zu║                 ║                              > Abbrechen <  [ Ja, mit sudo ] ║                ▕║          
         Wa║                 ╚══════════════════════════════════════════════════════════════╝                ▕║          
-        Be║                    │  wie lange der Platz Deployment offen bleibt, 1m bis 12h, etwa 2h          ▕║          
+        Be║                    │                                                                            ▕║          
         We║                                                                                                  ║          
 ──────────║ ● 1 ungespeicherte Änderung                                         [ Verwerfen ]  [ Speichern ] ║          
-    ⚙ Eins║                                                                                                  ║          
+    ✲ Eins║                                                                                                  ║          
   « Einkla║ esc Schließen                                                                                    ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

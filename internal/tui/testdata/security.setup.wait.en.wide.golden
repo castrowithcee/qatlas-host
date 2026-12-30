@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ menu  ⇄ reload  ✕ quit  back                                              ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Security            ││ Administrator with SSH key: demo-admin                                                   │ 
+  ▸ ⊞ Overview            │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                          ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Security            ││ Administrator with SSH key: demo-admin                                                   │ 
         Assessment        ││ Login with the key tested: open                                                          │ 
         SSH               ││ SSH: keys only, no login as root: open                                                   │ 
         Firewall          ││ Password of root locked: open                                                            │ 
@@ -10,11 +10,11 @@
           Blocked addres… │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
         Unusual activity  │                                                                                             
        [First setup]      │  Next step                                                                                  
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  Test the login now: open a new terminal on your computer and log in as demo-admin with     
-  ▸ ▦ Software            │  your key, for example ssh demo-admin@<this host>. Qatlas Host waits here and goes on as    
-  ▸ ◌ Network             │  soon as that login works.                                                                  
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  Test the login now: open a new terminal on your computer and log in as demo-admin with     
+  ▸ ⬘ Software            │  your key, for example ssh demo-admin@<this host>. Qatlas Host waits here and goes on as    
+  ▸ ◍ Network             │  soon as that login works.                                                                  
+  ▸ ➤ Deployment          │                                                                                             
                           │  At the first login demo-admin must choose a new password. SSH may then close the           
                           │  connection, so log in once more.                                                           
                           │                                                                                             
@@ -26,7 +26,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

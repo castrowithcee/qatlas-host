@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ close                                                ↯ actions  ⍰ help 
-  ◎  │  start finished: 0 ok, 1 failed                                          
-  ▣  │                                                                          
-  ◈  │  demo-stack-app-1  failed                                                
-  ◷  │    a run of the stack is active: try again when it has finished          
-  ▦  │                                                                          
-  ◌  │                                                                          
- [▤] │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ⊗ Close                                                ↯ Actions  ? Help 
+  ▭  │  Start finished: 0 ok, 1 failed                                          
+  ⌔  │                                                                          
+  ▬  │  demo-stack-app-1  failed                                                
+  ▟  │    a run of the stack is active: try again when it has finished          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                            ⠋ Run web-shop 0:42  ● Start demo-stack-app-1: failed

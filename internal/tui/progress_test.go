@@ -208,7 +208,7 @@ func TestClosedUpdateProgressRunsOnAndTheTableLeadsBack(t *testing.T) {
 	if m.modal == nil || m.modal.screen != titleScreen(textTitleUpdateDone) {
 		t.Fatalf("no message at the end of the update:\n%s", m.render())
 	}
-	contains(t, m, "Update finished", "Update of demo-stack finished: 1 ok, 0 failed", "demo-stack: ok", "show log")
+	contains(t, m, "Update finished", "Update of demo-stack finished: 1 ok, 0 failed", "demo-stack: ok", "Show log")
 	if strings.Contains(m.render(), "update finished:") {
 		t.Fatal("the summary page of other actions is shown")
 	}

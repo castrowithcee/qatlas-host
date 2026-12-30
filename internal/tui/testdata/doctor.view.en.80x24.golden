@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ repair  ⇄ check again  ⌕ search  menu  ✕ quit  back    ↯ actions  ⍰ help 
-  ◎  │  ✗ error 1 · ⚠ warning 0 · ? unchecked 0 · i info 0 · ✓ ok 1             
-  ▣  │  SEVERITY  SUBJECT                     AREA            REPAIR            
-  ◈  │  ────────────────────────────────────────────────────────────────        
-  ◷  │> ✗ error   unit of the deploy service  deploy service  needs root        
-  ▦  │  ✓ ok      unit of the host service    host service                      
-  ◌  │                                                                          
- [▤] │╭─ unit of the deploy service ───────────────────────────────── ✗ error ─╮
+  ⊞  │ ✛ Repair  ↻ Check again  ⌕ Search  ≣ Menu  ✕ Quit      ↯ Actions  ? Help 
+  ▭  │ ⇤ Back                                                                   
+  ⌔  │  ✗ error 1 · ⚠ warning 0 · ? unchecked 0 · i info 0 · ✓ ok 1             
+  ▬  │  SEVERITY  SUBJECT                     AREA            REPAIR            
+  ▟  │  ────────────────────────────────────────────────────────────────        
+  ⬘  │> ✗ error   unit of the deploy service  deploy service  needs root        
+  ◍  │  ✓ ok      unit of the host service    host service                      
+ [➤] │                                                                          
+     │╭─ unit of the deploy service ───────────────────────────────── ✗ error ─╮
      ││ ID: deploy-unit                                                        │
      ││ Area: deploy service                                                   │
      ││ Cause: the unit differs from the one of this release                   │
      ││ Next step: Run sudo qhost doctor deploy-unit.                          │
      ││ Repair: Write the unit of this release.                                │
      ││   - write /etc/systemd/system/qhost-deploy.service                     │
-     ││ The repair needs root.                                                 │
+─────││ The repair needs root.                                                 │
+  ✲  ││                                                                        │
      ││                                                                        │
-     ││                                                                        │
-─────││                                                                        │
-  ⚙  ││                                                                        │
-  »  │╰────────────────────────────────────────────────────────────────────────╯
+  »  ││                                                                        │
+     │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -54,7 +54,7 @@ func TestContainerActionWithoutRootRunsTheCommandThroughSudo(t *testing.T) {
 			selectContainer(t, m, "demo-stack-app-1")
 			send(m, tt.key)
 			command := "sudo qhost container " + tt.verb + " --yes --output json -- 0123456789ab"
-			if screen := flat(m.render()); !strings.Contains(screen, "$ "+command) || !strings.Contains(screen, "yes, with sudo") {
+			if screen := flat(m.render()); !strings.Contains(screen, "$ "+command) || !strings.Contains(screen, "Yes, with sudo") {
 				t.Fatalf("the question lacks the command %q:\n%s", command, m.render())
 			}
 			send(m, "y")

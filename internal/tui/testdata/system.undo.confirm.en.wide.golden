@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  TIME              BY    CHANGE                                            RESULT  UNDO     
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │  TIME              BY    CHANGE                                            RESULT  UNDO     
         Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │> 2026-11-02 09:00  ada   Change /srv/media: owner cleo, group media; the…  done    possible 
         Folders           │  2026-11-01 17:00  ada   Delete the user ben together with its home and …  done    -        
@@ -12,18 +12,18 @@
         Control stations  │                                                                                             
         Services          │                                                                                             
         Profiles          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ▣ Security            │ ║ ⚠ Undo the change: Change /srv/media: owner cleo, group      ║                            
-  ▸ ◈ Backups             │ ║   media; the owner gets read and write, the group read,      ║                            
-  ▸ ◷ Monitoring          │ ║   everyone else nothing.                                     ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Network             │ ║ Runs with sudo and goes into the journal. The undo itself    ║                            
-  ▸ ▤ Deployment          │ ║ cannot be undone.                                            ║                            
+  ▸ ⌔ Security            │ ║ ⚠ Undo the change: Change /srv/media: owner cleo, group      ║                            
+  ▸ ▬ Backups             │ ║   media; the owner gets read and write, the group read,      ║                            
+  ▸ ▟ Monitoring          │ ║   everyone else nothing.                                     ║                            
+  ▸ ⬘ Software            │ ║                                                              ║                            
+  ▸ ◍ Network             │ ║ Runs with sudo and goes into the journal. The undo itself    ║                            
+  ▸ ➤ Deployment          │ ║ cannot be undone.                                            ║                            
                           │ ║ Restore the previous owner, group and permissions of the     ║                            
                           │ ║ folder /srv/media.                                           ║                            
                           │ ║ $ chown -h -- 1000:1000 /srv/media                           ║                            
                           │ ║ $ chmod -- 0755 /srv/media                                   ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │╭─ 20261102T090000.000000Z-a1b2c3 ──────────────────────────────────────────────────────────╮
                           ││ Undo: Restore the previous owner, group and permissions of the folder /srv/media.         │
 ──────────────────────────││ $ chown -h -- 1000:1000 /srv/media                                                        │
-    ⚙ Settings            ││ $ chmod -- 0755 /srv/media                                                                │
+    ✲ Settings            ││ $ chmod -- 0755 /srv/media                                                                │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

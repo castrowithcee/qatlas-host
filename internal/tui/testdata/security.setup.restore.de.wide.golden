@@ -1,20 +1,21 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ aus Backup wiederherstellen  überspringen  Einrichtungsdatei  Zurück    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Sicherheit          ││ Administrator mit SSH-Schlüssel: demo-admin                                              │ 
-        Bewertung         ││ Anmeldung mit dem Schlüssel getestet: erledigt                                           │ 
-        SSH               ││ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                                   │ 
-        Firewall          ││ Passwort von root gesperrt: erledigt                                                     │ 
-          Regeln und Por… ││ SSH-Port (optional): 24680                                                               │ 
-          Gesperrte Adre… ││ Firewall: an (ufw)                                                                       │ 
-        Auffälligkeiten   ││ Aus einem Backup wiederherstellen: offen                                                 │ 
-       [Ersteinrichtung]  ││ Automatische Sicherheitsupdates: eingeschaltet                                           │ 
-  ▸ ◈ Backups             ││ Sperre bei Fehlanmeldungen: fail2ban                                                     │ 
-  ▸ ◷ Überwachung         ││ Bereiche von Qatlas Host: gewählt                                                        │ 
-  ▸ ▦ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │  Nächster Schritt                                                                           
+  ▸ ⊞ Übersicht           │ Aus Backup wiederherstellen  ⇥ Überspringen  ▯ Einrichtungsdatei        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ▞ Profil von Qatlas Host  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                          
+  ▾ ⌔ Sicherheit          │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
+        Bewertung         ││ Administrator mit SSH-Schlüssel: demo-admin                                              │ 
+        SSH               ││ Anmeldung mit dem Schlüssel getestet: erledigt                                           │ 
+        Firewall          ││ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                                   │ 
+          Regeln und Por… ││ Passwort von root gesperrt: erledigt                                                     │ 
+          Gesperrte Adre… ││ SSH-Port (optional): 24680                                                               │ 
+        Auffälligkeiten   ││ Firewall: an (ufw)                                                                       │ 
+       [Ersteinrichtung]  ││ Aus einem Backup wiederherstellen: offen                                                 │ 
+  ▸ ▬ Backups             ││ Automatische Sicherheitsupdates: eingeschaltet                                           │ 
+  ▸ ▟ Überwachung         ││ Sperre bei Fehlanmeldungen: fail2ban                                                     │ 
+  ▸ ⬘ Software            ││ Bereiche von Qatlas Host: gewählt                                                        │ 
+  ▸ ◍ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ➤ Deployment          │                                                                                             
+                          │  Nächster Schritt                                                                           
                           │                                                                                             
                           │  Ersetzt dieser Server einen anderen? Dann hole zuerst sein Backup zurück, sonst            
                           │  überspringen.                                                                              
@@ -32,9 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

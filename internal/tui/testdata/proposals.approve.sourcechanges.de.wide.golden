@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ⚠ Begründung: „Our bot changed the version of the demo stack.“ Vorschlag p-0030 freigeben  
-  ▸ ▣ Sicherheit          │    und die lokalen Änderungen dieser Dateien LÖSCHEN?                                       
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und löscht    
-  ▸ ▦ Software            │  dann die lokalen Änderungen genau dieser Dateien, so wie qhost source discard es tut. Sie  
-  ▸ ◌ Netzwerk            │  lassen sich nicht zurückholen. Er lehnt ab und ändert nichts, wenn Head oder eine Datei    
-  ▾ ▤ Deployment          │  nicht mehr so ist wie beim Einreichen.                                                     
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Begründung: „Our bot changed the version of the demo stack.“ Vorschlag p-0030 freigeben  
+  ▸ ⌔ Sicherheit          │    und die lokalen Änderungen dieser Dateien LÖSCHEN?                                       
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und löscht    
+  ▸ ⬘ Software            │  dann die lokalen Änderungen genau dieser Dateien, so wie qhost source discard es tut. Sie  
+  ▸ ◍ Netzwerk            │  lassen sich nicht zurückholen. Er lehnt ab und ändert nichts, wenn Head oder eine Datei    
+  ▾ ➤ Deployment          │  nicht mehr so ist wie beim Einreichen.                                                     
         Stacks            │    Ordner: /srv/stacks-example                                                              
         Änderungen        │    Aktion: lokale Änderungen dieser Dateien VERWERFEN                                       
         Läufe             │    Dateien (2):                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  ⠋ Lauf web-shop 0:42  ● nicht committet

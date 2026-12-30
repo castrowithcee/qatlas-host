@@ -60,8 +60,8 @@ const (
 
 func checkEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyCheckForm:         "checks",
-		textKeyRemoveSettings:    "clear settings",
+		textKeyCheckForm:         "Checks",
+		textKeyRemoveSettings:    "Clear settings",
 		textTitleCheckForm:       "Check of a stack",
 		textTitleSettingsRemove:  "Remove the settings of a stack",
 		textCheckIntro:           "Check of the stack %s. Update rules, backup and compose files stay as they are.",

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ⚠ Soll es mit dem Stack demo-stack weitergehen, im Ordner /srv/stacks-example/demo-stack, ▐
-  ▸ ▣ Sicherheit          │    nachdem du gelesen hast, was er auf diesem Host darf?                                   ▐
-  ▸ ◈ Backups             │                                                                                            ▐
-  ▸ ◷ Überwachung         │  Bisher wurde nichts geändert. Jeder kann ein Archiv erzeugen, und sein Stack läuft mit den▐
-  ▸ ▦ Software            │  Rechten, die seine Dateien verlangen. Lies jede Zeile, vor allem die Warnungen. Blättere  ▐
-  ▸ ◌ Netzwerk            │  mit den Pfeiltasten.                                                                      ▐
-  ▾ ▤ Deployment          │                                                                                            ▐
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Soll es mit dem Stack demo-stack weitergehen, im Ordner /srv/stacks-example/demo-stack, ▐
+  ▸ ⌔ Sicherheit          │    nachdem du gelesen hast, was er auf diesem Host darf?                                   ▐
+  ▸ ▬ Backups             │                                                                                            ▐
+  ▸ ▟ Überwachung         │  Bisher wurde nichts geändert. Jeder kann ein Archiv erzeugen, und sein Stack läuft mit den▐
+  ▸ ⬘ Software            │  Rechten, die seine Dateien verlangen. Lies jede Zeile, vor allem die Warnungen. Blättere  ▐
+  ▸ ◍ Netzwerk            │  mit den Pfeiltasten.                                                                      ▐
+  ▾ ➤ Deployment          │                                                                                            ▐
        [Stacks]           │    Stack demo-stack, Ordner /srv/stacks-example/demo-stack                                 ▐
         Änderungen        │    Der Ordner kommt in einem Commit in die Quelle /srv/stacks-example, der nach            ▐
         Läufe             │    ssh://git.example.test/ops/stacks.git gepusht wird.                                     ▐
@@ -34,7 +34,7 @@
                           │    demo/web:1.2: schon hier                                                                ▕
                           │    demo/db:9: NICHT für diese Architektur                                                  ▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Einstellungen       │  Daten                                                                                     ▕
+    ✲ Einstellungen       │  Daten                                                                                     ▕
   « Einklappen            │    12.0 MiB insgesamt                                                                      ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

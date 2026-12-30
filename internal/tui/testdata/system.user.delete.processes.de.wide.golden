@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
        [Benutzer]         │      ─────────────────────────────────────────────────────────────────────                  
         Gruppen           │  ▾ ■ Benutzer (3)                                                                           
         Ordner            │      ada           1000   ja                    ja      unbekannt                           
@@ -12,18 +12,18 @@
         Leitstellen       │      daemon        1      nein                  nein    unbekannt                           
         Dienste           │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗t                           
         Profile           │ ║ ⚠ cleo zuerst sperren und die laufenden Prozesse beenden,    ║                            
-  ▸ ▣ Sicherheit          │ ║   was sich nicht rückgängig machen lässt. Den Benutzer cleo  ║                            
-  ▸ ◈ Backups             │ ║   löschen. Home und Dateien bleiben.                         ║                            
-  ▸ ◷ Überwachung         │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ Läuft mit sudo. Das lässt sich nicht rückgängig machen.      ║                            
-  ▸ ◌ Netzwerk            │ ║ Zu beendende Prozesse (1), zuerst per Abmeldung, dann mit    ║                            
-  ▸ ▤ Deployment          │ ║ SIGTERM:                                                     ║                            
+  ▸ ⌔ Sicherheit          │ ║   was sich nicht rückgängig machen lässt. Den Benutzer cleo  ║                            
+  ▸ ▬ Backups             │ ║   löschen. Home und Dateien bleiben.                         ║                            
+  ▸ ▟ Überwachung         │ ║                                                              ║                            
+  ▸ ⬘ Software            │ ║ Läuft mit sudo. Das lässt sich nicht rückgängig machen.      ║                            
+  ▸ ◍ Netzwerk            │ ║ Zu beendende Prozesse (1), zuerst per Abmeldung, dann mit    ║                            
+  ▸ ➤ Deployment          │ ║ SIGTERM:                                                     ║                            
                           │ ║ 4711 sleep 600                                               ║                            
                           │ ║ $ usermod -L -e 1 cleo                                       ║                            
                           │ ║ $ [builtin] end-processes cleo                               ║                            
                           │ ║ $ userdel cleo                                               ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           ││ Weitere Gruppen: media                                                                    │
                           ││ Zugang: kein Administrator                                                                │
 ──────────────────────────││ Login: unbekannt                                                                          │
-    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+    ✲ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Umschalten  verwerfen                                                   ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  Unklare Dateien wählen                                                                     
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Dateien übernehmen                                                                           
-  ▸ ◷ Überwachung        ▐│ >[x] demo/acme.json (writable-file)  [ ] demo/secrets/db.txt (secrets-file)                 
-  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Netzwerk           ▐│Leertaste wählt eine Datei. Gewählte Dateien kommen in den ersten Commit, die anderen        
-  ▾ ▤ Deployment         ▐│bleiben draußen                                                                              
+  ▸ ⊞ Übersicht          ▐│ Umschalten  ⇤ Verwerfen                                                 ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Unklare Dateien wählen                                                                     
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Dateien übernehmen                                                                           
+  ▸ ▟ Überwachung        ▐│ >[x] demo/acme.json (writable-file)  [ ] demo/secrets/db.txt (secrets-file)                 
+  ▸ ⬘ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk           ▐│Leertaste wählt eine Datei. Gewählte Dateien kommen in den ersten Commit, die anderen        
+  ▾ ➤ Deployment         ▐│bleiben draußen                                                                              
        [Stacks]          ▐│                                                                                             
         Änderungen       ▐│                                                                                             
         Läufe            ▐│                                                                                             
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

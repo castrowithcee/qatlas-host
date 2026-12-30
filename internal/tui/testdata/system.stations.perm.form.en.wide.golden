@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  Turn on a permission                                                                       
+  ▸ ⊞ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▾ ▭ Host                │  Turn on a permission                                                                       
         Users             │                                                                                             
         Groups            │The control station may then run the actions of this group on this host without an approval. 
         Folders           │Nothing happens until you confirm with sudo.                                                 
@@ -12,12 +12,12 @@
        [Control stations] │Read it on the control station itself: station_key in the output of 'qhost control allowed'. 
         Services          │Do not take it from this host, whose stored key could have been swapped.                     
         Profiles          │Last day                                                                                     
-  ▸ ▣ Security            │ empty                                                                                       
-  ▸ ◈ Backups             │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │ empty                                                                                       
+  ▸ ▬ Backups             │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

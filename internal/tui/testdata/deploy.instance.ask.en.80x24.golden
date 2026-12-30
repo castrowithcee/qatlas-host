@@ -1,13 +1,13 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
-  ◎  │  ╔═ Deploy service ═════════════════════════════════════════ × ═╗        
-  ▣  │  ║ ⚠ Set up the deploy service for the rootless engine of       ║─       
-  ◈  │> ║   demo_ops now?                                              ║        
-  ◷  │  ║                                                              ║        
-  ▦  │  ║ It runs as demo_ops with its own unit, channel and state,    ║        
-  ◌  │  ║ uses only that user's engine and starts at boot. No user is  ║        
- [▤] │  ║ created and no group changes.                                ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  ╔═ Deploy service ═════════════════════════════════════════ × ═╗        
+  ⌔  │  ║ ⚠ Set up the deploy service for the rootless engine of       ║─       
+  ▬  │> ║   demo_ops now?                                              ║        
+  ▟  │  ║                                                              ║        
+  ⬘  │  ║ It runs as demo_ops with its own unit, channel and state,    ║        
+  ◍  │  ║ uses only that user's engine and starts at boot. No user is  ║        
+ [➤] │  ║ created and no group changes.                                ║        
      │  ║ ! demo_ops is an administrator: the damage of a taken-over   ║s       
      │  ║   instance is not limited.                                   ║        
      │  ║ These steps run as root:                                     ║        
@@ -15,10 +15,10 @@
      │  ║ $ write /etc/tmpfiles.d/qhost-deploy-demo_ops.conf (mode     ║        
      │  ║   0644)                                                      ║        
      │  ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║        
-     │  ║                                                              ║        
-     │  ║                                   > cancel <  [ yes, do it ] ║        
-─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+─────│  ║                                                              ║        
+  ✲  │  ║                                   > Cancel <  [ Yes, do it ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

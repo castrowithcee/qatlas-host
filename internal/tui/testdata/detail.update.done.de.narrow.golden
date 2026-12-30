@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Update-Regeln eines Stacks                                              
-  ▣  │                                                                          
-  ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │●B╔═ Erledigt ═══════════════════════════════════════════════ × ═╗       ▕
- [▤] │ 3║ Update-Regeln des Stacks demo-stack gespeichert.             ║er: 15 ▕
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  Update-Regeln eines Stacks                                              
+  ⌔  │                                                                          
+  ▬  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
+  ▟  │  bleiben unverändert.                                                    
+  ⬘  │                                                                          
+  ◍  │●B╔═ Erledigt ═══════════════════════════════════════════════ × ═╗       ▕
+ [➤] │ 3║ Update-Regeln des Stacks demo-stack gespeichert.             ║er: 15 ▕
      │━━║                                                              ║━━━━━━━▕
      │ e║ Commit: 222222222222                                         ║ke     ▐
      │ M║                                                              ║end der▐
-     │ M║                                                > schließen < ║.http).▐
+     │ M║                                                > Schließen < ║.http).▐
      │ 0╚══════════════════════════════════════════════════════════════╝       ▕
      │ Höchstdauer eines Laufs                                                 ▕
      │ 30m                                                                     ▕
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+  »  │                                                                          
+     │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

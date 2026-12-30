@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ⚠ Das Repository /srv/repo-example als lokalen Stack-Ordner übernehmen?                    
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Ja nimmt die unten aufgeführten Änderungen vor.                                            
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │    Ordner: /srv/repo-example                                                                
-  ▸ ◌ Netzwerk            │    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)                         
-  ▾ ▤ Deployment          │    Eigentümer: qhost, Gruppe: qhost, Modus: 0755                                            
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Das Repository /srv/repo-example als lokalen Stack-Ordner übernehmen?                    
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Ja nimmt die unten aufgeführten Änderungen vor.                                            
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │    Ordner: /srv/repo-example                                                                
+  ▸ ◍ Netzwerk            │    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)                         
+  ▾ ➤ Deployment          │    Eigentümer: qhost, Gruppe: qhost, Modus: 0755                                            
        [Stacks]           │    der Dienst kann ihn schreiben: ja                                                        
         Änderungen        │    Rechte werden gesetzt: nein                                                              
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

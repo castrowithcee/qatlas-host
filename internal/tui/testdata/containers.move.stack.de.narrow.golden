@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ abbrechen  ja, ausführen                           ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ⚠ Das Projekt legacy-blog in die Quelle /srv/stacks-example             
-  ▣  │    verschieben, als Ordner /srv/stacks-example/demo-foreign?             
-  ◈  │                                                                          
-  ◷  │  Das Projekt wird heruntergefahren, sein Ordner im selben Dateisystem in 
-  ▦  │  die Quelle umbenannt, committet (und gepusht, wenn die Quelle ein       
-  ◌  │  Remote hat) und dort deployt. Daten werden nie kopiert oder gelöscht.   
- [▤] │  Scheitert ein Schritt, wird alles zurückgenommen.                       
+  ⊞  │ ⊗ Abbrechen  ✓ Ja, ausführen                         ↯ Aktionen  ? Hilfe 
+  ▭  │  ⚠ Das Projekt legacy-blog in die Quelle /srv/stacks-example             
+  ⌔  │    verschieben, als Ordner /srv/stacks-example/demo-foreign?             
+  ▬  │                                                                          
+  ▟  │  Das Projekt wird heruntergefahren, sein Ordner im selben Dateisystem in 
+  ⬘  │  die Quelle umbenannt, committet (und gepusht, wenn die Quelle ein       
+  ◍  │  Remote hat) und dort deployt. Daten werden nie kopiert oder gelöscht.   
+ [➤] │  Scheitert ein Schritt, wird alles zurückgenommen.                       
      │                                                                          
      │    Ordner: /srv/demo-foreign                                             
      │    Quelle: /srv/stacks-example                                           
@@ -31,10 +31,10 @@
      │                                                                          
      │  Warnung                                                                 
      │    downtime: the containers of the project are recreated from the new    
-     │    folder                                                                
-     │    Lösung: Move in a quiet period.                                       
-─────│                                                                          
-  ⚙  │    $ sudo qhost source move --into /srv/stacks-example --yes --output    
-  »  │      json -- /srv/demo-foreign                                           
+─────│    folder                                                                
+  ✲  │    Lösung: Move in a quiet period.                                       
+     │                                                                          
+  »  │    $ sudo qhost source move --into /srv/stacks-example --yes --output    
+     │      json -- /srv/demo-foreign                                           
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

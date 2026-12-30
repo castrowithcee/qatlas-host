@@ -20,11 +20,11 @@ var changedTexts = map[kittui.TextID][2]string{
 	textWhatReplaceChanged: {"Nothing was changed yet. These files differ from what Qatlas Host wrote. Replacing gives up the lines marked with -, and an undo of the change brings them back.",
 		"Noch wurde nichts geändert. Diese Dateien weichen von dem ab, was Qatlas Host geschrieben hat. Ersetzen verwirft die mit - markierten Zeilen. Ein Rückgängigmachen der Änderung holt sie zurück."},
 	textChangedUncommitted: {"A file that would be removed has a change that is not committed.", "Eine Datei, die entfernt würde, hat eine nicht committete Änderung."},
-	textWhatChangedUncommitted: {"Nothing was changed. In the area %[1]s, %[2]s the change or %[3]s it, then try again.",
-		"Nichts wurde geändert. Im Bereich %[1]s die Änderung %[2]s oder %[3]s, dann erneut versuchen."},
+	textWhatChangedUncommitted: {"Nothing was changed. In the area %[1]s, use %[2]s or %[3]s on the change, then try again.",
+		"Nichts wurde geändert. Im Bereich %[1]s für die Änderung %[2]s oder %[3]s wählen, dann erneut versuchen."},
 	textChangedOverwrite:     {"Changed by hand. It would be overwritten.", "Von Hand geändert. Sie würde überschrieben."},
 	textChangedRemove:        {"Changed by hand. It would be removed.", "Von Hand geändert. Sie würde entfernt."},
-	textAnswerReplaceChanged: {"replace", "ersetzen"},
+	textAnswerReplaceChanged: {"Replace", "Ersetzen"},
 }
 
 func changedEnglish() map[kittui.TextID]string { return pickTexts(changedTexts, 0) }

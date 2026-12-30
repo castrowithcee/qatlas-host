@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Tag-Filter                                                                                 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │ Variable                                                                                    
-  ▸ ◷ Überwachung         │ APP_VERSION                                                                              ▾  
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Netzwerk            │ eine Image-Versionsvariable des Stacks                                                      
-  ▾ ▤ Deployment          │ Muster                                                                                      
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Tag-Filter                                                                                 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │ Variable                                                                                    
+  ▸ ▟ Überwachung         │ APP_VERSION                                                                              ▾  
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk            │ eine Image-Versionsvariable des Stacks                                                      
+  ▾ ➤ Deployment          │ Muster                                                                                      
         Stacks            │ ^1\.[0-9.]+$                                                                                
           Übersicht       │──────────────────────────────────────────────────────────────────────────────────────────── 
          [Update-Regeln]  │ Vorlage                                                                                     
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-──────────────────────────│                                                               [ Verwerfen ]  [ übernehmen ] 
-    ⚙ Einstellungen       │                                                                                             
+──────────────────────────│                                                               [ Verwerfen ]  [ Übernehmen ] 
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │  Die Tags werden abgefragt…                                                                 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

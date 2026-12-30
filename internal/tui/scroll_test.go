@@ -27,7 +27,7 @@ func TestDraggingTheScrollBarScrollsTheDetail(t *testing.T) {
 	m.render()
 	end := offsetOf(m, &m.detail.scroll)
 	send(m, "home")
-	x, y := wideWidth-1, m.frame().Workspace(m.frameSpec()).Y
+	x, y := wideWidth-1, m.frame().Workspace(m.styles, m.frameSpec()).Y
 	for _, msg := range []tea.Msg{
 		tea.MouseClickMsg{X: x, Y: y, Button: tea.MouseLeft},
 		tea.MouseMotionMsg{X: x, Y: wheelRows, Button: tea.MouseLeft},

@@ -33,7 +33,7 @@ func TestFolderAddOfAnEmptyFolderOffersBothWays(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, addKeys(emptyDir)...)
 	contains(t, m, "Create "+emptyDir+" as an empty stack folder, or clone a repository into it?", "case: empty",
-		"created with owner root:root", "no remote", "create empty", "clone a repository")
+		"created with owner root:root", "no remote", "Create empty", "Clone a repository")
 	noChange(t, b)
 	if m.set.form != nil || len(b.sourceAdds) != 0 || len(b.repoSet) != 0 {
 		t.Fatalf("form %v, adds %v, binds %v", m.set.form, b.sourceAdds, b.repoSet)

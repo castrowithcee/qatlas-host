@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Prüfung eines Stacks                                                    
-  ▣  │                                                                          
-  ◈  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
-  ◷  │  ╔═ Prüfung eines Stacks ═══════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║        
-  ◌  │●C║                                                              ║       ▐
- [▤] │ a║ Im Stack-Repository entsteht ein Commit mit den neuen        ║er: an ▐
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  Prüfung eines Stacks                                                    
+  ⌔  │                                                                          
+  ▬  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
+  ▟  │  ╔═ Prüfung eines Stacks ═══════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║        
+  ◍  │●C║                                                              ║       ▐
+ [➤] │ a║ Im Stack-Repository entsteht ein Commit mit den neuen        ║er: an ▐
      │━━║ Einstellungen und wird zum Remote gepusht. Die Prüfung wirkt ║━━━━━━━▐
      │ A║ beim nächsten Deploy, der Vergleich bei der nächsten         ║aufen. ▕
      │ H║ Übernahme.                                                   ║       ▕
      │ a║ check.containers: true -> false                              ║     ▾ ▕
      │──║                                                              ║───────▕
-     │ A║                             > abbrechen <  [ ja, ausführen ] ║       ▕
+     │ A║                             > Abbrechen <  [ Ja, ausführen ] ║       ▕
      │ h╚══════════════════════════════════════════════════════════════╝       ▕
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+  »  │                                                                          
+     │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

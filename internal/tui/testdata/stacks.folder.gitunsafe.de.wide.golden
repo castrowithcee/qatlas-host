@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ + hinzufügen  ⇩ jetzt abrufen  ✐ Deploy-Schlüssel  lösen  Details       ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
-  ▸ ◷ Überwachung        ▐│> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Git läuft nicht: .… 
-  ▸ ▦ Software           ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
-  ▸ ◌ Netzwerk           ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
-  ▾ ▤ Deployment         ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
-       [Stacks]          ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
-        Änderungen       ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
-        Läufe            ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
-        Container        ▐│                                                                                             
-        Vorschläge       ▐│                                                                                             
+  ▸ ⊞ Übersicht          ▐│ + Hinzufügen  ◛ Jetzt abrufen  ✎ Deploy-Schlüssel  ⌫ Lösen  Details     ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ⌕ Suchen  Markieren  ✞ Absichern  ◷ Verlauf  ▱ Dateien  ⇓ Import  ≣ Menü  ↻ Neu laden       
+  ▸ ⌔ Sicherheit         ▐│ ✕ Beenden                                                                                   
+  ▸ ▬ Backups            ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▟ Überwachung        ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⬘ Software           ▐│  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
+  ▸ ◍ Netzwerk           ▐│> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Git läuft nicht: .… 
+  ▾ ➤ Deployment         ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+       [Stacks]          ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
+        Änderungen       ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
+        Läufe            ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
+        Container        ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
+        Vorschläge       ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
         Zugangsdaten     ▐│                                                                                             
         Wartungsfenster  ▐│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
         Benachrichtigung…▕││ Adresse: ssh://git.example.test/ops/stacks.git                                            │
         Webhooks         ▕││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
 ──────────────────────────││ In diesem Ordner läuft kein Git: .git is owned by qhost, not by root                      │
-    ⚙ Einstellungen       ││ Bis sein .git abgesichert ist, wird daraus nichts abgerufen oder ausgerollt.              │
+    ✲ Einstellungen       ││ Bis sein .git abgesichert ist, wird daraus nichts abgerufen oder ausgerollt.              │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

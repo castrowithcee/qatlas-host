@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Umzug starten  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                     ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  2 Stacks vergleichen: web.example.org nach spare.example.org                               
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Stacks                                                                                     
-  ▸ ◷ Überwachung         │    shop: gesperrt                                                                           
-  ▸ ▦ Software            │      Sperre: nicht committete Änderungen im Stack-Ordner                                    
-  ▸ ◌ Netzwerk            │      Warnungen: ein Webhook ruft ihn auf                                                    
-  ▸ ▤ Deployment          │    web: unbekannt, die Quelle hat nicht geantwortet                                         
-    ⌖[Leitstelle]         │                                                                                             
+  ▸ ⊞ Übersicht           │ Umzug starten  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  2 Stacks vergleichen: web.example.org nach spare.example.org                               
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Stacks                                                                                     
+  ▸ ▟ Überwachung         │    shop: gesperrt                                                                           
+  ▸ ⬘ Software            │      Sperre: nicht committete Änderungen im Stack-Ordner                                    
+  ▸ ◍ Netzwerk            │      Warnungen: ein Webhook ruft ihn auf                                                    
+  ▸ ➤ Deployment          │    web: unbekannt, die Quelle hat nicht geantwortet                                         
+    ⊜[Leitstelle]         │                                                                                             
                           │  Mögliche Konflikte                                                                         
                           │    Die Auswahl brauchte in der Spitze 6.0 GiB Arbeitsspeicher, das Ziel hat 8.0 GiB, davon  
                           │    3.0 GiB belegt: Das reicht vielleicht nicht.                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

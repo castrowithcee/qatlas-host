@@ -45,24 +45,24 @@ func TestTheDetailActionsStandInTheFooterAndAClickRunsTheAction(t *testing.T) {
 	send(m, "enter")
 	m.mouseOn = true
 	screen := m.render()
-	if !strings.Contains(screen, " clear settings ") {
+	if !strings.Contains(screen, " Clear settings ") {
 		t.Fatalf("the footer lacks the removal of the settings\n%s", screen)
 	}
-	clickOn(t, m, " clear settings ")
+	clickOn(t, m, " Clear settings ")
 	if m.modal == nil {
 		t.Fatal("a click on the removal did not ask")
 	}
 }
 
-func TestTheDetailFooterShortensOnANarrowWidth(t *testing.T) {
+func TestTheDetailBarWrapsOnANarrowWidth(t *testing.T) {
 	m := newTestModel(t, i18n.English, dataDirBackend(), 50, 40)
 	send(m, "enter")
 	m.mouseOn = true
 	screen := m.render()
-	if strings.Contains(barText(m), "check registries") {
-		t.Fatalf("the narrow footer keeps every button\n%s", screen)
+	if !strings.Contains(barText(m), "Check registries") {
+		t.Fatalf("the narrow bar lost a button\n%s", screen)
 	}
-	if !strings.Contains(screen, " log ") {
+	if !strings.Contains(screen, " Log ") {
 		t.Fatalf("the narrow footer lost the important ones\n%s", screen)
 	}
 }
@@ -78,7 +78,7 @@ func TestUpdateInTheDetailStartsThePlanOfTheShownStack(t *testing.T) {
 	for _, click := range []bool{false, true} {
 		m.modal = nil
 		if click {
-			clickOn(t, m, "update  ")
+			clickOn(t, m, "Update  ")
 		} else {
 			send(m, "u")
 		}

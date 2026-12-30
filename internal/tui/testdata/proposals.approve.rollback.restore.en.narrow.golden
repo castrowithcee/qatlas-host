@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Approve a proposal ═════════════════════════════════════ × ═╗ ⍰ help 
-  ◎  │  ║ ⚠ Why proposed: “The update of the demo app broke the        ║ p-0030▐
-  ▣  │  ║   login.” Approve proposal p-0030 and set the stack demo     ║       ▐
-  ◈  │  ║   back? It is pinned afterwards.                             ║       ▐
-  ◷  │  ║                                                              ║       ▐
-  ▦  │  ║ Yes runs the command shown. It marks the proposal as         ║       ▐
-  ◌  │  ║ approved and then sets the stack back with the data handling ║       ▐
- [▤] │  ║ you chose, the way qhost stack rollback does. It refuses and ║       ▐
+  ⊞  │  ╔═ Approve a proposal ═════════════════════════════════════ × ═╗ ? Help 
+  ▭  │  ║ ⚠ Why proposed: “The update of the demo app broke the        ║ p-0030▐
+  ⌔  │  ║   login.” Approve proposal p-0030 and set the stack demo     ║       ▐
+  ▬  │  ║   back? It is pinned afterwards.                             ║       ▐
+  ▟  │  ║                                                              ║       ▐
+  ⬘  │  ║ Yes runs the command shown. It marks the proposal as         ║       ▐
+  ◍  │  ║ approved and then sets the stack back with the data handling ║       ▐
+ [➤] │  ║ you chose, the way qhost stack rollback does. It refuses and ║       ▐
      │  ║ applies nothing if the proposal or the way back is not the   ║       ▐
      │  ║ one you see. The result is kept on the proposal.             ║       ▐
      │  ║ Restore data: the stack is stopped, its current data is      ║       ▐
@@ -15,10 +15,10 @@
      │  ║ update is put back.                                          ║       ▐
      │  ║ !! Restoring discards everything written to the data since   ║       ▐
      │  ║ that update. This cannot be undone.                          ║       ▐
-     │  ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║n r-   ▐
-     │  ║   --restore-data --confirm --output json                     ║       ▐
-─────│  ║                                                              ║       ▕
-  ⚙  │  ║                               > cancel <  [!yes, with sudo ] ║       ▕
-  »  │  ╚══════════════════════════════════════════════════════════════╝       ▕
+─────│  ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║n r-   ▐
+  ✲  │  ║   --restore-data --confirm --output json                     ║       ▐
+     │  ║                                                              ║       ▕
+  »  │  ║                               > Cancel <  [!Yes, with sudo ] ║       ▕
+     │  ╚══════════════════════════════════════════════════════════════╝       ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

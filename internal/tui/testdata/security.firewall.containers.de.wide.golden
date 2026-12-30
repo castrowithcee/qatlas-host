@@ -1,20 +1,21 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Port öffnen  ✐ Firewall für Container  Zone  Menü  ⇄ Neu laden        ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Sicherheit          ││ Firewall: ufw                                                                            │ 
-        Bewertung         ││ Wer sie führt: Qatlas Host kann sie führen                                               │ 
-        SSH               ││ Regeln: gelesen                                                                          │ 
-        Firewall          ││ Docker nutzt: iptables                                                                   │ 
->        [Regeln und Po…] ││ Firewall für Container: aus: Docker lässt Container-Ports an ufw vorbei durch            │ 
-          Gesperrte Adre… │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Auffälligkeiten   │  Docker veröffentlicht die Ports von Containern an den Regeln von ufw vorbei, darum schützt 
-        Ersteinrichtung   │  ufw sie nicht. Drücke E, um das zu ändern: Jeder Port, den Container jetzt                 
-  ▸ ◈ Backups             │  veröffentlichen, wird in ufw mit dem Grund "published by Docker" geöffnet, damit nichts    
-  ▸ ◷ Überwachung         │  ausfällt, und Regeln für die Kette DOCKER-USER lassen neue Verbindungen nur zu einem Port  
-  ▸ ▦ Software            │  eines Containers durch, den ufw erlaubt. Ein Port, den ein Container später                
-  ▸ ◌ Netzwerk            │  veröffentlicht, bleibt zu, bis du ihn öffnest. Mit Rückgängig machst du das wieder         
-  ▸ ▤ Deployment          │  rückgängig.                                                                                
+  ▸ ⊞ Übersicht           │ + Port öffnen  ✎ Firewall für Container  ⇥ Zone  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ✕ Beenden                                                                                   
+  ▾ ⌔ Sicherheit          │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+        Bewertung         ││ Firewall: ufw                                                                            │ 
+        SSH               ││ Wer sie führt: Qatlas Host kann sie führen                                               │ 
+        Firewall          ││ Regeln: gelesen                                                                          │ 
+>        [Regeln und Po…] ││ Docker nutzt: iptables                                                                   │ 
+          Gesperrte Adre… ││ Firewall für Container: aus: Docker lässt Container-Ports an ufw vorbei durch            │ 
+        Auffälligkeiten   │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+        Ersteinrichtung   │  Docker veröffentlicht die Ports von Containern an den Regeln von ufw vorbei, darum schützt 
+  ▸ ▬ Backups             │  ufw sie nicht. Drücke E, um das zu ändern: Jeder Port, den Container jetzt                 
+  ▸ ▟ Überwachung         │  veröffentlichen, wird in ufw mit dem Grund "published by Docker" geöffnet, damit nichts    
+  ▸ ⬘ Software            │  ausfällt, und Regeln für die Kette DOCKER-USER lassen neue Verbindungen nur zu einem Port  
+  ▸ ◍ Netzwerk            │  eines Containers durch, den ufw erlaubt. Ein Port, den ein Container später                
+  ▸ ➤ Deployment          │  veröffentlicht, bleibt zu, bis du ihn öffnest. Mit Rückgängig machst du das wieder         
+                          │  rückgängig.                                                                                
                           │╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────── 2 ─╮ 
                           ││ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                               │ 
                           ││ 8080/tcp  0.0.0.0         Container web (docker)  durchgelassen                          │ 
@@ -32,9 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ✐ bearbeiten  + Neu  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  /srv/stacks-example                             
-  ▣  │  NAME         GRÖßE  GEÄNDERT          RECHTE    
-  ◈  │  ─────────────────────────────────────────────── 
-  ◷  │> .git/               2026-11-02 09:00  rwxrwxr-x 
-  ▦  │  .qatlas/            2026-11-02 09:00  rwxrwxr-x 
-  ◌  │  demo-stack/         2026-11-02 09:00  rwxrwxr-x 
- [▤] │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
+  ⊞  │ ✎ Bearbeiten  + Neu          ↯ Aktionen  ? Hilfe 
+  ▭  │ ✐ Umbenennen  ❐ Kopieren  ⌫ Löschen  Öffnen      
+  ⌔  │ ⌕ Suchen  ◷ Verlauf  ≣ Menü  ↻ Neu laden         
+  ▬  │ ✕ Beenden  ⇤ Zurück                              
+  ▟  │  /srv/stacks-example                             
+  ⬘  │    NAME         GRÖßE  GEÄNDERT                  
+  ◍  │    ────────────────────────────────────          
+ [➤] │> ▱ .git/               2026-11-02 09:00          
+     │  ▱ .qatlas/            2026-11-02 09:00          
+     │  ▱ demo-stack/         2026-11-02 09:00          
      │                                                  
      │                                                  
      │                                                  
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

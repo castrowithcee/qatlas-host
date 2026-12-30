@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │  Address of the repository to clone              
-  ▣  │                                                  
-  ◈  │SSH URL                                           
-  ◷  │ ssh://git.example.test/ops/stacks.git_           
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │user@host:path or ssh://[user@]host[:port]/path   
- [▤] │                                                  
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  Address of the repository to clone              
+  ⌔  │                                                  
+  ▬  │SSH URL                                           
+  ▟  │ ssh://git.example.test/ops/stacks.git_           
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │user@host:path or ssh://[user@]host[:port]/path   
+ [➤] │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -22,7 +22,7 @@
   ║ $ sudo qhost repo probe --output json --         ║  
   ║   ssh://git.example.test/ops/stacks.git          ║  
   ║                                                  ║  
-  ║                   > cancel <  [ yes, with sudo ] ║  
+  ║                   > Cancel <  [ Yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
@@ -31,10 +31,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                            [ discard ]  [ save ] 
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │                            [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

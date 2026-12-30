@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  STATION  ROLE     KEY FINGERPRINT                           KEYS KEPT  LAST ACCESS         
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │  STATION  ROLE     KEY FINGERPRINT                           KEYS KEPT  LAST ACCESS         
         Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789…  no         2026-10-28 09:30:00 
         Folders           │  lab      propose  SHA256:ZyXwVu9876543210ZyXwVu9876543210…  no         never               
@@ -12,12 +12,12 @@
        [Control stations] │ ║                                                              ║                            
         Services          │ ║ This host makes a new key and saves it first, keeping the    ║                            
         Profiles          │ ║ old one. Then it logs in to each coupled host with the old   ║                            
-  ▸ ▣ Security            │ ║ key over the usual connection, checks the host key against   ║                            
-  ▸ ◈ Backups             │ ║ the pairing and sends the public half of the new key,        ║                            
-  ▸ ◷ Monitoring          │ ║ nothing else. The host replaces the old key with the new one ║                            
-  ▸ ▦ Software            │ ║ in the line of this station, and this host confirms it by    ║                            
-  ▸ ◌ Network             │ ║ logging in with the new key. A host that cannot be reached   ║                            
-  ▸ ▤ Deployment          │ ║ keeps the old key, which still works there, until it is      ║                            
+  ▸ ⌔ Security            │ ║ key over the usual connection, checks the host key against   ║                            
+  ▸ ▬ Backups             │ ║ the pairing and sends the public half of the new key,        ║                            
+  ▸ ▟ Monitoring          │ ║ nothing else. The host replaces the old key with the new one ║                            
+  ▸ ⬘ Software            │ ║ in the line of this station, and this host confirms it by    ║                            
+  ▸ ◍ Network             │ ║ logging in with the new key. A host that cannot be reached   ║                            
+  ▸ ➤ Deployment          │ ║ keeps the old key, which still works there, until it is      ║                            
                           │ ║ moved at its next contact while the purpose area control is  ║                            
                           │ ║ on, or by the next replacement. No new token is needed. This ║                            
                           │ ║ can take several minutes if a host hangs.                    ║                            
@@ -27,14 +27,14 @@
                           │ ║ coupled host and pair again with a new token from each.      ║                            
                           │ ║ $ sudo qhost control rekey --confirm --output json           ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Neue Zeile  verwerfen                                ↯ Aktionen  ⍰ Hilfe 
- [◎] │  Neuer Benutzer                                                          
-  ▣  │                                                                          
-  ◈  │Der Benutzer muss das Startpasswort beim ersten Login ändern.             
-  ◷  │                                                                          
-  ▦  │Docker                                                                   ▕
-  ◌  │ nein                                                                  ▾ ▕
-  ▤  │─────────────────────────────────────────────────────────────────────────▕
+  ⊞  │ Neue Zeile  ⇤ Verwerfen                              ↯ Aktionen  ? Hilfe 
+ [▭] │  Neuer Benutzer                                                          
+  ⌔  │                                                                          
+  ▬  │Der Benutzer muss das Startpasswort beim ersten Login ändern.             
+  ▟  │                                                                          
+  ⬘  │Docker                                                                   ▕
+  ◍  │ nein                                                                  ▾ ▕
+  ➤  │─────────────────────────────────────────────────────────────────────────▕
      │Weitere Gruppen                                                          ▕
      │  [ ] ada  [ ] backup-ops  [ ] ben  [ ] cleo  [ ] media                  ▕
      │─────────────────────────────────────────────────────────────────────────▕
@@ -15,10 +15,10 @@
      │ (verborgen, Zeilen: 1)                                                  ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │Optional. Öffentliche Schlüssel einfügen, einer je Zeile. Sie werden     ▐
-     │nicht angezeigt.                                                         ▐
+─────│nicht angezeigt.                                                         ▐
+  ✲  │                                                                         ▐
      │                                                                         ▐
-─────│                                                                         ▐
-  ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

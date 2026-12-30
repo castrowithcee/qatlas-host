@@ -27,7 +27,7 @@ func TestRunsActionsOfferOnlyWhatTheMarkedRowAllows(t *testing.T) {
 		t.Fatalf("actions on an update run: %q", got)
 	}
 	screen := m.render()
-	for _, want := range []string{" back to before update ", " service log ", " this stack "} {
+	for _, want := range []string{" Back to before update ", " Service log ", " This stack "} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("missing %q\n%s", want, screen)
 		}
@@ -38,11 +38,11 @@ func TestRunsActionsClickRunsTheKeyAction(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	m.mouseOn = true
 	send(m, "go:runs", "down")
-	clickOn(t, m, " back to before update ")
+	clickOn(t, m, " Back to before update ")
 	contains(t, m, "Back to the state before", updateRun)
 	send(m, "esc")
 	m.render()
-	clickOn(t, m, " service log ")
+	clickOn(t, m, " Service log ")
 	if !m.clogShown() || !m.clog.service {
 		t.Fatal("a click on the service log did not open it")
 	}
@@ -58,24 +58,17 @@ func TestRunsActionsOfTheOpenLogIsSave(t *testing.T) {
 	if got := strings.Join(runsButtonIDs(m), " "); got != "savelog" {
 		t.Fatalf("actions in the log: %q", got)
 	}
-	contains(t, m, " save log ")
+	contains(t, m, " Save log ")
 	send(m, "esc", "l")
 	if got := runsButtonIDs(m); len(got) != 0 {
 		t.Fatalf("actions over the service log: %v", got)
 	}
 }
 
-func TestRunsFooterGivesWayOnANarrowWidth(t *testing.T) {
+func TestRunsBarWrapsOnANarrowWidth(t *testing.T) {
 	m := newTestModel(t, i18n.English, returnBackend(), 54, 24)
 	send(m, "go:runs", "down")
-	screen := m.render()
-	if !strings.Contains(screen, " back to before update ") || strings.Contains(screen, " service log ") {
-		t.Fatalf("the narrow footer keeps the first action and cuts the rest\n%s", screen)
+	if f := barText(m); !strings.Contains(f, "Back to before update") || !strings.Contains(f, "Service log") || !strings.Contains(f, "Actions") {
+		t.Fatalf("the narrow bar lost an action\n%s", m.render())
 	}
-	// The action bar has no room for the cut action; the action overview lists it.
-	if f := barText(m); !strings.Contains(f, "actions") {
-		t.Fatalf("the footer lost the keys hint\n%s", f)
-	}
-	send(m, "k", "s", "e", "r", "v", "i", "c", "e")
-	contains(t, m, "service log")
 }

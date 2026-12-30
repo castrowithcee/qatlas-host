@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │╭─ Webhooks ─────────────────────────── running ─╮
-  ▣  ││ Hooks: 2                                       │
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │╭─ Webhooks ─────────────────────────── running ─╮
+  ⌔  ││ Hooks: 2                                       │
   ╔═ Webhook receiver ═══════════════════════════ × ═╗─╯
   ║ ⚠ Let the webhook receiver listen on             ║  
   ║   0.0.0.0:8480?                                  ║  
@@ -15,10 +15,10 @@
   ║ $ sudo qhost hook-service setup --listen         ║  
   ║   0.0.0.0:8480 --confirm --yes --output json     ║  
   ║                                                  ║  
-  ║                   > cancel <  [ yes, with sudo ] ║  
+──║                   > Cancel <  [ Yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-─────│                                                  
-  ⚙  │                                                  
-  »  │                            [ discard ]  [ save ] 
+     │                                                  
+  »  │                                                  
+     │                            [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ⚠ Begründung: „Clone the shared demo stacks \x1b[31mso the team can deploy them.“          
-  ▸ ▣ Sicherheit          │    Vorschlag p-0004 freigeben und diese Änderungen an /srv/new-example anwenden?            
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so  
-  ▸ ▦ Software            │  wie das Hinzufügen des Ordners von Hand. Direkt davor werden der Vorschlag und seine       
-  ▸ ◌ Netzwerk            │  Wirkung neu gelesen, und nichts wird angewendet, wenn eines von beiden vom Gezeigten       
-  ▾ ▤ Deployment          │  abweicht. Das Ergebnis bleibt am Vorschlag.                                                
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Begründung: „Clone the shared demo stacks \x1b[31mso the team can deploy them.“          
+  ▸ ⌔ Sicherheit          │    Vorschlag p-0004 freigeben und diese Änderungen an /srv/new-example anwenden?            
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so  
+  ▸ ⬘ Software            │  wie das Hinzufügen des Ordners von Hand. Direkt davor werden der Vorschlag und seine       
+  ▸ ◍ Netzwerk            │  Wirkung neu gelesen, und nichts wird angewendet, wenn eines von beiden vom Gezeigten       
+  ▾ ➤ Deployment          │  abweicht. Das Ergebnis bleibt am Vorschlag.                                                
         Stacks            │    Host: example.test                                                                       
         Änderungen        │    Schlüsseltyp: ssh-ed25519                                                                
         Läufe             │    Fingerabdruck: SHA256:ExampleFingerprintForTestsOnly0000000000                           
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

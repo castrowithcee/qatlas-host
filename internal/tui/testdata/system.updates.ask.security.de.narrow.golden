@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──╔═ Host ändern ════════════════════════════════════════════ × ═╗────────
-  ◉  │  ║ ⚠ Die unten aufgeführten Sicherheitsupdates einspielen?      ║⍰ Hilfe 
- [◎] │╭─║                                                              ║───────╮
-  ▣  ││ ║ Nur diese Pakete werden aktualisiert, sonst nichts. Das kann ║       │
-  ◈  ││ ║ mehrere Minuten dauern, und die bisherigen Versionen bleiben ║ alten │
-  ◷  ││ ║ nicht erhalten, deshalb lässt es sich nicht rückgängig       ║ind.   │
-  ▦  ││ ║ machen. Programme, die aktualisiert werden, starten          ║       │
-  ◌  │╰─║ eventuell neu. Manche Updates wirken erst nach einem         ║───────╯
-  ▤  │  ║ Neustart des Hosts, das sagt diese Seite danach. Die Ausgabe ║grades. 
+  ⊞  │  ║ ⚠ Die unten aufgeführten Sicherheitsupdates einspielen?      ║? Hilfe 
+ [▭] │╭─║                                                              ║───────╮
+  ⌔  ││ ║ Nur diese Pakete werden aktualisiert, sonst nichts. Das kann ║       │
+  ▬  ││ ║ mehrere Minuten dauern, und die bisherigen Versionen bleiben ║ alten │
+  ▟  ││ ║ nicht erhalten, deshalb lässt es sich nicht rückgängig       ║ind.   │
+  ⬘  ││ ║ machen. Programme, die aktualisiert werden, starten          ║       │
+  ◍  │╰─║ eventuell neu. Manche Updates wirken erst nach einem         ║───────╯
+  ➤  │  ║ Neustart des Hosts, das sagt diese Seite danach. Die Ausgabe ║grades. 
      │  ║ der Paketverwaltung erscheint hier, während sie läuft. Läuft ║        
      │  ║ gerade ein anderes Update, wartet sie bis zu 10 Minuten      ║        
      │  ║ darauf.                                                      ║        
@@ -15,10 +15,10 @@
      │> ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
      │  ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║        
      │  ║   Dpkg::Options::=--force-confdef -o                         ║e vert… 
-     │  ║   Dpkg::Options::=--force-confold install --only-upgrade     ║        
-     │  ║   libdemo1                                                   ║        
-─────│  ║                                                              ║        
-  ⚙  │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-  »  │  ╚══════════════════════════════════════════════════════════════╝        
+─────│  ║   Dpkg::Options::=--force-confold install --only-upgrade     ║        
+  ✲  │  ║   libdemo1                                                   ║        
+     │  ║                                                              ║        
+  »  │  ║                              > Abbrechen <  [!Ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

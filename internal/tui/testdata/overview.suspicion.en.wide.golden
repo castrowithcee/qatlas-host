@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ open  menu  ⇄ reload  ✕ quit  back                                        ↯ actions  ⍰ help 
+  ▾ ⊞ Overview            │ Open  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                    ↯ Actions  ? Help 
        [Overview]         │  Host ──────────────────────────────────────────────────────────────────────────────────────
         Proposals         │> Host service        reachable                                                              
-  ▸ ◎ Host                │  Proposals           -                                                                      
-  ▸ ▣ Security            │  Security ──────────────────────────────────────────────────────────────────────────────────
-  ▸ ◈ Backups             │  Break-in suspected  ⚠ deploy from 203.0.113.9                                              
-  ▸ ◷ Monitoring          │  Open findings       ⚠ 5                                                                    
-  ▸ ▦ Software            │  Monitoring ────────────────────────────────────────────────────────────────────────────────
-  ▸ ◌ Network             │╭─ CPU ───────────────────────╮ ╭─ Load ─────────────────────╮ ╭─ Memory ───────────────────╮
-  ▸ ▤ Deployment          ││            42 %             │ │            1.00            │ │            25 %            │
+  ▸ ▭ Host                │  Proposals           -                                                                      
+  ▸ ⌔ Security            │  Security ──────────────────────────────────────────────────────────────────────────────────
+  ▸ ▬ Backups             │  Break-in suspected  ⚠ deploy from 203.0.113.9                                              
+  ▸ ▟ Monitoring          │  Open findings       ⚠ 5                                                                    
+  ▸ ⬘ Software            │  Monitoring ────────────────────────────────────────────────────────────────────────────────
+  ▸ ◍ Network             │╭─ CPU ───────────────────────╮ ╭─ Load ─────────────────────╮ ╭─ Memory ───────────────────╮
+  ▸ ➤ Deployment          ││            42 %             │ │            1.00            │ │            25 %            │
                           ││                             │ │          4 cores           │ │        2.0/8.0 GiB         │
                           │╰─────────────────────────────╯ ╰────────────────────────────╯ ╰────────────────────────────╯
                           │╭─ Swap ─────────────────────────────────────╮ ╭─ /srv/example ─────────────────────────────╮
@@ -34,7 +34,7 @@
                           │  demo-stack          10-30 14:02  succeeded                                                 
                           │  web-shop            10-30 12:00  rolled back                                               
 ──────────────────────────│  photo-album         10-29 03:10  rollback failed                                           
-    ⚙ Settings            │  demo-stack          10-29 02:00  failed                                                    
+    ✲ Settings            │  demo-stack          10-29 02:00  failed                                                    
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

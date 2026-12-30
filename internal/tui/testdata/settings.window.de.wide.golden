@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ + eigenes Fenster  Host folgen  Zone  Menü  ⇄ Neu laden  ✕ Beenden      ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│╭─ system ─────────────────────────────────────────────────────────────────── Host-Fenster ─╮
-  ▸ ▣ Sicherheit         ▐││ Tage: so                                                                                  │
-  ▸ ◈ Backups            ▐││ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC                                                   │
-  ▸ ◷ Überwachung        ▐││ Wartungsfenster zu                                                                        │
-  ▸ ▦ Software           ▐││ nächste Öffnung: Sa 2026-10-31 03:00                                                      │
-  ▸ ◌ Netzwerk           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment         ▐│    Das Fenster des Hosts folgt dem Platz Deployment des Zeitplans. Ändere es unter          
-        Stacks           ▐│    Einstellungen > Zeitplan.                                                                
-        Änderungen       ▐│                                                                                             
+  ▸ ⊞ Übersicht          ▐│ + Eigenes Fenster  ⌫ Host folgen  ⇥ Zone  ≣ Menü  ↻ Neu laden           ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ✕ Beenden                                                                                   
+  ▸ ⌔ Sicherheit         ▐│╭─ system ─────────────────────────────────────────────────────────────────── Host-Fenster ─╮
+  ▸ ▬ Backups            ▐││ Tage: so                                                                                  │
+  ▸ ▟ Überwachung        ▐││ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC                                                   │
+  ▸ ⬘ Software           ▐││ Wartungsfenster zu                                                                        │
+  ▸ ◍ Netzwerk           ▐││ nächste Öffnung: Sa 2026-10-31 03:00                                                      │
+  ▾ ➤ Deployment         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Stacks           ▐│    Das Fenster des Hosts folgt dem Platz Deployment des Zeitplans. Ändere es unter          
+        Änderungen       ▐│    Einstellungen > Zeitplan.                                                                
         Läufe            ▐│                                                                                             
         Container        ▐│                                                                                             
         Vorschläge       ▐│                                                                                             
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

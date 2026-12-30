@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ close  run                                                              ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  ⚠ Proposal h-0005 from ben                                                                 
+  ▸ ⊞ Overview            │ ⊗ Close  ✓ Run                                                            ↯ Actions  ? Help 
+  ▾ ▭ Host                │  ⚠ Proposal h-0005 from ben                                                                 
         Users             │                                                                                             
         Groups            │  Yes goes on to the question that names the number of commands. Nothing runs before you     
         Folders           │  answer that one.                                                                           
@@ -12,12 +12,12 @@
         Control stations  │  expires    11-13 18:00                                                                     
         Services          │  state      open                                                                            
         Profiles          │                                                                                             
-  ▸ ▣ Security            │  Reason of the submitter, as written                                                        
-  ▸ ◈ Backups             │    > Restart the demo app after the config change.                                          
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │  Commands of the submitter, as written                                                      
-  ▸ ◌ Network             │     1. systemctl restart demo-app.service                                                   
-  ▸ ▤ Deployment          │     2. echo cleanup done                                                                    
+  ▸ ⌔ Security            │  Reason of the submitter, as written                                                        
+  ▸ ▬ Backups             │    > Restart the demo app after the config change.                                          
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │  Commands of the submitter, as written                                                      
+  ▸ ◍ Network             │     1. systemctl restart demo-app.service                                                   
+  ▸ ➤ Deployment          │     2. echo cleanup done                                                                    
                           │     3. rm -f /var/tmp/demo-cache.tmp                                                        
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

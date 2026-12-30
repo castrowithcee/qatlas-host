@@ -184,7 +184,7 @@ func TestBansLiftIsNotOfferedForARangeAndSaysWhy(t *testing.T) {
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("a question for a range:\n%s", screen)
 	}
-	if !strings.Contains(screen, "Qatlas Host lifts single addresses only") || strings.Contains(screen, "lift ban") {
+	if !strings.Contains(screen, "Qatlas Host lifts single addresses only") || strings.Contains(screen, "Lift ban") {
 		t.Errorf("the reason is missing or the key is offered:\n%s", screen)
 	}
 }
@@ -215,7 +215,7 @@ func TestAssessLeadsFromTheNumberOfBansToTheSection(t *testing.T) {
 	m.hostProps = h
 	m.sec.as.src = func(context.Context, Backend) assess.Report { return decodeAssess(t, asBanToolJSON) }
 	send(m, "go:security")
-	if screen := flat(m.render()); !strings.Contains(screen, "Banned addresses now: 4") || !strings.Contains(screen, "show bans") {
+	if screen := flat(m.render()); !strings.Contains(screen, "Banned addresses now: 4") || !strings.Contains(screen, "Show bans") {
 		t.Fatalf("the count or its way is missing:\n%s", screen)
 	}
 	send(m, "b")

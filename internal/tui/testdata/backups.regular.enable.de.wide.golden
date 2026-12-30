@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Regelmäßiges Backup einschalten                                                            
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▾ ◈ Backups             │Wähle das Ziel, an das die Backups gehen. Sie laufen zur Zeit des Platzes „Backup“ im        
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Regelmäßiges Backup einschalten                                                            
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▾ ▬ Backups             │Wähle das Ziel, an das die Backups gehen. Sie laufen zur Zeit des Platzes „Backup“ im        
         Ziele             │Zeitplan. Ein anderes Ziel später verlegt die Backups dorthin, die Stände am alten Ziel      
        [Regelmäßiges Ba…] │bleiben.                                                                                     
         Host wiederherst… │                                                                                             
-  ▸ ◷ Überwachung         │Ziel                                                                                         
-  ▸ ▦ Software            │ disk                                                                                     ▾  
-  ▸ ◌ Netzwerk            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ▤ Deployment          │eines der Ziele der Seite Ziele                                                              
+  ▸ ▟ Überwachung         │Ziel                                                                                         
+  ▸ ⬘ Software            │ disk                                                                                     ▾  
+  ▸ ◍ Netzwerk            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ➤ Deployment          │eines der Ziele der Seite Ziele                                                              
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

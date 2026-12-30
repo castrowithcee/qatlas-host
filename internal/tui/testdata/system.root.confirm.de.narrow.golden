@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
- [◎] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
-  ▣  │      ────────────────────────────────────────────────────────────        
-  ◈  │  ▾ ■ Benutzer (3)                                                        
-  ◷  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ root sperren: Danach ist kein Login mehr möglich, weder    ║        
-  ◌  │  ║   mit Passwort noch mit SSH-Schlüssel.                       ║        
-  ▤  │  ║                                                              ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
+  ⌔  │      ────────────────────────────────────────────────────────────        
+  ▬  │  ▾ ■ Benutzer (3)                                                        
+  ▟  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ root sperren: Danach ist kein Login mehr möglich, weder    ║        
+  ◍  │  ║   mit Passwort noch mit SSH-Schlüssel.                       ║        
+  ➤  │  ║                                                              ║        
      │> ║ root ist das Konto mit allen Rechten auf diesem Host.        ║        
      │  ║ Laufende Sitzungen bleiben offen, bis sie enden. Läuft mit   ║        
      │  ║ sudo, steht im Journal und lässt sich rückgängig machen.     ║        
      │  ║ $ usermod -L root                                            ║        
      │╭─║                                                              ║───────╮
-     ││ ║                              > abbrechen <  [!ja, mit sudo ] ║       │
+     ││ ║                              > Abbrechen <  [!Ja, mit sudo ] ║       │
      ││ ╚══════════════════════════════════════════════════════════════╝       │
-     ││ Weitere Gruppen: -                                                     │
-     ││ Zugang: kein Administrator                                             │
-─────││ Login: unbekannt                                                       │
-  ⚙  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
-  »  │╰────────────────────────────────────────────────────────────────────────╯
+─────││ Weitere Gruppen: -                                                     │
+  ✲  ││ Zugang: kein Administrator                                             │
+     ││ Login: unbekannt                                                       │
+  »  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
+     │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

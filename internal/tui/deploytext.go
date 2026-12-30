@@ -33,7 +33,7 @@ const (
 
 func deployEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeySetupDeploy: "set up deploy service",
+		textKeySetupDeploy: "Set up deploy service",
 		textErrNotSetUp:    "the deploy service is not set up",
 		textSetupTitle:     "Deploy service",
 		textSetupBody:      "The deploy service is not set up yet. {setupdeploy} sets it up.",
@@ -45,9 +45,9 @@ func deployEnglish() map[kittui.TextID]string {
 		textAskSetupWhich: "Which deploy service do you want to set up?",
 		textWhatSetupWhich: "The system engine gets a service with its own system user. A rootless engine gets a service " +
 			"that runs as the user who owns that engine.",
-		textAnswerSetupSystem:   "system engine",
-		textAnswerSetupRootless: "rootless engine",
-		textAnswerSetupSteps:    "show steps",
+		textAnswerSetupSystem:   "System engine",
+		textAnswerSetupRootless: "Rootless engine",
+		textAnswerSetupSteps:    "Show steps",
 		textAskSetupUser:        "User of the rootless engine (with an engine: %s)",
 		textSetupNoUsers:        "User of the rootless engine (no user with an engine found)",
 		textAskSetupFor:         "Set up the deploy service for the rootless engine of %s now?",
@@ -57,7 +57,7 @@ func deployEnglish() map[kittui.TextID]string {
 		textSetupNothing:  "nothing to do: the deploy service is set up already",
 		textDoneSetupUser: "the deploy service for the rootless engine of %s is set up and started",
 
-		textKeyDeployFindings: "show findings",
+		textKeyDeployFindings: "Show findings",
 		textDownNotRunning:    "The deploy service is set up, but it is not running.",
 		textDownRefused: "The deploy service refused this connection: the owner or mode of its channel folder, or the user the service runs as, " +
 			"is not what the host expects.",
@@ -80,7 +80,7 @@ func deployGerman() map[kittui.TextID]string {
 		textWhatSetupWhich: "Die System-Engine bekommt einen Dienst mit eigenem Systembenutzer. Eine rootless Engine bekommt einen " +
 			"Dienst, der als der Benutzer läuft, dem die Engine gehört.",
 		textAnswerSetupSystem:   "System-Engine",
-		textAnswerSetupRootless: "rootless Engine",
+		textAnswerSetupRootless: "Rootless Engine",
 		textAnswerSetupSteps:    "Schritte zeigen",
 		textAskSetupUser:        "Benutzer der rootless Engine (mit Engine: %s)",
 		textSetupNoUsers:        "Benutzer der rootless Engine (kein Benutzer mit Engine gefunden)",

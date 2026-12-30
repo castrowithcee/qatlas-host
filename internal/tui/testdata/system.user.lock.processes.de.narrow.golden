@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
- [◎] │  Benutzer sperren                                                        
-  ▣  │                                                                          
-  ◈  │Dieser Benutzer hat laufende Prozesse. Sperren lässt sie weiterlaufen,    
-  ◷  │bis sie enden.                                                            
-  ▦  │                                                                          
-  ◌  │Laufende Sitzungen                                                        
-  ▤  │ offen lassen                                                          ▾  
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+ [▭] │  Benutzer sperren                                                        
+  ⌔  │                                                                          
+  ▬  │Dieser Benutzer hat laufende Prozesse. Sperren lässt sie weiterlaufen,    
+  ▟  │bis sie enden.                                                            
+  ⬘  │                                                                          
+  ◍  │Laufende Sitzungen                                                        
+  ➤  │ offen lassen                                                          ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │offen lassen oder nach dem Sperren alle Prozesse des Benutzers beenden:   
      │Das Beenden lässt sich nicht rückgängig machen                            
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
-  »  │                                             [ Verwerfen ]  [ speichern ] 
+  ✲  │                                                                          
+     │                                                                          
+  »  │                                                                          
+     │                                             [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
- [◎] │      PROPOSAL  KIND           FROM  REASON         SUBMITTED    STATE    
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │  [ ] h-0001    host change    ben   Cleo needs t…  10-30 16:00  open     
-  ◷  │  ╔═ Run free commands ══════════════════════════════════════ × ═╗pen     
-  ▦  │  ║ ⚠ Run the 3 commands of proposal h-0005 as root?             ║pplied  
-  ◌  │  ║                                                              ║ejected 
-  ▤  │> ║ The submitter wrote them and nothing checks them. They run   ║pen     
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │      PROPOSAL  KIND           FROM  REASON         SUBMITTED    STATE    
+  ⌔  │      ─────────────────────────────────────────────────────────────────── 
+  ▬  │  [ ] h-0001    host change    ben   Cleo needs t…  10-30 16:00  open     
+  ▟  │  ╔═ Run free commands ══════════════════════════════════════ × ═╗pen     
+  ⬘  │  ║ ⚠ Run the 3 commands of proposal h-0005 as root?             ║pplied  
+  ◍  │  ║                                                              ║ejected 
+  ➤  │> ║ The submitter wrote them and nothing checks them. They run   ║pen     
      │  ║ one after the other, the run stops at the first one that     ║        
      │  ║ fails, and nothing can be undone. Runs with sudo.            ║        
      │  ║ $ sudo qhost proposal run h-0005 --fingerprint fp-h-0005     ║        
      │  ║   --confirm --output json                                    ║        
      │  ║                                                              ║        
-     │  ║                               > cancel <  [!yes, with sudo ] ║        
+     │  ║                               > Cancel <  [!Yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -21,7 +21,7 @@ func TestSendAProfileFromTheOwnStation(t *testing.T) {
 	u.reads("secure-base", "web-host-caddy", "Another file")
 	u.misses("Git repository")
 	u.p.Press("enter", "ctrl+s")
-	u.reads("Send secure-base", "takes the profile", "format: 1", "Layer Base", "send a profile")
+	u.reads("Send secure-base", "takes the profile", "format: 1", "Layer Base", "Send a profile")
 	u.p.Press("enter")
 	u.reads("Propose the profile secure-base for the layer Base?", "get it: 1.", host.Address)
 	u.misses("sudo", "qhost control")

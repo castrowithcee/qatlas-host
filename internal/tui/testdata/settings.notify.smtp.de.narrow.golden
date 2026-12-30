@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Benachrichtigungen 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                    ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Einstellungen des Kanals                        
-  ▣  │                                                  
-  ◈  │Port                                             ▕
-  ◷  │ leer                                            ▐
-  ▦  │─────────────────────────────────────────────────▐
-  ◌  │Verschlüsselung                                  ▐
- [▤] │ starttls                                      ▾ ▐
+  ⊞  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  Einstellungen des Kanals                        
+  ⌔  │                                                  
+  ▬  │Port                                             ▕
+  ▟  │ leer                                            ▐
+  ⬘  │─────────────────────────────────────────────────▐
+  ◍  │Verschlüsselung                                  ▐
+ [➤] │ starttls                                      ▾ ▐
      │─────────────────────────────────────────────────▐
      │Benutzer                                         ▐
      │ leer                                            ▐
@@ -23,10 +23,10 @@
      │ leer                                            ▕
      │─────────────────────────────────────────────────▕
      │Absendername                                     ▕
-     │ leer                                            ▕
-     │─────────────────────────────────────────────────▕
-─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+─────│ leer                                            ▕
+  ✲  │─────────────────────────────────────────────────▕
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
-  ▸ ▣ Sicherheit         ▐│                                                                                            ▐
-  ▸ ◈ Backups            ▐│  Modus    automatisch                                                                      ▐
-  ▸ ◷ Überwachung        ▐│  Zustand  deployt                                                                          ▐
-  ▸ ▦ Software           ▐│  Befunde  1 Warnung                                                                        ▐
-  ▸ ◌ Netzwerk           ▐│                                                                                            ▕
-  ▾ ▤ Deployment         ▐│╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▕
-        Stacks           ▐││ APP_VERSION  example/app                                                                 │▕
-         [Übersicht]     ▐││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▕
-          Update-Regeln  ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-          Backup         ▐│╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
-          Compose        ▕││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▕
-          Prüfung        ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-        Änderungen       ▕│╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
-        Läufe            ▕││ APP_VERSION  1.4.2 -> 1.5.0                     ╭────────────────────────────────────────╮▕
-        Container        ▕││   Quelle example/app                            │ ✓ Backup 20261023T031000Z-4567cdef für │▕
-──────────────────────────││   ▾ 1.5.0  Spring release  2026-10-29           │   den Stack demo-stack eingespielt.    │▕
-    ⚙ Einstellungen       ││     Adds a dark theme.                          │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-  « Einklappen            ││                                                 ╰────────────────────────────────────────╯▕
+  ▸ ⊞ Übersicht          ▐│ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor  ⌫ Einstellungen entfernen    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ⬚ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ⌔ Sicherheit         ▐│ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien           
+  ▸ ▬ Backups            ▐│ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen  ⌄ Alle ausklappen  ≣ Menü        
+  ▸ ▟ Überwachung        ▐│ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⬘ Software           ▐│  demo-stack                                                                                ▐
+  ▸ ◍ Netzwerk           ▐│                                                                                            ▐
+  ▾ ➤ Deployment         ▐│  Modus    automatisch                                                                      ▐
+        Stacks           ▐│  Zustand  deployt                                                                          ▕
+         [Übersicht]     ▐│  Befunde  1 Warnung                                                                        ▕
+          Update-Regeln  ▐│                                                                                            ▕
+          Backup         ▐│╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▕
+          Compose        ▕││ APP_VERSION  example/app                                                                 │▕
+          Prüfung        ▕││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▕
+        Änderungen       ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+        Läufe            ▕│╭─ Container ─────────────────────────────────────╭────────────────────────────────────────╮▕
+        Container        ▕││ Keine Container dieses Stacks. Sein Deploy legt │ ✓ Backup 20261023T031000Z-4567cdef für │▕
+──────────────────────────│╰─────────────────────────────────────────────────│   den Stack demo-stack eingespielt.    │▕
+    ✲ Einstellungen       │╭─ Changelog ─────────────────────────────────────│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+  « Einklappen            ││ APP_VERSION  1.4.2 -> 1.5.0                     ╰────────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

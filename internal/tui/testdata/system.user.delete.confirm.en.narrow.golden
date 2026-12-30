@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
- [◎] │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │  ▾ ■ Users (3)                                                           
-  ◷  │      ada        1000   yes                       yes     unknown         
-  ▦  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
-  ◌  │> ║ ⚠ Delete the user cleo together with the home and the mail   ║ media  
-  ▤  │  ║   spool.                                                     ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
+  ⌔  │      ─────────────────────────────────────────────────────────────────── 
+  ▬  │  ▾ ■ Users (3)                                                           
+  ▟  │      ada        1000   yes                       yes     unknown         
+  ⬘  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
+  ◍  │> ║ ⚠ Delete the user cleo together with the home and the mail   ║ media  
+  ➤  │  ║   spool.                                                     ║        
      │  ║                                                              ║        
      │  ║ This cannot be undone: the home /home/cleo and the mail      ║        
      │  ║ spool are deleted with all their files.                      ║        
      │  ║ $ userdel -r cleo                                            ║        
      │╭─║                                                              ║───────╮
-     ││ ║                               > cancel <  [!yes, with sudo ] ║       │
+     ││ ║                               > Cancel <  [!Yes, with sudo ] ║       │
      ││ ╚══════════════════════════════════════════════════════════════╝       │
-     ││ Further groups: media                                                  │
-     ││ Access: no administrator                                               │
-─────││ Login: unknown                                                         │
-  ⚙  ││ Login state and SSH keys are shown to root only.                       │
-  »  │╰────────────────────────────────────────────────────────────────────────╯
+─────││ Further groups: media                                                  │
+  ✲  ││ Access: no administrator                                               │
+     ││ Login: unknown                                                         │
+  »  ││ Login state and SSH keys are shown to root only.                       │
+     │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

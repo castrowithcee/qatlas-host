@@ -1,14 +1,14 @@
 ◆ Qatlas Host   Übersicht › Übersicht                                           
 ──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
- [║  ⌕ Suchen…                                                               ║e 
-  ║ ──────────────────────────────────────────────────────────────────────── ║──
+ [║ ╭──────────────────────────────────────────────────────────────────────╮ ║e 
+  ║ │ ⌕ Suchen…                                                            │ ║──
+  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║  
   ║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.     ║  
-  ║   Allgemein        │                                                     ║  
-  ║   Zeitplan         │  Deployment             > ausgeblendet           ▾  ║──
+  ║   Allgemein        │                                                     ║──
+  ║   Zeitplan         │  Deployment             > ausgeblendet           ▾  ║  
   ║   Host-Kanäle      │  Deployment ist ausgeblendet, aber ein              ║  
   ║   Speicher         │  eingerichteter Deploy-Dienst deployt weiter im     ║  
   ║ > Bereiche         │  Zeitplan, und nichts wird entfernt.                ║  
-  ║                    │                                                     ║  
   ║                    │                                                     ║  
   ║                    │                                                     ║  
   ║                    │                                                     ║  
@@ -20,5 +20,5 @@
 ──║                                                                          ║  
   ║                                                                          ║  
   ║ enter Auswählen  / Suchen  esc Schließen                                 ║  
-──╚══════════════════════════════════════════════════════════════════════════╝──
-                                                                                
+  ╚══════════════════════════════════════════════════════════════════════════╝  
+     │                                                                          

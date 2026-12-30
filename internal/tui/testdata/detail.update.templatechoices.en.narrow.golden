@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard  back                                  ↯ actions  ⍰ help 
-  ◎  │  Tag filters                                                             
-  ▣  │                                                                          
-  ◈  │Variable                                                                  
-  ◷  │ APP_VERSION                                                           ▾  
-  ▦  │───────────────────────────────────────────────────────────────────────── 
-  ◌  │Pattern                                                                   
- [▤] │ empty                                                                    
+  ⊞  │ Choose  ⇤ Discard  ⇤ Back                              ↯ Actions  ? Help 
+  ▭  │  Tag filters                                                             
+  ⌔  │                                                                          
+  ▬  │Variable                                                                  
+  ▟  │ APP_VERSION                                                           ▾  
+  ⬘  │───────────────────────────────────────────────────────────────────────── 
+  ◍  │Pattern                                                                   
+ [➤] │ empty                                                                    
      │───────────────────────────────────────────────────────────────────────── 
      │Template                                                                  
      │ choose to fill the pattern                                            ▾  
@@ -15,10 +15,10 @@
      │╔══════════════════════════════╗ edit afterwards                          
      │║ > choose to fill the pattern▐║                                          
      │║   SemVer (1.2.3)            ▐║                                          
-     │║   CalVer (2025.11.2)        ▐║                                          
-     │║   With prefix (v1.2.3)      ▕║                                          
-─────│╚══════════════════════════════╝                                          
-  ⚙  │                                                                          
-  »  │                                                   [ discard ]  [ apply ] 
+─────│║   CalVer (2025.11.2)        ▐║                                          
+  ✲  │║   With prefix (v1.2.3)      ▕║                                          
+     │╚══════════════════════════════╝                                          
+  »  │                                                                          
+     │                                                   [ Discard ]  [ Apply ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

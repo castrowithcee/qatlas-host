@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ cancel move  menu  ⇄ reload  ✕ quit  back                               ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Move from web.example.org to spare.example.org                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  running, started 10-28 09:00, moved 1 of 3, open 2                                         
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │  shop: moved, runs on spare.example.org                                                     
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │  web: waits for the approval of the export on web.example.org                               
-    ⌖[Control]            │    An administrator of web.example.org approves this in Deployment, Proposals there.        
+  ▸ ⊞ Overview            │ ⊗ Cancel move  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Move from web.example.org to spare.example.org                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  running, started 10-28 09:00, moved 1 of 3, open 2                                         
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │  shop: moved, runs on spare.example.org                                                     
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │  web: waits for the approval of the export on web.example.org                               
+    ⊜[Control]            │    An administrator of web.example.org approves this in Deployment, Proposals there.        
                           │    Compare with the key fingerprint spare.example.org shows for this handover before        
                           │    approving:                                                                               
                           │      SHA256:DemoDemoDemoDemoDemoDemoDemoDemoDemoDemo012                                     
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

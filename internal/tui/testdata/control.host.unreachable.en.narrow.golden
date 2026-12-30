@@ -1,18 +1,19 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group  way  ⌾ show keys  back  ↯ actions  ⍰ help 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ✗ The host does not answer.                │
-  ◈  ││     The host key the host showed is not the    │
-  ◷  ││     one saved when it was paired. Nothing was  │
-  ▦  ││     sent: the connection ended before this     │
-  ◌  ││     host logged in. The host may have been     │
-  ▤  ││     reinstalled, or someone sits in between.   │
- [⌖] ││     Next step: Find out why the key changed.   │
+  ⊞  │ ⟫ Group  ⊤ Way  ◉ Show keys    ↯ Actions  ? Help 
+  ▭  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+  ⌔  │╭────────────────────────────────────────────────╮
+  ▬  ││   ▾ ✗ The host does not answer.                │
+  ▟  ││     The host key the host showed is not the    │
+  ⬘  ││     one saved when it was paired. Nothing was  │
+  ◍  ││     sent: the connection ended before this     │
+  ➤  ││     host logged in. The host may have been     │
+ [⊜] ││     reinstalled, or someone sits in between.   │
+     ││     Next step: Find out why the key changed.   │
      ││     If you trust the change, pair the host     │
      ││     again under Host > Control stations. If    │
      ││     not, do not use the host until you know.   │
-     ││     [ reload (R) ]                             │
+     ││     [ Reload (R) ]                             │
      │╰────────────────────────────────────────────────╯
      │  db.example.org:2222                            ▐
      │                                                 ▐
@@ -27,18 +28,17 @@
      ││ Last backup   not available                   │▐
      ││ Open updates  not available                   │▐
      ││                                               │▐
-     ││ The host has not answered yet, so there are   │▐
+     ││ The host has not answered yet, so there are   │▕
      ││ no readings.                                  │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Stacks ──────────────────────────────────────╮▕
      ││ The host did not answer, so its stacks are    │▕
      ││ not known.                                    │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Pairing ─────────────────────────────────────╮▕
-     ││ Address                         db.example.o… │▕
+─────│╭─ Pairing ─────────────────────────────────────╮▕
+  ✲  ││ Address                         db.example.o… │▕
      ││ Port                            2222          │▕
-─────││ Over qrelay                     -             │▕
-  ⚙  ││ Way used last                   -             │▕
-  »  ││ Host key type                   ssh-ed25519   │▕
+  »  ││ Over qrelay                     -             │▕
+     ││ Way used last                   -             │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

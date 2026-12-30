@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ⊗ close                                                                   ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  pin finished: 2 ok, 1 failed                                                               
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│  demo-stack  ok                                                                             
-  ▸ ◷ Monitoring         ▐│    pinned                                                                                   
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Network            ▐│  mail-relay  failed                                                                         
-  ▾ ▤ Deployment         ▐│    the service refused the request: the stack has local changes                             
+  ▸ ⊞ Overview           ▐│ ⊗ Close                                                                   ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Pin finished: 2 ok, 1 failed                                                               
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│  demo-stack  ok                                                                             
+  ▸ ▟ Monitoring         ▐│    pinned                                                                                   
+  ▸ ⬘ Software           ▐│                                                                                             
+  ▸ ◍ Network            ▐│  mail-relay  failed                                                                         
+  ▾ ➤ Deployment         ▐│    the service refused the request: the stack has local changes                             
        [Stacks]          ▐│                                                                                             
         Changes          ▐│  wiki  ok                                                                                   
         Runs             ▐│    pinned                                                                                   
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                              ⠋ Run web-shop 0:42  ● Pin 3 stacks: failed

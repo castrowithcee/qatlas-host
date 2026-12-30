@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ⚠ Soll es mit dem Stack demo-stack weitergehen, im Ordner /srv/demo-stack, nachdem du     ▐
-  ▸ ▣ Sicherheit          │    gelesen hast, was er auf diesem Host darf?                                              ▐
-  ▸ ◈ Backups             │                                                                                            ▐
-  ▸ ◷ Überwachung         │  Bisher wurde nichts geändert. Jeder kann ein Archiv erzeugen, und sein Stack läuft mit den▐
-  ▸ ▦ Software            │  Rechten, die seine Dateien verlangen. Lies jede Zeile, vor allem die Warnungen. Blättere  ▐
-  ▸ ◌ Netzwerk            │  mit den Pfeiltasten.                                                                      ▐
-  ▾ ▤ Deployment          │                                                                                            ▐
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Soll es mit dem Stack demo-stack weitergehen, im Ordner /srv/demo-stack, nachdem du     ▐
+  ▸ ⌔ Sicherheit          │    gelesen hast, was er auf diesem Host darf?                                              ▐
+  ▸ ▬ Backups             │                                                                                            ▐
+  ▸ ▟ Überwachung         │  Bisher wurde nichts geändert. Jeder kann ein Archiv erzeugen, und sein Stack läuft mit den▐
+  ▸ ⬘ Software            │  Rechten, die seine Dateien verlangen. Lies jede Zeile, vor allem die Warnungen. Blättere  ▐
+  ▸ ◍ Netzwerk            │  mit den Pfeiltasten.                                                                      ▐
+  ▾ ➤ Deployment          │                                                                                            ▐
        [Stacks]           │    Stack demo-stack, Ordner /srv/demo-stack                                                ▐
         Änderungen        │    Der Ordner wird eine lokale Quelle für sich ohne Remote.                                ▐
         Läufe             │    Archiv /home/ada/demo-stack.tar.age, 5.0 MiB, geschrieben am 2026-11-02T09:00:00Z von   ▐
@@ -26,15 +26,15 @@
                           │                                                                                            ▐
                           │  Images (2)                                                                                ▐
                           │    demo/web:1.2: schon hier                                                                ▐
-                          │    demo/db:9: NICHT für diese Architektur                                                  ▕
-                          │                                                                                            ▕
+                          │    demo/db:9: NICHT für diese Architektur                                                  ▐
+                          │                                                                                            ▐
                           │  Daten                                                                                     ▕
                           │    12.0 MiB insgesamt                                                                      ▕
                           │    Ordner data                                                                             ▕
                           │    Volume demo-stack_db                                                                    ▕
                           │    Volume demo-stack_cache, das noch keine Daten hatte                                     ▕
-──────────────────────────│                                                                                            ▕
-    ⚙ Einstellungen       │  Dumps (2)                                                                                 ▕
-  « Einklappen            │    postgres db: wird in die Datenbank geladen                                              ▕
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        
+                          │                                                                                            ▕
+                          │  Dumps (2)                                                                                 ▕
+──────────────────────────│    postgres db: wird in die Datenbank geladen                                              ▕
+    ✲ Einstellungen       │    mysql: wird nicht geladen, qhost cannot load it into a database                         ▕
+  « Einklappen            │                                                                                            ▕

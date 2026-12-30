@@ -19,7 +19,7 @@ const (
 
 func followEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyFollow:         "follow remote",
+		textKeyFollow:         "Follow remote",
 		textTitleFollow:       "Follow the remote",
 		textFollowNone:        "The working copy of %s has no commits its remote lacks.",
 		textAskFollowPreview:  "Show what following the remote of %s would do?",

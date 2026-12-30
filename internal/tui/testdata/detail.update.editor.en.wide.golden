@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + add  ✐ edit  remove  done                                               ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Tag filters                                                                                
-  ▸ ▣ Security            │  Only tags that match the pattern are offered as updates of the variable.                   
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  VARIABLE     PATTERN                                                                       
-  ▸ ▦ Software            │  ─────────────────────────                                                                  
-  ▸ ◌ Network             │> APP_VERSION  ^1\.[0-9.]+$                                                                  
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ + Add  ✎ Edit  ⌫ Remove  ⇤ Done                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Tag filters                                                                                
+  ▸ ⌔ Security            │  Only tags that match the pattern are offered as updates of the variable.                   
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  VARIABLE     PATTERN                                                                       
+  ▸ ⬘ Software            │  ─────────────────────────                                                                  
+  ▸ ◍ Network             │> APP_VERSION  ^1\.[0-9.]+$                                                                  
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
           Overview        │                                                                                             
          [Update rules]   │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

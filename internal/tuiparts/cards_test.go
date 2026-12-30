@@ -61,7 +61,7 @@ func TestCardsStandBySeverityWithTheFirstOpenAndTheOthersAsTitles(t *testing.T) 
 	if strings.Count(screen, "long enough") != 1 || !strings.Contains(screen, "Title warn.") || !strings.Contains(screen, "Title info.") {
 		t.Fatalf("not one open card and two titles:\n%s", screen)
 	}
-	if !strings.Contains(screen, "save (R)") {
+	if !strings.Contains(screen, "Save (R)") {
 		t.Errorf("the button does not name its key:\n%s", screen)
 	}
 }

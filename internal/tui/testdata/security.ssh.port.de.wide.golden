@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Portwechsel bestätigen  Zone  Menü  ⇄ Neu laden  ✕ Beenden            ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Sicherheit          ││   ▾ ⚠ Der Wechsel von SSH auf Port 40222 wartet auf deine Bestätigung.                   │ 
+  ▸ ⊞ Übersicht           │ + Portwechsel bestätigen  ⇥ Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Sicherheit          ││   ▾ ⚠ Der Wechsel von SSH auf Port 40222 wartet auf deine Bestätigung.                   │ 
         Bewertung         ││     Frist: noch 7 Min..                                                                  │ 
 >      [SSH]              ││     Öffne eine neue SSH-Anmeldung über Port 40222, starte dort Qatlas Host und bestätige │ 
         Firewall          ││     auf dieser Seite. Nur eine Anmeldung über den neuen Port kann bestätigen. Ohne sie   │ 
@@ -10,11 +10,11 @@
           Gesperrte Adre… ││     Kommt diese Anmeldung nicht durch, sperrt womöglich eine Firewall deines Anbieters   │ 
         Auffälligkeiten   ││     den Port. Gib ihn auch dort frei. Qatlas Host führt die Firewall dieses Hosts nicht, │ 
         Ersteinrichtung   ││     gib den Port darum auch dort selbst frei.                                            │ 
-  ▸ ◈ Backups             ││     [ Portwechsel bestätigen (n) ]                                                       │ 
-  ▸ ◷ Überwachung         │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▦ Software            │╭─ SSH ────────────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◌ Netzwerk            ││ Anmeldung mit Passwort: no                                                               │ 
-  ▸ ▤ Deployment          ││ Anmeldung mit getippter Antwort (keyboard-interactive): no                               │ 
+  ▸ ▬ Backups             ││     [ Portwechsel bestätigen (n) ]                                                       │ 
+  ▸ ▟ Überwachung         │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ⬘ Software            │╭─ SSH ────────────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◍ Netzwerk            ││ Anmeldung mit Passwort: no                                                               │ 
+  ▸ ➤ Deployment          ││ Anmeldung mit getippter Antwort (keyboard-interactive): no                               │ 
                           ││ Anmeldung als root: no                                                                   │ 
                           ││ Anmeldung mit Schlüssel: yes                                                             │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
@@ -34,7 +34,7 @@
                           │                                                 │   Anmeldung bestätigst (nicht in tmux   │ 
                           │                                                 │   oder screen). Öffne die Übersicht im  │ 
 ──────────────────────────│                                                 │   Menü (m), um sie zu sehen.            │ 
-    ⚙ Einstellungen       │                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+    ✲ Einstellungen       │                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Einklappen            │                                                 ╰─────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                        ⠋ Lauf web-shop 0:42  ⚠ 1 Meldung

@@ -80,24 +80,24 @@ func TestSettingsActionsShowAndRunItsActionsInTheFooter(t *testing.T) {
 	send(m, toNotify...)
 	m.mouseOn = true
 	screen := m.render()
-	for _, want := range []string{" add ", " edit ", " send test ", " remove "} {
+	for _, want := range []string{" Add ", " Edit ", " Send test ", " Remove "} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the footer lacks %q\n%s", want, screen)
 		}
 	}
-	clickOn(t, m, " send test ")
+	clickOn(t, m, " Send test ")
 	if m.modal == nil {
 		t.Fatalf("a click on test did not ask what the key asks\n%s", m.render())
 	}
 }
 
-func TestSettingsFooterCutsTheLastActionsAtANarrowWidth(t *testing.T) {
+func TestSettingsBarKeepsTheLastActionsAtANarrowWidth(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoWindowsBackend(), 40, 30)
 	m.euid = func() int { return 0 }
 	send(m, toWindowPage...)
 	send(m, "I")
 	screen := m.render()
-	if !strings.Contains(screen, " own window ") || strings.Contains(screen, " follow host ") {
-		t.Fatalf("the footer does not give way from the left, the last actions first\n%s", screen)
+	if !strings.Contains(screen, " Own window ") || !strings.Contains(screen, "Follow host") {
+		t.Fatalf("the narrow bar lost an action\n%s", screen)
 	}
 }

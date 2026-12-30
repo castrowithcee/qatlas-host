@@ -72,14 +72,14 @@ func (s *prefsStore) setTooltips(off bool) { s.tooltipsOff = off }
 
 // loadPrefs gives opts the preferences of the device, the way to save them and the way to make sudo forget.
 func loadPrefs(opts *tui.Options, schema uiprefs.Schema) {
-	opts.Prefs = tuiparts.DefaultPrefs(schema)
+	opts.Prefs = uiprefs.Default(schema)
 	opts.Sudo = tui.SudoForget{Minutes: tui.DefaultSudoMinutes, Forget: forgetSudo}
 	path, err := prefsPath()
 	if err != nil {
 		opts.PrefsWarnings = []string{fmt.Sprintf("no home directory, using the defaults: %v", err)}
 		return
 	}
-	opts.Prefs, opts.PrefsWarnings = tuiparts.LoadPrefs(path, schema)
+	opts.Prefs, opts.PrefsWarnings = uiprefs.Load(path, schema)
 	minutes, warns := loadSudoMinutes(path)
 	off, tipWarns := tuiparts.LoadTooltips(path)
 	store := &prefsStore{path: path, schema: schema, minutes: minutes, tooltipsOff: off}

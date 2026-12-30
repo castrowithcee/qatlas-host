@@ -1,23 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+  ▸ ⊞ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Suchen…                                                                                       ║          
-        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Vo║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
-        Än║   Allgemein        │                                                                             ║          
-        Pr║ > Host             │  Verlauf der Auslastung                           an                     ▾ ▕║          
-        Up║   Zeitplan         │  zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene▕║          
-        Le║   Host-Kanäle      │  Daten altern aus                                                          ▕║          
-        Di║   Speicher         │                                                                            ▕║          
-        Pr║   Bereiche         │  Rohwerte behalten                                1d                       ▕║          
-  ▸ ▣ Sich║                    │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                       ▕║          
-  ▸ ◈ Back║                    │                                                                            ▐║          
-  ▸ ◷ Über║                    │  Minuten behalten                                 7d                       ▐║          
-  ▸ ▦ Soft║                    │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte             ▐║          
-  ▸ ◌ Netz║                    │                                                                            ▐║          
-  ▸ ▤ Depl║                    │  Stunden behalten                                 365d                     ▐║          
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Or║ │ ⌕ Suchen…                                                                                    │ ║          
+        Vo║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Än║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+        Pr║   Allgemein        │                                                                             ║          
+        Up║ > Host             │  Verlauf der Auslastung                           an                     ▾ ▕║          
+        Le║   Zeitplan         │  zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene▕║          
+        Di║   Host-Kanäle      │  Daten altern aus                                                          ▕║          
+        Pr║   Speicher         │                                                                            ▕║          
+  ▸ ⌔ Sich║   Bereiche         │  Rohwerte behalten                                1d                       ▕║          
+  ▸ ▬ Back║                    │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                       ▕║          
+  ▸ ▟ Über║                    │                                                                            ▐║          
+  ▸ ⬘ Soft║                    │  Minuten behalten                                 7d                       ▐║          
+  ▸ ◍ Netz║                    │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte             ▐║          
+  ▸ ➤ Depl║                    │                                                                            ▐║          
+          ║                    │  Stunden behalten                                 365d                     ▐║          
           ║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten            ▐║          
           ║                    │                                                                            ▐║          
           ║                    │  Container-Metriken behalten (system)           > 90d_                     ▐║          
@@ -27,14 +28,13 @@
           ║                    │  Container-Metriken behalten (rootless:alice)     30d                      ▐║          
           ║                    │  Stundenwerte von CPU, Speicher und Prozessen je Container, 7d bis 1825d,  ▐║          
           ║                    │  etwa 90d. Minutenwerte bleiben immer 48 Stunden                           ▐║          
-          ║                    │                                                                            ▐║          
           ║                    │                                                                            ▐║─────────╮
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ esc Schließen                                                                                    ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+    ✲ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

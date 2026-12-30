@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
- [◎] │  Berechtigung einschalten                                                
-  ▣  │                                                                          
-  ◈  │Die Leitstelle darf dann die Aktionen dieser Gruppe auf diesem Host ohne  
-  ◷  │Freigabe ausführen. Erst nach deiner Bestätigung mit sudo passiert etwas. 
-  ▦  │                                                                          
-  ◌  │Fingerabdruck des Station-Schlüssels                                      
-  ▤  │ _                                                                        
+  ⊞  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
+ [▭] │  Berechtigung einschalten                                                
+  ⌔  │                                                                          
+  ▬  │Die Leitstelle darf dann die Aktionen dieser Gruppe auf diesem Host ohne  
+  ▟  │Freigabe ausführen. Erst nach deiner Bestätigung mit sudo passiert etwas. 
+  ⬘  │                                                                          
+  ◍  │Fingerabdruck des Station-Schlüssels                                      
+  ➤  │ _                                                                        
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Lies ihn auf der Leitstelle selbst ab: station_key in der Ausgabe von     
      │'qhost control allowed'. Nimm ihn nicht von diesem Host, dessen           
@@ -15,10 +15,10 @@
      │Letzter Tag                                                               
      │ leer                                                                     
      │───────────────────────────────────────────────────────────────────────── 
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+  ✲  │                                                                          
+     │                                                                          
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

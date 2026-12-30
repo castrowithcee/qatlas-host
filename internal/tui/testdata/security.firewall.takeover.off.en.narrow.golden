@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──╔═ Change the host ════════════════════════════════════════ × ═╗────────
-  ◉  │  ║ ⚠ Take over the firewall from nftables, step 2 of 2: turn    ║ ⍰ help 
-  ◎  │╭─║   nftables off?                                              ║──────╮ 
->[▣] ││ ║                                                              ║      │ 
-  ◈  ││ ║ Runs with sudo, goes into the journal and can be undone.     ║t     │ 
-  ◷  ││ ║ Step 1 is done: ufw is on next to nftables. Open another     ║      │ 
-  ▦  ││ ║ terminal now and check that you can still log in.            ║      │ 
-  ◌  │╰─║ Qatlas Host deletes the rules of nftables for incoming       ║──────╯ 
-  ▤  │  ║ connections and keeps its services from loading them at the  ║close   
+  ⊞  │  ║ ⚠ Take over the firewall from nftables, step 2 of 2: turn    ║ ? Help 
+  ▭  │╭─║   nftables off?                                              ║──────╮ 
+>[⌔] ││ ║                                                              ║      │ 
+  ▬  ││ ║ Runs with sudo, goes into the journal and can be undone.     ║t     │ 
+  ▟  ││ ║ Step 1 is done: ufw is on next to nftables. Open another     ║      │ 
+  ⬘  ││ ║ terminal now and check that you can still log in.            ║      │ 
+  ◍  │╰─║ Qatlas Host deletes the rules of nftables for incoming       ║──────╯ 
+  ➤  │  ║ connections and keeps its services from loading them at the  ║close   
      │  ║ next start. From then on ufw alone decides which connections ║the     
      │  ║ come in. Answer no to keep both firewalls on. Step 2 then    ║        
      │╭─║ waits: run sudo qhost host apply firewall.takeover-other-off ║── 1 ─╮ 
@@ -15,10 +15,10 @@
      │╰─║ Before the time is up, log in anew from another terminal and ║──────╯ 
      │  ║ run sudo qhost host confirm <id> (the Overview lists it), or ║        
      │  ║ Qatlas Host takes this step back. The deadline is 10m.       ║        
-     │  ║ $ nft 'flush chain <family> <table> <chain>; delete chain    ║        
-     │  ║   <family> <table> <chain>'                                  ║        
-─────│  ║ $ systemctl disable nftables.service                         ║        
-  ⚙  │  ║                                                              ║        
-  »  │  ║                               > cancel <  [!yes, with sudo ] ║        
+─────│  ║ $ nft 'flush chain <family> <table> <chain>; delete chain    ║        
+  ✲  │  ║   <family> <table> <chain>'                                  ║        
+     │  ║ $ systemctl disable nftables.service                         ║        
+  »  │  ║                                                              ║        
+     │  ║                               > Cancel <  [!Yes, with sudo ] ║        
 ─────┴──╚══════════════════════════════════════════════════════════════╝────────
                                                              ⠋ Run web-shop 0:42

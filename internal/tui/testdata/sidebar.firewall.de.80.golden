@@ -1,15 +1,13 @@
 ◆ Qatlas Host   Sicherheit › Firewall › Gesperrte Adressen                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Zone  Menü  ⇄ Neu laden  ✕ Beenden                   ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────────────────────────────╮
->[▣] ││     ✗ Die gesperrten Adressen lassen sich nicht lesen.                 │
-  ◈  ││     Diese Oberfläche hat keinen Weg zum Host-Dienst.                   │
-  ◷  ││     [ Neu laden (R) ]                                                  │
-  ▦  │╰────────────────────────────────────────────────────────────────────────╯
-  ◌  │                                                                          
-  ▤  │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ⇥ Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden               ↯ Aktionen  ? Hilfe 
+  ▭  │╭────────────────────────────────────────────────────────────────────────╮
+>[⌔] ││     ✗ Die gesperrten Adressen lassen sich nicht lesen.                 │
+  ▬  ││     Diese Oberfläche hat keinen Weg zum Host-Dienst.                   │
+  ▟  ││     [ Neu laden (R) ]                                                  │
+  ⬘  │╰────────────────────────────────────────────────────────────────────────╯
+  ◍  │                                                                          
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

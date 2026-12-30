@@ -1,23 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + new user  ✐ change  delete  ⌕ search  menu  ⇄ reload  ✕ quit  back      ↯ actions  ⍰ help 
-  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+  ▸ ⊞ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ⇤ Back                                                                                      
        [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Search…                                                                                       ║          
-        Fo║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Pr║   Appearance       │ Changes here take effect once you save them.                                ║          
-        Ch║   General          │                                                                             ║          
-        Lo║ > Host             │  Keep raw values                                  1d                       ▕║          
-        Up║   Schedule         │  10-second values, 1h to 7d, such as 24h or 1d                             ▕║          
-        Co║   Host channels    │                                                                            ▕║          
-        Se║   Storage          │  Keep minutes                                     7d                       ▕║          
-        Pr║   Areas            │  values per minute, 1d to 90d, at least as long as raw values              ▕║          
-  ▸ ▣ Secu║                    │                                                                            ▕║          
-  ▸ ◈ Back║                    │  Keep hours                                     > 365d_                    ▕║          
-  ▸ ◷ Moni║                    │  values per hour, 7d to 1825d, at least as long as minutes                 ▕║          
-  ▸ ▦ Soft║                    │                                                                            ▐║          
-  ▸ ◌ Netw║                    │  Keep container metrics                           the settings file        ▐║          
-  ▸ ▤ Depl║                    │                                                   /var/lib/qhost/container ▐║          
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Fo║ │ ⌕ Search…                                                                                    │ ║          
+        Pr║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Ch║   Appearance       │ Changes here take effect once you save them.                                ║          
+        Lo║   General          │                                                                             ║          
+        Up║ > Host             │  Keep raw values                                  1d                       ▕║          
+        Co║   Schedule         │  10-second values, 1h to 7d, such as 24h or 1d                             ▕║          
+        Se║   Host channels    │                                                                            ▕║          
+        Pr║   Storage          │  Keep minutes                                     7d                       ▕║          
+  ▸ ⌔ Secu║   Areas            │  values per minute, 1d to 90d, at least as long as raw values              ▕║          
+  ▸ ▬ Back║                    │                                                                            ▕║          
+  ▸ ▟ Moni║                    │  Keep hours                                     > 365d_                    ▕║          
+  ▸ ⬘ Soft║                    │  values per hour, 7d to 1825d, at least as long as minutes                 ▕║          
+  ▸ ◍ Netw║                    │                                                                            ▐║          
+  ▸ ➤ Depl║                    │  Keep container metrics                           the settings file        ▐║          
+          ║                    │                                                   /var/lib/qhost/container ▐║          
           ║                    │                                                   -metrics.json of the     ▐║          
           ║                    │                                                   container metrics cannot ▐║          
           ║                    │                                                   be used (invalid). Fix   ▐║          
@@ -27,14 +28,13 @@
           ║                    │                                                   days                     ▐║          
           ║                    │  the settings file cannot be used, so the retention is not changed here    ▐║          
           ║                    │                                                                            ▐║          
-          ║                    │                                                                            ▐║          
           ║                    │                                                                            ▐║─────────╮
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ esc close                                                                                        ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
+    ✲ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Backup of a stack                                                                          
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software      ╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
-  ▸ ◌ Network       ║  ⌕ _Search…                                                                  ║                 ▾  
-  ▾ ▤ Deployment    ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Backup of a stack                                                                          
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
+  ▸ ▟ Monitoring    ╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
+  ▸ ⬘ Software      ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║                    
+  ▸ ◍ Network       ║ ┃ ⌕ _Search…                                                               ┃ ║                 ▾  
+  ▾ ➤ Deployment    ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║━━━━━━━━━━━━━━━━━━━ 
         Stacks      ║                                                                              ║low stay as they    
           Overview  ║ This screen                                                                  ║                    
-          Update rul║ >   open or confirm  Opens the choices of the field, or                enter ║                    
+          Update rul║ >   Open or confirm  Opens the choices of the field, or                enter ║                    
          [Backup]   ║ >                    takes the marked entry.                                 ║                    
-          Compose   ║     next field       Moves to the next field of the form.                tab ║─────────────────── 
-          Check     ║     previous field   Moves to the previous field of the            shift+tab ║                    
+          Compose   ║   ⇥ Next field       Moves to the next field of the form.                tab ║─────────────────── 
+          Check     ║     Previous field   Moves to the previous field of the            shift+tab ║                    
         Changes     ║                      form.                                                   ║ks)                 
-        Runs        ║     save             Saves your changes.                              ctrl+s ║─────────────────── 
-        Containers  ║     tick             Opens the choices of the field.                   space ║                    
+        Runs        ║   ⬕ Save             Saves your changes.                              ctrl+s ║─────────────────── 
+        Containers  ║     Tick             Opens the choices of the field.                   space ║                    
         Proposals   ║                                                                              ║                    
         Credentials ║ Everywhere                                                                   ║─────────────────── 
-        Maintenance ║   ⍰ help             Opens the help with topics and the                 ?/F9 ║                    
+        Maintenance ║   ? Help             Opens the help with topics and the                 ?/F9 ║                    
         Notification║                      keys of this screen.                                    ║                 ▾  
-        Webhooks    ║     commands         Goes to a page or runs an action by                   : ║─────────────────── 
+        Webhooks    ║   ⟨ Commands         Goes to a page or runs an action by                   : ║─────────────────── 
         Backups     ║                      its name.                                               ║                    
-        Limits      ║     sidebar          Collapses the sidebar to a strip of                   | ║                    
+        Limits      ║   ◧ Sidebar          Collapses the sidebar to a strip of                   | ║                    
                     ║                      icons or expands it.                                    ║─────────────────── 
-                    ║     running work     Lists the work under way and how the                 F3 ║                    
+                    ║   ⊠ Running work     Lists the work under way and how the                 F3 ║                    
                     ║                      last work ended.                                        ║                    
-                    ║     messages         Shows the messages with their details.                ! ║─────────────────── 
-                    ║   ✕ quit             Ends the program at once, without                ctrl+c ║                    
+                    ║   ♫ Messages         Shows the messages with their details.                ! ║─────────────────── 
+                    ║   ✕ Quit             Ends the program at once, without                ctrl+c ║                    
                     ║                      asking.                                                 ║                    
-                    ║     back             Goes back one step or closes what is                esc ║                    
+                    ║   ⇤ Back             Goes back one step or closes what is                esc ║                    
                     ║                      open.                                                   ║                    
-                    ║   ↯ actions          Lists the actions of this screen and    k/F4/ctrl+space ║                    
+                    ║   ↯ Actions          Lists the actions of this screen and    ctrl+space/k/F4 ║                    
                     ║                      those that work everywhere, each with                   ║                    
                     ║                      its key and a sentence.                                 ║                    
                     ║                                                                              ║                    
-                    ║ enter run  esc/F4 close                                                      ║                    
+                    ║ enter run  esc/ctrl+space close                                              ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

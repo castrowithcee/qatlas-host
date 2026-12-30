@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ▣ Sicherheit         ▐│╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
-  ▸ ◈ Backups            ▐││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▕
-  ▸ ◷ Überwachung        ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-  ▸ ▦ Software           ▕│╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ◌ Netzwerk           ▕││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
-  ▾ ▤ Deployment         ▕││   Quelle example/app                                                                     │▕
-        Stacks           ▕││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
-         [Übersicht]     ▕││     Adds a dark theme.                                                                   │▕
-──────────────────────────││                                                                                          │▕
-    ⚙ Einstellungen       ││     - faster start                                                                       │▕
-  « Einklappen            ││     - fixes the upload limit                                                             │▕
+  ▸ ▭ Host               ▕│ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor  ⌫ Einstellungen entfernen    ↯ Aktionen  ? Hilfe 
+  ▸ ⌔ Sicherheit         ▐│ ⬚ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ▬ Backups            ▐│ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien           
+  ▸ ▟ Überwachung        ▐│ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen  ⌄  ≣  ↻  ✕  ⇤ Zurück             
+  ▸ ⬘ Software           ▕││ APP_VERSION  example/app                                                                 │▕
+  ▸ ◍ Netzwerk           ▕││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
+  ▾ ➤ Deployment         ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+        Stacks           ▕│╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
+         [Übersicht]     ▕││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▕
+──────────────────────────│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+    ✲ Einstellungen       │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
+  « Einklappen            ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

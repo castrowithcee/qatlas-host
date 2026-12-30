@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  Automatic updates                                                                          
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▾ ▭ Host                │  Automatic updates                                                                          
         Users             │                                                                                             
         Groups            │Already running here without Qatlas Host, through unattended-upgrades. Taking them over      
         Folders           │keeps it and adds Qatlas Host's settings. Once set up, they start on Sunday at 05:00 (UTC),  
@@ -12,12 +12,12 @@
         Control stations  │ security updates only                                                                    ▾  
         Services          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Profiles          │Security updates fix known holes and rarely change how software behaves. All updates also    
-  ▸ ▣ Security            │bring new versions.                                                                          
-  ▸ ◈ Backups             │Restart the host by itself                                                                   
-  ▸ ◷ Monitoring          │ no                                                                                       ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │bring new versions.                                                                          
+  ▸ ▬ Backups             │Restart the host by itself                                                                   
+  ▸ ▟ Monitoring          │ no                                                                                       ▾  
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

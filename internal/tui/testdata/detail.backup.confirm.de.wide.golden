@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Backup eines Stacks                                                                        
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
-  ▸ ◷ Überwachung         │  unverändert.                                                                               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │ Backups für diesen Stack                                                                    
-  ▾ ▤ Deployment          │ an                                                                                       ▾  
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Backup eines Stacks                                                                        
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
+  ▸ ▟ Überwachung         │  unverändert.                                                                               
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │ Backups für diesen Stack                                                                    
+  ▾ ➤ Deployment          │ an                                                                                       ▾  
         Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
           Übersicht       │ Datenordner                                                                                 
           Update-Regeln   │ data/db                                                                                     
@@ -21,7 +21,7 @@
         Zugangsdaten      │ ║ Datenbank beim nächsten regelmäßigen Backup.                 ║                            
         Wartungsfenster   │ ║ backup.retention.keep: 3 -> 4                                ║                         ▾  
         Benachrichtigung… │─║                                                              ║─────────────────────────── 
-        Webhooks          │●║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Webhooks          │●║                             > Abbrechen <  [ Ja, ausführen ] ║                            
         Backups           │ ╚══════════════════════════════════════════════════════════════╝                 vorher: 3  
         Limits            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │ so viele neueste Backups bleiben, mindestens 1. Leer behält 7, wenn kein Alter gesetzt ist  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

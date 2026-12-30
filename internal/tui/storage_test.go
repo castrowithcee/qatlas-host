@@ -40,7 +40,7 @@ func TestStoragePageShowsEveryStoreOfEveryService(t *testing.T) {
 	m := newTestModel(t, i18n.English, storageBackend(), 160, 24)
 	send(m, toStorage...)
 	contains(t, m, "Usage history", "3.0 MiB", "2026-10-02 03:04", "own rule",
-		"Host change records", "4.0 KiB", "none", "Action log", "90d", "Run history", "50 entries", "Host", "Deploy", "clean up")
+		"Host change records", "4.0 KiB", "none", "Action log", "90d", "Run history", "50 entries", "Host", "Deploy", "Clean up")
 }
 
 // longStoreBackend has the longest names and retentions a host shows.
@@ -115,7 +115,7 @@ func TestStoragePageNamesAServiceThatCannotBeReadAndShowsTheOthers(t *testing.T)
 func TestStoragePageIsGerman(t *testing.T) {
 	m := newTestModel(t, i18n.German, storageBackend(), 160, 24)
 	send(m, toStorage...)
-	contains(t, m, "Speicher", "ÄLTESTER EINTRAG", "AUFBEWAHRUNG", "keine", "50 Einträge", "aufräumen")
+	contains(t, m, "Speicher", "ÄLTESTER EINTRAG", "AUFBEWAHRUNG", "keine", "50 Einträge", "Aufräumen")
 }
 
 func TestStorageCleanAsksThenRunsTheCommandThroughSudo(t *testing.T) {
@@ -161,7 +161,7 @@ func TestStorageCleanFailureIsShown(t *testing.T) {
 }
 
 func TestStorageCleanIsInTheActionOverviewOfThePage(t *testing.T) {
-	for lang, want := range map[i18n.Lang]string{i18n.English: "clean up", i18n.German: "aufräumen"} {
+	for lang, want := range map[i18n.Lang]string{i18n.English: "Clean up", i18n.German: "Aufräumen"} {
 		m := newTestModel(t, lang, storageBackend(), 160, 30)
 		send(m, toStorage...)
 		send(m, "k")

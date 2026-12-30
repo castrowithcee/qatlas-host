@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  Add a stack folder                                                                         
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Folder                                                                                       
-  ▸ ◷ Monitoring         ▐│ /srv/stacks-example_                                                                        
-  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network            ▐│a╔═ Discard the changes ════════════════════════════════════ × ═╗uestions                    
-  ▾ ▤ Deployment         ▐│S║ ⚠ Discard the changes to this form?                          ║                            
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Add a stack folder                                                                         
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Folder                                                                                       
+  ▸ ▟ Monitoring         ▐│ /srv/stacks-example_                                                                        
+  ▸ ⬘ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network            ▐│a╔═ Discard the changes ════════════════════════════════════ × ═╗uestions                    
+  ▾ ➤ Deployment         ▐│S║ ⚠ Discard the changes to this form?                          ║                            
        [Stacks]          ▐│ ║                                                              ║                         ▾  
         Changes          ▐│─║ The changes you made here are lost.                          ║─────────────────────────── 
         Runs             ▐│ ║                                                              ║                            
-        Containers       ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Containers       ▐│ ║                                   > Cancel <  [!Yes, do it ] ║                            
         Proposals        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Credentials      ▐│                                                                                             
         Maintenance wind…▐│                                                                                             
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

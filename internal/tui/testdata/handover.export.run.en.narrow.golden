@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
-  ◎  │  stack handover: export                                           p-0030 
-  ▣  │  ╔═ Handover: export ═══════════════════════════════════════ × ═╗        
-  ◈  │  ║ ⚠ Approve proposal p-0030 and export the stack shop for      ║        
-  ◷  │  ║   host-b now?                                                ║        
-  ▦  │  ║                                                              ║        
-  ◌  │  ║ Yes runs the command shown. It stops the stack, exports it   ║        
- [▤] │  ║ encrypted for the key of the other host and keeps the        ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  stack handover: export                                           p-0030 
+  ⌔  │  ╔═ Handover: export ═══════════════════════════════════════ × ═╗        
+  ▬  │  ║ ⚠ Approve proposal p-0030 and export the stack shop for      ║        
+  ▟  │  ║   host-b now?                                                ║        
+  ⬘  │  ║                                                              ║        
+  ◍  │  ║ Yes runs the command shown. It stops the stack, exports it   ║        
+ [➤] │  ║ encrypted for the key of the other host and keeps the        ║        
      │  ║ archive for the control station to fetch. If the proposal or ║        
      │  ║ the effect differs from what you read, nothing is done. The  ║        
      │  ║ progress shows on the terminal.                              ║        
@@ -15,10 +15,10 @@
      │  ║   --confirm --expect-effect SHA256:effectfingerprintexample  ║ost     
      │  ║   --output json                                              ║st'.    
      │  ║                                                              ║        
-     │  ║                               > cancel <  [ yes, with sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-─────│    The whole effect is worked out when you approve, since only a run     
-  ⚙  │    with root can: the move check, the preview of the import or the plan  
-  »  │    of the removal.                                                       
+─────│  ║                               > Cancel <  [ Yes, with sudo ] ║        
+  ✲  │  ╚══════════════════════════════════════════════════════════════╝        
+     │    The whole effect is worked out when you approve, since only a run     
+  »  │    with root can: the move check, the preview of the import or the plan  
+     │    of the removal.                                                       
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

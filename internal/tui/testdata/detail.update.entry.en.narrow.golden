@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
-  ◎  │  Tag filters                                                             
-  ▣  │                                                                          
-  ◈  │ Variable                                                                 
-  ◷  │ APP_VERSION                                                           ▾  
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │ an image version variable of the stack                                   
- [▤] │ Pattern                                                                  
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+  ▭  │  Tag filters                                                             
+  ⌔  │                                                                          
+  ▬  │ Variable                                                                 
+  ▟  │ APP_VERSION                                                           ▾  
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │ an image version variable of the stack                                   
+ [➤] │ Pattern                                                                  
      │ ^1\.[0-9.]+$                                                             
      │───────────────────────────────────────────────────────────────────────── 
      │ Template                                                                 
@@ -15,10 +15,10 @@
      │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
-─────│                                                   [ discard ]  [ apply ] 
-  ⚙  │                                                                          
-  »  │  Looking up the tags…                                                    
+─────│                                                                          
+  ✲  │                                                                          
+     │                                                   [ Discard ]  [ Apply ] 
+  »  │                                                                          
+     │  Looking up the tags…                                                    
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

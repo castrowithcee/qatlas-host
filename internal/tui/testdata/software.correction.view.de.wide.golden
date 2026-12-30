@@ -1,15 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ korrigieren  ✐ Einstellungen  entfernen  Menü  ⇄ Neu laden  Zurück      ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭─ Testwerkzeug ───────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▣ Sicherheit          ││ Installiert ein Testpaket. Nur für Tests.                                                │ 
-  ▸ ◈ Backups             ││                                                                                          │ 
-  ▸ ◷ Überwachung         ││ Installiert und von Qatlas Host geführt. Entfernen entfernt nur die Pakete, die Qatlas   │ 
-  ▾ ▦ Software            ││ Host installiert hat.                                                                    │ 
-       [Rezepte]          ││                                                                                          │ 
-        Routen            ││ Korrektur dieses Release                                                                 │ 
-  ▸ ◌ Netzwerk            ││ Das Werkzeug behält sein Log eine Woche.                                                 │ 
-  ▸ ▤ Deployment          ││ Startet neu: demo-tool.service                                                           │ 
+  ▸ ⊞ Übersicht           │ ✛ Korrigieren  ✎ Einstellungen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⌔ Sicherheit          │╭─ Testwerkzeug ───────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ▬ Backups             ││ Installiert ein Testpaket. Nur für Tests.                                                │ 
+  ▸ ▟ Überwachung         ││                                                                                          │ 
+  ▾ ⬘ Software            ││ Installiert und von Qatlas Host geführt. Entfernen entfernt nur die Pakete, die Qatlas   │ 
+       [Rezepte]          ││ Host installiert hat.                                                                    │ 
+        Routen            ││                                                                                          │ 
+  ▸ ◍ Netzwerk            ││ Korrektur dieses Release                                                                 │ 
+  ▸ ➤ Deployment          ││ Das Werkzeug behält sein Log eine Woche.                                                 │ 
+                          ││ Startet neu: demo-tool.service                                                           │ 
                           ││                                                                                          │ 
                           ││ Pakete: demo-tool                                                                        │ 
                           ││ Installiert: demo-tool 1.0-1                                                             │ 
@@ -32,9 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

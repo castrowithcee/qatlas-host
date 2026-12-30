@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  Automatische Updates                                                                       
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  Automatische Updates                                                                       
         Benutzer          │                                                                                             
         Gruppen           │Laufen hier schon ohne Qatlas Host, über unattended-upgrades. Beim Übernehmen bleibt der     
         Ordner            │Dienst, und Qatlas Host ergänzt seine Einstellungen. Nach dem Einrichten starten sie jeden   
@@ -12,12 +12,12 @@
         Leitstellen       │Installieren                                                                                 
         Dienste           │ nur Sicherheitsupdates                                                                   ▾  
         Profile           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ▣ Sicherheit          │Sicherheitsupdates schließen bekannte Lücken und ändern selten, wie sich Software verhält.   
-  ▸ ◈ Backups             │Alle Updates bringen auch neue Versionen.                                                    
-  ▸ ◷ Überwachung         │Host von selbst neu starten                                                                  
-  ▸ ▦ Software            │ nein                                                                                     ▾  
-  ▸ ◌ Netzwerk            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │Sicherheitsupdates schließen bekannte Lücken und ändern selten, wie sich Software verhält.   
+  ▸ ▬ Backups             │Alle Updates bringen auch neue Versionen.                                                    
+  ▸ ▟ Überwachung         │Host von selbst neu starten                                                                  
+  ▸ ⬘ Software            │ nein                                                                                     ▾  
+  ▸ ◍ Netzwerk            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

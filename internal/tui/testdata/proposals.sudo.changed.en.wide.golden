@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  stack folder                                                                        p-0005 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  why proposed: The demo stacks live in this folder and should be deployed from it.          
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │  from       ana (1001)                                                                      
-  ▸ ◌ Network             │  submitted  10-30 16:00                                                                     
-  ▾ ▤ Deployment          │  expires    11-13 16:00                                                                     
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  stack folder                                                                        p-0005 
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  why proposed: The demo stacks live in this folder and should be deployed from it.          
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │  from       ana (1001)                                                                      
+  ▸ ◍ Network             │  submitted  10-30 16:00                                                                     
+  ▾ ➤ Deployment          │  expires    11-13 16:00                                                                     
         Stacks            │  state      open                                                                            
         Changes           │                                                                                             
         Runs              │  Proposed                                                                                   
@@ -20,7 +20,7 @@
         Backups           │ ║                                                              ║                            
         Limits            │ ║ Approve the proposal again to review it as it is now.        ║                            
                           │ ║                                                              ║                            
-                          │ ║                                                    > close < ║                            
+                          │ ║                                                    > Close < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

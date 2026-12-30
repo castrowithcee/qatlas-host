@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Check                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                ↯ actions  ⍰ help 
-  ◎  │  Check of a stack                                                        
-  ▣  │                                                                          
-  ◈  │  Check of the stack demo-stack. Update rules, backup and compose files   
-  ◷  │  stay as they are.                                                       
-  ▦  │                                                                          
-  ◌  │ Scheme                                                                  ▕
- [▤] │ http                                                                  ▾ ▕
+  ⊞  │ ⇤ Discard                                              ↯ Actions  ? Help 
+  ▭  │  Check of a stack                                                        
+  ⌔  │                                                                          
+  ▬  │  Check of the stack demo-stack. Update rules, backup and compose files   
+  ▟  │  stay as they are.                                                       
+  ⬘  │                                                                          
+  ◍  │ Scheme                                                                  ▕
+ [➤] │ http                                                                  ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │●Expected status                                                         ▕
      │ 999_                                                           was: 200 ▕
@@ -15,10 +15,10 @@
      │ The HTTP status the address must answer, 100 to 599. The default is 200.▐
      │ [!] The status is a whole number from 100 to 599. Correct the field.    ▐
      │ Ready within                                                            ▐
-     │ 5m                                                                      ▕
-     │─────────────────────────────────────────────────────────────────────────▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● 1 unsaved change                                   [ discard ]  [ save ]
+─────│ 5m                                                                      ▕
+  ✲  │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+  »  │                                                                          
+     │● 1 unsaved change                                   [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

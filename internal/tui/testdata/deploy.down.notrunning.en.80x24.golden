@@ -1,15 +1,13 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ show findings  menu  ⇄ reload  ✕ quit                  ↯ actions  ⍰ help 
-  ◎  │  The deploy service is set up, but it is not running.                    
-  ▣  │  O opens the findings of the doctor with the cause and a repair.         
-  ◈  │                                                                          
-  ◷  │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
- [▤] │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ✧ Show findings  ≣ Menu  ↻ Reload  ✕ Quit              ↯ Actions  ? Help 
+  ▭  │  The deploy service is set up, but it is not running.                    
+  ⌔  │  O opens the findings of the doctor with the cause and a repair.         
+  ▬  │                                                                          
+  ▟  │                                                                          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -87,7 +87,7 @@ func TestControlProposalsRoleReadHasNoFormsAndNoRead(t *testing.T) {
 	if h.lists != 0 || m.set.form != nil || m.modal != nil {
 		t.Fatalf("a host with the role read: %d reads, form %v, question %v", h.lists, m.set.form != nil, m.modal != nil)
 	}
-	if strings.Contains(footerLine(m), "install updates") {
+	if strings.Contains(footerLine(m), "Install updates") {
 		t.Fatalf("the footer offers a proposal: %q", footerLine(m))
 	}
 	m = proposeModel(t, i18n.German, h, wideWidth, 80)

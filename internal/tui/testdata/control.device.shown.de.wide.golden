@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ schließen  ❐ Kopieren                                                 ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Dieses Gerät heißt laptop                                                                  
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Schlüssel des Geräts: SHA256:demoDemoDemo                                                  
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  Kopiere den Text unten, von qhost- bis zum Punkt am Ende, und wähle auf der schon          
-  ▸ ◌ Netzwerk            │  gekoppelten Leitstelle 'Gerät hinzufügen'. Vergleiche dort Namen und Schlüssel. Komm dann  
-  ▸ ▤ Deployment          │  mit der Liste zurück, die sie erzeugt.                                                     
-    ⌖[Leitstelle]         │                                                                                             
+  ▸ ⊞ Übersicht           │ ⊗ Schließen  ❐ Kopieren                                                 ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Dieses Gerät heißt laptop                                                                  
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Schlüssel des Geräts: SHA256:demoDemoDemo                                                  
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  Kopiere den Text unten, von qhost- bis zum Punkt am Ende, und wähle auf der schon          
+  ▸ ◍ Netzwerk            │  gekoppelten Leitstelle 'Gerät hinzufügen'. Vergleiche dort Namen und Schlüssel. Komm dann  
+  ▸ ➤ Deployment          │  mit der Liste zurück, die sie erzeugt.                                                     
+    ⊜[Leitstelle]         │                                                                                             
                           │  qhost-device-DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDem               
                           │  oDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDem               
                           │  oDemoDemoDemoDemoDemo.                                                                     
@@ -44,7 +44,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│                                                                           ↯ actions  ⍰ help 
-  ▸ ▣ Security           ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups            ▐││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
-  ▸ ◷ Monitoring         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│ ╔═ Backups on this host ═══════════════════════════════════ × ═╗                            
+  ▸ ▭ Host               ▕│                                                                           ↯ Actions  ? Help 
+  ▸ ⌔ Security           ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups            ▐││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
+  ▸ ▟ Monitoring         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ⬘ Software           ▐│                                                                                             
+  ▸ ◍ Network            ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│ ╔═ Backups on this host ═══════════════════════════════════ × ═╗                            
         Stacks           ▐│ ║ ⚠ Switch the backups of all stacks on this host off?         ║                            
         Changes          ▐│ ║                                                              ║                            
         Runs             ▐│ ║ Then no run of any stack on this host is saved first, and a  ║                            
         Containers       ▐│ ║ rollback takes back only the commit, not the data.           ║                            
         Proposals        ▐│ ║                                                              ║                            
-        Credentials      ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Credentials      ▐│ ║                                   > Cancel <  [!Yes, do it ] ║                            
         Maintenance wind…▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Notifications    ▐│                                                                                             
         Webhooks         ▐│                                                                                             
        [Backups]         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

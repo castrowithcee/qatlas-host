@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Umschalten  verwerfen                                                   ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  Benachrichtigungskanal anlegen                                                             
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Typ                                                                                         ▕
-  ▸ ◷ Überwachung        ▐│ webhook                                                                                  ▾ ▕
-  ▸ ▦ Software           ▐│────────────────────────────────────────────────────────────────────────────────────────────▕
-  ▸ ◌ Netzwerk           ▐│Ereignisse                                                                                  ▐
-  ▾ ▤ Deployment         ▐│ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed     ▐
+  ▸ ⊞ Übersicht          ▐│ Umschalten  ⇤ Verwerfen                                                 ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Benachrichtigungskanal anlegen                                                             
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Typ                                                                                         ▕
+  ▸ ▟ Überwachung        ▐│ webhook                                                                                  ▾ ▕
+  ▸ ⬘ Software           ▐│────────────────────────────────────────────────────────────────────────────────────────────▕
+  ▸ ◍ Netzwerk           ▐│Ereignisse                                                                                  ▐
+  ▾ ➤ Deployment         ▐│ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed     ▐
         Stacks           ▐│  [ ] recovered  [ ] recovery-failed                                                        ▐
         Änderungen       ▐│  [ ] stopped-outside (außerhalb von Qatlas Host gestoppt)                                  ▐
         Läufe            ▐│  [ ] stacks-held (neue Stacks angehalten)  [ ] update-available  [ ] patch-available       ▐
@@ -18,7 +18,7 @@
        [Benachrichtigun…]▕│Leertaste hakt an. Nichts angehakt heißt alle außer proposal-submitted                      ▐
         Webhooks         ▕│                                                                                            ▐
 ──────────────────────────│                                                                                            ▐
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

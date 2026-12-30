@@ -34,8 +34,8 @@ func firewallPortsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFwWhy:          "why: %s",
 		textFwCannotChange: "Qatlas Host opens and closes ports only in ufw or firewalld, and only where it leads the firewall. Here it does not, so this page only reads.",
-		textKeyFwOpen:      "open port",
-		textKeyFwClose:     "close port",
+		textKeyFwOpen:      "Open port",
+		textKeyFwClose:     "Close port",
 		textTitleFwOpen:    "Open a port",
 		textTitleFwClose:   "Close a port",
 		textLeadFwOpen: "This adds a rule to the firewall (ufw) that lets everyone on the internet reach the port. Whatever listens on it becomes reachable. " +

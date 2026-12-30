@@ -56,7 +56,7 @@ func TestVPNDeviceShowsTheConfigurationOnceAndForgetsTheKey(t *testing.T) {
 	}
 	send(m, "y")
 	capture := assertCaptured(t, f, "vpn.device-add phone vpn")
-	if s := flat(m.render()); !strings.Contains(s, "Configuration of the device phone") || !strings.Contains(s, "▀") || !strings.Contains(s, "save as file") {
+	if s := flat(m.render()); !strings.Contains(s, "Configuration of the device phone") || !strings.Contains(s, "▀") || !strings.Contains(s, "Save as file") {
 		t.Fatalf("no code first:\n%s", s)
 	}
 	assertDeviceText(t, m, capture)
@@ -87,7 +87,7 @@ func assertDeviceText(t *testing.T, m *Model, capture *bytes.Buffer) {
 			t.Fatalf("the screen lacks %q:\n%s", w, s)
 		}
 	}
-	if strings.Contains(s, "reload ok") || strings.Contains(s, "done") {
+	if strings.Contains(s, "reload ok") || strings.Contains(s, "Done") {
 		t.Errorf("shows other output:\n%s", s)
 	}
 	if bytes.Contains(capture.Bytes(), []byte(deviceDemoPrivate)) {
@@ -195,7 +195,7 @@ func TestVPNDeviceIsListedAsADeviceAndRemovedLikeAMember(t *testing.T) {
 		Joined: time.Date(2026, 12, 2, 9, 0, 0, 0, time.UTC)})
 	m, f := vpnModel(t, i18n.English, r)
 	standIn(t, m, hostchange.ActionVPNMemberRemove)
-	if s := flat(m.render()); !strings.Contains(s, "phone 10.99.0.4 device (the VPN and the internet)") || !strings.Contains(s, "add device") {
+	if s := flat(m.render()); !strings.Contains(s, "phone 10.99.0.4 device (the VPN and the internet)") || !strings.Contains(s, "Add device") {
 		t.Fatalf("the device is not marked:\n%s", s)
 	}
 	send(m, seq(keys("x"), keys("pick:next"), keys("ctrl+s"))...)

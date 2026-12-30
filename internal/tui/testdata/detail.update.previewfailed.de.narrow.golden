@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Tag-Filter                                                              
-  ▣  │                                                                          
-  ◈  │Variable                                                                  
-  ◷  │ APP_VERSION                                                           ▾  
-  ▦  │───────────────────────────────────────────────────────────────────────── 
-  ◌  │Muster                                                                    
- [▤] │ ^1_                                                                      
+  ⊞  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
+  ▭  │  Tag-Filter                                                              
+  ⌔  │                                                                          
+  ▬  │Variable                                                                  
+  ▟  │ APP_VERSION                                                           ▾  
+  ⬘  │───────────────────────────────────────────────────────────────────────── 
+  ◍  │Muster                                                                    
+ [➤] │ ^1_                                                                      
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │ein regulärer Ausdruck, z. B. ^[0-9.]+$                                   
      │Vorlage                                                                   
@@ -15,10 +15,10 @@
      │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
-─────│                                            [ Verwerfen ]  [ übernehmen ] 
-  ⚙  │                                                                          
-  »  │  Keine Vorschau: the registry did not answer                             
+─────│                                                                          
+  ✲  │                                                                          
+     │                                            [ Verwerfen ]  [ Übernehmen ] 
+  »  │                                                                          
+     │  Keine Vorschau: the registry did not answer                             
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

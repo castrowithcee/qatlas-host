@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ➤ deploy  ⇩ update  pause  ⌕ Registries prüfen  ⌕ Alle prüfen  Details  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/empty-example (0)   lokal                                 abgerufen 2026-10-… 
-  ▸ ◷ Überwachung        ▐│  ▾ [ ] ■ /srv/local-example (1)   lokal                                 abgerufen 2026-10-… 
-  ▸ ▦ Software           ▐│>     [ ] local-app                -            -              deployt   keine               
-  ▸ ◌ Netzwerk           ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Abruf fehlgeschlag… 
-  ▾ ▤ Deployment         ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
-       [Stacks]          ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
-        Änderungen       ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
-        Läufe            ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
-        Container        ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
-        Vorschläge       ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   1 Fehler, 2 Warnun… 
-        Zugangsdaten     ▐│                                                                                             
+  ▸ ⊞ Übersicht          ▐│ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ▸ ⌔ Sicherheit         ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▬ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Überwachung        ▐│  ▾ [ ] ■ /srv/empty-example (0)   lokal                                 abgerufen 2026-10-… 
+  ▸ ⬘ Software           ▐│  ▾ [ ] ■ /srv/local-example (1)   lokal                                 abgerufen 2026-10-… 
+  ▸ ◍ Netzwerk           ▐│>     [ ] local-app                -            -              deployt   keine               
+  ▾ ➤ Deployment         ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Abruf fehlgeschlag… 
+       [Stacks]          ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+        Änderungen       ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
+        Läufe            ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
+        Container        ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
+        Vorschläge       ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
+        Zugangsdaten     ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   1 Fehler, 2 Warnun… 
         Wartungsfenster  ▐│                                                                                             
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ schließen                                          ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Das Projekt legacy-blog kann nicht übernommen werden.                   
-  ▣  │                                                                          
-  ◈  │  Es wurde nichts geändert.                                               
-  ◷  │                                                                          
-  ▦  │    Ordner: /srv/demo-foreign                                             
-  ◌  │                                                                          
- [▤] │  Fremdes Projekt                                                         
+  ⊞  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
+  ▭  │  Das Projekt legacy-blog kann nicht übernommen werden.                   
+  ⌔  │                                                                          
+  ▬  │  Es wurde nichts geändert.                                               
+  ▟  │                                                                          
+  ⬘  │    Ordner: /srv/demo-foreign                                             
+  ◍  │                                                                          
+ [➤] │  Fremdes Projekt                                                         
      │    Projekt: legacy-blog                                                  
      │    Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml              
      │    Env-Dateien (Labels): /srv/elsewhere/blog.env                         
@@ -15,10 +15,10 @@
      │    Arbeitsverzeichnisses /srv/demo-foreign. Ein Stack-Ordner enthält     
      │    alle Dateien seines Stacks                                            
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

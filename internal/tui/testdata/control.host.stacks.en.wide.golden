@@ -1,14 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group  way  ⌾ show keys  move stacks  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  web.example.org                                                                           ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ◷ Monitoring          ││ State         reachable                                                                  │▐
-  ▸ ▦ Software            ││ Last checked  2026-10-28 09:30:00                                                        │▐
-  ▸ ◌ Network             │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-  ▸ ▤ Deployment          │╭─ Readings ───────────────────────────────────────────────────────────────────────────────╮▐
-    ⌖[Control]            ││ Version               v1.4.0                                                             │▐
+  ▸ ⊞ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ➜ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⇤ Back                                                                                      
+  ▸ ⌔ Security            │  web.example.org                                                                           ▐
+  ▸ ▬ Backups             │                                                                                            ▐
+  ▸ ▟ Monitoring          │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⬘ Software            ││ State         reachable                                                                  │▐
+  ▸ ◍ Network             ││ Last checked  2026-10-28 09:30:00                                                        │▐
+  ▸ ➤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+    ⊜[Control]            │╭─ Readings ───────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ Version               v1.4.0                                                             │▐
                           ││ CPU                   12 %                                                               │▐
                           ││ Cores                 4                                                                  │▐
                           ││ Load 1/5/15 min       0.50 / 0.40 / 0.30                                                 │▐
@@ -50,11 +51,10 @@
                           ││ Paired since                    2026-10-20 08:00:00                                      │▐
                           ││ Group                           -                                                        │▐
                           ││ Host key fingerprint                                                                     │▐
-                          ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▐
+                          ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Backup keys ────────────────────────────────────────────────────────────────────────────╮▕
-──────────────────────────││ This host is of an older version and does not offer to keep its backup keys. After its   │▕
-    ⚙ Settings            ││ update, remove this station on that host and invite it again.                            │▕
-  « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────│╭─ Backup keys ────────────────────────────────────────────────────────────────────────────╮▕
+    ✲ Settings            ││ This host is of an older version and does not offer to keep its backup keys. After its   │▕
+  « Collapse              ││ update, remove this station on that host and invite it again.                            │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

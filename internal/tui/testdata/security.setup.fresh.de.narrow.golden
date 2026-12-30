@@ -1,13 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Ersteinrichtung    
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Zurück                       ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭─ Ersteinrichtung ─────────────────────────────╮ 
- [▣] ││ Administrator mit SSH-Schlüssel: offen        │ 
-  ◈  ││ Anmeldung mit dem Schlüssel getestet: offen   │ 
-  ◷  ││ SSH: nur Schlüssel, keine Anmeldung als root: │ 
-  ▦  ││ Passwort von root gesperrt: offen             │ 
-  ◌  ││ SSH-Port (optional): 22                       │ 
-  ▤  │╰───────────────────────────────────────────────╯ 
+  ⊞  │ Administrator anlegen        ↯ Aktionen  ? Hilfe 
+  ▭  │ ▯ Einrichtungsdatei  ≣ Menü  ↻ Neu laden         
+ [⌔] │ ✕ Beenden  ⇤ Zurück                              
+  ▬  │╭─ Ersteinrichtung ─────────────────────────────╮ 
+  ▟  ││ Administrator mit SSH-Schlüssel: offen        │ 
+  ⬘  ││ Anmeldung mit dem Schlüssel getestet: offen   │ 
+  ◍  ││ SSH: nur Schlüssel, keine Anmeldung als root: │ 
+  ➤  ││ Passwort von root gesperrt: offen             │ 
+     ││ SSH-Port (optional): 22                       │ 
+     │╰───────────────────────────────────────────────╯ 
      │                                                  
      │  Nächster Schritt                                
      │                                                  
@@ -21,12 +23,10 @@
      │  mit deinem Schlüssel als dieser Benutzer an, um 
      │  es zu testen.                                   
      │                                                  
-     │  Oder drücke p und füge eine Einrichtungsdatei   
-     │  ein: Qatlas Host prüft sie, zeigt, was sie tut, 
+─────│  Oder drücke p und füge eine Einrichtungsdatei   
+  ✲  │  ein: Qatlas Host prüft sie, zeigt, was sie tut, 
      │  und führt nach einer Bestätigung alles aus,     
-     │  soweit es in dieser Anmeldung geht.             
-─────│                                                  
-  ⚙  │                                                  
-  »  │                                                  
+  »  │  soweit es in dieser Anmeldung geht.             
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

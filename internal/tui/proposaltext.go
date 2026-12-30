@@ -172,8 +172,8 @@ const (
 
 func proposalDecideEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyApprove: "approve",
-		textKeyReject:  "reject",
+		textKeyApprove: "Approve",
+		textKeyReject:  "Reject",
 
 		textTitleProposalApprove: "Approve a proposal",
 		textTitleProposalReject:  "Reject a proposal",
@@ -196,8 +196,8 @@ func proposalDecideEnglish() map[kittui.TextID]string {
 
 func proposalDecideGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyApprove: "freigeben",
-		textKeyReject:  "ablehnen",
+		textKeyApprove: "Freigeben",
+		textKeyReject:  "Ablehnen",
 
 		textTitleProposalApprove: "Vorschlag freigeben",
 		textTitleProposalReject:  "Vorschlag ablehnen",

@@ -1,22 +1,22 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                ││                                                                                          │▕
-  ▸ ▣ Sicherheit          ││     - faster start                                                                       │▕
-  ▸ ◈ Backups             ││     - fixes the upload limit                                                             │▕
-  ▸ ◷ Überwachung         ││ > ▸ 1.4.3  2026-10-20                                                                    │▕
-  ▸ ▦ Software            ││   mehr unter https://example.invalid/app/releases                                        │▕
-  ▸ ◌ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  ▾ ▤ Deployment          │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
+  ▸ ⊞ Übersicht           │ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor  ⌫ Einstellungen entfernen    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⬚ Registries prüfen  ▿ Zeitraum  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen   
+  ▸ ⌔ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien           
+  ▸ ▬ Backups             │ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen  ⌄ Alle ausklappen  ≣ Menü        
+  ▸ ▟ Überwachung         │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⬘ Software            ││   mehr unter https://example.invalid/app/releases                                        │▕
+  ▸ ◍ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  ▾ ➤ Deployment          │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
         Stacks            ││ API_SIGNING_KEY                                                                          │▕
          [Übersicht]      ││ DB_PASSWORD                                                                              │▕
           Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
           Backup          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
-          Compose         ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▐
-          Prüfung         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Änderungen        │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▐
-        Läufe             ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▐
-        Container         ││ arbeitet.                                                                                │▐
+          Compose         ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
+          Prüfung         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+        Änderungen        │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
+        Läufe             ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
+        Container         ││ arbeitet.                                                                                │▕
         Vorschläge        ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▐
         Zugangsdaten      │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
         Wartungsfenster   │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▐
@@ -33,7 +33,7 @@
                           ││ Messungen blieben. CPU: 100 % ist ein Kern.                                              │▐
                           ││ Die Werte des ganzen Stacks sind eine Obergrenze: Die Stundenwerte addieren den höchsten │▐
                           ││ Wert jedes Containers, der nicht gleichzeitig aufgetreten sein muss.                     │▐
-                          ││                                                                                          │▕
+                          ││                                                                                          │▐
                           ││ Ganzer Stack                                                                             │▕
                           ││   Speicher  Spitze 1.1 GiB, meist höchstens 820.0 MiB                                    │▕
                           ││   CPU       Spitze 170%, meist höchstens 55%                                             │▕
@@ -44,7 +44,7 @@
                           ││   CPU       Spitze 130%, meist höchstens 40%, kein Limit                                 │▕
                           ││   Prozesse  Spitze 30, meist höchstens 22, Limit 100, 30 % genutzt                       │▕
 ──────────────────────────││                                                                                          │▕
-    ⚙ Einstellungen       ││ demo-stack-db-1                                                                          │▕
+    ✲ Einstellungen       ││ demo-stack-db-1                                                                          │▕
   « Einklappen            ││   Speicher  Spitze 300.0 MiB, meist höchstens 250.0 MiB, Limit 512.0 MiB, 59 % genutzt   │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

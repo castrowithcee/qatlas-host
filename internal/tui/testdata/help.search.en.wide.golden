@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────╔═ Help ═══════════════════════════════════════════════════════════════ × ═╗──────────────────────
-  ▸ ▣ Security        ║  ⌕ backup_                                                               ║    ↯ actions  ⍰ help 
-  ▸ ◈ Backups         ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║FINDINGS              
-  ▸ ◷ Monitoring      ║ ▸ Stack detail › [Backup] of a stack                                    ▐║──────────            
-  ▸ ▦ Software        ║   [Backup] of a stack                                                   ▕║1 warning             
-  ▸ ◌ Network         ║                                                                         ▕║none                  
-  ▾ ▤ Deployment      ║   Stack detail › Restore a [backup]                                     ▕║none                  
-       [Stacks]       ║   Restore a [backup]                                                    ▕║1 error               
-──────────────────────║                                                                          ║none                  
-    ⚙ Settings        ║ enter choose  esc back                                                   ║2 warnings            
-  « Collapse          ╚══════════════════════════════════════════════════════════════════════════╝                      
+  ▸ ⌔ Security        ║  ⌕ backup_                                                               ║    ↯ Actions  ? Help 
+  ▸ ▬ Backups         ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                      
+  ▸ ▟ Monitoring      ║ ▸ Stack detail › [Backup] of a stack                                    ▐║FINDINGS              
+  ▸ ⬘ Software        ║   [Backup] of a stack                                                   ▕║──────────            
+  ▸ ◍ Network         ║                                                                         ▕║1 warning             
+  ▾ ➤ Deployment      ║   Stack detail › Restore a [backup]                                     ▕║none                  
+       [Stacks]       ║   Restore a [backup]                                                    ▕║none                  
+──────────────────────║                                                                          ║1 error               
+    ✲ Settings        ║ enter choose  esc back                                                   ║none                  
+  « Collapse          ╚══════════════════════════════════════════════════════════════════════════╝2 warnings            
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

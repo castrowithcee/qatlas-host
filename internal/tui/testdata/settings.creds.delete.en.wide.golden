@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  NAME                STORED                                                                 
-  ▸ ▣ Security           ▐│  ────────────────────────────────────                                                       
-  ▸ ◈ Backups            ▐│> registry.docker.io  2026-10-30 09:00                                                       
-  ▸ ◷ Monitoring         ▐│  github.com          2026-10-29 09:00                                                       
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Network            ▐│ ╔═ Credentials ════════════════════════════════════════════ × ═╗                            
-  ▾ ▤ Deployment         ▐│ ║ ⚠ Delete the credential registry.docker.io?                  ║                            
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  NAME                STORED                                                                 
+  ▸ ⌔ Security           ▐│  ────────────────────────────────────                                                       
+  ▸ ▬ Backups            ▐│> registry.docker.io  2026-10-30 09:00                                                       
+  ▸ ▟ Monitoring         ▐│  github.com          2026-10-29 09:00                                                       
+  ▸ ⬘ Software           ▐│                                                                                             
+  ▸ ◍ Network            ▐│ ╔═ Credentials ════════════════════════════════════════════ × ═╗                            
+  ▾ ➤ Deployment         ▐│ ║ ⚠ Delete the credential registry.docker.io?                  ║                            
         Stacks           ▐│ ║                                                              ║                            
         Changes          ▐│ ║ Without it Qatlas Host queries this service without login.   ║                            
         Runs             ▐│ ║ The value cannot be recovered.                               ║                            
         Containers       ▐│ ║                                                              ║                            
-        Proposals        ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Proposals        ▐│ ║                                   > Cancel <  [!Yes, do it ] ║                            
        [Credentials]     ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Maintenance wind…▐│                                                                                             
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

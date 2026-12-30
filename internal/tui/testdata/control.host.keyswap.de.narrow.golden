@@ -1,14 +1,16 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Gruppe  Weg  Zurück          ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  web.example.org                                ▐
-  ▣  │                                                 ▐
-  ◈  │╭─ Zustand ─────────────────────────────────────╮▐
-  ◷  ││ Zustand            erreichbar                 │▐
-  ▦  ││ Zuletzt abgefragt  2026-10-28 09:30:00        │▐
-  ◌  │╰───────────────────────────────────────────────╯▐
-  ▤  │╭─ Messwerte ───────────────────────────────────╮▐
- [⌖] ││ Version                  v1.4.0               │▐
+  ⊞  │ ⟫ Gruppe  ⊤ Weg              ↯ Aktionen  ? Hilfe 
+  ▭  │ ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden          
+  ⌔  │ ✕ Beenden  ⇤ Zurück                              
+  ▬  │  web.example.org                                ▐
+  ▟  │                                                 ▐
+  ⬘  │╭─ Zustand ─────────────────────────────────────╮▐
+  ◍  ││ Zustand            erreichbar                 │▐
+  ➤  ││ Zuletzt abgefragt  2026-10-28 09:30:00        │▐
+ [⊜] │╰───────────────────────────────────────────────╯▐
+     │╭─ Messwerte ───────────────────────────────────╮▐
+     ││ Version                  v1.4.0               │▐
      ││ CPU                      12 %                 │▐
      ││ Kerne                    4                    │▐
      ││ Last 1/5/15 min          0.50 / 0.40 / 0.30   │▐
@@ -26,8 +28,8 @@
      │╭─ Alarme: Speicher voll, letzte 24 h ──────────╮▐
      ││ 2026-10-28 03:40:00  worker                   │▐
      ││ 2026-10-27 22:15:00  demo (demo-app.service)  │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Stacks ──────────────────────────────────────╮▐
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Stacks ──────────────────────────────────────╮▕
      ││ Dieser Host meldet seine Stacks nicht.        │▕
      ││ Aktualisiere Qatlas Host dort, um sie zu      │▕
      ││ sehen.                                        │▕
@@ -37,12 +39,10 @@
      ││ Port                                    22    │▕
      ││ Über qrelay                             -     │▕
      ││ Zuletzt genutzter Weg                   -     │▕
-     ││ Typ des Host-Keys                       ssh-… │▕
-     ││ Kennung dieser Leitstelle auf dem Host  offi… │▕
+─────││ Typ des Host-Keys                       ssh-… │▕
+  ✲  ││ Kennung dieser Leitstelle auf dem Host  offi… │▕
      ││ Rolle                                   lesen │▕
-     ││ Gekoppelt seit                          2026… │▕
-─────││ Gruppe                                  -     │▕
-  ⚙  ││ Fingerabdruck des Host-Keys                   │▕
-  »  ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf │▕
+  »  ││ Gekoppelt seit                          2026… │▕
+     ││ Gruppe                                  -     │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

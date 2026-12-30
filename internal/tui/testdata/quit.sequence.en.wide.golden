@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
-  ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
-  ▸ ◈ Backups            ▐│  [x] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
-  ▸ ◷ Monitoring         ▐│> [x] mail-relay   3.1          up to date     man · major   pending   none                  
-  ▸ ▦ Software           ▐│ ╔═ Quit ═══════════════════════════════════════════════════ × ═╗ved   none                  
-  ▸ ◌ Network            ▐│ ║ ⚠ Quit anyway?                                               ║back  1 error               
-  ▾ ▤ Deployment         ▐│ ║                                                              ║ing   none                  
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ⌔ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ▬ Backups            ▐│  [x] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
+  ▸ ▟ Monitoring         ▐│> [x] mail-relay   3.1          up to date     man · major   pending   none                  
+  ▸ ⬘ Software           ▐│ ╔═ Quit ═══════════════════════════════════════════════════ × ═╗ved   none                  
+  ▸ ◍ Network            ▐│ ║ ⚠ Quit anyway?                                               ║back  1 error               
+  ▾ ➤ Deployment         ▐│ ║                                                              ║ing   none                  
        [Stacks]          ▐│ ║ Quitting now loses or breaks off what is listed.             ║ed    2 warnings            
-        Changes          ▐│ ║ Stacks the action deploy has not started yet: 1. Without the ║                            
+        Changes          ▐│ ║ Stacks the action Deploy has not started yet: 1. Without the ║                            
         Runs             ▐│ ║ interface they do not start.                                 ║                            
         Containers       ▐│ ║                                                              ║                            
         Proposals        ▐│ ║                                           > Stay <  [!Quit ] ║                            
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                         ⠋ Deploy 1/2: demo-stack 0:00 +1

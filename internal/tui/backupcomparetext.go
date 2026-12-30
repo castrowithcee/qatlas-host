@@ -45,7 +45,7 @@ func init() {
 }
 
 var backupCompareTexts = map[kittui.TextID][2]string{
-	textKeyBkCompare:   {"compare", "vergleichen"},
+	textKeyBkCompare:   {"Compare", "Vergleichen"},
 	textTitleBkCompare: {"Compare with this server", "Mit diesem Server vergleichen"},
 	textLeadBkCompare: {
 		"Tick the parts the plan should show as chosen. This only changes the view: nothing is restored here, and parts that cannot work on this server are not in the list.",
@@ -79,7 +79,7 @@ var backupCompareTexts = map[kittui.TextID][2]string{
 	textBkCompareAdvice:       {"What you can do: %s", "Was du tun kannst: %s"},
 	textBkComparePart:         {"%s %s: %s, because %s", "%s %s: %s, weil %s"},
 	textBkCompareFixed:        {"(fixed)", "(fest)"},
-	textAnswerBkCompareChoose: {"choose parts", "Teile wählen"},
+	textAnswerBkCompareChoose: {"Choose parts", "Teile wählen"},
 	textBkCompareMissing: {
 		"This snapshot has no description of its server, so the needs, hardware, versions, accounts and ports cannot be compared. Only what the snapshot itself shows is.",
 		"Dieser Stand hat keine Beschreibung seines Servers, daher lassen sich Bedarf, Hardware, Versionen, Konten und Ports nicht vergleichen, nur was der Stand selbst zeigt.",

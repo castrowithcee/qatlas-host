@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Überwachung        ▕│ ⊗ Lauf abbrechen  Dienstlog  dieser Stack  Log  ⌕ Suchen  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ▸ ▦ Software           ▐│  STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                   
-  ▸ ◌ Netzwerk           ▐│  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▾ ▤ Deployment         ▐│> web-shop     10-30 15:00  läuft                    manual    -      20261030T150000Z-0000… 
-        Stacks           ▕│  demo-stack   10-30 14:02  erfolgreich              update    48s    20261030T140200Z-0000… 
-        Änderungen       ▕│  web-shop     10-30 12:00  zurückgerollt            poll      3m35s  20261030T120000Z-0000… 
-       [Läufe]           ▕│  photo-album  10-29 03:10  Rollback fehlgeschlagen  poll      9s     20261029T031000Z-0000… 
-──────────────────────────│  demo-stack   10-29 02:00  fehlgeschlagen           poll      850ms  20261029T020000Z-0000… 
-    ⚙ Einstellungen       │  mail-relay   10-28 03:10  erfolgreich              poll      31s    20261028T031000Z-0000… 
-  « Einklappen            │  wiki         10-27 03:10  erfolgreich              manual    12s    20261027T031000Z-0000… 
+  ▸ ▟ Überwachung        ▕│ ⊗ Lauf abbrechen  ▯ Dienstlog  ▿ Dieser Stack  Log  ⌕ Suchen            ↯ Aktionen  ? Hilfe 
+  ▸ ⬘ Software           ▐│ ◉ Stack-Details  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                   
+  ▸ ◍ Netzwerk           ▐│  STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                   
+  ▾ ➤ Deployment         ▐│  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Stacks           ▕│> web-shop     10-30 15:00  läuft                    manual    -      20261030T150000Z-0000…▐
+        Änderungen       ▕│  demo-stack   10-30 14:02  erfolgreich              update    48s    20261030T140200Z-0000…▐
+       [Läufe]           ▕│  web-shop     10-30 12:00  zurückgerollt            poll      3m35s  20261030T120000Z-0000…▐
+──────────────────────────│  photo-album  10-29 03:10  Rollback fehlgeschlagen  poll      9s     20261029T031000Z-0000…▐
+    ✲ Einstellungen       │  demo-stack   10-29 02:00  fehlgeschlagen           poll      850ms  20261029T020000Z-0000…▐
+  « Einklappen            │  mail-relay   10-28 03:10  erfolgreich              poll      31s    20261028T031000Z-0000…▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

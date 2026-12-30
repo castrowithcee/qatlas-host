@@ -114,7 +114,7 @@ func TestQuitDuringAServiceCallNamesItAfterTheEnd(t *testing.T) {
 	if !isQuit(press(m, "q")) {
 		t.Fatal("a call the service carries out asks before quitting")
 	}
-	want := "The action deploy on " + stack + " goes on in the deploy service. Follow it with: qhost stack runs " + stack
+	want := "The action Deploy on " + stack + " goes on in the deploy service. Follow it with: qhost stack runs " + stack
 	if len(m.quitNotes) != 1 || m.quitNotes[0] != want {
 		t.Fatalf("notes %q, want %q", m.quitNotes, want)
 	}

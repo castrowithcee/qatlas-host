@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▾ ◎ Host                │      NAME        GID    MEMBERS                                                             
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │      NAME        GID    MEMBERS                                                             
         Users             │      ──────────────────────────                                                             
        [Groups]           │  ▾ ■ Groups (5)                                                                             
         Folders           │      ada         1000   ada                                                                 
@@ -12,16 +12,16 @@
         Control stations  │  ▾ ■ System groups (8)                                                                      
         Services          │      root        0      root                                                                
         Profiles          │      daemon      1      daemon                                                              
-  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ Add ben to the group docker.                               ║                            
-  ▸ ◷ Monitoring          │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ Members of the group docker use Docker, which is practically ║                            
-  ▸ ◌ Network             │>║ root. Packages or services may depend on a system group of   ║                            
-  ▸ ▤ Deployment          │ ║ this change. Runs with sudo, goes into the journal and can   ║                            
+  ▸ ⌔ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ ⚠ Add ben to the group docker.                               ║                            
+  ▸ ▟ Monitoring          │ ║                                                              ║                            
+  ▸ ⬘ Software            │ ║ Members of the group docker use Docker, which is practically ║                            
+  ▸ ◍ Network             │>║ root. Packages or services may depend on a system group of   ║                            
+  ▸ ➤ Deployment          │ ║ this change. Runs with sudo, goes into the journal and can   ║                            
                           │ ║ be undone.                                                   ║                            
                           │ ║ $ gpasswd -a ben docker                                      ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

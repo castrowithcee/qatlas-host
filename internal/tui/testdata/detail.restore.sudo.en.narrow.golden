@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
-  ◎  │  demo-stack                                                             ▐
-  ▣  │                                                                         ▐
-  ◈  │  ╔═ Restore a backup ═══════════════════════════════════════ × ═╗       ▐
-  ◷  │  ║ ⚠ Restore the backup 20261023T031000Z-4567cdef of the stack  ║       ▐
-  ▦  │  ║   demo-stack?                                                ║       ▐
-  ◌  │  ║                                                              ║       ▕
- [▤] │╭─║ The stack is stopped and its current data is overwritten     ║──────╮▕
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  demo-stack                                                             ▐
+  ⌔  │                                                                         ▐
+  ▬  │  ╔═ Restore a backup ═══════════════════════════════════════ × ═╗       ▐
+  ▟  │  ║ ⚠ Restore the backup 20261023T031000Z-4567cdef of the stack  ║       ▐
+  ⬘  │  ║   demo-stack?                                                ║       ▐
+  ◍  │  ║                                                              ║       ▕
+ [➤] │╭─║ The stack is stopped and its current data is overwritten     ║──────╮▕
      ││ ║ with the backup. The stack is started again afterwards. This ║      │▕
      ││ ║ cannot be undone.                                            ║      │▕
      │╰─║ 10-23 03:10                                                  ║──────╯▕
@@ -15,10 +15,10 @@
      ││ ║ $ sudo qhost stack backup restore --yes --output json --     ║      │▕
      │╰─║   demo-stack 20261023T031000Z-4567cdef                       ║──────╯▕
      │╭─║                                                              ║──────╮▕
-     ││ ║                               > cancel <  [!yes, with sudo ] ║      │▕
-     ││ ╚══════════════════════════════════════════════════════════════╝      │▕
-─────││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
-  ⚙  ││     Adds a dark theme.                                                │▕
-  »  ││                                                                       │▕
+─────││ ║                               > Cancel <  [!Yes, with sudo ] ║      │▕
+  ✲  ││ ╚══════════════════════════════════════════════════════════════╝      │▕
+     ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
+  »  ││     Adds a dark theme.                                                │▕
+     ││                                                                       │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

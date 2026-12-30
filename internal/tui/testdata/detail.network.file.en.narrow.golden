@@ -1,13 +1,20 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log  ⇩ update  back            ↯ actions  ⍰ help 
-  ◎  │  demo-stack                                     ▐
-  ▣  │                                                 ▐
-  ◈  │  mode      automatic                            ▐
-  ◷  │  state     deployed                             ▐
-  ▦  │  findings  1 warning                            ▐
-  ◌  │                                                 ▐
- [▤] │╭─ Image versions ──────────────────────────────╮▐
+  ⊞  │ ▯ Log  ✦ Update                ↯ Actions  ? Help 
+  ▭  │ ↶ Back to before update  ⌫ Clear settings        
+  ⌔  │ ⬚ Check registries  ✎ Update rules  ▬ Backup     
+  ▬  │ ▯ Compose  + Set secret  ⌫ Delete secret         
+  ▟  │ Restore backup  Open or close  ⊡ Checks  ▱ Files 
+  ⬘  │ + Grant  ⬚ Move check  ⇪ Export  + Join network  
+  ◍  │ ✕ End join  ⌃ Collapse all  ⌄ Expand all  ≣ Menu 
+ [➤] │ ↻ Reload  ✕ Quit  ⇤ Back                         
+     │  demo-stack                                     ▐
+     │                                                 ▐
+     │  mode      automatic                            ▐
+     │  state     deployed                             ▐
+     │  findings  1 warning                            ▐
+     │                                                 ▐
+     │╭─ Image versions ──────────────────────────────╮▐
      ││ APP_VERSION  example/app                      │▐
      ││   1.4.2 -> 1.5.0  update available            │▐
      │╰───────────────────────────────────────────────╯▐
@@ -15,13 +22,13 @@
      ││ No containers of this stack. Deploying it     │▐
      ││ creates them.                                 │▐
      │╰───────────────────────────────────────────────╯▐
-     │╭─ Network ─────────────────────────────────────╮▐
-     ││ qhost-proxy-demo-stack  Qatlas Host file      │▐
-     ││ Services: app                                 │▐
-     ││ File: /var/lib/qhost/join/demo-stack.yaml     │▐
-     ││ To keep the join in the compose file instead, │▐
-     ││ merge these lines into it:                    │▐
-     ││   services:                                   │▐
+     │╭─ Network ─────────────────────────────────────╮▕
+     ││ qhost-proxy-demo-stack  Qatlas Host file      │▕
+     ││ Services: app                                 │▕
+     ││ File: /var/lib/qhost/join/demo-stack.yaml     │▕
+     ││ To keep the join in the compose file instead, │▕
+     ││ merge these lines into it:                    │▕
+     ││   services:                                   │▕
      ││     app:                                      │▕
      ││       networks:                               │▕
      ││         - qhost-proxy-demo-stack              │▕
@@ -31,17 +38,10 @@
      ││   source example/app                          │▕
      ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
      ││     Adds a dark theme.                        │▕
-     ││                                               │▕
-     ││     - faster start                            │▕
+─────││                                               │▕
+  ✲  ││     - faster start                            │▕
      ││     - fixes the upload limit                  │▕
-     ││   ▸ 1.4.3  2026-10-20                         │▕
+  »  ││   ▸ 1.4.3  2026-10-20                         │▕
      ││   more at                                     │▕
-     ││   https://example.invalid/app/releases        │▕
-     │╰───────────────────────────────────────────────╯▕
-     │╭─ Secrets ─────────────────────────────────────╮▕
-     ││ API_SIGNING_KEY                               │▕
-─────││ DB_PASSWORD                                   │▕
-  ⚙  │╰───────────────────────────────────────────────╯▕
-  »  │╭─ Webhooks ────────────────────────────────────╮▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

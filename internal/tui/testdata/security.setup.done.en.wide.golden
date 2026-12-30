@@ -1,20 +1,21 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ change port  skip  setup file  shipped profile  menu  ⇄ reload  back      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Security            ││ Administrator with SSH key: demo-admin                                                   │ 
-        Assessment        ││ Login with the key tested: done                                                          │ 
-        SSH               ││ SSH: keys only, no login as root: done                                                   │ 
-        Firewall          ││ Password of root locked: done                                                            │ 
-          Rules and ports ││ SSH port (optional): 22                                                                  │ 
-          Blocked addres… ││ Firewall: not offered on this system                                                     │ 
-        Unusual activity  ││ Automatic security updates: not offered on this system                                   │ 
-       [First setup]      ││ Blocking of failed logins: not offered on this system                                    │ 
-  ▸ ◈ Backups             ││ Parts of Qatlas Host: chosen                                                             │ 
-  ▸ ◷ Monitoring          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │  Next step                                                                                  
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ Change port  ⇥ Skip  ▯ Setup file  ▞ Shipped profile  ≣ Menu  ↻ Reload    ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ✕ Quit  ⇤ Back                                                                              
+  ▾ ⌔ Security            │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
+        Assessment        ││ Administrator with SSH key: demo-admin                                                   │ 
+        SSH               ││ Login with the key tested: done                                                          │ 
+        Firewall          ││ SSH: keys only, no login as root: done                                                   │ 
+          Rules and ports ││ Password of root locked: done                                                            │ 
+          Blocked addres… ││ SSH port (optional): 22                                                                  │ 
+        Unusual activity  ││ Firewall: not offered on this system                                                     │ 
+       [First setup]      ││ Automatic security updates: not offered on this system                                   │ 
+  ▸ ▬ Backups             ││ Blocking of failed logins: not offered on this system                                    │ 
+  ▸ ▟ Monitoring          ││ Parts of Qatlas Host: chosen                                                             │ 
+  ▸ ⬘ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │  Next step                                                                                  
+                          │                                                                                             
                           │  The first setup is done: you log in as demo-admin with your key, and root and logins with  
                           │  a password are off.                                                                        
                           │                                                                                             
@@ -24,9 +25,8 @@
                           │  A firewall of your provider, for example in its web panel, is outside this host, and       
                           │  Qatlas Host can neither see nor change it: open the new port there too before you log in   
                           │  on it, or the login fails and the change is taken back at its deadline.                    
-                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ beenden  Menü  ⇄ Neu laden  ✕ Beenden  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Stack-Übergabe: an                   m-00000000000000000000000000000002▐
-  ▣  │                                                                         ▐
-  ◈  │  Stack         shop                                                     ▐
-  ◷  │  anderer Host  host-a                                                   ▐
-  ▦  │  Station       office                                                   ▐
-  ◌  │  Zustand       needs-admin                                              ▐
- [▤] │  Schlüssel     SHA256:demodemodemodemodemodemodemodemodemodemodem       ▐
+  ⊞  │ ✓ Übergabe klären  ≣ Menü  ↻ Neu laden  ✕ Beenden    ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇤ Zurück                                                                 
+  ⌔  │  Stack-Übergabe: an                   m-00000000000000000000000000000002▐
+  ▬  │                                                                         ▐
+  ▟  │  Stack         shop                                                     ▐
+  ⬘  │  anderer Host  host-a                                                   ▐
+  ◍  │  Station       office                                                   ▐
+ [➤] │  Zustand       needs-admin                                              ▐
+     │  Schlüssel     SHA256:demodemodemodemodemodemodemodemodemodemodem       ▐
      │  SHA-256       abababababababababababababababababababababababababababab…▐
      │    abababababababababababababababababababababababababababababababab     ▐
      │  empfangen     2.0 KiB von 2.0 KiB                                      ▐
      │  angelegt      10-30 08:00                                              ▐
      │  läuft ab      10-31 08:00                                              ▐
      │                                                                         ▐
-     │  Vergleiche Fingerabdruck und Prüfsumme mit dem, was der andere Host in ▐
-     │  Deployment > Proposals oder mit 'qhost stack handover list' zeigt. Sie ▐
+─────│  Vergleiche Fingerabdruck und Prüfsumme mit dem, was der andere Host in ▐
+  ✲  │  Deployment > Proposals oder mit 'qhost stack handover list' zeigt. Sie ▕
      │  müssen gleich sein.                                                    ▕
-─────│                                                                         ▕
-  ⚙  │  Hinweis: the import broke off                                          ▕
   »  │                                                                         ▕
+     │  Hinweis: the import broke off                                          ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▾ ◎ Host                │      NAME        GID    MEMBERS                                                             
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │      NAME        GID    MEMBERS                                                             
         Users             │      ──────────────────────────                                                             
        [Groups]           │  ▾ ■ Groups (5)                                                                             
         Folders           │      ada         1000   ada                                                                 
@@ -12,16 +12,16 @@
         Control stations  │  ▾ ■ System groups (8)                                                                      
         Services          │      root        0      root                                                                
         Profiles          │      daemon      1      daemon                                                              
-  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ Rename the group media to studio.                          ║                            
-  ▸ ◷ Monitoring          │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ Configurations such as sudoers address a group by its name   ║                            
-  ▸ ◌ Network             │ ║ and keep the old one. They stop working until they are       ║                            
-  ▸ ▤ Deployment          │ ║ changed too. Runs with sudo, goes into the journal and can   ║                            
+  ▸ ⌔ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ ⚠ Rename the group media to studio.                          ║                            
+  ▸ ▟ Monitoring          │ ║                                                              ║                            
+  ▸ ⬘ Software            │ ║ Configurations such as sudoers address a group by its name   ║                            
+  ▸ ◍ Network             │ ║ and keep the old one. They stop working until they are       ║                            
+  ▸ ➤ Deployment          │ ║ changed too. Runs with sudo, goes into the journal and can   ║                            
                           │ ║ be undone.                                                   ║                            
                           │ ║ $ groupmod -n studio media                                   ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

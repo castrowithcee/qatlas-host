@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Regelmäßiges Backup                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭─ Regelmäßiges Backup ────────────────────────────────── eingeschaltet ─╮
-  ▣  ││ Ziel: disk (restic)                                                    │
- [◈] ││ ╔═ Host ändern ════════════════════════════════════════════ × ═╗       │
-  ◷  ││ ║ ⚠ Jetzt ein Backup an das Ziel disk starten, außer der       ║esen   │
-  ▦  ││ ║   Reihe?                                                     ║       │
-  ◌  ││ ║                                                              ║5s.    │
-  ▤  ││ ║ Das System startet die Backup-Unit im Hintergrund. Sie       ║rsehrt │
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │╭─ Regelmäßiges Backup ────────────────────────────────── eingeschaltet ─╮
+  ⌔  ││ Ziel: disk (restic)                                                    │
+ [▬] ││ ╔═ Host ändern ════════════════════════════════════════════ × ═╗       │
+  ▟  ││ ║ ⚠ Jetzt ein Backup an das Ziel disk starten, außer der       ║esen   │
+  ⬘  ││ ║   Reihe?                                                     ║       │
+  ◍  ││ ║                                                              ║5s.    │
+  ➤  ││ ║ Das System startet die Backup-Unit im Hintergrund. Sie       ║rsehrt │
      ││ ║ wartet auf ihren Platz unter den schweren Aufgaben des Hosts ║       │
      ││ ║ und beginnt womöglich später. Sie legt einen Stand an und    ║       │
      ││ ║ entfernt die Stände jenseits der Aufbewahrung. Das Ergebnis  ║       │
@@ -15,10 +15,10 @@
      ││ ║ lesen.                                                       ║rol-   │
      ││ ║ $ systemctl start --no-block -- qhost-backup.service         ║Hosts  │
      ││ ║                                                              ║tung   │
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-─────│> a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                         
-  ⚙  │  e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                           
-  »  │  c9d0e1f2  2026-03-02 01:00  -         -                                 
+─────│  ║                              > Abbrechen <  [!Ja, mit sudo ] ║        
+  ✲  │  ╚══════════════════════════════════════════════════════════════╝        
+     │> a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                         
+  »  │  e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                           
+     │  c9d0e1f2  2026-03-02 01:00  -         -                                 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:00

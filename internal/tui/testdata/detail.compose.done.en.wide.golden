@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Compose files of a stack                                                                   
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Compose files of the stack demo-stack. Update rules, backup and check stay as they are.    
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │●Files                                                                                       
-  ▸ ◌ Network             │ compose.prod.yaml, compose.yaml                       was: compose.yaml, compose.prod.yaml  
-  ▾ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Compose files of a stack                                                                   
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Compose files of the stack demo-stack. Update rules, backup and check stay as they are.    
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │●Files                                                                                       
+  ▸ ◍ Network             │ compose.prod.yaml, compose.yaml                       was: compose.yaml, compose.prod.yaml  
+  ▾ ➤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Stacks            │ in merge order, relative to the stack folder. Empty uses the files Compose finds itself     
           Overview        │                                                                                             
           Update rules    │                                                                                             
@@ -19,7 +19,7 @@
         Containers        │ ║                                                              ║                            
         Proposals         │ ║ commit: 222222222222                                         ║                            
         Credentials       │ ║                                                              ║                            
-        Maintenance wind… │ ║                                                    > close < ║                            
+        Maintenance wind… │ ║                                                    > Close < ║                            
         Notifications     │ ╚══════════════════════════════════════════════════════════════╝                            
         Webhooks          │                                                                                             
         Backups           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+    ✲ Settings            │                                                                                             
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

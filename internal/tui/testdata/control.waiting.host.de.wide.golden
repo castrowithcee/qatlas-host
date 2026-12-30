@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe  Weg  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                       ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││   ▾ ⚠ Diese Leitstelle wartet auf die Zulassung.                                          │
-  ▸ ◈ Backups             ││     Dieser Host kam mit der Liste einer anderen Leitstelle und hat diese noch nicht       │
-  ▸ ◷ Überwachung         ││     zugelassen. Der Zustand oben ist der letzte, den die Liste nannte. Es entscheidet nur │
-  ▸ ▦ Software            ││     der Host.                                                                             │
-  ▸ ◌ Netzwerk            ││     Nächster Schritt: Ein Admin des Hosts vergleicht den Schlüssel dieser Leitstelle und  │
-  ▸ ▤ Deployment          ││     übernimmt den Vorschlag dort unter Übersicht > Vorschläge. Die nächste Abfrage kommt  │
-    ⌖[Leitstelle]         ││     dann durch, R fragt sofort.                                                           │
+  ▸ ⊞ Übersicht           │ ⟫ Gruppe  ⊤ Weg  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück               ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⌔ Sicherheit          ││   ▾ ⚠ Diese Leitstelle wartet auf die Zulassung.                                          │
+  ▸ ▬ Backups             ││     Dieser Host kam mit der Liste einer anderen Leitstelle und hat diese noch nicht       │
+  ▸ ▟ Überwachung         ││     zugelassen. Der Zustand oben ist der letzte, den die Liste nannte. Es entscheidet nur │
+  ▸ ⬘ Software            ││     der Host.                                                                             │
+  ▸ ◍ Netzwerk            ││     Nächster Schritt: Ein Admin des Hosts vergleicht den Schlüssel dieser Leitstelle und  │
+  ▸ ➤ Deployment          ││     übernimmt den Vorschlag dort unter Übersicht > Vorschläge. Die nächste Abfrage kommt  │
+    ⊜[Leitstelle]         ││     dann durch, R fragt sofort.                                                           │
                           ││     [ Neu laden (R) ]                                                                     │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │  db.example.org:2222                                                                        
@@ -28,7 +28,7 @@
                           ││ Gekoppelt seit                          -                                                │ 
                           ││ Gruppe                                  -                                                │ 
 ──────────────────────────││ Fingerabdruck des Host-Keys                                                              │ 
-    ⚙ Einstellungen       ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │ 
+    ✲ Einstellungen       ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │ 
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

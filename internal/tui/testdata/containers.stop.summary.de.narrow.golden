@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ schließen                                          ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  stop beendet: 1 ok, 0 fehlgeschlagen                                    
-  ▣  │                                                                          
-  ◈  │  demo-stack-app-1  ok                                                    
-  ◷  │    gestoppt                                                              
-  ▦  │    Zustand danach: gestoppt (exited)                                     
-  ◌  │                                                                          
- [▤] │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
+  ▭  │  Stop beendet: 1 ok, 0 fehlgeschlagen                                    
+  ⌔  │                                                                          
+  ▬  │  demo-stack-app-1  ok                                                    
+  ▟  │    gestoppt                                                              
+  ⬘  │    Zustand danach: gestoppt (exited)                                     
+  ◍  │                                                                          
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                       ⠋ Lauf web-shop 0:42  ● Stop demo-stack-app-1: erfolgreich

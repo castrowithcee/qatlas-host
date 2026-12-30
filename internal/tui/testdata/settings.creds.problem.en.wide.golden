@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Set a credential                                                                           
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Credential                                                                                   
-  ▸ ◷ Monitoring          │ registry login                                                                           ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network             │Registry host                                                                                
-  ▾ ▤ Deployment          │ _                                                                                           
+  ▸ ⊞ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Set a credential                                                                           
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Credential                                                                                   
+  ▸ ▟ Monitoring          │ registry login                                                                           ▾  
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network             │Registry host                                                                                
+  ▾ ➤ Deployment          │ _                                                                                           
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Changes           │registry login only. With port as host:port, Docker Hub as docker.io                         
         Runs              │[!] This is no registry host. Correct the field.                                             
@@ -24,7 +24,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
-  ▸ ▣ Security            │      ───────────────────────────────────────────────────────────────────────────            
-  ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  running   1 warning             
-  ▸ ◷ Monitoring          │  [ ] mail-relay   3.1          up to date     man · major   pending   none                  
-  ▸ ▦ Software            │  [ ] old-tool     -            unchecked      -             removed   none                  
-  ▸ ◌ Network             │ ╔═ Update finished ════════════════════════════════════════ × ═╗back  1 error               
-  ▾ ▤ Deployment          │ ║ Update of 2 stacks finished: 2 ok, 0 failed                  ║ing   none                  
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ⌔ Security            │      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ▬ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  running   1 warning             
+  ▸ ▟ Monitoring          │  [ ] mail-relay   3.1          up to date     man · major   pending   none                  
+  ▸ ⬘ Software            │  [ ] old-tool     -            unchecked      -             removed   none                  
+  ▸ ◍ Network             │ ╔═ Update finished ════════════════════════════════════════ × ═╗back  1 error               
+  ▾ ➤ Deployment          │ ║ Update of 2 stacks finished: 2 ok, 0 failed                  ║ing   none                  
        [Stacks]           │ ║                                                              ║ed    2 warnings            
         Changes           │ ║ Show log opens the run log in Runs.                          ║                            
         Runs              │ ║ demo-stack: ok                                               ║                            
         Containers        │ ║ mail-relay: ok                                               ║                            
         Proposals         │ ║                                                              ║                            
-        Credentials       │ ║                                      > close <  [ show log ] ║                            
+        Credentials       │ ║                                      > Close <  [ Show log ] ║                            
         Maintenance wind… │ ╚══════════════════════════════════════════════════════════════╝                            
         Notifications     │                                                                                             
         Webhooks          │                                                                                             
         Backups           │                                                                                             
         Limits            │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                    ⠋ Run web-shop 19:00:30  ● Update 2 stacks: succeeded

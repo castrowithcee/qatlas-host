@@ -1,15 +1,13 @@
 ◆ Qatlas Host   Security › Firewall › Blocked addresses                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ zone  menu  ⇄ reload  ✕ quit                           ↯ actions  ⍰ help 
-  ◎  │╭────────────────────────────────────────────────────────────────────────╮
->[▣] ││     ✗ The blocked addresses cannot be read.                            │
-  ◈  ││     This interface has no way to reach the host service.               │
-  ◷  ││     [ reload (R) ]                                                     │
-  ▦  │╰────────────────────────────────────────────────────────────────────────╯
-  ◌  │                                                                          
-  ▤  │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit                       ↯ Actions  ? Help 
+  ▭  │╭────────────────────────────────────────────────────────────────────────╮
+>[⌔] ││     ✗ The blocked addresses cannot be read.                            │
+  ▬  ││     This interface has no way to reach the host service.               │
+  ▟  ││     [ Reload (R) ]                                                     │
+  ⬘  │╰────────────────────────────────────────────────────────────────────────╯
+  ◍  │                                                                          
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

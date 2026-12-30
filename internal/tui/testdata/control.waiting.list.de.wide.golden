@@ -1,22 +1,22 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe  Weg  ➤ Profil senden  Gerät hinzufügen  Details  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││     ⚠ Ein Host hat diese Leitstelle noch nicht zugelassen.                                │
-  ▸ ◈ Backups             ││     Seine Ansicht zeigt den nächsten Schritt.                                             │
-  ▸ ◷ Überwachung         ││     [ Neu laden (R) ]                                                                     │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Netzwerk            │  HOST                 ZUSTAND                             SCHLÜSSELTAUSCH          GESTÖRT  
-  ▸ ▤ Deployment          │  ─────────────────────────────────────────────────────────────────────────────────────────  
-    ⌖[Leitstelle]         │> web.example.org      erreichbar                          -                              1  
+  ▸ ⊞ Übersicht           │ ⟫ Gruppe  ⊤ Weg  ➤ Profil senden  + Gerät hinzufügen  Details           ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⌕ Suchen  ⇰ Umzüge  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                
+  ▸ ⌔ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││     ⚠ Ein Host hat diese Leitstelle noch nicht zugelassen.                                │
+  ▸ ▟ Überwachung         ││     Seine Ansicht zeigt den nächsten Schritt.                                             │
+  ▸ ⬘ Software            ││     [ Neu laden (R) ]                                                                     │
+  ▸ ◍ Netzwerk            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ➤ Deployment          │  HOST                 ZUSTAND                             SCHLÜSSELTAUSCH          GESTÖRT  
+    ⊜[Leitstelle]         │  ─────────────────────────────────────────────────────────────────────────────────────────  
+                          │> web.example.org      erreichbar                          -                              1  
                           │  db.example.org:2222  wartet auf Zulassung: offen         -                nicht verfügbar  
                           │  new.example.org      nicht erreichbar: keine Verbindung  -                nicht verfügbar  
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
+    ✲ Einstellungen       │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
   « Einklappen            │  ändert von sich aus nichts.                                                                
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

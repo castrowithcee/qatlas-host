@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Monitoring › Logs                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
-  ◎  │  The system log is not read yet. R reads it with sudo.                   
-  ▣  │                                                                          
-  ◈  │                                                                          
- [◷] │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
-  ▤  │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
+  ▭  │  The system log is not read yet. R reads it with sudo.                   
+  ⌔  │                                                                          
+  ▬  │                                                                          
+ [▟] │                                                                          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

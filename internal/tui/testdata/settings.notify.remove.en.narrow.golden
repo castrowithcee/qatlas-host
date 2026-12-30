@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Notifications      
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │  This instance sends through its own channels    
-  ▣  │  below, not through those of the host.           
-  ◈  │  NAME      TYPE     TARGET                       
-  ◷  │  ─────────────────────────────────────────────── 
-  ▦  │  ops-hook  webhook  -                            
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  This instance sends through its own channels    
+  ⌔  │  below, not through those of the host.           
+  ▬  │  NAME      TYPE     TARGET                       
+  ▟  │  ─────────────────────────────────────────────── 
+  ⬘  │  ops-hook  webhook  -                            
   ╔═ Notifications ══════════════════════════════ × ═╗… 
  [║ ⚠ Remove the channel ops-mail?                   ║  
   ║                                                  ║  
   ║ The channel and its stored secrets are deleted.  ║  
   ║                                                  ║  
-  ║                       > cancel <  [!yes, do it ] ║  
+  ║                       > Cancel <  [!Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

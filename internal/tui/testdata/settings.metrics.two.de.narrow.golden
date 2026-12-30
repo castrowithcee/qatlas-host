@@ -1,23 +1,23 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Suchen…                                                               ║e 
- [║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║e 
+ [║ │ ⌕ Suchen…                                                            │ ║  
+  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║  
   ║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.     ║  
   ║   Allgemein        │                                                     ║  
-  ║ > Host             │  Container-Metriken     > 90d_                     ▕║  
-  ║   Zeitplan         │  behalten (system)      >                          ▕║  
-  ║   Host-Kanäle      │  Stundenwerte von CPU, Speicher und Prozessen je   ▕║  
-  ║   Speicher         │  Container, 7d bis 1825d, etwa 90d. Minutenwerte   ▕║  
-  ║   Bereiche         │  bleiben immer 48 Stunden                          ▕║  
-  ║                    │                                                    ▕║  
-  ║                    │  Container-Metriken       30d                      ▕║  
-  ║                    │  behalten                                          ▕║  
-  ║                    │  (rootless:alice)                                  ▐║─╮
-  ║                    │  Stundenwerte von CPU, Speicher und Prozessen je   ▐║ │
-  ║                    │  Container, 7d bis 1825d, etwa 90d. Minutenwerte   ▐║ │
+  ║ > Host             │  Stunden behalten         365d                     ▕║  
+  ║   Zeitplan         │  Werte je Stunde, 7d bis 1825d, mindestens so lange▕║  
+  ║   Host-Kanäle      │  wie Minuten                                       ▕║  
+  ║   Speicher         │                                                    ▕║  
+  ║   Bereiche         │  Container-Metriken     > 90d_                     ▕║  
+  ║                    │  behalten (system)      >                          ▕║  
+  ║                    │  Stundenwerte von CPU, Speicher und Prozessen je   ▐║  
+  ║                    │  Container, 7d bis 1825d, etwa 90d. Minutenwerte   ▐║─╮
   ║                    │  bleiben immer 48 Stunden                          ▐║ │
+  ║                    │                                                    ▕║ │
+──║                    │                                                    ▕║ │
   ║                                                                          ║ │
-──║                                                                          ║ │
+  ║                                                                          ║ │
   ║                                                                          ║ │
   ║ esc Schließen                                                            ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ⍰ help 
-  ◎  │╭─║ ⚠ Let ufw decide for the ports of containers too? Every port ║──────╮ 
->[▣] ││ ║   that Docker publishes now is opened in ufw with the reason ║      │ 
-  ◈  ││ ║   "published by Docker", and Qatlas Host writes rules for    ║      │ 
-  ◷  ││ ║   the chain DOCKER-USER into the files of ufw and reloads    ║      │ 
-  ▦  ││ ║   ufw. Ports that containers publish later stay closed until ║      │ 
-  ◌  ││ ║   you open them.                                             ║h pas │ 
-  ▤  │╰─║                                                              ║──────╯ 
+  ⊞  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ? Help 
+  ▭  │╭─║ ⚠ Let ufw decide for the ports of containers too? Every port ║──────╮ 
+>[⌔] ││ ║   that Docker publishes now is opened in ufw with the reason ║      │ 
+  ▬  ││ ║   "published by Docker", and Qatlas Host writes rules for    ║      │ 
+  ▟  ││ ║   the chain DOCKER-USER into the files of ufw and reloads    ║      │ 
+  ⬘  ││ ║   ufw. Ports that containers publish later stay closed until ║      │ 
+  ◍  ││ ║   you open them.                                             ║h pas │ 
+  ➤  │╰─║                                                              ║──────╯ 
      │  ║ Runs with sudo, goes into the journal and can be undone.     ║so ufw  
      │  ║ $ ufw allow '<port>/<protocol>' comment 'published by        ║        
      │  ║   Docker'                                                    ║ed by   
@@ -15,10 +15,10 @@
      │  ║   < <content>                                                ║lows. A 
      │  ║ $ [builtin] ufw-container-block write /etc/ufw/after.rules   ║n it.   
      │  ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║        
-     │╭─║ $ ufw reload                                                 ║── 2 ─╮ 
-     ││ ║                                                              ║      │ 
-─────││ ║                               > cancel <  [ yes, with sudo ] ║      │ 
-  ⚙  │╰─╚══════════════════════════════════════════════════════════════╝──────╯ 
-  »  │                                                                          
+─────│╭─║ $ ufw reload                                                 ║── 2 ─╮ 
+  ✲  ││ ║                                                              ║      │ 
+     ││ ║                               > Cancel <  [ Yes, with sudo ] ║      │ 
+  »  │╰─╚══════════════════════════════════════════════════════════════╝──────╯ 
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

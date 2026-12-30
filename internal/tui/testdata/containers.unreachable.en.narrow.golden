@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
-  ◎  │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││   ▾ ✗ The containers cannot be read.                                   │
-  ◈  ││     error: the container engine is not reachable. Start it, then press │
-  ◷  ││     R                                                                  │
-  ▦  ││     [ reload (R) ]                                                     │
-  ◌  │╰────────────────────────────────────────────────────────────────────────╯
- [▤] │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
+  ▭  │╭────────────────────────────────────────────────────────────────────────╮
+  ⌔  ││   ▾ ✗ The containers cannot be read.                                   │
+  ▬  ││     error: the container engine is not reachable. Start it, then press │
+  ▟  ││     R                                                                  │
+  ⬘  ││     [ Reload (R) ]                                                     │
+  ◍  │╰────────────────────────────────────────────────────────────────────────╯
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

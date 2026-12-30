@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  HOST                 ZUSTAND                              SCHLÜSSELTAUSCH          GESTÖRT 
-  ▸ ▣ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │> web.example.org      erreichbar                           -                nicht verfügbar 
-  ▸ ◷ Überwachung         │  db.example.org:2222  nicht erreichbar: qrelay verweigert  -                nicht verfügbar 
-  ▸ ▦ Software            │  new.example.org      noch nicht abgefragt                 -                nicht verfügbar 
-  ▸ ◌ Netzwerk            │  laptop (alice)       erreichbar                           -                nicht verfügbar 
-  ▸ ▤ Deployment          │                                                                                             
-    ⌖[Leitstelle]         │                                                                                             
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  HOST                 ZUSTAND                              SCHLÜSSELTAUSCH          GESTÖRT 
+  ▸ ⌔ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups             │> web.example.org      erreichbar                           -                nicht verfügbar 
+  ▸ ▟ Überwachung         │  db.example.org:2222  nicht erreichbar: qrelay verweigert  -                nicht verfügbar 
+  ▸ ⬘ Software            │  new.example.org      noch nicht abgefragt                 -                nicht verfügbar 
+  ▸ ◍ Netzwerk            │  laptop (alice)       erreichbar                           -                nicht verfügbar 
+  ▸ ➤ Deployment          │                                                                                             
+    ⊜[Leitstelle]         │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -24,7 +24,7 @@
                           │ ║ $ sudo qhost control route clear --output json               ║                            
                           │ ║   --host=web.example.org                                     ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -38,7 +38,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
+    ✲ Einstellungen       │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
   « Einklappen            │  ändert von sich aus nichts.                                                                
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

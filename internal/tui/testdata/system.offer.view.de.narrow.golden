@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Vorschläge                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ schließen  freigeben                               ↯ Aktionen  ⍰ Hilfe 
- [◎] │  ⚠ Begründung: „The new web hosts.“ Vorschlag h-0010 von Leitstelle     ▐
-  ▣  │    office                                                               ▐
-  ◈  │                                                                         ▐
-  ◷  │  Ja vergleicht den Host mit sudo mit dem Profil und zeigt jede Änderung ▐
-  ▦  │  mit ihren Befehlen. Vor deiner Antwort auf jenes Blatt ändert sich     ▐
-  ◌  │  nichts.                                                                ▐
-  ▤  │  Begründung: The new web hosts.                                         ▐
+  ⊞  │ ⊗ Schließen  ✓ Freigeben                             ↯ Aktionen  ? Hilfe 
+ [▭] │  ⚠ Begründung: „The new web hosts.“ Vorschlag h-0010 von Leitstelle     ▐
+  ⌔  │    office                                                               ▐
+  ▬  │                                                                         ▐
+  ▟  │  Ja vergleicht den Host mit sudo mit dem Profil und zeigt jede Änderung ▐
+  ⬘  │  mit ihren Befehlen. Vor deiner Antwort auf jenes Blatt ändert sich     ▐
+  ◍  │  nichts.                                                                ▐
+  ➤  │  Begründung: The new web hosts.                                         ▐
      │                                                                         ▐
      │  von          Leitstelle office                                         ▐
      │  eingereicht  10-30 09:00                                               ▐
@@ -15,10 +15,10 @@
      │  Zustand      offen                                                     ▐
      │                                                                         ▐
      │  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                ▐
-     │    > format: 1                                                          ▐
-     │    > # web hosts                                                        ▐
-─────│    > ssh:                                                               ▕
-  ⚙  │    >   harden: true                                                     ▕
-  »  │    >   port: 40222                                                      ▕
+─────│    > format: 1                                                          ▐
+  ✲  │    > # web hosts                                                        ▐
+     │    > ssh:                                                               ▕
+  »  │    >   harden: true                                                     ▕
+     │    >   port: 40222                                                      ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

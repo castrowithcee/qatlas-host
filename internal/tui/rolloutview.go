@@ -5,7 +5,6 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"slices"
 	"strings"
-	"unicode"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -125,15 +124,14 @@ func (m *Model) fillRollout() {
 // rolloutLabel names the commit: the group it works on while it runs, what it was about once it ended.
 func (m *Model) rolloutLabel() string {
 	r, t := &m.chg.ro, m.text
-	word := []rune(t.Lookup(textKeyCommit))
-	word[0] = unicode.ToUpper(word[0])
+	word := t.Lookup(textKeyCommit)
 	switch {
 	case len(r.items) == 1:
-		return t.Lookup(textWorkAction, string(word), m.groupName(r.items[0].group))
+		return t.Lookup(textWorkAction, word, m.groupName(r.items[0].group))
 	case r.running:
-		return t.Lookup(textBusyRun, string(word), r.at+1, len(r.items), m.groupName(r.items[r.at].group))
+		return t.Lookup(textBusyRun, word, r.at+1, len(r.items), m.groupName(r.items[r.at].group))
 	}
-	return t.Lookup(textWorkAction, string(word), t.Lookup(textRollGroups, len(r.items)))
+	return t.Lookup(textWorkAction, word, t.Lookup(textRollGroups, len(r.items)))
 }
 
 // rolloutCounts counts the groups by how they ended: succeeded, and every other way.

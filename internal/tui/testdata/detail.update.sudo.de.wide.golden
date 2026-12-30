@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │●Modus                                                                                      ▐
-  ▸ ◌ Netzwerk            │ manuell                                                             ▾  vorher: automatisch ▐
-  ▾ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Update-Regeln eines Stacks                                                                 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │●Modus                                                                                      ▐
+  ▸ ◍ Netzwerk            │ manuell                                                             ▾  vorher: automatisch ▐
+  ▾ ➤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
         Stacks            │ automatisch aktualisiert im Wartungsfenster, manuell nur auf Anforderung                   ▐
           Übersicht       │ Obergrenze                                                                                 ▐
          [Update-Regeln]  │ patch                                                                                    ▾ ▐
@@ -22,7 +22,7 @@
         Wartungsfenster   │ ║ $ sudo qhost stack settings set --file - --output json --    ║                           ▐
         Benachrichtigung… │─║   demo-stack                                                 ║───────────────────────────▐
         Webhooks          │ ║                                                              ║                           ▐
-        Backups           │ ║                              > abbrechen <  [ ja, mit sudo ] ║                         ▾ ▐
+        Backups           │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                         ▾ ▐
         Limits            │─╚══════════════════════════════════════════════════════════════╝───────────────────────────▐
                           │ Abstand (Sekunden)                                                                         ▐
                           │ 60                                                                                         ▐
@@ -34,7 +34,7 @@
                           │ APP_VERSION → example/app                                                                  ▕
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Set a credential                                                                           
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Credential                                                                                   
-  ▸ ◷ Monitoring          │ registry login                                                                           ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network             │Registry host                                                                                
-  ▾ ▤ Deployment          │ Registry.Example.test:5000                                                                  
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Set a credential                                                                           
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Credential                                                                                   
+  ▸ ▟ Monitoring          │ registry login                                                                           ▾  
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network             │Registry host                                                                                
+  ▾ ➤ Deployment          │ Registry.Example.test:5000                                                                  
         Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
         Changes           │Registry user                                                                                
         Runs              │ alice                                                                                       
@@ -21,7 +21,7 @@
         Limits            │ ║ $ sudo qhost credential set --output json --                 ║                            
                           │ ║   registry.registry.example.test-5000                        ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

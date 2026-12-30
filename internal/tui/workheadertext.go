@@ -27,8 +27,8 @@ const (
 func hostWorkEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textTitleWork:      "Running work",
-		textKeyWork:        "running work",
-		textAnswerProgress: "show progress",
+		textKeyWork:        "Running work",
+		textAnswerProgress: "Show progress",
 		textWorkAction:     "%s %s",
 		textWorkRun:        "Run %s",
 		textWorkWindow:     "Maintenance window",
@@ -51,7 +51,7 @@ func hostWorkEnglish() map[kittui.TextID]string {
 func hostWorkGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textTitleWork:      "Laufende Arbeit",
-		textKeyWork:        "laufende Arbeit",
+		textKeyWork:        "Laufende Arbeit",
 		textAnswerProgress: "Fortschritt zeigen",
 		textWorkAction:     "%s %s",
 		textWorkRun:        "Lauf %s",

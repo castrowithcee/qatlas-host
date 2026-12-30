@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✐ Update-Regeln  Backup  Compose  Prüfung  Zone  Menü  Zurück           ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Prüfung eines Stacks                                                                       
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
-  ▸ ◷ Überwachung         │  unverändert.                                                                               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │ Container-Prüfung                                                                          ▐
-  ▾ ▤ Deployment          │ an                                                                                       ▾ ▐
-        Stacks            │────────────────────────────────────────────────────────────────────────────────────────────▐
-          Übersicht       │ HTTP-Prüfung                                                                               ▐
-          Update-Regeln   │ an                                                                                       ▾ ▐
-          Backup          │────────────────────────────────────────────────────────────────────────────────────────────▐
-          Compose         │ Adresse (URL)                                                                              ▐
->        [Prüfung]        │ http://localhost:8080/health                                                               ▐
-        Änderungen        │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Läufe             │ Dienst                                                                                     ▐
-        Container         │ leer                                                                                       ▐
-        Vorschläge        │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Zugangsdaten      │ Port des Dienstes                                                                          ▐
-        Wartungsfenster   │ leer                                                                                       ▐
-        Benachrichtigung… │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Webhooks          │ Pfad                                                                                       ▐
-        Backups           │ /                                                                                          ▐
-        Limits            │────────────────────────────────────────────────────────────────────────────────────────────▐
+  ▸ ⊞ Übersicht           │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⊡ Prüfung  ⇥ Zone  ≣ Menü         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⌔ Sicherheit          │  Prüfung eines Stacks                                                                       
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
+  ▸ ⬘ Software            │  unverändert.                                                                               
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │ Container-Prüfung                                                                          ▐
+        Stacks            │ an                                                                                       ▾ ▐
+          Übersicht       │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Update-Regeln   │ HTTP-Prüfung                                                                               ▐
+          Backup          │ an                                                                                       ▾ ▐
+          Compose         │────────────────────────────────────────────────────────────────────────────────────────────▐
+>        [Prüfung]        │ Adresse (URL)                                                                              ▐
+        Änderungen        │ http://localhost:8080/health                                                               ▐
+        Läufe             │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Container         │ Dienst                                                                                     ▐
+        Vorschläge        │ leer                                                                                       ▐
+        Zugangsdaten      │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Wartungsfenster   │ Port des Dienstes                                                                          ▐
+        Benachrichtigung… │ leer                                                                                       ▐
+        Webhooks          │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Backups           │ Pfad                                                                                       ▐
+        Limits            │ /                                                                                          ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │ Schema                                                                                     ▐
                           │ http                                                                                     ▾ ▐
-                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │ Erwarteter Status                                                                          ▕
                           │ 200                                                                                        ▕
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │ Bereit innerhalb                                                                           ▕
                           │ 5m                                                                                         ▕
-                          │────────────────────────────────────────────────────────────────────────────────────────────▕
-──────────────────────────│                                                                                            ▕
-    ⚙ Einstellungen       │                                                                                             
+──────────────────────────│────────────────────────────────────────────────────────────────────────────────────────────▕
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

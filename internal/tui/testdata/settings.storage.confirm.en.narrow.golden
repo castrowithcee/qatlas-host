@@ -1,12 +1,12 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ details  ⇄ reload  close       ↯ actions  ⍰ help 
-  ◎  │Settings                                        × 
-  ▣  │ ⌕ Search…                                        
-  ╔═ Clean up stored data ═══════════════════════ × ═╗─ 
-  ║ ⚠ Delete everything that is older than its       ║as
-  ║   retention in every store, and give the space   ║  
-  ║   back?                                          ║  
+  ⊞  │ Details  ↻ Reload  ⌕ Search    ↯ Actions  ? Help 
+  ▭  │ ⌦ Clean up  ⇤ Close                              
+  ⌔  │Settings                                        × 
+  ╔═ Clean up stored data ═══════════════════════ × ═╗╮ 
+  ║ ⚠ Delete everything that is older than its       ║│ 
+  ║   retention in every store, and give the space   ║╯ 
+  ║   back?                                          ║as
  [║                                                  ║  
   ║ Only expired data goes, and it is gone for good. ║  
   ║ A store with no retention keeps all it has.      ║  
@@ -14,11 +14,11 @@
   ║ their stack.                                     ║  
   ║ $ sudo qhost storage clean --yes --output json   ║  
   ║                                                  ║  
-  ║                   > cancel <  [!yes, with sudo ] ║  
-  ╚══════════════════════════════════════════════════╝  
-     │                                                  
-─────│                                                  
-  ⚙  │                                                  
+  ║                   > Cancel <  [!Yes, with sudo ] ║  
+──╚══════════════════════════════════════════════════╝  
+  ✲  │      Action log           2.0 KiB  90d           
+     │      Run history             10 B  50 entries    
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

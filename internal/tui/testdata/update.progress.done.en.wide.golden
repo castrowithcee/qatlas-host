@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⌕ search  log  ► follow  ≣ wrap lines  timestamps  menu  ⇄ reload  close  ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Update of 2 stacks                                                 finished: 2 ok, 0 failed
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  demo-stack  ok                                                                             
-  ▸ ◷ Monitoring          │    APP_VERSION 1.4.2 -> 1.5.0  succeeded                                                    
-  ▸ ▦ Software            │      data-dirs  1s                                                                          
-  ▸ ◌ Network             │      backup  9s                                                                             
-  ▾ ▤ Deployment          │      pull  30s                                                                              
-       [Stacks]           │      up  12s                                                                                
-        Changes           │    APP_VERSION: 1.4.2 -> 1.5.0, succeeded                                                   
-        Runs              │  mail-relay  ok                                                                             
-        Containers        │    APP_VERSION: 1.4.2 -> 1.5.0, succeeded                                                   
-        Proposals         │                                                                                             
-        Credentials       │  Log of run 20261031T100000Z-demo-stack                                                     
-        Maintenance wind… │  step   backup                                                                             ▕
+  ▸ ⊞ Overview            │ ⌕ Search  Log  ► Follow  ‣ Wrap lines  ◷ Timestamps  ≣ Menu  ↻ Reload     ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ✕ Quit  ⇤ Close                                                                             
+  ▸ ⌔ Security            │  Update of 2 stacks                                                 finished: 2 ok, 0 failed
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  demo-stack  ok                                                                             
+  ▸ ⬘ Software            │    APP_VERSION 1.4.2 -> 1.5.0  succeeded                                                    
+  ▸ ◍ Network             │      data-dirs  1s                                                                          
+  ▾ ➤ Deployment          │      backup  9s                                                                             
+       [Stacks]           │      pull  30s                                                                              
+        Changes           │      up  12s                                                                                
+        Runs              │    APP_VERSION: 1.4.2 -> 1.5.0, succeeded                                                   
+        Containers        │  mail-relay  ok                                                                             
+        Proposals         │    APP_VERSION: 1.4.2 -> 1.5.0, succeeded                                                   
+        Credentials       │                                                                                             
+        Maintenance wind… │  Log of run 20261031T100000Z-demo-stack                                                     
         Notifications     │  info   backup 20261031T100001Z-0123abcd, 12.0 MiB                                         ▕
-        Webhooks          │  step   pull                                                                               ▐
+        Webhooks          │  step   pull                                                                               ▕
         Backups           │  info   pulling example/app:1.5.0                                                          ▐
         Limits            │  info   half a line                                                                        ▐
 ──────────────────────────│  step   up                                                                                 ▐
-    ⚙ Settings            │  result succeeded                                                                          ▐
-  « Collapse              │[ following ]  [ search ]  [ wrap lines off ]  [ timestamps off ]              lines 3-9 of 9
+    ✲ Settings            │  result succeeded                                                                          ▐
+  « Collapse              │[ Following ]  [ Search ]  [ Wrap lines off ]  [ Timestamps off ]              lines 4-9 of 9
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                    ⠋ Run web-shop 19:00:30  ● Update 2 stacks: succeeded

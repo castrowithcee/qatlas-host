@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Einstellungen eines Rezepts                                                                
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Diese Leitstelle weiß nicht, was für caddy auf dem Host gerade eingestellt ist. Die Felder   
-  ▸ ◷ Überwachung         │zeigen die Voreinstellungen, und was du speicherst, ersetzt dort jede Einstellung. Es läuft  
-  ▸ ▦ Software            │direkt, weil der Host es erlaubt.                                                            
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │E-Mail für Let's Encrypt                                                                     
-    ⌖[Leitstelle]         │ _                                                                                           
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Einstellungen eines Rezepts                                                                
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Diese Leitstelle weiß nicht, was für caddy auf dem Host gerade eingestellt ist. Die Felder   
+  ▸ ▟ Überwachung         │zeigen die Voreinstellungen, und was du speicherst, ersetzt dort jede Einstellung. Es läuft  
+  ▸ ⬘ Software            │direkt, weil der Host es erlaubt.                                                            
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │E-Mail für Let's Encrypt                                                                     
+    ⊜[Leitstelle]         │ _                                                                                           
                           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │An diese Adresse schreibt Let's Encrypt, wenn ein Zertifikat abläuft und nicht erneuert      
                           │wurde. Sie ist kein Geheimnis und steht im Caddyfile des Stacks. Leer lassen, um ohne        
@@ -38,7 +38,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

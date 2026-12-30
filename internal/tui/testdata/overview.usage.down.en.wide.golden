@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview           ▐│ open  menu  ⇄ reload  ✕ quit  back                                        ↯ actions  ⍰ help 
+  ▾ ⊞ Overview           ▐│ Open  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                    ↯ Actions  ? Help 
        [Overview]        ▐│  Host ──────────────────────────────────────────────────────────────────────────────────────
         Proposals        ▐│> Host service    unreachable                                                                
-  ▸ ◎ Host               ▐│  Monitoring ────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▐│  The host service cannot be reached. error: cannot talk to the service: connection refused  
-  ▸ ◈ Backups            ▕│  Deployment ────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Monitoring         ▕│  Attention                                                                                  
+  ▸ ▭ Host               ▐│  Monitoring ────────────────────────────────────────────────────────────────────────────────
+  ▸ ⌔ Security           ▐│  The host service cannot be reached. error: cannot talk to the service: connection refused  
+  ▸ ▬ Backups            ▕│  Deployment ────────────────────────────────────────────────────────────────────────────────
+  ▸ ▟ Monitoring         ▕│  Attention                                                                                  
 ──────────────────────────│  photo-album     rollback                                                                   
-    ⚙ Settings            │  demo-stack      ⚠ warnings                                                                 
+    ✲ Settings            │  demo-stack      ⚠ warnings                                                                 
   « Collapse              │  wiki            ⚠ warnings                                                                 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

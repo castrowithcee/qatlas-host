@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS            
-  ▸ ▣ Sicherheit          │      ───────────────────────────────────────────────────────────────────────────            
-  ▸ ◈ Backups             │  ▾ ■ eigener Stack demo-stack (2)                                                           
-  ▸ ◷ Überwachung         │>     demo-stack-app-1   ok        example.invalid/app:1.4.2  3h2m      0                    
-  ▸ ▦ Software            │      demo-stack-db-1    ungesund  example.invalid/db:16      1m        2                    
-  ▸ ◌ Netzwerk            │  ▾ ■ einzelne Container (1)                                                                 
-  ▾ ▤ Deployment          │      example-cache      ok        example.invalid/cache:7    45s       0                    
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS            
+  ▸ ⌔ Sicherheit          │      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ▬ Backups             │  ▾ ■ eigener Stack demo-stack (2)                                                           
+  ▸ ▟ Überwachung         │>     demo-stack-app-1   ok        example.invalid/app:1.4.2  3h2m      0                    
+  ▸ ⬘ Software            │      demo-stack-db-1    ungesund  example.invalid/db:16      1m        2                    
+  ▸ ◍ Netzwerk            │  ▾ ■ einzelne Container (1)                                                                 
+  ▾ ➤ Deployment          │      example-cache      ok        example.invalid/cache:7    45s       0                    
         Stacks            │  ▾ ■ fremdes Projekt legacy-blog (2)                                                        
         Änderungen        │      legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0                    
-        Läufe             │ ╔═ stop ═══════════════════════════════════════════════════ × ═╗h      0                    
+        Läufe             │ ╔═ Stop ═══════════════════════════════════════════════════ × ═╗h      0                    
        [Container]        │ ║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║Ordner] (1)                 
         Vorschläge        │ ║   stoppen (stop)?                                            ║       14                   
         Zugangsdaten      │ ║                                                              ║                            
@@ -24,7 +24,7 @@
                           │ ║ $ sudo qhost container stop --yes --output json --           ║                            
                           │ ║   0123456789ab                                               ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

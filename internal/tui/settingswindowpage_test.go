@@ -27,10 +27,10 @@ func TestWindowPageHasNoFormAndPointsToTheSchedule(t *testing.T) {
 
 func TestTheActionsOfTheWindowPageAct(t *testing.T) {
 	m := windowPageModel(t, toWindow...)
-	if !strings.Contains(shown(m), " own window ") {
+	if !strings.Contains(shown(m), " Own window ") {
 		t.Fatalf("no bar on the page:\n%s", m.render())
 	}
-	clickOn(t, m, " own window ")
+	clickOn(t, m, " Own window ")
 	contains(t, m, "Own window of")
 	// Discarding the own window form brings the page back.
 	send(m, "esc")

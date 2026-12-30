@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose  discard                ↯ actions  ⍰ help 
-  ◎  │  Withdraw a proposal                             
-  ▣  │                                                  
-  ◈  │Closes an open proposal of this station on the    
-  ◷  │host. A proposal that an administrator decided    
-  ▦  │already stays as it is.                           
-  ◌  │                                                  
-  ▤  │Proposal                                          
- [⌖] │ 10-28 10:00  Update the stack web             ▾  
+  ⊞  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
+  ▭  │  Withdraw a proposal                             
+  ⌔  │                                                  
+  ▬  │Closes an open proposal of this station on the    
+  ▟  │host. A proposal that an administrator decided    
+  ⬘  │already stays as it is.                           
+  ◍  │                                                  
+  ➤  │Proposal                                          
+ [⊜] │ 10-28 10:00  Update the stack web             ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Only open proposals can be withdrawn.             
      │                                                  
@@ -21,10 +21,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                            [ discard ]  [ save ] 
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │                            [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

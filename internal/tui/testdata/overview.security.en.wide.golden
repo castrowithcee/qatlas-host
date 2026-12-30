@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ open  menu  ⇄ reload  ✕ quit  back                                        ↯ actions  ⍰ help 
+  ▾ ⊞ Overview            │ Open  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                    ↯ Actions  ? Help 
        [Overview]         │  Host ──────────────────────────────────────────────────────────────────────────────────────
         Proposals         │> Host service                     reachable                                                 
-  ▸ ◎ Host                │  Proposals                        -                                                         
-  ▸ ▣ Security            │  Security ──────────────────────────────────────────────────────────────────────────────────
-  ▸ ◈ Backups             │╭─ Critical findings ─────────╮ ╭─ Important findings ───────╮ ╭─ Notes ────────────────────╮
-  ▸ ◷ Monitoring          ││              1              │ │             2              │ │             0              │
-  ▸ ▦ Software            │╰─────────────────────────────╯ ╰────────────────────────────╯ ╰────────────────────────────╯
-  ▸ ◌ Network             │  Checks that need root did not    ⚠ open Security > Assessment and press R                  
-  ▸ ▤ Deployment          │  run                                                                                        
+  ▸ ▭ Host                │  Proposals                        -                                                         
+  ▸ ⌔ Security            │  Security ──────────────────────────────────────────────────────────────────────────────────
+  ▸ ▬ Backups             │╭─ Critical findings ─────────╮ ╭─ Important findings ───────╮ ╭─ Notes ────────────────────╮
+  ▸ ▟ Monitoring          ││              1              │ │             2              │ │             0              │
+  ▸ ⬘ Software            │╰─────────────────────────────╯ ╰────────────────────────────╯ ╰────────────────────────────╯
+  ▸ ◍ Network             │  Checks that need root did not    ⚠ open Security > Assessment and press R                  
+  ▸ ➤ Deployment          │  run                                                                                        
                           │  Monitoring ────────────────────────────────────────────────────────────────────────────────
                           │╭─ CPU ───────────────────────╮ ╭─ Load ─────────────────────╮ ╭─ Memory ───────────────────╮
                           ││            42 %             │ │            1.00            │ │            25 %            │
@@ -34,7 +34,7 @@
                           │  wiki                             ⚠ warnings                                                
                           │  Recent runs                                                                                
 ──────────────────────────│  web-shop                         10-30 15:00  running                                      
-    ⚙ Settings            │  demo-stack                       10-30 14:02  succeeded                                    
+    ✲ Settings            │  demo-stack                       10-30 14:02  succeeded                                    
   « Collapse              │  web-shop                         10-30 12:00  rolled back                                  
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ angehaltene Stacks           ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ⚠ 300 neue Stacks in /srv/stacks-example sind   
-  ▣  │  angehalten und warten auf deine Entscheidung.   
-  ◈  │  Über der Grenze: 10 neue Stacks auf einmal.     
-  ◷  │          STACK                    VERSION  VERFÜG
-  ▦  │          ─────────────────────────────────────── 
-  ◌  │  ▾ [ ] ■ /srv/local-example (0)   lokal        … 
- [▤] │  ▾ [ ] ■ /srv/stacks-example (6)  Klon         … 
+  ⊞  │ ⊠ Angehaltene Stacks         ↯ Aktionen  ? Hilfe 
+  ▭  │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen 
+  ⌔  │ ⬚ Alle prüfen  Details  ⌕ Suchen  Markieren      
+  ▬  │ + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden      
+  ▟  │ ✕ Beenden                                        
+  ⬘  │  ⚠ 300 neue Stacks in /srv/stacks-example sind   
+  ◍  │  angehalten und warten auf deine Entscheidung.   
+ [➤] │  Über der Grenze: 10 neue Stacks auf einmal.     
+     │          STACK                    VERSION  VERFÜG
+     │          ─────────────────────────────────────── 
+     │  ▾ [ ] ■ /srv/local-example (0)   lokal        … 
+     │  ▾ [ ] ■ /srv/stacks-example (6)  Klon         … 
      │>     [ ] demo-stack               1.4.2    1.5.… 
      │      [ ] mail-relay               3.1      aktu… 
      │      [ ] old-tool                 -        unge… 
      │      [ ] photo-album              2.0.1    Fehl… 
      │      [ ] web-shop                 5.2.0,…  6.0.… 
-     │      [ ] wiki                     1.41.0   unge… 
+─────│      [ ] wiki                     1.41.0   unge… 
+  ✲  │                                                  
      │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

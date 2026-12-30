@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Änderungen         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⌕ Suchen  Log  schließen     ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Committen und ausrollen                         
-  ▣  │                                                  
-  ◈  │  STACK        ERGEBNIS        BEGRÜNDUNG         
-  ◷  │  ─────────────────────────────────────────────── 
-  ▦  │  demo-stack   erfolgreich                       ▐
-  ◌  │> mail-relay   zurückgerollt   the container exi…▐
- [▤] │  shop         nicht begonnen  changed since it …▕
+  ⊞  │ ⌕ Suchen  Log  ► Mitlaufen   ↯ Aktionen  ? Hilfe 
+  ▭  │ ‣ Zeilen umbrechen  ◷ Zeitstempel  ≣ Menü        
+  ⌔  │ ↻ Neu laden  ✕ Beenden  ⇤ Schließen              
+  ▬  │  Committen und ausrollen                         
+  ▟  │                                                  
+  ⬘  │  STACK        ERGEBNIS        BEGRÜNDUNG         
+  ◍  │  ─────────────────────────────────────────────── 
+ [➤] │  demo-stack   erfolgreich                       ▐
+     │> mail-relay   zurückgerollt   the container exi…▐
+     │  shop         nicht begonnen  changed since it …▕
      │╭─ mail-relay ─────────────────── zurückgerollt ─╮
      ││ /srv/stacks-example                            │
      ││ Commit 222222222222                            │
      ││ Lauf 20261031T100100Z-mail-relay               │
      ││ the container exited                           │
-     │╰────────────────────────────────────────────────╯
-     │  Log des Laufs 20261031T100100Z-mail-relay       
+─────│╰────────────────────────────────────────────────╯
+  ✲  │  Log des Laufs 20261031T100100Z-mail-relay       
      │  step   run mail-relay at 222222222222 (commit)  
-     │  result rolled-back                              
-─────│                                                  
-  ⚙  │                                                  
-  »  │[ mitlaufend ]  [ Suchen ]        Zeilen 1-2 von 2
+  »  │  result rolled-back                              
+     │[ Mitlaufend ]  [ Suchen ]        Zeilen 1-2 von 2
 ─────┴──────────────────────────────────────────────────
       ⠋ 1 laufend  ● Committen 3 Änderungen: gescheitert

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Prüfung eines Stacks                                                                       
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
-  ▸ ◷ Überwachung         │  unverändert.                                                                               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │ Port des Dienstes                                                                          ▕
-  ▾ ▤ Deployment          │ leer                                                                                       ▕
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Prüfung eines Stacks                                                                       
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
+  ▸ ▟ Überwachung         │  unverändert.                                                                               
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │ Port des Dienstes                                                                          ▕
+  ▾ ➤ Deployment          │ leer                                                                                       ▕
         Stacks            │────────────────────────────────────────────────────────────────────────────────────────────▕
           Übersicht       │ Pfad                                                                                       ▕
           Update-Regeln   │ /                                                                                          ▕
@@ -34,7 +34,7 @@
                           │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │                                                                                            ▐
 ──────────────────────────│                                                                                            ▐
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

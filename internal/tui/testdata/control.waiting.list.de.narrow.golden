@@ -1,22 +1,22 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Gruppe  Weg  Zurück          ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││     ⚠ Ein Host hat diese Leitstelle noch nicht │
-  ◈  ││       zugelassen.                              │
-  ◷  ││     Seine Ansicht zeigt den nächsten Schritt.  │
-  ▦  ││     [ Neu laden (R) ]                          │
-  ◌  │╰────────────────────────────────────────────────╯
-  ▤  │  HOST                 ZUSTAND    SCHLÜSSELTAUSCH 
- [⌖] │  ─────────────────────────────────────────────── 
+  ⊞  │ ⟫ Gruppe  ⊤ Weg              ↯ Aktionen  ? Hilfe 
+  ▭  │ ➤ Profil senden  + Gerät hinzufügen  Details     
+  ⌔  │ ⌕ Suchen  ⇰ Umzüge  ≣ Menü  ↻ Neu laden          
+  ▬  │ ✕ Beenden  ⇤ Zurück                              
+  ▟  │╭────────────────────────────────────────────────╮
+  ⬘  ││     ⚠ Ein Host hat diese Leitstelle noch nicht │
+  ◍  ││       zugelassen.                              │
+  ➤  ││     Seine Ansicht zeigt den nächsten Schritt.  │
+ [⊜] ││     [ Neu laden (R) ]                          │
+     │╰────────────────────────────────────────────────╯
+     │  HOST                 ZUSTAND    SCHLÜSSELTAUSCH 
+     │  ─────────────────────────────────────────────── 
      │> web.example.org      erreichb…  -               
-     │  db.example.org:2222  wartet a…  -               
-     │  new.example.org      nicht er…  -               
+─────│  db.example.org:2222  wartet a…  -               
+  ✲  │  new.example.org      nicht er…  -               
      │                                                  
+  »  │                                                  
      │                                                  
-     │                                                  
-─────│  Dieser Host stellt jedem Host der Liste alle 5  
-  ⚙  │  Minuten per SSH nur feste Lesefragen und ändert 
-  »  │  von sich aus nichts.                            
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

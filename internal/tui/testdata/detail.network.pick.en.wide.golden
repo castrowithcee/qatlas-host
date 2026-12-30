@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ choose  menu  ⇄ reload  ✕ quit  back                                      ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  Join the proxy network                                                                     
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│  SERVICE  NOTE                                                                              
-  ▸ ◷ Monitoring         ▐│  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software           ▐│> app                                                                                        
-  ▸ ◌ Network            ▐│  sniffer  Cannot join: service sniffer of stack demo-stack uses network_mode: host, so it … 
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ⊞ Overview           ▐│ Choose  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                  ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Join the proxy network                                                                     
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│  SERVICE  NOTE                                                                              
+  ▸ ▟ Monitoring         ▐│  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⬘ Software           ▐│> app                                                                                        
+  ▸ ◍ Network            ▐│  sniffer  Cannot join: service sniffer of stack demo-stack uses network_mode: host, so it … 
+  ▾ ➤ Deployment         ▐│                                                                                             
         Stacks           ▐│                                                                                             
          [Overview]      ▐│                                                                                             
           Update rules   ▐│                                                                                             
@@ -18,7 +18,7 @@
         Runs             ▕│                                                                                             
         Containers       ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

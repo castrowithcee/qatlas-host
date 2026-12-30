@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Monitoring         ▕│ ⌕ search  ► follow  period  ≣ wrap lines  timestamps  save log  back      ↯ actions  ⍰ help 
-  ▸ ▦ Software           ▐│  Service log                                                                 level from warn
-  ▸ ◌ Network            ▐│  WARN maintenance window without a bound source window="night shift"                        
-  ▾ ▤ Deployment         ▐│  ERROR registry unreachable                                                                 
-        Stacks           ▕│                                                                                             
+  ▸ ▟ Monitoring         ▕│ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
+  ▸ ⬘ Software           ▐│ ▿ Level  ⬘ Diagnose  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                       
+  ▸ ◍ Network            ▐│  Service log                                                                 level from warn
+  ▾ ➤ Deployment         ▐│  WARN maintenance window without a bound source window="night shift"                        
+        Stacks           ▕│  ERROR registry unreachable                                                                 
         Changes          ▕│                                                                                             
        [Runs]            ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]                 lines 1-2 of 2
+    ✲ Settings            │                                                                                             
+  « Collapse              │[ Following ]  [ Search ]  [ Period: all ]  [ Wrap lines off ]                 lines 1-2 of 2
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

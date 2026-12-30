@@ -1,16 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Fortschritt verwerfen  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Der notierte Fortschritt der Wiederherstellung ist unbrauchbar.         
-  ▣  │                                                                          
- [◈] │  Qatlas Host meldet: the progress of the guided restore cannot be used:  
-  ◷  │  it is damaged                                                           
-  ▦  │                                                                          
-  ◌  │  Verwirf ihn und beginne neu. Was wiederhergestellt ist, bleibt, und     
-  ▤  │  jeder Schritt findet heraus, was noch fehlt.                            
-     │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ⌫ Fortschritt verwerfen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                                                      
+  ⌔  │  Der notierte Fortschritt der Wiederherstellung ist unbrauchbar.         
+ [▬] │                                                                          
+  ▟  │  Qatlas Host meldet: the progress of the guided restore cannot be used:  
+  ⬘  │  it is damaged                                                           
+  ◍  │                                                                          
+  ➤  │  Verwirf ihn und beginne neu. Was wiederhergestellt ist, bleibt, und     
+     │  jeder Schritt findet heraus, was noch fehlt.                            
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:00

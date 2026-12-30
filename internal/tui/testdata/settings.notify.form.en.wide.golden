@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ toggle  discard                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  Add a notification channel                                                                 
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Name                                                                                         
-  ▸ ◷ Monitoring         ▐│ deploy-hook                                                                                 
-  ▸ ▦ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network            ▐│Type                                                                                         
-  ▾ ▤ Deployment         ▐│ webhook                                                                                  ▾  
+  ▸ ⊞ Overview           ▐│ Toggle  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Add a notification channel                                                                 
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Name                                                                                         
+  ▸ ▟ Monitoring         ▐│ deploy-hook                                                                                 
+  ▸ ⬘ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network            ▐│Type                                                                                         
+  ▾ ➤ Deployment         ▐│ webhook                                                                                  ▾  
         Stacks           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
         Changes          ▐│Events                                                                                       
         Runs             ▐│ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed      
@@ -18,7 +18,7 @@
        [Notifications]   ▕│space ticks. None ticked means all but proposal-submitted                                    
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

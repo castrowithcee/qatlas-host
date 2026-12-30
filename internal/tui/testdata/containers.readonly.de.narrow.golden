@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Log  ⇄ restart  stop  Details  ⌕ Suchen  Zurück      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╔═ Engine system ════════════════════════════════════════════════════════╗
-  ▣  │║       NAME               ZUSTAND   IMAGE          LAUFZEIT  NEUSTARTS  ║
-  ◈  │║       ───────────────────────────────────────────────────────────────  ║
-  ◷  │║   ▾ ■ eigener Stack demo-stack (2)                                   ▐ ║
-  ▦  │║ >     demo-stack-app-1   ok        example.inva…  3h2m      0        ▕ ║
-  ◌  │║       demo-stack-db-1    ungesund  example.inva…  1m        2        ▕ ║
- [▤] │╚════════════════════════════════════════════════════════════════════════╝
+  ⊞  │ ▯ Log  ⇄ Restart  ▮ Stop  Details  ⌕ Suchen          ↯ Aktionen  ? Hilfe 
+  ▭  │ ► Start  ◉ Stack-Details  Mehrere übernehmen  ≣ Menü  ↻ Neu laden        
+  ⌔  │ ✕ Beenden  ⇤ Zurück                                                      
+  ▬  │╔═ Engine system ════════════════════════════════════════════════════════╗
+  ▟  │║       NAME               ZUSTAND   IMAGE          LAUFZEIT  NEUSTARTS  ║
+  ⬘  │║       ───────────────────────────────────────────────────────────────  ║
+  ◍  │║ >     demo-stack-app-1   ok        example.inva…  3h2m      0        ▐ ║
+ [➤] │╚════════════════════════════════════════════════════════════════════════╝
      │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
      ││       NAME               ZUSTAND  IMAGE           LAUFZEIT  NEUSTARTS  │
      ││       ───────────────────────────────────────────────────────────────  │
@@ -15,10 +15,10 @@
      │╰────────────────────────────────────────────────────────────────────────╯
      │╭─ Engine rootless:carol, nur lesen ─────────────────────────────────────╮
      ││ Diese Engine hat keinen Deploy-Dienst: Ihre Container werden nur       │
-     ││ gezeigt, keine Taste wirkt auf sie.                                    │
-     ││       NAME            ZUSTAND   IMAGE             LAUFZEIT  NEUSTARTS  │
-─────││       ───────────────────────────────────────────────────────────────  │
-  ⚙  ││       ghost           ok        example.invalid…  20s       0        ▐ │
-  »  │╰────────────────────────────────────────────────────────────────────────╯
+─────││ gezeigt, keine Taste wirkt auf sie.                                    │
+  ✲  ││       NAME            ZUSTAND   IMAGE             LAUFZEIT  NEUSTARTS  │
+     ││       ───────────────────────────────────────────────────────────────  │
+  »  ││       ghost           ok        example.invalid…  20s       0        ▐ │
+     │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

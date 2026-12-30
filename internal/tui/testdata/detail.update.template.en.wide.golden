@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Tag filters                                                                                
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Variable                                                                                     
-  ▸ ◷ Monitoring          │ APP_VERSION                                                                              ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network             │Pattern                                                                                      
-  ▾ ▤ Deployment          │ ^[0-9]+\.[0-9]+\.[0-9]+$                                                                    
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Tag filters                                                                                
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Variable                                                                                     
+  ▸ ▟ Monitoring          │ APP_VERSION                                                                              ▾  
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network             │Pattern                                                                                      
+  ▾ ➤ Deployment          │ ^[0-9]+\.[0-9]+\.[0-9]+$                                                                    
         Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
           Overview        │Template                                                                                     
          [Update rules]   │ choose to fill the pattern                                                               ▾  
@@ -32,9 +32,9 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                      [ discard ]  [ apply ] 
+                          │                                                                      [ Discard ]  [ Apply ] 
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │  Matching tags, newest first: 1.5.0, 1.4.3, 1.4.2, and 7 more                               
+    ✲ Settings            │  Matching tags, newest first: 1.5.0, 1.4.3, 1.4.2, and 7 more                               
   « Collapse              │  Qatlas Host would choose: 1.5.0                                                            
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

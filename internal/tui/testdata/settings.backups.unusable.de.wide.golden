@@ -1,12 +1,12 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│ Menü  ⇄ Neu laden  ✕ Beenden  Zurück                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ▣ Sicherheit         ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups            ▐││   ▾ ✗ Der Backup-Schalter dieses Hosts ist nicht nutzbar.                                 │
-  ▸ ◷ Überwachung        ▐││     the host backup file cannot be used: /etc/qhost-deploy/backup.json is malformed. Die  │
-  ▸ ▦ Software           ▐││     Datei bleibt, wie sie ist. Behebe das oder lege sie beiseite.                         │
-  ▸ ◌ Netzwerk           ▐││     [ Neu laden (R) ]                                                                     │
-  ▾ ▤ Deployment         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▭ Host               ▕│ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                ↯ Aktionen  ? Hilfe 
+  ▸ ⌔ Sicherheit         ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups            ▐││   ▾ ✗ Der Backup-Schalter dieses Hosts ist nicht nutzbar.                                 │
+  ▸ ▟ Überwachung        ▐││     the host backup file cannot be used: /etc/qhost-deploy/backup.json is malformed. Die  │
+  ▸ ⬘ Software           ▐││     Datei bleibt, wie sie ist. Behebe das oder lege sie beiseite.                         │
+  ▸ ◍ Netzwerk           ▐││     [ Neu laden (R) ]                                                                     │
+  ▾ ➤ Deployment         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Stacks           ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
         Änderungen       ▐││ Die Wahl lässt sich hier nicht ändern.                                                    │
         Läufe            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -18,7 +18,7 @@
         Webhooks         ▐│                                                                                             
        [Backups]         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

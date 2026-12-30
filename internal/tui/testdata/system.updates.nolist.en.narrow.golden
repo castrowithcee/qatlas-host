@@ -1,16 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇄ refresh list  ✐ automatic updates  ⌕ search  back    ↯ actions  ⍰ help 
- [◎] │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ The package list of the source demo-baseos is not loaded yet.    │
-  ◈  ││     Without it nobody can tell which updates exist. Refreshing asks    │
-  ◷  ││     the package sources over the network and installs nothing.         │
-  ▦  ││     [ refresh list (l) ]                                               │
-  ◌  │╰────────────────────────────────────────────────────────────────────────╯
-  ▤  │  Automatic updates run without Qatlas Host, through unattended-upgrades. 
-     │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ↻ Refresh list  ✎ Automatic updates  ⌕ Search  ≣ Menu  ↯ Actions  ? Help 
+ [▭] │ ↻ Reload  ✕ Quit  ⇤ Back                                                 
+  ⌔  │╭────────────────────────────────────────────────────────────────────────╮
+  ▬  ││   ▾ ⚠ The package list of the source demo-baseos is not loaded yet.    │
+  ▟  ││     Without it nobody can tell which updates exist. Refreshing asks    │
+  ⬘  ││     the package sources over the network and installs nothing.         │
+  ◍  ││     [ Refresh list (l) ]                                               │
+  ➤  │╰────────────────────────────────────────────────────────────────────────╯
+     │  Automatic updates run without Qatlas Host, through unattended-upgrades. 
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

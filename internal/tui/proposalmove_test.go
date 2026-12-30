@@ -46,7 +46,7 @@ func TestMoveViewNamesTheStackTheStopAndThePortHint(t *testing.T) {
 	m := proposalOpen(t, b, true, moveProposalWebRow)
 	containsFlat(t, m, "move into a source", "stack: web", "/srv/example/web", "/srv/stacks/web",
 		"The project web moves from /srv/example/web into the source /srv/stacks", "stopped for a short time",
-		"publishes port 80 or 443", "Other stacks that are reached through it", "approve", "reject")
+		"publishes port 80 or 443", "Other stacks that are reached through it", "Approve", "Reject")
 	if len(b.proposalActs) != 0 {
 		t.Fatalf("something changed: %v", b.proposalActs)
 	}
@@ -60,7 +60,7 @@ func TestMoveViewNamesTheStackTheStopAndThePortHint(t *testing.T) {
 
 func TestMoveViewWithoutRootOffersTheKeys(t *testing.T) {
 	m := proposalOpen(t, moveProposalBackend(), false, moveProposalWebRow)
-	containsFlat(t, m, "move into a source", "publishes port 80 or 443", "approve", "reject")
+	containsFlat(t, m, "move into a source", "publishes port 80 or 443", "Approve", "Reject")
 }
 
 func TestMoveApproveRunsTheCommandWithTheFingerprintShown(t *testing.T) {

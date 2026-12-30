@@ -1,22 +1,22 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Gruppe  Weg  Zurück          ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╰───────────────────────────────────────────────╯▕
-  ▣  │╭─ Alarme: Speicher voll, letzte 24 h ──────────╮▕
-  ◈  ││ 2026-10-28 03:40:00  worker                   │▕
-  ◷  ││ 2026-10-27 22:15:00  demo (demo-app.service)  │▕
-  ▦  │╰───────────────────────────────────────────────╯▕
-  ◌  │╭─ Stacks ──────────────────────────────────────╮▕
-  ▤  ││ Dieser Host meldet seine Stacks nicht.        │▕
- [⌖] ││ Aktualisiere Qatlas Host dort, um sie zu      │▕
+  ⊞  │ ⟫ Gruppe  ⊤ Weg              ↯ Aktionen  ? Hilfe 
+  ▭  │ ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden          
+  ⌔  │ ✕ Beenden  ⇤ Zurück                              
+  ▬  ││ 2026-10-28 03:40:00  worker                   │▕
+  ▟  ││ 2026-10-27 22:15:00  demo (demo-app.service)  │▕
+  ⬘  │╰───────────────────────────────────────────────╯▕
+  ◍  │╭─ Stacks ──────────────────────────────────────╮▕
+  ➤  ││ Dieser Host meldet seine Stacks nicht.        │▕
+ [⊜] ││ Aktualisiere Qatlas Host dort, um sie zu      │▕
      ││ sehen.                                        │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Kopplung ────────────────────────────────────╮▕
      ││ Adresse                                 web.… │▕
      ││ Port                                    22    │▕
      ││ Über qrelay                             -     │▕
-     ││ Zuletzt genutzter Weg                   -     │▐
-     ││ Typ des Host-Keys                       ssh-… │▐
+     ││ Zuletzt genutzter Weg                   -     │▕
+     ││ Typ des Host-Keys                       ssh-… │▕
      ││ Kennung dieser Leitstelle auf dem Host  offi… │▐
      ││ Rolle                                   lesen │▐
      ││ Gekoppelt seit                          2026… │▐
@@ -35,10 +35,10 @@
      │╭─ Vorschläge ──────────────────────────────────╮▐
      ││ Diese Leitstelle hat auf dem Host die Rolle   │▐
      ││ lesen und kann nur zusehen. Für Vorschläge    │▐
-     ││ entfernt ein Admin des Hosts diese Leitstelle │▐
-     ││ unter Host > Leitstellen und lädt sie mit der │▐
-─────││ Rolle anfragen neu ein, danach koppelst du    │▐
-  ⚙  ││ unter Host > Leitstellen neu.                 │▐
-  »  │╰───────────────────────────────────────────────╯▐
+─────││ entfernt ein Admin des Hosts diese Leitstelle │▐
+  ✲  ││ unter Host > Leitstellen und lädt sie mit der │▐
+     ││ Rolle anfragen neu ein, danach koppelst du    │▐
+  »  ││ unter Host > Leitstellen neu.                 │▐
+     │╰───────────────────────────────────────────────╯▐
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -15,7 +15,7 @@ const (
 func engineEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textEngineHeading:    "Engine %s",
-		textKeyInstance:      "instance",
+		textKeyInstance:      "Instance",
 		textInstanceLine:     "Instance: %s",
 		textInstanceChoose:   "Choose the instance first.",
 		textInstanceChooseIn: "Several deploy services exist and none is the default. {instance} chooses the instance whose settings this page shows.",

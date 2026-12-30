@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ wählen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück         ↯ Aktionen  ⍰ Hilfe 
- [◎] │  cleo ändern                                                             
-  ▣  │                                                                          
-  ◈  │  ÄNDERUNG                                                                
-  ◷  │  ────────────────────────                                                
-  ▦  │> Zum Administrator machen                                                
-  ◌  │  Zugang zu Docker geben                                                  
-  ▤  │  Zu Gruppen hinzufügen                                                   
+  ⊞  │ Wählen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück     ↯ Aktionen  ? Hilfe 
+ [▭] │  cleo ändern                                                             
+  ⌔  │                                                                          
+  ▬  │  ÄNDERUNG                                                                
+  ▟  │  ────────────────────────                                                
+  ⬘  │> Zum Administrator machen                                                
+  ◍  │  Zugang zu Docker geben                                                  
+  ➤  │  Zu Gruppen hinzufügen                                                   
      │  Aus Gruppen entfernen                                                   
      │  Neues Passwort setzen                                                   
      │  SSH-Schlüssel hinzufügen                                                
@@ -15,10 +15,10 @@
      │  Sperren                                                                 
      │  Entsperren                                                              
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

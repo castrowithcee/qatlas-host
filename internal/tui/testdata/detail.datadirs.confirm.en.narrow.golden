@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │  Create data directories                         
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  Create data directories                         
   ╔═ Create data directories ════════════════════ × ═╗  
   ║ ⚠ Create the missing data directories of the     ║  
   ║   stack demo-stack and deploy it?                ║  
@@ -15,10 +15,10 @@
   ║   data/db                                        ║  
   ║   data/files                                     ║  
   ║                                                  ║─ 
-  ║                       > cancel <  [ yes, do it ] ║  
+──║                       > Cancel <  [ Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-─────│                                                  
-  ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

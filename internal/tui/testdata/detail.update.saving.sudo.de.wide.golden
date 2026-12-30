@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  Speichert und pusht nach example.test … 3 s                                                
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │●Modus                                                                                      ▐
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Update-Regeln eines Stacks                                                                 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  Speichert und pusht nach example.test … 3 s                                                
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │●Modus                                                                                      ▐
         Stacks            │ manuell                                                             ▾  vorher: automatisch ▐
           Übersicht       │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
          [Update-Regeln]  │ automatisch aktualisiert im Wartungsfenster, manuell nur auf Anforderung                   ▐
@@ -34,7 +34,7 @@
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │                                                                                            ▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                          ⠋ Speichert und pusht nach example.test 0:03 +1

@@ -1,12 +1,12 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│ ✐ einschalten  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                     ↯ Aktionen  ⍰ Hilfe 
-  ▸ ▣ Sicherheit         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups            ▐││ Backups auf diesem Host sind für alle Stacks aus, ein Rollback stellt darum nur den       │
-  ▸ ◷ Überwachung        ▐││ Commit wieder her.                                                                        │
-  ▸ ▦ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Netzwerk           ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ▭ Host               ▕│ ✎ Einschalten  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 ↯ Aktionen  ? Hilfe 
+  ▸ ⌔ Sicherheit         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups            ▐││ Backups auf diesem Host sind für alle Stacks aus, ein Rollback stellt darum nur den       │
+  ▸ ▟ Überwachung        ▐││ Commit wieder her.                                                                        │
+  ▸ ⬘ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◍ Netzwerk           ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│                                                                                             
         Stacks           ▐│                                                                                             
         Änderungen       ▐│                                                                                             
         Läufe            ▐│                                                                                             
@@ -18,7 +18,7 @@
         Webhooks         ▐│                                                                                             
        [Backups]         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

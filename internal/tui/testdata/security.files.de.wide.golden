@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ als bekannt markieren  Systemdateien prüfen  Zurück                     ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ZEIT              WAS GESCHAH                     BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
-  ▾ ▣ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────────────────── 
-        Bewertung         │> 2026-10-30 09:45  geänderte Systemdateien                   /etc (2 Dateie…                
-        SSH               │                      Datei                                   /etc/hosts                     
-        Firewall          │                      Datei                                   /etc/demo.conf                 
-          Regeln und Por… │  2026-10-29 02:00  neue Systemdateien                        /usr/local/bin…                
-          Gesperrte Adre… │                      Datei                                   /usr/local/bin…                
-       [Auffälligkeiten]  │                                                              und 6 weitere …                
-        Ersteinrichtung   │  2026-10-30 09:05  viele fehlgeschlagene Anmeldu…            203.0.113.9 12…  nein          
-  ▸ ◈ Backups             │  2026-10-30 08:40  Anmeldung von einem neuen Ort   ben       198.51.100.7     nein          
-  ▸ ◷ Überwachung         │  2026-10-29 17:02  neuer offener Port                        tcp/8443                       
-  ▸ ▦ Software            │  2026-10-28 07:30  Anmeldung von einem neuen Ort   alice     192.0.2.44       ja            
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ✓ Als bekannt markieren  ⬚ Systemdateien prüfen                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ✎ Automatische Reaktion  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
+  ▾ ⌔ Sicherheit          │  ZEIT              WAS GESCHAH                     BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
+        Bewertung         │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        SSH               │> 2026-10-30 09:45  geänderte Systemdateien                   /etc (2 Dateie…                
+        Firewall          │                      Datei                                   /etc/hosts                     
+          Regeln und Por… │                      Datei                                   /etc/demo.conf                 
+          Gesperrte Adre… │  2026-10-29 02:00  neue Systemdateien                        /usr/local/bin…                
+       [Auffälligkeiten]  │                      Datei                                   /usr/local/bin…                
+        Ersteinrichtung   │                                                              und 6 weitere …                
+  ▸ ▬ Backups             │  2026-10-30 09:05  viele fehlgeschlagene Anmeldu…            203.0.113.9 12…  nein          
+  ▸ ▟ Überwachung         │  2026-10-30 08:40  Anmeldung von einem neuen Ort   ben       198.51.100.7     nein          
+  ▸ ⬘ Software            │  2026-10-29 17:02  neuer offener Port                        tcp/8443                       
+  ▸ ◍ Netzwerk            │  2026-10-28 07:30  Anmeldung von einem neuen Ort   alice     192.0.2.44       ja            
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │  12 Änderungen erklärt.                                                                     
                           │                                                                                             
 ──────────────────────────│  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen Administratoren,   
-    ⚙ Einstellungen       │  SSH-Schlüsseln, Ports, Diensten und Cronjobs und vergleicht die Programmdateien einmal am  
+    ✲ Einstellungen       │  SSH-Schlüsseln, Ports, Diensten und Cronjobs und vergleicht die Programmdateien einmal am  
   « Einklappen            │  Tag.                                                                                       
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║═════════╗
-  ▸ ▣ Sich║   Aussehen         │ [ aufräumen ]                                                               ║         ║
-  ▸ ◈ Back║   Allgemein     ╔═ Gespeicherte Daten ═════════════════════════════════════ × ═╗                 ║         ║
-  ▸ ◷ Über║   Zeitplan      ║ Was dieser Speicher enthält und wie lange er es aufbewahrt.  ║                 ║═════════╝
-  ▸ ▦ Soft║   Host-Kanäle   ║                                                              ║                 ║─────────╮
-  ▸ ◌ Netz║ > Speicher      ║ Dienst            Host                                       ║                 ║         │
-  ▾ ▤ Depl║   Bereiche      ║ Name              Usage history                              ║                 ║         │
-       [St║                 ║ Größe             3.0 MiB                                    ║                 ║─────────╯
+  ▸ ⊞ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ▭ Host║ │ ⌕ Suchen…                                                                                    │ ║═════════╗
+  ▸ ⌔ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║         ║
+  ▸ ▬ Back║   Aussehen      ╔═ Gespeicherte Daten ═════════════════════════════════════ × ═╗                 ║         ║
+  ▸ ▟ Über║   Allgemein     ║ Was dieser Speicher enthält und wie lange er es aufbewahrt.  ║                 ║═════════╝
+  ▸ ⬘ Soft║   Zeitplan      ║                                                              ║                 ║─────────╮
+  ▸ ◍ Netz║   Host-Kanäle   ║ Dienst            Host                                       ║                 ║         │
+  ▾ ➤ Depl║ > Speicher      ║ Name              Usage history                              ║                 ║         │
+       [St║   Bereiche      ║ Größe             3.0 MiB                                    ║                 ║─────────╯
         Än║                 ║ Ältester Eintrag  2026-10-02 03:04                           ║                 ║          
         Lä║                 ║ Aufbewahrung      365d                                       ║                 ║          
         Co║                 ║                   1000 Einträge                              ║                 ║          
         Vo║                 ║                   raw 24h, minutes 7d                        ║                 ║          
         Zu║                 ║                                                              ║                 ║          
-        Wa║                 ║                                 > schließen <  [ aufräumen ] ║                 ║          
+        Wa║                 ║                                 > Schließen <  [ Aufräumen ] ║                 ║          
         Be║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Eins║                                                                                                  ║          
-  « Einkla║ enter Details  u aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
+    ✲ Eins║                                                                                                  ║          
+  « Einkla║ enter Details  u Aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

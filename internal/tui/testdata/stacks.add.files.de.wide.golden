@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ mit Remote  ⊗ abbrechen  ja, ausführen                                  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                        ▐
-  ▸ ▣ Sicherheit         ▐│                                                                                            ▐
-  ▸ ◈ Backups            ▐│  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn ▐
-  ▸ ◷ Überwachung        ▐│  seine Liste unverändert ist. Container dieser Stacks laufen bereits, ein Deploy würde     ▐
-  ▸ ▦ Software           ▐│  daher doppelte Container erzeugen und deren Ports doppelt belegen. Qatlas Host warnt nur. ▐
-  ▸ ◌ Netzwerk           ▐│                                                                                            ▐
-  ▾ ▤ Deployment         ▐│    Ordner: /srv/files-example                                                              ▐
+  ▸ ⊞ Übersicht          ▐│ ⟜ Mit Remote  ⊗ Abbrechen  ✓ Ja, ausführen                              ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                        ▐
+  ▸ ⌔ Sicherheit         ▐│                                                                                            ▐
+  ▸ ▬ Backups            ▐│  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn ▐
+  ▸ ▟ Überwachung        ▐│  seine Liste unverändert ist. Container dieser Stacks laufen bereits, ein Deploy würde     ▐
+  ▸ ⬘ Software           ▐│  daher doppelte Container erzeugen und deren Ports doppelt belegen. Qatlas Host warnt nur. ▐
+  ▸ ◍ Netzwerk           ▐│                                                                                            ▐
+  ▾ ➤ Deployment         ▐│    Ordner: /srv/files-example                                                              ▐
        [Stacks]          ▐│    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien) ▐
         Änderungen       ▐│    Eigentümer: root, Gruppe: root, Modus: 0755                                             ▐
         Läufe            ▐│    der Dienst kann ihn schreiben: nein                                                     ▐
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│    demo/compose.yaml                                                                       ▕
         Webhooks         ▕│                                                                                            ▕
 ──────────────────────────│  Ausgelassen (2), von den Stacks nicht gebraucht, per .gitignore von Git ausgenommen       ▕
-    ⚙ Einstellungen       │    demo/data: bind-mount (Stack demo)                                                      ▕
+    ✲ Einstellungen       │    demo/data: bind-mount (Stack demo)                                                      ▕
   « Einklappen            │    demo/notes.txt: not-referenced                                                          ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,16 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ so lassen                    ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ Neue Stacks warten auf deine             │
-  ◈  ││       Entscheidung.                            │
-  ◷  ││     12 neue Stacks sind seit Fr 2026-10-30     │
-  ▦  ││     14:00 angehalten, keiner davon läuft. Über │
-  ◌  ││     der Grenze: 256 Stacks insgesamt, 10 neue  │
- [▤] ││     Stacks auf einmal.                         │
+  ⊞  │ ✓ Alle starten lassen        ↯ Aktionen  ? Hilfe 
+  ▭  │ ✎ Grenze anheben  ⊠ Nächste Quelle  Markieren    
+  ⌔  │ ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden         
+  ▬  │ ⇤ So lassen                                      
+  ▟  │╭────────────────────────────────────────────────╮
+  ⬘  ││   ▾ ⚠ Neue Stacks warten auf deine             │
+  ◍  ││       Entscheidung.                            │
+ [➤] ││     12 neue Stacks sind seit Fr 2026-10-30     │
+     ││     14:00 angehalten, keiner davon läuft. Über │
+     ││     der Grenze: 256 Stacks insgesamt, 10 neue  │
+     ││     Stacks auf einmal.                         │
      │╰────────────────────────────────────────────────╯
      │  Angehaltene neue Stacks in /home/alice/stacks-e…
      │  Lass sie einmalig starten, hebe die Grenze an   
@@ -16,11 +19,8 @@
      │                                                  
      │      STACK    ORDNER        NACH DEM ZULASSEN    
      │      ─────────────────────────────────────────── 
-     │  [ ] alle (12)                                  ▐
-     │> [ ] new-001  apps/new-001  kann nicht starten:…▐
-     │  [ ] new-002  apps/new-002  kann nicht starten:…▐
-─────│  [ ] new-003  apps/new-003  kann nicht starten:…▕
-  ⚙  │  [ ] new-004  apps/new-004  startet             ▕
-  »  │  [ ] new-005  apps/new-005  startet             ▕
-─────┴──────────────────────────────────────────────────
-                                                        
+─────│  [ ] alle (12)                                  ▐
+  ✲  │> [ ] new-001  apps/new-001  kann nicht starten:…▐
+     │  [ ] new-002  apps/new-002  kann nicht starten:…▕
+  »  │  [ ] new-003  apps/new-003  kann nicht starten:…▕
+     │  [ ] new-004  apps/new-004  startet             ▕

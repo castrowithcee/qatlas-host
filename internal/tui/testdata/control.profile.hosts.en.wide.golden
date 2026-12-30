@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose profile  tick  ⌕ search  menu  ⇄ reload  ✕ quit  back              ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Send a profile                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Tick the hosts that get the profile. A host assigns it directly where it permits that, else
-  ▸ ◷ Monitoring          │  it gets a proposal.                                                                        
-  ▸ ▦ Software            │  1 ticked                                                                                   
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │      HOST                 PROFILE       GROUP   STATE                          VERSION      
-    ⌖[Control]            │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⊞ Overview            │ Choose profile  Tick  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back          ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Send a profile                                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Tick the hosts that get the profile. A host assigns it directly where it permits that, else
+  ▸ ▟ Monitoring          │  it gets a proposal.                                                                        
+  ▸ ⬘ Software            │  1 ticked                                                                                   
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │      HOST                 PROFILE       GROUP   STATE                          VERSION      
+    ⊜[Control]            │      ────────────────────────────────────────────────────────────────────────────────────── 
                           │  [-] All that take a profile (4)                                                            
                           │  [ ] Group Family (2)                                                                       
                           │> [x] web.example.org      possible      -       reachable                      v0.13.0-rc.1 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

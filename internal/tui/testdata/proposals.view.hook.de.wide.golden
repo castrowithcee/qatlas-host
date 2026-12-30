@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ schließen  freigeben                                                  ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  ⚠ Begründung: „disk is filling up“ Vorschlag h-0010 von ana                                
+  ▸ ⊞ Übersicht           │ ⊗ Schließen  ✓ Freigeben                                                ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  ⚠ Begründung: „disk is filling up“ Vorschlag h-0010 von ana                                
         Benutzer          │                                                                                             
         Gruppen           │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben, liest den    
         Ordner            │  Vorschlag und das, worauf er wirkt, noch einmal und führt dann denselben Befehl aus wie    
@@ -12,12 +12,12 @@
         Leitstellen       │  von          ana (1001)                                                                    
         Dienste           │  eingereicht  10-30 15:00                                                                   
         Profile           │  läuft ab     11-13 15:00                                                                   
-  ▸ ▣ Sicherheit          │  Zustand      offen                                                                         
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Vorgeschlagen                                                                              
-  ▸ ▦ Software            │    Kein weiterer Inhalt: Der Vorschlag bittet darum, den Webhook-Empfänger mit der Unit     
-  ▸ ◌ Netzwerk            │    dieses Programms neu zu starten.                                                         
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │  Zustand      offen                                                                         
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Vorgeschlagen                                                                              
+  ▸ ⬘ Software            │    Kein weiterer Inhalt: Der Vorschlag bittet darum, den Webhook-Empfänger mit der Unit     
+  ▸ ◍ Netzwerk            │    dieses Programms neu zu starten.                                                         
+  ▸ ➤ Deployment          │                                                                                             
                           │  Wirkung bei Anwendung jetzt                                                                
                           │    Der Webhook-Empfänger (hört auf 127.0.0.1:8099, 2 Hooks) wird neu gestartet, ist also    
                           │    kurz nicht erreichbar, und ein Aufruf in diesem Moment geht verloren. Weicht seine Unit- 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

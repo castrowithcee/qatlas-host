@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ⚠ Vorschlag p-0020 freigeben und diese Freigabe anlegen?                                   
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und legt dann 
-  ▸ ◷ Überwachung         │  die Freigabe an, so wie qhost grant add sie anlegt. Er lehnt ab und wendet nichts an, wenn 
-  ▸ ▦ Software            │  der Vorschlag oder die Freigabe nicht die gezeigte ist. Die Freigabe gilt für den Benutzer 
-  ▸ ◌ Netzwerk            │  und jeden Agenten unter diesem Konto.                                                      
-  ▾ ▤ Deployment          │    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als dauerhafte Freigabe.     
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Vorschlag p-0020 freigeben und diese Freigabe anlegen?                                   
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und legt dann 
+  ▸ ▟ Überwachung         │  die Freigabe an, so wie qhost grant add sie anlegt. Er lehnt ab und wendet nichts an, wenn 
+  ▸ ⬘ Software            │  der Vorschlag oder die Freigabe nicht die gezeigte ist. Die Freigabe gilt für den Benutzer 
+  ▸ ◍ Netzwerk            │  und jeden Agenten unter diesem Konto.                                                      
+  ▾ ➤ Deployment          │    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als dauerhafte Freigabe.     
         Stacks            │    angefragter Ablauf: nach Ende von 2030-01-31 (UTC)                                       
         Änderungen        │    Begründung des Einreichers, wie geschrieben                                              
         Läufe             │    > Our deploy bot restarts the demo app after each release.                               
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

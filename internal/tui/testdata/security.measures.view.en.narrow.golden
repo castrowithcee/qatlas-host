@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Overview › Proposals (2)                                
 ─────┬──────────────────────────────────────────────────────────────────────────
- [◉] │ ⊗ close  approve                                       ↯ actions  ⍰ help 
-  ◎  │  ⚠ Why proposed: “Suspicion of a break-in: deploy logged in from        ▐
-  ▣  │    203.0.113.9.” Proposal h-0100 from Qatlas Host itself                ▐
-  ◈  │                                                                         ▐
-  ◷  │  Yes goes on to the question that shows the commands. Nothing is applied▐
-  ▦  │  before you answer that one.                                            ▐
-  ◌  │  why proposed: Suspicion of a break-in: deploy logged in from           ▐
-  ▤  │  203.0.113.9.                                                           ▐
+ [⊞] │ ⊗ Close  ✓ Approve                                     ↯ Actions  ? Help 
+  ▭  │  ⚠ Why proposed: “Suspicion of a break-in: deploy logged in from        ▐
+  ⌔  │    203.0.113.9.” Proposal h-0100 from Qatlas Host itself                ▐
+  ▬  │                                                                         ▐
+  ▟  │  Yes goes on to the question that shows the commands. Nothing is applied▐
+  ⬘  │  before you answer that one.                                            ▐
+  ◍  │  why proposed: Suspicion of a break-in: deploy logged in from           ▐
+  ➤  │  203.0.113.9.                                                           ▐
      │                                                                         ▐
      │  from       Qatlas Host itself                                          ▐
      │  submitted  10-30 16:00                                                 ▐
@@ -15,10 +15,10 @@
      │  state      open                                                        ▐
      │  Occasion   Suspicion of a break-in, see Security > Unusual activity    ▐
      │                                                                         ▐
-     │  The change                                                             ▐
-     │    Lock deploy: no login is possible any more, with a password or an SSH▐
-─────│    key.                                                                 ▐
-  ⚙  │                                                                         ▐
-  »  │  Commands, as typed by hand                                             ▕
+─────│  The change                                                             ▐
+  ✲  │    Lock deploy: no login is possible any more, with a password or an SSH▐
+     │    key.                                                                 ▐
+  »  │                                                                         ▐
+     │  Commands, as typed by hand                                             ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Läufe              
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  STACK        START        ERGEBNIS              
-  ▣  │  ─────────────────────────────────────────────── 
-  ◈  │  web-shop     10-30 15:00  läuft                 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  STACK        START        ERGEBNIS              
+  ⌔  │  ─────────────────────────────────────────────── 
+  ▬  │  web-shop     10-30 15:00  läuft                 
   ╔═ Erledigt ═══════════════════════════════════ × ═╗  
   ║ Stack demo-stack läuft wieder auf den Versionen  ║  
   ║ vor dem Update-Lauf 20261030T140200Z-0000000c.   ║… 
@@ -14,11 +14,11 @@
   ║ lassen ihn in Ruhe. Gib ihn mit unpin in Stacks  ║  
   ║ wieder frei.                                     ║  
   ║                                                  ║  
-  ║                                    > schließen < ║  
-  ╚══════════════════════════════════════════════════╝  
+  ║                                    > Schließen < ║  
+──╚══════════════════════════════════════════════════╝  
+  ✲  │                                                  
      │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

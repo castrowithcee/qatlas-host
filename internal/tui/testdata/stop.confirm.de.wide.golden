@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
-  ▸ ▣ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
-  ▸ ◈ Backups            ▐│>╔═ stop ═══════════════════════════════════════════════════ × ═╗oyt   1 Warnung             
-  ▸ ◷ Überwachung        ▐│ ║ ⚠ demo-stack stoppen (stop) und gestoppt lassen, bis er      ║oppt  keine                 
-  ▸ ▦ Software           ▐│ ║   gestartet wird?                                            ║ernt  keine                 
-  ▸ ◌ Netzwerk           ▐│ ║                                                              ║back  1 Fehler              
-  ▾ ▤ Deployment         ▐│ ║ Stoppt die Container des Stacks, ohne sie zu entfernen. Der  ║t     keine                 
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ⌔ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
+  ▸ ▬ Backups            ▐│>╔═ Stop ═══════════════════════════════════════════════════ × ═╗oyt   1 Warnung             
+  ▸ ▟ Überwachung        ▐│ ║ ⚠ demo-stack stoppen (stop) und gestoppt lassen, bis er      ║oppt  keine                 
+  ▸ ⬘ Software           ▐│ ║   gestartet wird?                                            ║ernt  keine                 
+  ▸ ◍ Netzwerk           ▐│ ║                                                              ║back  1 Fehler              
+  ▾ ➤ Deployment         ▐│ ║ Stoppt die Container des Stacks, ohne sie zu entfernen. Der  ║t     keine                 
        [Stacks]          ▐│ ║ Stack bleibt gestoppt, bis er gestartet wird: Commits, das   ║nnt   2 Warnungen           
         Änderungen       ▕│ ║ Wartungsfenster und Updates lassen ihn aus.                  ║                            
         Läufe            ▕│ ║                                                              ║                            
-        Container        ▕│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Container        ▕│ ║                             > Abbrechen <  [ Ja, ausführen ] ║                            
         Vorschläge       ▕│ ╚══════════════════════════════════════════════════════════════╝                            
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -272,7 +272,7 @@ func profileDriftEnglish() map[kittui.TextID]string {
 		textDriftRecipeByHand:       "recipe %s is set up under Software > Recipes",
 		textDriftAreaOff:            "purpose area %s is off",
 		textDriftAreaDocker:         "purpose area %s needs Docker first: install the recipe docker under Software > Recipes",
-		textKeyProfileApply:         "match host",
+		textKeyProfileApply:         "Match host",
 		textAskDrift:                "Bring %s on this host to the profile of the layer %s?",
 		textWhatDrift:               "This is one change of the host. The page then compares again and offers the next difference.",
 		textOvProfileLabel:          "Profile",

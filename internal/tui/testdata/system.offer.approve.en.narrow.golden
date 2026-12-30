@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  yes, with sudo  tick  next change            ↯ actions  ⍰ help 
- [◎] │  ⚠ Assign the profile of the control station office to the layer Role   ▐
-  ▣  │    and run the ticked changes?                                          ▐
-  ◈  │                                                                         ▐
-  ◷  │  The profile is assigned first, then the changes run one after the      ▕
-  ▦  │  other, each with its own entry under Host > Changes. The first that    ▕
-  ◌  │  fails ends the run, and what ran before it stays. What does not run    ▕
-  ▤  │  stays a difference under Host > Profiles.                              ▕
+  ⊞  │ ⊗ Cancel  ✓ Yes, with sudo  Tick  ⇥ Next change        ↯ Actions  ? Help 
+ [▭] │  ⚠ Assign the profile of the control station office to the layer Role   ▐
+  ⌔  │    and run the ticked changes?                                          ▐
+  ▬  │                                                                         ▐
+  ▟  │  The profile is assigned first, then the changes run one after the      ▕
+  ⬘  │  other, each with its own entry under Host > Changes. The first that    ▕
+  ◍  │  fails ends the run, and what ran before it stays. What does not run    ▕
+  ➤  │  stays a difference under Host > Profiles.                              ▕
      │                                                                         ▕
      │  why proposed: The new web hosts.                                       ▕
      │                                                                         ▕
@@ -15,10 +15,10 @@
      │    > format: 1                                                          ▕
      │    > # web hosts                                                        ▕
      │    > ssh:                                                               ▕
-     │    >   harden: true                                                     ▕
-     │    >   port: 40222                                                      ▕
-─────│    > firewall:                                                          ▕
-  ⚙  │    >   ports: []                                                        ▕
-  »  │    > updates:                                                           ▕
+─────│    >   harden: true                                                     ▕
+  ✲  │    >   port: 40222                                                      ▕
+     │    > firewall:                                                          ▕
+  »  │    >   ports: []                                                        ▕
+     │    > updates:                                                           ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

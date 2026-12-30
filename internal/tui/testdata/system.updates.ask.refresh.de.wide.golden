@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Benutzer          ││   ▾ ⚠ Der Host braucht einen Neustart.                                                    │
         Gruppen           ││     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter.  │
         Ordner            ││     Drücke p, um zu sehen, welche Pakete das sind.                                        │
@@ -12,17 +12,17 @@
         Leitstellen       │                                                                                             
         Dienste           │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                
         Profile           │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗───────────                 
-  ▸ ▣ Sicherheit          │>║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║                            
-  ▸ ◈ Backups             │ ║                                                              ║                            
-  ▸ ◷ Überwachung         │ ║ Die Paketverwaltung fragt die Paketquellen über das          ║se verteilt                 
-  ▸ ▦ Software            │ ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║                            
-  ▸ ◌ Netzwerk            │ ║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║                            
-  ▸ ▤ Deployment          │ ║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║                            
+  ▸ ⌔ Sicherheit          │>║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║                            
+  ▸ ▬ Backups             │ ║                                                              ║                            
+  ▸ ▟ Überwachung         │ ║ Die Paketverwaltung fragt die Paketquellen über das          ║se verteilt                 
+  ▸ ⬘ Software            │ ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║                            
+  ▸ ◍ Netzwerk            │ ║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║                            
+  ▸ ➤ Deployment          │ ║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║                            
                           │ ║ Minuten darauf.                                              ║                            
                           │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
                           │ ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

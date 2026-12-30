@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  RECIPE       STATE             VERSION  DESCRIPTION                                        
-  ▸ ▣ Security            │  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │  Demo viewer  installed         2.0-1    An invented tool for the tests.                    
-  ▸ ◷ Monitoring          │  Test stack   correction ready           Runs one test container as a stack. Only for test… 
-  ▾ ▦ Software            │> Test tool    correction ready  1.0-1    Installs one test package. Only for tests.         
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  RECIPE       STATE             VERSION  DESCRIPTION                                        
+  ▸ ⌔ Security            │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups             │  Demo viewer  installed         2.0-1    An invented tool for the tests.                    
+  ▸ ▟ Monitoring          │  Test stack   correction ready           Runs one test container as a stack. Only for test… 
+  ▾ ⬘ Software            │> Test tool    correction ready  1.0-1    Installs one test package. Only for tests.         
        [Recipes]          │                                                                                             
         Routes            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
                           │ ║ ⚠ Apply the correction of Test tool?                         ║                            
                           │ ║                                                              ║                            
@@ -24,7 +24,7 @@
                           │ ║ $ [builtin] recipe-state configure test-tool < <recorded     ║                            
                           │ ║   state>                                                     ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Kanal entfernen                                                  p-0050 
-  ▣  │                                                                          
-  ◈  │  Begründung: the channel is not read any more                            
-  ◷  │                                                                          
-  ▦  │  von          ana (1001)                                                 
-  ◌  │  eingereicht  10-30 15:00                                                
- [▤] │  läuft ab     11-13 15:00                                                
+  ⊞  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                                                      
+  ⌔  │  Kanal entfernen                                                  p-0050 
+  ▬  │                                                                          
+  ▟  │  Begründung: the channel is not read any more                            
+  ⬘  │                                                                          
+  ◍  │  von          ana (1001)                                                 
+ [➤] │  eingereicht  10-30 15:00                                                
+     │  läuft ab     11-13 15:00                                                
      │  Zustand      offen                                                      
      │                                                                          
      │  Vorgeschlagen                                                           
@@ -16,9 +17,8 @@
      │  Wirkung bei Anwendung jetzt                                             
      │    Der Kanal ops (webhook) wird entfernt, zusammen mit den Zugangsdaten, 
      │    die für ihn gespeichert sind, etwa einer Adresse oder einem Token.    
-     │    Sie lassen sich nicht zurückholen. Er sendete an: die im              
-─────│    Zugangsspeicher abgelegte Adresse, die hier nicht angezeigt wird. Ein 
-  ⚙  │    Mensch kann den Kanal wieder anlegen.                                 
+─────│    Sie lassen sich nicht zurückholen. Er sendete an: die im              
+  ✲  │    Zugangsspeicher abgelegte Adresse, die hier nicht angezeigt wird. Ein 
+     │    Mensch kann den Kanal wieder anlegen.                                 
   »  │    WARNUNG: Danach erreichen diese Ereignisse keinen Kanal mehr: failed. 
-─────┴──────────────────────────────────────────────────────────────────────────
-                                                                                
+     │                                                                          

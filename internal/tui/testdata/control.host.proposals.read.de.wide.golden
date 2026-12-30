@@ -1,17 +1,17 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe  Weg  ⌾ Schlüssel zeigen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück   ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                ││ Alarme                   2                                                               │▕
-  ▸ ▣ Sicherheit          ││ Letztes Backup           2026-10-28 03:05:00 ok                                          │▕
-  ▸ ◈ Backups             ││ Offene Updates           7 (2 Sicherheit), Neustart                                      │▕
-  ▸ ◷ Überwachung         ││ Neustart nötig           ja                                                              │▕
-  ▸ ▦ Software            ││ Paketliste aktualisiert  2026-10-28 06:00:00                                             │▕
-  ▸ ◌ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  ▸ ▤ Deployment          │╭─ Dateisysteme ───────────────────────────────────────────────────────────────────────────╮▕
-    ⌖[Leitstelle]         ││ /  40.0 GiB / 100.0 GiB  40 %                                                            │▕
+  ▸ ⊞ Übersicht           │ ⟫ Gruppe  ⊤ Weg  ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
+  ▸ ⌔ Sicherheit          ││ Letztes Backup           2026-10-28 03:05:00 ok                                          │▕
+  ▸ ▬ Backups             ││ Offene Updates           7 (2 Sicherheit), Neustart                                      │▕
+  ▸ ▟ Überwachung         ││ Neustart nötig           ja                                                              │▕
+  ▸ ⬘ Software            ││ Paketliste aktualisiert  2026-10-28 06:00:00                                             │▕
+  ▸ ◍ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  ▸ ➤ Deployment          │╭─ Dateisysteme ───────────────────────────────────────────────────────────────────────────╮▕
+    ⊜[Leitstelle]         ││ /  40.0 GiB / 100.0 GiB  40 %                                                            │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Alarme: Speicher voll, letzte 24 h ─────────────────────────────────────────────────────╮▕
-                          ││ 2026-10-28 03:40:00  worker                                                              │▐
+                          ││ 2026-10-28 03:40:00  worker                                                              │▕
                           ││ 2026-10-27 22:15:00  demo (demo-app.service)                                             │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────╮▐
@@ -38,7 +38,7 @@
                           │╭─ Vorschläge ─────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Diese Leitstelle hat auf dem Host die Rolle lesen und kann nur zusehen. Für Vorschläge   │▐
 ──────────────────────────││ entfernt ein Admin des Hosts diese Leitstelle unter Host > Leitstellen und lädt sie mit  │▐
-    ⚙ Einstellungen       ││ der Rolle anfragen neu ein, danach koppelst du unter Host > Leitstellen neu.             │▐
+    ✲ Einstellungen       ││ der Rolle anfragen neu ein, danach koppelst du unter Host > Leitstellen neu.             │▐
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

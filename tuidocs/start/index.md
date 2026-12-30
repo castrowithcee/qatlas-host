@@ -25,7 +25,7 @@ The interface has a main point for each job on the host. Deployment and Control 
 - {help} or {help.f9} opens the help of the screen. Back closes it and returns to the screen you left.
 - {help.outline} opens the overview and {search} the search.
 - {menu} opens the menu with all main points and their pages, and Settings at its end.
-- The actions of a page stand in the bar at the top, where a click runs one. Many carry an icon, chosen with Icons in Settings > Appearance. What does not fit there stays in the action overview ({keys}).
+- The actions of a page stand in the bar at the top, where a click runs one. Many carry an icon, chosen with Icons in Settings > Appearance. The bar breaks into further rows where the width does not hold them. In a small window buttons show their icon alone or drop out, and the action overview ({keys}) lists them.
 - In lists and tables a click marks a row and a double click opens it. In the Overview one click opens.
 - A right click, a click with Alt or a long press on an entry of a list, a table or the file browser marks it and opens its context menu with the actions that act on it now. Each of them stands in the action overview ({keys}) too. Settings > General switches the right click off for a terminal or multiplexer with a menu of its own; the other two ways stay.
 - With the mouse on, what a click would act on is highlighted under the pointer, and a tooltip beside it says what the click does and names its key. Settings > General switches the tooltips off.

@@ -36,9 +36,9 @@ const (
 
 func remoteEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyRemote:           "add remote",
-		textAnswerWithRemote:    "with a remote",
-		textAnswerPush:          "put and push",
+		textKeyRemote:           "Add remote",
+		textAnswerWithRemote:    "With a remote",
+		textAnswerPush:          "Put and push",
 		textTitleRemote:         "Add a remote",
 		textHintRemoteURL:       "address of the repository for the marked stack folder. It is compared before anything changes",
 		textFolderHasRemote:     "This stack folder runs against a remote already.",
@@ -70,8 +70,8 @@ func remoteEnglish() map[kittui.TextID]string {
 func remoteGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyRemote:           "Remote hinzufügen",
-		textAnswerWithRemote:    "mit Remote",
-		textAnswerPush:          "setzen und pushen",
+		textAnswerWithRemote:    "Mit Remote",
+		textAnswerPush:          "Setzen und pushen",
 		textTitleRemote:         "Remote hinzufügen",
 		textHintRemoteURL:       "Adresse des Repositorys für den markierten Stack-Ordner. Sie wird verglichen, bevor sich etwas ändert",
 		textFolderHasRemote:     "Dieser Stack-Ordner läuft schon gegen ein Remote.",

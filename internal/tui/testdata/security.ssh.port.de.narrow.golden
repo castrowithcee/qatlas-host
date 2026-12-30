@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › SSH                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Portwechsel bestätigen  Zone  Menü  ⇄ Neu laden    ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
->[▣] ││   ▾ ⚠ Der Wechsel von SSH auf Port 40222 wartet auf deine             │▐
-  ◈  ││       Bestätigung.                                                    │▐
-  ◷  ││     Frist: noch 7 Min..                                               │▐
-  ▦  ││     Öffne eine neue SSH-Anmeldung über Port 40222, starte dort Qatlas │▐
-  ◌  ││     Host und bestätige auf dieser Seite. Nur eine Anmeldung über den  │▐
-  ▤  ││     neuen Port kann bestätigen. Ohne sie nimmt der Host die Änderung  │▐
+  ⊞  │ + Portwechsel bestätigen  ⇥ Zone  ≣ Menü             ↯ Aktionen  ? Hilfe 
+  ▭  │ ↻ Neu laden  ✕ Beenden                                                   
+>[⌔] │╭───────────────────────────────────────────────────────────────────────╮▐
+  ▬  ││   ▾ ⚠ Der Wechsel von SSH auf Port 40222 wartet auf deine             │▐
+  ▟  ││       Bestätigung.                                                    │▐
+  ⬘  ││     Frist: noch 7 Min..                                               │▐
+  ◍  ││     Öffne eine neue SSH-Anmeldung über Port 40222, starte dort Qatlas │▐
+  ➤  ││     Host und bestätige auf dieser Seite. Nur eine Anmeldung über den  │▐
+     ││     neuen Port kann bestätigen. Ohne sie nimmt der Host die Änderung  │▐
      ││     von selbst zurück, und SSH behält den alten Port.                 │▐
      ││     Kommt diese Anmeldung nicht durch, sperrt womöglich eine Firewall │▐
-     ││     deines Anbieters den Port. Gib ihn auch dort frei. Qatlas Host    │▐
-     ││     führt die Firewall diese╭─────────────────────────────────────────╮▐
-     ││     dort selbst frei.       │ ⚠ Warnung: Eine Änderung an diesem Host │▐
-     ││     [ Portwechsel bestätigen│   wird um 10-30 15:07 zurückgenommen,   │▐
-     │╰─────────────────────────────│   wenn du sie nicht in einer neuen SSH- │▕
-     │╭─ SSH ───────────────────────│   Anmeldung bestätigst (nicht in tmux   │▕
-     ││ Anmeldung mit Passwort: no  │   oder screen). Öffne die Übersicht im  │▕
-─────││ Anmeldung mit getippter Antw│   Menü (m), um sie zu sehen.            │▕
-  ⚙  ││ Anmeldung als root: no      │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-  »  ││ Anmeldung mit Schlüssel: yes╰─────────────────────────────────────────╯▕
+     ││     deines Anbieters den Por╭─────────────────────────────────────────╮▐
+     ││     führt die Firewall diese│ ⚠ Warnung: Eine Änderung an diesem Host │▐
+     ││     dort selbst frei.       │   wird um 10-30 15:07 zurückgenommen,   │▐
+     ││     [ Portwechsel bestätigen│   wenn du sie nicht in einer neuen SSH- │▕
+─────│╰─────────────────────────────│   Anmeldung bestätigst (nicht in tmux   │▕
+  ✲  │╭─ SSH ───────────────────────│   oder screen). Öffne die Übersicht im  │▕
+     ││ Anmeldung mit Passwort: no  │   Menü (m), um sie zu sehen.            │▕
+  »  ││ Anmeldung mit getippter Antw│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+     ││ Anmeldung als root: no      ╰─────────────────────────────────────────╯▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                ⠋ Lauf web-shop 0:42  ⚠ 1 Meldung

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
- [◎] │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ Der Host braucht einen Neustart.                                 │
-  ◈  ││ ╔═ Host ändern ════════════════════════════════════════════ × ═╗ alten │
-  ◷  ││ ║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║ind.   │
-  ▦  ││ ║                                                              ║       │
-  ◌  │╰─║ Die Paketverwaltung fragt die Paketquellen über das          ║───────╯
-  ▤  │  ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║grades. 
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │╭────────────────────────────────────────────────────────────────────────╮
+  ⌔  ││   ▾ ⚠ Der Host braucht einen Neustart.                                 │
+  ▬  ││ ╔═ Host ändern ════════════════════════════════════════════ × ═╗ alten │
+  ▟  ││ ║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║ind.   │
+  ⬘  ││ ║                                                              ║       │
+  ◍  │╰─║ Die Paketverwaltung fragt die Paketquellen über das          ║───────╯
+  ➤  │  ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║grades. 
      │  ║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║        
      │  ║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║        
      │  ║ Minuten darauf.                                              ║        
      │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║─────── 
      │> ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
      │  ║                                                              ║        
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║e vert… 
-     │  ╚══════════════════════════════════════════════════════════════╝        
+     │  ║                              > Abbrechen <  [!Ja, mit sudo ] ║e vert… 
+─────│  ╚══════════════════════════════════════════════════════════════╝        
+  ✲  │                                                                          
      │                                                                          
-─────│                                                                          
-  ⚙  │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,17 +1,17 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ open  menu  ⇄ reload  ✕ quit  back                                        ↯ actions  ⍰ help 
+  ▾ ⊞ Overview            │ Open  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                    ↯ Actions  ? Help 
        [Overview]         │  Host ──────────────────────────────────────────────────────────────────────────────────────
         Pr╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
-  ▸ ◎ Host║  ⌕ Search…                                                                                       ║          
-  ▸ ▣ Secu║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║──────────
-  ▸ ◈ Back║   Appearance       │ Changes here take effect once you save them.                                ║          
-  ▸ ◷ Moni║   General          │                                                                             ║          
-  ▸ ▦ Soft║   Schedule         │  Deployment                                     > hidden                 ▾  ║          
-  ▸ ◌ Netw║   Host channels    │  Deployment is hidden, but a deploy service that is set up keeps deploying  ║          
+  ▸ ▭ Host║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+  ▸ ⌔ Secu║ │ ⌕ Search…                                                                                    │ ║──────────
+  ▸ ▬ Back║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▟ Moni║   Appearance       │ Changes here take effect once you save them.                                ║          
+  ▸ ⬘ Soft║   General          │                                                                             ║          
+  ▸ ◍ Netw║   Schedule         │  Deployment                                     > hidden                 ▾  ║          
+          ║   Host channels    │  Deployment is hidden, but a deploy service that is set up keeps deploying  ║          
           ║   Storage          │  on its schedule, and nothing is removed.                                   ║          
           ║ > Areas            │                                                                             ║          
-          ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
@@ -33,8 +33,8 @@
           ║                                                                                                  ║          
           ║                                                                                                  ║          
           ║ enter choose  / search  esc close                                                                ║          
-──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
-    ⚙ Settings            │                                                                                             
+          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
+                          │                                                                                             
+──────────────────────────│                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

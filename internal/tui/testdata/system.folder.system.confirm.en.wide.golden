@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▾ ◎ Host                │╭─ /etc/demo ───────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │╭─ /etc/demo ───────────────────────────────────────────────────────────────────────────────╮
         Users             ││ Type: folder                                                                              │
         Groups            ││ Owner cleo may: read and write                                                            │
        [Folders]          ││ Group media may: read                                                                     │
@@ -12,17 +12,17 @@
         Control stations  │                                                                                             
         Services          │                                                                                             
         Profiles          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ▣ Security            │ ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║                            
-  ▸ ◈ Backups             │ ║   read and write, the group read, everyone else nothing.     ║                            
-  ▸ ◷ Monitoring          │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ This is a system path: wrong owners or permissions here can  ║                            
-  ▸ ◌ Network             │ ║ stop services and block logins on this host. Runs with sudo, ║                            
-  ▸ ▤ Deployment          │ ║ goes into the journal and can be undone.                     ║                            
+  ▸ ⌔ Security            │ ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║                            
+  ▸ ▬ Backups             │ ║   read and write, the group read, everyone else nothing.     ║                            
+  ▸ ▟ Monitoring          │ ║                                                              ║                            
+  ▸ ⬘ Software            │ ║ This is a system path: wrong owners or permissions here can  ║                            
+  ▸ ◍ Network             │ ║ stop services and block logins on this host. Runs with sudo, ║                            
+  ▸ ➤ Deployment          │ ║ goes into the journal and can be undone.                     ║                            
                           │ ║ $ chown -- cleo:media /etc/demo                              ║                            
                           │ ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║                            
                           │ ║ $ [builtin] folder-acl-group /etc/demo once                  ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

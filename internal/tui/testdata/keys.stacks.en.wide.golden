@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
-────────────────────║  ⌕ _Search…                                                                  ║────────────────────
-  ▸ ◉ Overview      ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║  ↯ actions  ⍰ help 
-  ▸ ◎ Host          ║                                                                              ║NDINGS              
-  ▸ ▣ Security      ║ This screen                                                                 ▐║────────            
-  ▸ ◈ Backups       ║ > ⌕ check all           Looks for newer images of all                      K▐║warning             
-  ▸ ◷ Monitoring    ║ >                       stacks of every engine at the                       ▐║ne                  
-  ▸ ▦ Software      ║ >                       registries.                                         ▐║ne                  
-  ▸ ◌ Network       ║   + add                 Creates a new item.                                n▐║error               
-  ▾ ▤ Deployment    ║     import              Sets up a stack from the encrypted                 Q▐║ne                  
-       [Stacks]     ║                         archive of an export on another                     ▐║warnings            
-        Changes     ║                         host: asks for the file, its                        ▐║                    
-        Runs        ║                         passphrase and the new folder,                      ▐║                    
-        Containers  ║                         reads the archive and shows a                       ▐║                    
-        Proposals   ║                         preview of what the stack may do on                 ▐║                    
-        Credentials ║                         this host, then asks again. It also                 ▐║                    
-        Maintenance ║                         works on an empty page.                             ▐║                    
-        Notification║     next field          Moves the focus to the next part of              tab▐║                    
-        Webhooks    ║                         the screen.                                         ▐║                    
-        Backups     ║     previous field      Moves the focus to the previous            shift+tab▐║                    
-        Limits      ║                         part of the screen.                                 ▐║                    
+────────────────────║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║────────────────────
+  ▸ ⊞ Overview      ║ ┃ ⌕ _Search…                                                               ┃ ║  ↯ Actions  ? Help 
+  ▸ ▭ Host          ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║                    
+  ▸ ⌔ Security      ║                                                                              ║NDINGS              
+  ▸ ▬ Backups       ║ This screen                                                                 ▐║────────            
+  ▸ ▟ Monitoring    ║ > ⬚ Check all           Looks for newer images of all                      K▐║warning             
+  ▸ ⬘ Software      ║ >                       stacks of every engine at the                       ▐║ne                  
+  ▸ ◍ Network       ║ >                       registries.                                         ▐║ne                  
+  ▾ ➤ Deployment    ║   + Add                 Creates a new item.                                n▐║error               
+       [Stacks]     ║   ⇓ Import              Sets up a stack from the encrypted                 Q▐║ne                  
+        Changes     ║                         archive of an export on another                     ▐║warnings            
+        Runs        ║                         host: asks for the file, its                        ▐║                    
+        Containers  ║                         passphrase and the new folder,                      ▐║                    
+        Proposals   ║                         reads the archive and shows a                       ▐║                    
+        Credentials ║                         preview of what the stack may do on                 ▐║                    
+        Maintenance ║                         this host, then asks again. It also                 ▐║                    
+        Notification║                         works on an empty page.                             ▐║                    
+        Webhooks    ║   ⇥ Next field          Moves the focus to the next part of              tab▐║                    
+        Backups     ║                         the screen.                                         ▐║                    
+        Limits      ║     Previous field      Moves the focus to the previous            shift+tab▐║                    
+                    ║                         part of the screen.                                 ▐║                    
                     ║   Stack row                                                                 ▐║                    
-                    ║   ➤ deploy              Rolls out the stack from its                       a▐║                    
+                    ║   ➤ Deploy              Rolls out the stack from its                       a▐║                    
                     ║                         repository right away.                              ▐║                    
-                    ║   ⇩ update              Moves the stack to the newest                      u▐║                    
-                    ║                         versions its rules allow.                           ▐║                    
-                    ║     pause               Stops the stack from being updated                 p▕║                    
+                    ║   ✦ Update              Moves the stack to the newest                      u▐║                    
+                    ║                         versions its rules allow.                           ▕║                    
+                    ║   ❚ Pause               Stops the stack from being updated                 p▕║                    
                     ║                         until you lift the pause.                           ▕║                    
-                    ║   ⌕ check registries    Looks for newer images of the stack                G▕║                    
+                    ║   ⬚ Check registries    Looks for newer images of the stack                G▕║                    
                     ║                         at the registries.                                  ▕║                    
-                    ║     open or confirm     Opens the stack.                               enter▕║                    
-                    ║   ⌕ search              Searches the text or list in view.                 /▕║                    
-                    ║     tick                Ticks or unticks the selected                  space▕║                    
+                    ║     Open or confirm     Opens the stack.                               enter▕║                    
+                    ║   ⌕ Search              Searches the text or list in view.                 /▕║                    
+                    ║     Tick                Ticks or unticks the selected                  space▕║                    
                     ║                         entry.                                              ▕║                    
-                    ║   ► unpause             Lets the stack be updated again.                   P▕║                    
-                    ║     pin                 Keeps the stack on its current                     y▕║                    
+                    ║   ► Unpause             Lets the stack be updated again.                   P▕║                    
+                    ║   ↧ Pin                 Keeps the stack on its current                     y▕║                    
                     ║                         version.                                            ▕║                    
-                    ║     unpin               Lets the stack move to newer                       Y▕║                    
+                    ║   ↧ Unpin               Lets the stack move to newer                       Y▕║                    
                     ║                         versions again.                                     ▕║                    
-                    ║   ► start               Starts all containers of the stack.                s▕║                    
-                    ║     stop                Stops all containers of the stack.                 S▕║                    
-                    ║   ⇄ restart             Restarts all containers of the                ctrl+r▕║                    
-────────────────────║                         stack.                                              ▕║                    
-    ⚙ Settings      ║   ► resume              Takes the stack back into regular                  g▕║                    
+                    ║   ► Start               Starts all containers of the stack.                s▕║                    
+                    ║   ▮ Stop                Stops all containers of the stack.                 S▕║                    
+────────────────────║   ⇄ Restart             Restarts all containers of the                ctrl+r▕║                    
+    ✲ Settings      ║                         stack.                                              ▕║                    
   « Collapse        ║                                                                              ║                    
-────────────────────║ enter run  esc/F4 close                                                      ║────────────────────
+────────────────────║ enter run  esc/ctrl+space close                                              ║────────────────────
                     ╚══════════════════════════════════════════════════════════════════════════════╝ ⠋ Run web-shop 0:42

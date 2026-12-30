@@ -133,7 +133,7 @@ func TestStatsNoMetricsAndOlderService(t *testing.T) {
 	fakeStats.Unlock()
 	m = newTestModel(t, i18n.English, b, ctWide, 90)
 	send(m, "enter")
-	if screen := m.render(); strings.Contains(screen, "Resource use") || strings.Contains(screen, "period") {
+	if screen := m.render(); strings.Contains(screen, "Resource use") || strings.Contains(screen, "Period") {
 		t.Fatalf("section or key shown:\n%s", screen)
 	}
 }

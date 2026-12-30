@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Nicht committete Änderungen in /srv/stacks-exam…
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Nicht committete Änderungen in /srv/stacks-exam…
   ╔═ Committen ══════════════════════════════════ × ═╗  
   ║ ⚠ 2 Dateien von /srv/stacks-example committen?   ║  
   ║                                                  ║  
@@ -15,10 +15,10 @@
   ║   1111111111111111111111111111111111111111       ║  
   ║   --output json -- /srv/stacks-example           ║  
   ║   demo-stack/.env demo-stack/compose.yaml        ║  
-  ║                                                  ║r 
-  ║                  > abbrechen <  [ ja, mit sudo ] ║em
-──╚══════════════════════════════════════════════════╝  
-  ⚙  │  einem schreibgeschützt eingebundenen            
-  »  │  Konfigurationsordner gehören dazu.              
+──║                                                  ║r 
+  ║                  > Abbrechen <  [ Ja, mit sudo ] ║em
+  ╚══════════════════════════════════════════════════╝  
+  »  │  einem schreibgeschützt eingebundenen            
+     │  Konfigurationsordner gehören dazu.              
 ─────┴──────────────────────────────────────────────────
                  ⠋ Lauf web-shop 0:42  ● nicht committet

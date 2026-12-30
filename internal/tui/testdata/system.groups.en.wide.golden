@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + new group  ✐ members  ✎ rename  delete  ⌕ search  menu  ⇄ reload  back  ↯ actions  ⍰ help 
-  ▾ ◎ Host                │      NAME        GID    MEMBERS                                                             
-        Users             │      ──────────────────────────                                                             
-       [Groups]           │  ▾ ■ Groups (5)                                                                             
-        Folders           │>     ada         1000   ada                                                                 
-        Proposals         │      ben         1001   ben                                                                 
-        Changes           │      cleo        1002   cleo                                                                
-        Log               │      media       1003   cleo                                                                
-        Updates           │      backup-ops  1004                                                                       
-        Control stations  │  ▾ ■ System groups (8)                                                                      
-        Services          │      root        0      root                                                                
-        Profiles          │      daemon      1      daemon                                                              
-  ▸ ▣ Security            │      adm         4                                                                          
-  ▸ ◈ Backups             │      sudo        27     ada,ben                                                             
-  ▸ ◷ Monitoring          │      users       100                                                                        
-  ▸ ▦ Software            │      qhost       998    ada                                                                 
-  ▸ ◌ Network             │      docker      999    ada                                                                 
-  ▸ ▤ Deployment          │      nogroup     65534  nobody                                                              
-                          │                                                                                             
+  ▸ ⊞ Overview            │ + New group  ✎ Members  ✐ Rename  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload    ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ✕ Quit  ⇤ Back                                                                              
+        Users             │      NAME        GID    MEMBERS                                                             
+       [Groups]           │      ──────────────────────────                                                             
+        Folders           │  ▾ ■ Groups (5)                                                                             
+        Proposals         │>     ada         1000   ada                                                                 
+        Changes           │      ben         1001   ben                                                                 
+        Log               │      cleo        1002   cleo                                                                
+        Updates           │      media       1003   cleo                                                                
+        Control stations  │      backup-ops  1004                                                                       
+        Services          │  ▾ ■ System groups (8)                                                                      
+        Profiles          │      root        0      root                                                                
+  ▸ ⌔ Security            │      daemon      1      daemon                                                              
+  ▸ ▬ Backups             │      adm         4                                                                          
+  ▸ ▟ Monitoring          │      sudo        27     ada,ben                                                             
+  ▸ ⬘ Software            │      users       100                                                                        
+  ▸ ◍ Network             │      qhost       998    ada                                                                 
+  ▸ ➤ Deployment          │      docker      999    ada                                                                 
+                          │      nogroup     65534  nobody                                                              
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

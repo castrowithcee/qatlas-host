@@ -1,18 +1,18 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ➤ deploy  ⇩ update  pause  ⌕ Registries prüfen  ⌕ Alle prüfen  Details  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/local-example (1)   lokal                                 abgerufen 2026-10-… 
-  ▸ ◷ Überwachung        ▐│>     [ ] local-app                -            -              deployt   keine               
-  ▸ ▦ Software           ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Abruf fehlgeschlag… 
-  ▸ ◌ Netzwerk           ▕│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
-  ▾ ▤ Deployment         ▕│      [ ] mail-relay               3.1          aktuell        offen     keine               
-       [Stacks]          ▕│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
-        Änderungen       ▕│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
-        Läufe            ▕│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
-──────────────────────────│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   1 Fehler, 2 Warnun… 
-    ⚙ Einstellungen       │                                                                                             
+  ▸ ⊞ Übersicht          ▐│ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ▸ ⌔ Sicherheit         ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▬ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Überwachung        ▐│  ▾ [ ] ■ /srv/local-example (1)   lokal                                 abgerufen 2026-10-… 
+  ▸ ⬘ Software           ▐│>     [ ] local-app                -            -              deployt   keine               
+  ▸ ◍ Netzwerk           ▕│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Abruf fehlgeschlag… 
+  ▾ ➤ Deployment         ▕│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+       [Stacks]          ▕│      [ ] mail-relay               3.1          aktuell        offen     keine               
+        Änderungen       ▕│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
+        Läufe            ▕│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
+──────────────────────────│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
+    ✲ Einstellungen       │      [ ] wiki                     1.41.0       ungeprüft      gepinnt   1 Fehler, 2 Warnun… 
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

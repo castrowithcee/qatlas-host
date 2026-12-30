@@ -97,9 +97,9 @@ func TestAClickOnTheEntryOpensItsSource(t *testing.T) {
 	contains(t, m, "New stacks held back in "+aliceDir)
 	clickOn(t, m, "new-005")
 	clickOn(t, m, "new-005")
-	clickOn(t, m, "let ticked start")
+	clickOn(t, m, "Let ticked start")
 	contains(t, m, "Let 1 new stack in past the limit?")
-	clickOn(t, m, "yes, do it")
+	clickOn(t, m, "Yes, do it")
 	b := m.backend.(*fakeBackend)
 	if len(b.admits) != 1 || !slices.Equal(b.admits[0].Stacks, []string{"new-005"}) {
 		t.Fatalf("admitted %+v", b.admits)

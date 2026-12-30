@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Sicherheit          ││ Firewall: ufw                                                                            │ 
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Sicherheit          ││ Firewall: ufw                                                                            │ 
         Bewertung         ││ Wer sie führt: Qatlas Host kann sie führen                                               │ 
         SSH               ││ Regeln: gelesen                                                                          │ 
         Firewall          ││ Docker nutzt: Docker ist nicht installiert                                               │ 
@@ -10,11 +10,11 @@
           Gesperrte Adre… │╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────── 4 ─╮ 
         Auffälligkeiten   ││ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                               │ 
         Ersteinrichtung   ││ 8443/tcp  0.0.0.0         Host: demo-web (www)  durchgelassen  Grund: web server of the  │ 
-  ▸ ◈ Backups             ││ 5432/tcp  192.0.2.10      Host: postgres (postgres)  gesperrt                            │ 
-  ▸ ◷ Überwachung         ││ 9090/tcp  any             in der Firewall offen, nichts lauscht  durchgelassen  Grund: d │ 
-  ▸ ▦ Software            │╰╔═ Host ändern ════════════════════════════════════════════ × ═╗──────────────────────────╯ 
-  ▸ ◌ Netzwerk            │ ║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║                            
-  ▸ ▤ Deployment          │ ║   Grund: demo blog                                           ║                            
+  ▸ ▬ Backups             ││ 5432/tcp  192.0.2.10      Host: postgres (postgres)  gesperrt                            │ 
+  ▸ ▟ Überwachung         ││ 9090/tcp  any             in der Firewall offen, nichts lauscht  durchgelassen  Grund: d │ 
+  ▸ ⬘ Software            │╰╔═ Host ändern ════════════════════════════════════════════ × ═╗──────────────────────────╯ 
+  ▸ ◍ Netzwerk            │ ║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║                            
+  ▸ ➤ Deployment          │ ║   Grund: demo blog                                           ║                            
                           │ ║                                                              ║                            
                           │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
                           │ ║ machen.                                                      ║                            
@@ -22,7 +22,7 @@
                           │ ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║                            
                           │ ║   < <content>                                                ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -60,7 +60,7 @@ func TestHoverHighlightsAndTheTooltipNamesEffectAndKey(t *testing.T) {
 		t.Fatal("no time for a tooltip")
 	}
 	m.Update(cmd())
-	if shown := ansi.Strip(m.View().Content); shown == ansi.Strip(before) || !strings.Contains(shown, "[?]") {
+	if shown := ansi.Strip(m.View().Content); shown == ansi.Strip(before) || !strings.Contains(shown, "│ ? ") {
 		t.Fatalf("the tooltip names no key:\n%s", shown)
 	}
 }
@@ -144,7 +144,7 @@ func TestOverviewEntriesHaveATooltip(t *testing.T) {
 		t.Fatal("no tooltip on an entry of the overview")
 	}
 	m.Update(cmd())
-	if !strings.Contains(ansi.Strip(m.View().Content), "Open this entry  [enter]") {
+	if !strings.Contains(ansi.Strip(m.View().Content), "Open this entry  enter") {
 		t.Fatalf("the tooltip is missing:\n%s", ansi.Strip(m.View().Content))
 	}
 }

@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ files  ⌕ search  diff  back    ↯ actions  ⍰ help 
-  ◎  │  History of /srv/stacks-example                  
-  ▣  │                                                  
-  ◈  │  DATE              AUTHOR       SUBJECT          
-  ◷  │  ─────────────────────────────────────────────── 
-  ▦  │> 2026-11-02 09:30  Ada Example  Update the app … 
-  ◌  │  2026-10-30 16:05  Ben Example  Add the demo st… 
- [▤] │                                                  
-     │                                                  
-     │                                                  
+  ⊞  │ Files  ⌕ Search  ∓ Diff        ↯ Actions  ? Help 
+  ▭  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+  ⌔  │  History of /srv/stacks-example                  
+  ▬  │                                                  
+  ▟  │  DATE              AUTHOR       SUBJECT          
+  ⬘  │  ─────────────────────────────────────────────── 
+  ◍  │> 2026-11-02 09:30  Ada Example  Update the app … 
+ [➤] │  2026-10-30 16:05  Ben Example  Add the demo st… 
      │                                                  
      │                                                  
      │                                                  
@@ -18,7 +16,9 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

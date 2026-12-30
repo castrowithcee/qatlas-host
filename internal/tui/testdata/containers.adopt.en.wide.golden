@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  ⚠ Take over the repository /srv/demo-foreign as a local stack folder?                      
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Yes makes the changes listed below.                                                        
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │    folder: /srv/demo-foreign                                                                
-  ▸ ◌ Network             │    case: local (a repository without a remote, deployed as it is)                           
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Take over the repository /srv/demo-foreign as a local stack folder?                      
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Yes makes the changes listed below.                                                        
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │    folder: /srv/demo-foreign                                                                
+  ▸ ◍ Network             │    case: local (a repository without a remote, deployed as it is)                           
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │  Foreign project                                                                            
         Changes           │    project: legacy-blog                                                                     
         Runs              │    compose files (labels): /srv/demo-foreign/compose.yaml                                   
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -67,7 +67,7 @@ func TestAssessPageShowsScoreAndListTogetherAndSaysWhatNeedsRoot(t *testing.T) {
 	}
 	screen := flat(m.render())
 	for _, w := range []string{"score 84 of 100", "Open: 0 critical, 2 important, 1 notes", "without root", "SSH (needs root)", "Important", "restart needed",
-		"nothing bans attackers", "Notes", "port tcp/8080", "runs them with sudo", "reload (R)", "fix it", "accept"} {
+		"nothing bans attackers", "Notes", "port tcp/8080", "runs them with sudo", "Reload (R)", "Fix it", "Accept"} {
 		if !strings.Contains(screen, w) {
 			t.Errorf("the page lacks %q:\n%s", w, screen)
 		}
@@ -153,7 +153,7 @@ func TestAssessWithdrawAsksAndAcceptedRowsOfferNoFix(t *testing.T) {
 	m, f, _ := assessModel(t, i18n.English, 0, asRootJSON, asRootJSON)
 	send(m, "down", "down", "down", "down")
 	s := flat(m.render())
-	if !strings.Contains(s, "withdraw") || strings.Contains(s, "fix it") {
+	if !strings.Contains(s, "Withdraw") || strings.Contains(s, "Fix it") {
 		t.Fatalf("the accepted row offers a fix or no withdrawal:\n%s", s)
 	}
 	send(m, "d")
@@ -169,7 +169,7 @@ func TestAssessWithdrawAsksAndAcceptedRowsOfferNoFix(t *testing.T) {
 func TestAssessPageAnswersGermanAndShowsTheOverview(t *testing.T) {
 	m, _, _ := assessModel(t, i18n.German, 1000, asLocalJSON, asRootJSON)
 	screen := flat(m.render())
-	for _, w := range []string{"Punktzahl 84 von 100", "Offen: 0 kritisch, 2 wichtig, 1 Hinweise", "ohne root", "SSH (braucht root)", "Neustart nötig", "beheben"} {
+	for _, w := range []string{"Punktzahl 84 von 100", "Offen: 0 kritisch, 2 wichtig, 1 Hinweise", "ohne root", "SSH (braucht root)", "Neustart nötig", "Beheben"} {
 		if !strings.Contains(screen, w) {
 			t.Errorf("the page lacks %q:\n%s", w, screen)
 		}

@@ -19,7 +19,7 @@ const (
 
 func stationAccessEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyStationAccess: "stacks access", textTitleStationAccess: "Stacks of a rootless instance",
+		textKeyStationAccess: "Stacks access", textTitleStationAccess: "Stacks of a rootless instance",
 		textFieldStationEngine: "Instance", textHintStationEngine: "Instances of users who are no administrator of this host.",
 		textStationAccessNote: "Control stations see the stacks of the system engine and of administrators. These rootless instances belong to users who are " +
 			"no administrator, so they answer a control station only when you switch them on (yes means they answer):",

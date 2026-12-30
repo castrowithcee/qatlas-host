@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Way to the host                                                                            
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │How this control station reaches the host: directly at its address, over qrelay, or both.    
-  ▸ ◷ Monitoring          │With both, the direct way is tried first and qrelay when no connection comes about. The host 
-  ▸ ▦ Software            │key is checked on each way, and a wrong key never leads to the other way. Nothing is sent to 
-  ▸ ◌ Network             │the host.                                                                                    
-  ▸ ▤ Deployment          │                                                                                             
-    ⌖[Control]            │Change                                                                                       
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Way to the host                                                                            
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │How this control station reaches the host: directly at its address, over qrelay, or both.    
+  ▸ ▟ Monitoring          │With both, the direct way is tried first and qrelay when no connection comes about. The host 
+  ▸ ⬘ Software            │key is checked on each way, and a wrong key never leads to the other way. Nothing is sent to 
+  ▸ ◍ Network             │the host.                                                                                    
+  ▸ ➤ Deployment          │                                                                                             
+    ⊜[Control]            │Change                                                                                       
                           │ set the ways                                                                             ▾  
                           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Set the ways named below, or take the way over qrelay away.                                  
@@ -28,7 +28,7 @@
                           │ web.example.org                                                                             
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+    ✲ Settings            │                                                                                             
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

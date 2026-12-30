@@ -60,7 +60,7 @@ order_turn_off() {
 	tui_wait "Permissions of the control station $cp_prop" 15
 	tui_wait 'services' 15
 	tui_walk_down 'the group services' order_row 'services '
-	tui_wait_action 'turn off' 10
+	tui_wait_action 'Turn off' 10
 	tui_send d
 	tui_wait 'Turn off the group services' 10
 	tui_send y

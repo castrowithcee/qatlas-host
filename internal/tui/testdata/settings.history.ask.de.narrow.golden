@@ -1,23 +1,23 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Suchen…                                                               ║e 
- [║ ──────────────────────────────────────────────────────────────────────── ║  
-  ║   Au╔═ Verlauf der Auslastung ═════════════════════════════════ × ═╗     ║  
-  ║   Al║ ⚠ Die Einstellungen des Verlaufs ändern?                     ║     ║  
-  ║ > Ho║                                                              ║    ▕║  
-  ║   Ze║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║er  ▕║  
-  ║   Ho║ schreibt er nicht mehr, und vorhandene Daten werden          ║    ▕║  
-  ║   Sp║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║    ▕║  
-  ║   Be║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║    ▕║  
-  ║     ║ Stunde. Das läuft mit sudo.                                  ║ge  ▕║  
-  ║     ║ Verlauf der Auslastung: an -> aus                            ║    ▐║  
-  ║     ║ Stunden behalten: 365d -> 730d                               ║    ▐║  
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║e 
+ [║ │ ⌕ Suchen…                                                            │ ║  
+  ║ ╰───╔═ Verlauf der Auslastung ═════════════════════════════════ × ═╗───╯ ║  
+  ║   Au║ ⚠ Die Einstellungen des Verlaufs ändern?                     ║     ║  
+  ║   Al║                                                              ║     ║  
+  ║ > Ho║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║    ▕║  
+  ║   Ze║ schreibt er nicht mehr, und vorhandene Daten werden          ║ge  ▕║  
+  ║   Ho║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║    ▕║  
+  ║   Sp║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║    ▕║  
+  ║   Be║ Stunde. Das läuft mit sudo.                                  ║    ▕║  
+  ║     ║ Verlauf der Auslastung: an -> aus                            ║    ▕║  
+  ║     ║ Stunden behalten: 365d -> 730d                               ║ange▕║  
   ║     ║ $ sudo qhost host usage-history-settings set --enabled=false ║    ▐║─╮
   ║     ║   --hours 730d --output json                                 ║    ▐║ │
-  ║     ║                                                              ║ange▐║ │
-  ║     ║                              > abbrechen <  [ ja, mit sudo ] ║    ▐║ │
+  ║     ║                                                              ║    ▐║ │
+──║     ║                              > Abbrechen <  [ Ja, mit sudo ] ║    ▐║ │
   ║     ╚══════════════════════════════════════════════════════════════╝     ║ │
-──║ ● 2 ungespeicherte Änderungen               [ Verwerfen ]  [ Speichern ] ║ │
+  ║ ● 2 ungespeicherte Änderungen               [ Verwerfen ]  [ Speichern ] ║ │
   ║                                                                          ║ │
   ║ esc Schließen                                                            ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

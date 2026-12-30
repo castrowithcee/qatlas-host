@@ -68,7 +68,7 @@ var stackKeptAlways = map[string]kittui.TextID{
 }
 
 var stackRemoveTexts = map[kittui.TextID][2]string{
-	textKeyStackRemove:   {"remove stack", "Stack entfernen"},
+	textKeyStackRemove:   {"Remove stack", "Stack entfernen"},
 	textTitleStackRemove: {"Remove a stack", "Einen Stack entfernen"},
 	textAskStackRemovePlan: {"Read what removing the stack %s would delete?",
 		"Lesen, was das Entfernen des Stacks %s löschen würde?"},

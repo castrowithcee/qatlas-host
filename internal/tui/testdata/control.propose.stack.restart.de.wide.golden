@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Vorschlag: Stack neu starten                                                               
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Schlägt vor, alle Container eines Stacks neu zu starten. Auf dem Host geschieht nichts, bis  
-  ▸ ◷ Überwachung         │dort ein Admin den Vorschlag freigibt.                                                       
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │Stack                                                                                        
-  ▸ ▤ Deployment          │ shop, gestört                                                                            ▾  
-    ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Vorschlag: Stack neu starten                                                               
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Schlägt vor, alle Container eines Stacks neu zu starten. Auf dem Host geschieht nichts, bis  
+  ▸ ▟ Überwachung         │dort ein Admin den Vorschlag freigibt.                                                       
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │Stack                                                                                        
+  ▸ ➤ Deployment          │ shop, gestört                                                                            ▾  
+    ⊜[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Stacks, die der Host gemeldet hat, mit ihrer Engine, wenn sie nicht system ist.              
                           │Grund (optional)                                                                             
                           │ leer                                                                                        
@@ -24,7 +24,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

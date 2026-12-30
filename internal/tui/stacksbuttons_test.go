@@ -15,10 +15,10 @@ func TestTheStacksActionsShowTheActionsOfTheMarkedRowOnly(t *testing.T) {
 		want    []string
 		not     []string
 	}{
-		"running stack":      {func() { send(m, "home", "down") }, []string{" deploy ", " update ", " pause ", " check registries "}, []string{"resume"}},
-		"folder with remote": {func() { onFolder(t, m, stackDir) }, []string{" add ", " fetch now ", " deploy key ", " release "}, []string{" add remote ", " pause "}},
-		"local folder":       {func() { onFolder(t, m, localDir) }, []string{" add ", " add remote ", " release "}, []string{"fetch", "deploy key"}},
-		"deploy key view":    {func() { onFolder(t, m, stackDir); m.set.keyOpen = true }, []string{" set key "}, []string{" add ", "release"}},
+		"running stack":      {func() { send(m, "home", "down") }, []string{" Deploy ", " Update ", " Pause ", " Check registries "}, []string{"Resume"}},
+		"Folder with remote": {func() { onFolder(t, m, stackDir) }, []string{" Add ", " Fetch now ", " Deploy key ", " Release "}, []string{" Add remote ", " Pause "}},
+		"Local folder":       {func() { onFolder(t, m, localDir) }, []string{" Add ", " Add remote ", " Release "}, []string{"Fetch", "Deploy key"}},
+		"Deploy key view":    {func() { onFolder(t, m, stackDir); m.set.keyOpen = true }, []string{" Set key "}, []string{" Add ", "Release"}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			m.set.keyOpen = false
@@ -46,22 +46,22 @@ func TestTheStacksActionsOfferResumeForAPausedStack(t *testing.T) {
 		send(m, "down")
 	}
 	foot := barText(m)
-	if !strings.Contains(foot, " resume ") || strings.Contains(foot, " pause ") {
+	if !strings.Contains(foot, " Resume ") || strings.Contains(foot, " Pause ") {
 		t.Fatalf("a paused stack does not offer resume\n%s", m.render())
 	}
 }
 
-func TestAClickOnAStacksButtonRunsTheKeyAndANarrowFooterKeepsTheFirst(t *testing.T) {
+func TestAClickOnAStacksButtonRunsTheKeyAndANarrowBarKeepsEvery(t *testing.T) {
 	m := newActionModel(t, demoBackend())
 	m.mouseOn = true
 	m.render()
-	clickOn(t, m, " deploy ")
+	clickOn(t, m, " Deploy ")
 	if m.modal == nil {
 		t.Fatalf("a click on deploy opened no question\n%s", m.render())
 	}
 	n := newTestModel(t, i18n.English, demoBackend(), 40, 30)
 	foot := barText(n)
-	if !strings.Contains(foot, " deploy ") || strings.Contains(foot, " check registries ") {
-		t.Fatalf("a narrow footer keeps the first action and cuts the last\n%s", n.render())
+	if !strings.Contains(foot, " Deploy ") || !strings.Contains(foot, "Check registries") {
+		t.Fatalf("a narrow bar lost an action\n%s", n.render())
 	}
 }

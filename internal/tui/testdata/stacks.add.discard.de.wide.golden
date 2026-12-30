@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  Stack-Ordner hinzufügen                                                                    
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Ordner                                                                                       
-  ▸ ◷ Überwachung        ▐│ /srv/stacks-example_                                                                        
-  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Netzwerk           ▐│a╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗ichts                       
-  ▾ ▤ Deployment         ▐│S║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║                            
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Stack-Ordner hinzufügen                                                                    
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Ordner                                                                                       
+  ▸ ▟ Überwachung        ▐│ /srv/stacks-example_                                                                        
+  ▸ ⬘ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk           ▐│a╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗ichts                       
+  ▾ ➤ Deployment         ▐│S║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║                            
        [Stacks]          ▐│ ║                                                              ║                         ▾  
         Änderungen       ▐│─║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║─────────────────────────── 
         Läufe            ▐│ ║                                                              ║                            
-        Container        ▐│ ║                             > abbrechen <  [!ja, ausführen ] ║                            
+        Container        ▐│ ║                             > Abbrechen <  [!Ja, ausführen ] ║                            
         Vorschläge       ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Zugangsdaten     ▐│                                                                                             
         Wartungsfenster  ▐│                                                                                             
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

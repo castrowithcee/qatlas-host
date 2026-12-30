@@ -32,7 +32,7 @@ func confirmInstall(t *testing.T, m *Model) {
 
 func TestInstallAsksAboutANewerReleaseAndInstallAnywayRunsIt(t *testing.T) {
 	for lang, want := range map[i18n.Lang][]string{
-		i18n.English: {"Qatlas Host v1.3.0 is available", "Update first", "Install anyway", "cancel"},
+		i18n.English: {"Qatlas Host v1.3.0 is available", "Update first", "Install anyway", "Cancel"},
 		i18n.German:  {"Qatlas Host v1.3.0 ist verfügbar", "Zuerst aktualisieren", "Trotzdem installieren"},
 	} {
 		m, f := softwareModel(t, lang, wideWidth, 40)

@@ -29,7 +29,7 @@ const (
 
 func keyEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeySetKey:        "set key",
+		textKeySetKey:        "Set key",
 		textTitleKey:         "Deploy key",
 		textFieldKeyMode:     "Key",
 		textHintKeyMode:      "store a key you have, or let the service create a new one",

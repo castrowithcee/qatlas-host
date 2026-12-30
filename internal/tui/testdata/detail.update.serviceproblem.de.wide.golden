@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Bearbeiten  verwerfen                                                   ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │ Beobachtung (Minuten)                                                                      ▕
-  ▸ ◌ Netzwerk            │ 15                                                                                         ▕
-  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▕
+  ▸ ⊞ Übersicht           │ Bearbeiten  ⇤ Verwerfen                                                 ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Update-Regeln eines Stacks                                                                 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │ Beobachtung (Minuten)                                                                      ▕
+  ▸ ◍ Netzwerk            │ 15                                                                                         ▕
+  ▾ ➤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▕
         Stacks            │ Höchstdauer eines Laufs                                                                    ▕
           Übersicht       │ 30m                                                                                        ▕
          [Update-Regeln]  │────────────────────────────────────────────────────────────────────────────────────────────▕
@@ -34,7 +34,7 @@
                           │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │                                                                                            ▐
 ──────────────────────────│                                                                                            ▐
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

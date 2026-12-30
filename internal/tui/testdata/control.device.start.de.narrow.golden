@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Gerät hinzufügen                                
-  ▣  │                                                  
-  ◈  │Eine neue Leitstelle, auf einem Server oder auf   
-  ◷  │deinem eigenen Rechner, bekommt die Hosts und     
-  ▦  │Gruppen einer schon gekoppelten. Sie behält ihren 
-  ◌  │eigenen Schlüssel, und jeder Host entscheidet     
-  ▤  │selbst, ob er sie zulässt.                        
- [⌖] │                                                  
+  ⊞  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
+  ▭  │  Gerät hinzufügen                                
+  ⌔  │                                                  
+  ▬  │Eine neue Leitstelle, auf einem Server oder auf   
+  ▟  │deinem eigenen Rechner, bekommt die Hosts und     
+  ⬘  │Gruppen einer schon gekoppelten. Sie behält ihren 
+  ◍  │eigenen Schlüssel, und jeder Host entscheidet     
+  ➤  │selbst, ob er sie zulässt.                        
+ [⊜] │                                                  
      │Diese Leitstelle                                  
      │ ist gekoppelt: neues Gerät vorschlagen        ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
@@ -41,10 +41,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                     [ Verwerfen ]  [ speichern ] 
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │                     [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

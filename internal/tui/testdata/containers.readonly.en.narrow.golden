@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ log  ► start  + adopt  details  ⌕ search  stop  back   ↯ actions  ⍰ help 
-  ◎  │╔═ Engine system ════════════════════════════════════════════════════════╗
-  ▣  │║       NAME               STATE       IMAGE           UPTIME  RESTARTS  ║
-  ◈  │║       ───────────────────────────────────────────────────────────────  ║
-  ◷  │║   ▾ ■ foreign project legacy-blog (2)                                ▐ ║
-  ▦  │║ >     legacy-blog-db-1   stopped     example.inval…  -       0       ▕ ║
-  ◌  │║       legacy-blog-web-1  ok          example.inval…  5d1h    0       ▕ ║
- [▤] │╚════════════════════════════════════════════════════════════════════════╝
+  ⊞  │ ▯ Log  ► Start  + Adopt  Details  ⌕ Search  ▮ Stop     ↯ Actions  ? Help 
+  ▭  │ ⇄ Restart  Adopt several  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back               
+  ⌔  │╔═ Engine system ════════════════════════════════════════════════════════╗
+  ▬  │║       NAME               STATE       IMAGE           UPTIME  RESTARTS  ║
+  ▟  │║       ───────────────────────────────────────────────────────────────  ║
+  ⬘  │║   ▾ ■ foreign project legacy-blog (2)                                ▐ ║
+  ◍  │║ >     legacy-blog-db-1   stopped     example.inval…  -       0       ▕ ║
+ [➤] │╚════════════════════════════════════════════════════════════════════════╝
      │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
      ││       NAME               STATE  IMAGE                UPTIME  RESTARTS  │
      ││       ───────────────────────────────────────────────────────────────  │
@@ -15,10 +15,10 @@
      │╰────────────────────────────────────────────────────────────────────────╯
      │╭─ Engine rootless:carol, read-only ─────────────────────────────────────╮
      ││ This engine has no deploy service: its containers are only shown, and  │
-     ││ no key acts on them.                                                   │
-     ││       NAME            STATE    IMAGE                 UPTIME  RESTARTS  │
-─────││       ───────────────────────────────────────────────────────────────  │
-  ⚙  ││       old-shop-web-1  stopped  example.invalid/sho…  -       0       ▐ │
-  »  │╰────────────────────────────────────────────────────────────────────────╯
+─────││ no key acts on them.                                                   │
+  ✲  ││       NAME            STATE    IMAGE                 UPTIME  RESTARTS  │
+     ││       ───────────────────────────────────────────────────────────────  │
+  »  ││       old-shop-web-1  stopped  example.invalid/sho…  -       0       ▐ │
+     │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

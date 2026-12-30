@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ schließen                  ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  /srv/reject-example kann nicht übernommen       
-  ▣  │  werden.                                         
-  ◈  │                                                  
-  ◷  │  Es wurde nichts geändert.                       
-  ▦  │                                                  
-  ◌  │    Ordner: /srv/reject-example                   
- [▤] │    Fall: reject (der Ordner kann nicht           
+  ⊞  │ ⊗ Schließen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  /srv/reject-example kann nicht übernommen       
+  ⌔  │  werden.                                         
+  ▬  │                                                  
+  ▟  │  Es wurde nichts geändert.                       
+  ⬘  │                                                  
+  ◍  │    Ordner: /srv/reject-example                   
+ [➤] │    Fall: reject (der Ordner kann nicht           
      │    übernommen werden)                            
      │    Grund: the folder is a repository whose       
      │    origin is no SSH address                      
@@ -15,10 +15,10 @@
      │    folder.                                       
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

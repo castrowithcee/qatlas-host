@@ -1,23 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+  ▸ ⊞ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Suchen…                                                                                       ║          
-        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Vo║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
-        Än║   Allgemein        │                                                                             ║          
-        Pr║ > Host             │  Anzeigename                                      leer                      ║          
-        Up║   Zeitplan         │  ein kurzer Name für Menschen, etwa Shop production, der in Nachrichten     ║          
-        Le║   Host-Kanäle      │  neben dem Hostnamen steht. Ändern braucht sudo                             ║          
-        Di║   Speicher         │                                                                             ║          
-        Pr║   Bereiche         │  Freie Vorschläge                                 aus                    ▾  ║          
-  ▸ ▣ Sich║                    │  Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und nicht  ║          
-  ▸ ◈ Back║                    │  rückgängig machen kann                                                     ║          
-  ▸ ◷ Über║                    │                                                                             ║          
-  ▸ ▦ Soft║                    │  Verlauf der Auslastung                         > an                     ▾  ║          
-  ▸ ◌ Netz║                    │  zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene ║          
-  ▸ ▤ Depl║                    │  Daten altern aus                                                           ║          
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Or║ │ ⌕ Suchen…                                                                                    │ ║          
+        Vo║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Än║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+        Pr║   Allgemein        │                                                                             ║          
+        Up║ > Host             │  Anzeigename                                      leer                      ║          
+        Le║   Zeitplan         │  ein kurzer Name für Menschen, etwa Shop production, der in Nachrichten     ║          
+        Di║   Host-Kanäle      │  neben dem Hostnamen steht. Ändern braucht sudo                             ║          
+        Pr║   Speicher         │                                                                             ║          
+  ▸ ⌔ Sich║   Bereiche         │  Freie Vorschläge                                 aus                    ▾  ║          
+  ▸ ▬ Back║                    │  Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und nicht  ║          
+  ▸ ▟ Über║                    │  rückgängig machen kann                                                     ║          
+  ▸ ⬘ Soft║                    │                                                                             ║          
+  ▸ ◍ Netz║                    │  Verlauf der Auslastung                         > an                     ▾  ║          
+  ▸ ➤ Depl║                    │  zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene ║          
+          ║                    │  Daten altern aus                                                           ║          
           ║                    │                                                                             ║          
           ║                    │  Rohwerte behalten                                1d                        ║          
           ║                    │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                        ║          
@@ -27,14 +28,13 @@
           ║                    │                                                                             ║          
           ║                    │  Stunden behalten                                 365d                      ║          
           ║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten             ║          
-          ║                    │                                                                             ║          
           ║                    │                                                                             ║─────────╮
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ enter Auswählen  / Suchen  esc Schließen                                                         ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+    ✲ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

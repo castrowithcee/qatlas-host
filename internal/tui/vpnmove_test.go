@@ -225,10 +225,10 @@ func TestVPNMoveKeysFollowTheRoleOfTheHost(t *testing.T) {
 		want []string
 		not  []string
 	}{
-		"hub":  {hubRead(time.Now().Add(time.Hour)), []string{"move hub", "check DNS name", "Moving the hub to another host"}, []string{"import hub package"}},
-		"none": {vpnRead{}, []string{"import hub package"}, []string{"move hub", "check DNS name"}},
+		"hub":  {hubRead(time.Now().Add(time.Hour)), []string{"Move hub", "Check DNS name", "Moving the hub to another host"}, []string{"Import hub package"}},
+		"none": {vpnRead{}, []string{"Import hub package"}, []string{"Move hub", "Check DNS name"}},
 		"member": {vpnRead{membership: &vpnhub.Membership{Interface: vpnhub.Interface, HubDNSName: "vpn.example.org", HubPort: 51820, Address: "10.99.0.5"}}, nil,
-			[]string{"import hub package", "move hub", "check DNS name"}},
+			[]string{"Import hub package", "Move hub", "Check DNS name"}},
 	} {
 		m, _ := vpnModel(t, i18n.English, tc.read)
 		s := shown(m)
@@ -238,7 +238,7 @@ func TestVPNMoveKeysFollowTheRoleOfTheHost(t *testing.T) {
 			}
 		}
 		for _, w := range tc.not {
-			if strings.Contains(barText(m), " "+w+" ") {
+			if strings.Contains(barText(m), " "+strings.ToUpper(w[:1])+w[1:]+" ") {
 				t.Errorf("%s: shows %q:\n%s", name, w, s)
 			}
 		}

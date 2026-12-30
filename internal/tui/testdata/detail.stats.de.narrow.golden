@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Log  ⇩ update  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ◎  ││ Aktion darauf frei.                           │▕
-  ▣  │╰───────────────────────────────────────────────╯▕
-  ◈  │╭─ Backups ─────────────────────────────────────╮▕
-  ◷  ││ 20261030T140100Z-0123abcd                     │▕
-  ▦  ││   10-30 14:01  12.0 MiB                       │▕
-  ◌  ││ 20261023T031000Z-4567cdef                     │▕
- [▤] ││   10-23 03:10  11.0 MiB                       │▕
-     ││ 20261016T031000Z-89abcdef                     │▕
-     ││   0 B  unvollständig                          │▕
+  ⊞  │ ▯ Log  ✦ Update              ↯ Aktionen  ? Hilfe 
+  ▭  │ ↶ Zurück auf Stand davor                         
+  ⌔  │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen   
+  ▬  │ ▿ Zeitraum  ✎ Update-Regeln  ▬ Backup  ▯ Compose 
+  ▟  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
+  ⬘  │ Backup einspielen  Auf- oder zuklappen           
+  ◍  │ ⊡ Prüfung  ▱ Dateien  + Freigeben                
+ [➤] │ ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen     
+     │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden           
+     │ ✕ Beenden  ⇤ Zurück                              
      │╰───────────────────────────────────────────────╯▕
      │╭─ Auslastung, letzte 7 Tage ───────────────────╮▕
      ││ Werte seit 10-28 08:00: Der Verlauf reicht    │▕
@@ -18,14 +18,14 @@
      ││ ist der Wert, unter dem 95 von 100 Messungen  │▕
      ││ blieben. CPU: 100 % ist ein Kern.             │▕
      ││ Die Werte des ganzen Stacks sind eine         │▕
-     ││ Obergrenze: Die Stundenwerte addieren den     │▐
-     ││ höchsten Wert jedes Containers, der nicht     │▐
-     ││ gleichzeitig aufgetreten sein muss.           │▐
-     ││                                               │▐
-     ││ Ganzer Stack                                  │▐
-     ││   Speicher  Spitze 1.1 GiB, meist höchstens   │▐
-     ││   820.0 MiB                                   │▐
-     ││   CPU       Spitze 170%, meist höchstens 55%  │▐
+     ││ Obergrenze: Die Stundenwerte addieren den     │▕
+     ││ höchsten Wert jedes Containers, der nicht     │▕
+     ││ gleichzeitig aufgetreten sein muss.           │▕
+     ││                                               │▕
+     ││ Ganzer Stack                                  │▕
+     ││   Speicher  Spitze 1.1 GiB, meist höchstens   │▕
+     ││   820.0 MiB                                   │▕
+     ││   CPU       Spitze 170%, meist höchstens 55%  │▕
      ││   Prozesse  Spitze 42, meist höchstens 32     │▐
      ││                                               │▐
      ││ demo-stack-app-1                              │▐
@@ -35,16 +35,16 @@
      ││   kein Limit                                  │▐
      ││   Prozesse  Spitze 30, meist höchstens 22,    │▐
      ││   Limit 100, 30 % genutzt                     │▐
-     ││                                               │▕
-     ││ demo-stack-db-1                               │▕
+     ││                                               │▐
+     ││ demo-stack-db-1                               │▐
      ││   Speicher  Spitze 300.0 MiB, meist höchstens │▕
      ││   250.0 MiB, Limit 512.0 MiB, 59 % genutzt    │▕
      ││   CPU       Spitze 80%, meist höchstens 20%,  │▕
      ││   Limit 100%, 80 % genutzt                    │▕
-     ││   Prozesse  Spitze 12, meist höchstens 10,    │▕
-     ││   kein Limit                                  │▕
-─────││   Ein Limit wurde erreicht: Speicherlimit 3-  │▕
-  ⚙  ││   mal (2 Prozesse beendet), 5 neue Prozesse   │▕
-  »  ││   abgelehnt, CPU in 12 % der Zeit gebremst    │▕
+─────││   Prozesse  Spitze 12, meist höchstens 10,    │▕
+  ✲  ││   kein Limit                                  │▕
+     ││   Ein Limit wurde erreicht: Speicherlimit 3-  │▕
+  »  ││   mal (2 Prozesse beendet), 5 neue Prozesse   │▕
+     ││   abgelehnt, CPU in 12 % der Zeit gebremst    │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

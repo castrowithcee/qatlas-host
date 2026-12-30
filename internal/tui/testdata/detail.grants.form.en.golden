@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
-  ◎  │  Grant an action                                                         
-  ▣  │                                                                          
-  ◈  │Who                                                                       
-  ◷  │ ada                                                                   ▾  
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │A user with access to Qatlas Host, or a control station with the role     
- [▤] │propose.                                                                  
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+  ▭  │  Grant an action                                                         
+  ⌔  │                                                                          
+  ▬  │Who                                                                       
+  ▟  │ ada                                                                   ▾  
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │A user with access to Qatlas Host, or a control station with the role     
+ [➤] │propose.                                                                  
      │Action                                                                    
      │ restart the stack                                                     ▾  
      │───────────────────────────────────────────────────────────────────────── 
@@ -15,10 +15,10 @@
      │ empty                                                                    
      │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+  ✲  │                                                                          
+     │                                                                          
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

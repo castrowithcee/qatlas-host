@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │  Modus    automatisch, Webhook                                                             ▐
-  ▸ ◷ Überwachung         │  Zustand  deployt                                                                          ▐
-  ▸ ▦ Software            │  Befunde  1 Warnung                                                                        ▐
-  ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  demo-stack                                                                                ▐
+  ▸ ⌔ Sicherheit          │                                                                                            ▐
+  ▸ ▬ Backups             │  Modus    automatisch, Webhook                                                             ▐
+  ▸ ▟ Überwachung         │  Zustand  deployt                                                                          ▐
+  ▸ ⬘ Software            │  Befunde  1 Warnung                                                                        ▐
+  ▸ ◍ Netzwerk            │                                                                                            ▐
+  ▾ ➤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
         Stacks            ││ APP_VERSION  example/app                                                                 │▐
          [Übersicht]      ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
           Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
@@ -32,7 +32,7 @@
                           │╭║ Es entsteht eine geheime Adresse. Sie wird danach einmal     ║──────────────────────────╮▐
                           ││║ gezeigt und ist nicht wieder lesbar.                         ║                          │▐
                           │╰║                                                              ║──────────────────────────╯▐
-                          │╭║                             > abbrechen <  [ ja, ausführen ] ║──────────────────────────╮▐
+                          │╭║                             > Abbrechen <  [ Ja, ausführen ] ║──────────────────────────╮▐
                           ││╚══════════════════════════════════════════════════════════════╝unter seinem Konto        │▐
                           ││ arbeitet.                                                                                │▐
                           ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▐
@@ -58,7 +58,7 @@
                           ││ Update  geht, automatisch                                                                │▕
                           ││   the maintenance window updates APP_VERSION by itself                                   │▕
 ──────────────────────────││ Rollback mit Daten  geht                                                                 │▕
-    ⚙ Einstellungen       ││   a failed run goes back to the previous commit and restores the backup it made before   │▕
+    ✲ Einstellungen       ││   a failed run goes back to the previous commit and restores the backup it made before   │▕
   « Einklappen            ││   the change                                                                             │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

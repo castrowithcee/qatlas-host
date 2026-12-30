@@ -57,7 +57,7 @@ func TestEveryActionCallsTheServiceOnlyAfterConfirmation(t *testing.T) {
 func TestResumeIsOnlyForAStackPausedAfterRollback(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
-	if strings.Contains(shown(m), "resume") {
+	if strings.Contains(shown(m), "Resume") {
 		t.Error("resume is offered for a stack that is not paused after a rollback")
 	}
 	send(m, "g")
@@ -69,7 +69,7 @@ func TestResumeIsOnlyForAStackPausedAfterRollback(t *testing.T) {
 	if m.modal != nil || len(b.actions()) != 0 {
 		t.Fatal("resume went ahead with a stack that is not paused after a rollback")
 	}
-	if !strings.Contains(shown(m), "resume") {
+	if !strings.Contains(shown(m), "Resume") {
 		t.Error("resume is not offered for the stack paused after a rollback")
 	}
 }
@@ -84,7 +84,7 @@ func TestResumeReleasesAHaltedRepair(t *testing.T) {
 	}
 	m := newActionModel(t, b)
 	send(m, "down")
-	if !strings.Contains(shown(m), "resume") {
+	if !strings.Contains(shown(m), "Resume") {
 		t.Errorf("resume is not offered for the stack with a halted repair:\n%s", m.render())
 	}
 	send(m, "g")
@@ -130,7 +130,7 @@ func TestUpdateShowsWhatChangesAndTheChangelogBeforeConfirming(t *testing.T) {
 	}
 	drain(m, cmd)
 	screen = m.render()
-	for _, want := range []string{"Spring release", "Adds a dark theme.", "faster start", "yes, do it"} {
+	for _, want := range []string{"Spring release", "Adds a dark theme.", "faster start", "Yes, do it"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("preview misses %q:\n%s", want, screen)
 		}
@@ -158,7 +158,7 @@ func TestUpdatePreviewFlagsANewerMajorAndWorksWithoutChangelog(t *testing.T) {
 	if b.called("changelog") != 0 {
 		t.Error("the changelog was read for a stack without an update")
 	}
-	if !strings.Contains(screen, "yes") {
+	if !strings.Contains(screen, "Yes") {
 		t.Errorf("nothing to read, yet no yes answer:\n%s", screen)
 	}
 }
@@ -240,7 +240,7 @@ func TestMultiSelectionRunsInListOrderAndContinuesAfterAFailure(t *testing.T) {
 		t.Fatalf("calls = %v", got)
 	}
 	screen = m.render()
-	for _, want := range []string{"pin finished: 2 ok, 1 failed", "demo-stack", "pinned", "mail-relay", "failed",
+	for _, want := range []string{"Pin finished: 2 ok, 1 failed", "demo-stack", "pinned", "mail-relay", "failed",
 		"the service refused the request: the stack has local changes", "pinned (it already was, nothing changed)"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("summary misses %q:\n%s", want, screen)
@@ -394,7 +394,7 @@ func TestDeployJumpsToTheLogOfTheRun(t *testing.T) {
 	m := newActionModel(t, b)
 	send(m, "a", "y")
 	screen := m.render()
-	for _, want := range []string{"run " + run + " started at commit " + commitB[:12], "show log"} {
+	for _, want := range []string{"run " + run + " started at commit " + commitB[:12], "Show log"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("summary misses %q:\n%s", want, screen)
 		}
@@ -429,7 +429,7 @@ func TestSummaryWithoutRunsOffersNoLog(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
 	send(m, "y", "y")
-	if strings.Contains(m.render(), "show log") {
+	if strings.Contains(m.render(), "Show log") {
 		t.Errorf("a log is offered for no run:\n%s", m.render())
 	}
 	send(m, "l")
@@ -511,13 +511,13 @@ func TestHelpListsNoKeysAndNamesTheActionOverview(t *testing.T) {
 	send(m, "?")
 	// The action bar behind the help shows pause, while no screen offers unpin, so only a key list names it.
 	for range 12 {
-		if screen := m.render(); strings.Contains(screen, "unpin") {
+		if screen := m.render(); strings.Contains(screen, "Unpin") {
 			t.Fatalf("the help lists the actions:\n%s", screen)
 		}
 		send(m, "pgdown")
 	}
 	send(m, "end")
-	contains(t, m, "All keys: k/F4")
+	contains(t, m, "All keys: ctrl+space/k/F4")
 }
 
 // A refresh under way when an action ends may have read before the change, so another one follows it.
@@ -573,7 +573,7 @@ func TestStartOffersNewContainersOnlyForAGoneNetwork(t *testing.T) {
 	m := newActionModel(t, b)
 	send(m, "down", "s", "y")
 	screen := flat(m.render())
-	for _, want := range []string{"A network of the stack is gone", "Volumes and data stay", "create containers anew"} {
+	for _, want := range []string{"A network of the stack is gone", "Volumes and data stay", "Create containers anew"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("summary misses %q:\n%s", want, screen)
 		}
@@ -618,7 +618,7 @@ func TestStackActionEndsAtTheFirstFailure(t *testing.T) {
 		t.Fatalf("calls = %v", got)
 	}
 	screen := m.render()
-	for _, want := range []string{"stop finished: 1 ok, 1 failed", "the stack action failed: compose stop failed", "wiki", "not run"} {
+	for _, want := range []string{"Stop finished: 1 ok, 1 failed", "the stack action failed: compose stop failed", "wiki", "not run"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("summary misses %q:\n%s", want, screen)
 		}

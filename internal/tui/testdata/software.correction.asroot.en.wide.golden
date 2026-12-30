@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ correct  ✐ settings  remove  menu  ⇄ reload  ✕ quit  back                 ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭─ Test tool ──────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▣ Security            ││ Installs one test package. Only for tests.                                               │ 
-  ▸ ◈ Backups             ││                                                                                          │ 
-  ▸ ◷ Monitoring          ││ Installed and led by Qatlas Host. Removing it removes only the packages Qatlas Host      │ 
-  ▾ ▦ Software            ││ installed.                                                                               │ 
+  ▸ ⊞ Overview            │ ✛ Correct  ✎ Settings  ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back         ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭─ Test tool ──────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ⌔ Security            ││ Installs one test package. Only for tests.                                               │ 
+  ▸ ▬ Backups             ││                                                                                          │ 
+  ▸ ▟ Monitoring          ││ Installed and led by Qatlas Host. Removing it removes only the packages Qatlas Host      │ 
+  ▾ ⬘ Software            ││ installed.                                                                               │ 
        [Recipes]          ││                                                                                          │ 
         Routes            ││ Correction of this release                                                               │ 
-  ▸ ◌ Network             ││ Only root can tell whether this release corrects something here, because only root may   │ 
-  ▸ ▤ Deployment          ││ read /etc/demo/demo.repo. If there is nothing to correct, nothing changes.               │ 
+  ▸ ◍ Network             ││ Only root can tell whether this release corrects something here, because only root may   │ 
+  ▸ ➤ Deployment          ││ read /etc/demo/demo.repo. If there is nothing to correct, nothing changes.               │ 
                           ││ Restarts: demo-tool.service                                                              │ 
                           ││                                                                                          │ 
                           ││ Packages: demo-tool                                                                      │ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose  discard                ↯ actions  ⍰ help 
-  ◎  │  Group of the host                               
-  ▣  │                                                  
-  ◈  │A group only orders the list of this control      
-  ◷  │station. It is never sent to the host and gives   
-  ▦  │nobody a right. A group exists as long as a host  
-  ◌  │belongs to it.                                    
-  ▤  │                                                  
- [⌖] │Group                                             
+  ⊞  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
+  ▭  │  Group of the host                               
+  ⌔  │                                                  
+  ▬  │A group only orders the list of this control      
+  ▟  │station. It is never sent to the host and gives   
+  ⬘  │nobody a right. A group exists as long as a host  
+  ◍  │belongs to it.                                    
+  ➤  │                                                  
+ [⊜] │Group                                             
      │ no group                                      ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Choose a group, no group, or a new group.         
@@ -21,10 +21,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

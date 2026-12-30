@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ + set up receiver  ✐ address  zone  menu  ⇄ reload  ✕ quit                ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security           ▐││ The webhook receiver is not set up. It lets a call of a secret address make Qatlas Host   │
-  ▸ ◈ Backups            ▐││ check a stack at once. A first setup listens only on this host, on 127.0.0.1:8480, unless │
-  ▸ ◷ Monitoring         ▐││ the address below says otherwise.                                                         │
-  ▸ ▦ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│ Address                                                                                     
+  ▸ ⊞ Overview           ▐│ + Set up receiver  ✎ Address  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit            ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⌔ Security           ▐││ The webhook receiver is not set up. It lets a call of a secret address make Qatlas Host   │
+  ▸ ▬ Backups            ▐││ check a stack at once. A first setup listens only on this host, on 127.0.0.1:8480, unless │
+  ▸ ▟ Monitoring         ▐││ the address below says otherwise.                                                         │
+  ▸ ⬘ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◍ Network            ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│ Address                                                                                     
         Stacks           ▐│ empty                                                                                       
         Changes          ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
         Runs             ▐│                                                                                             
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
 >      [Webhooks]        ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+    ✲ Settings            │                                                                                             
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

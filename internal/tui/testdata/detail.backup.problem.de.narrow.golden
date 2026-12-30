@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Bearbeiten  verwerfen                                ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Backup eines Stacks                                                     
-  ▣  │                                                                          
-  ◈  │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │ Datenordner                                                             ▕
- [▤] │ keine                                                                   ▐
+  ⊞  │ Bearbeiten  ⇤ Verwerfen                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Backup eines Stacks                                                     
+  ⌔  │                                                                          
+  ▬  │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien
+  ▟  │  bleiben unverändert.                                                    
+  ⬘  │                                                                          
+  ◍  │ Datenordner                                                             ▕
+ [➤] │ keine                                                                   ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │ Ordner unterhalb des Stack-Ordners, die gesichert werden                ▐
      │ [!] Ein Backup braucht mindestens einen Datenordner, ein Volume oder    ▐
@@ -15,10 +15,10 @@
      │ Volumes                                                                 ▕
      │ keine in den Compose-Dateien (benannte Volumes der Compose-Dateien.     ▕
      │ Leertaste hakt ab)                                                      ▕
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

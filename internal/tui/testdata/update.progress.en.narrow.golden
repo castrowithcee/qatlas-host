@@ -1,13 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⌕ search  log  close           ↯ actions  ⍰ help 
-  ◎  │  Update of 2 stacks                   running 1/2
-  ▣  │                                                  
-  ◈  │  demo-stack  running                             
-  ◷  │    APP_VERSION 1.4.2 -> 1.5.0  running           
-  ▦  │      data-dirs  1s                               
-  ◌  │      backup  9s                                  
- [▤] │      pull  running 20s                           
+  ⊞  │ ⌕ Search  Log  ► Follow        ↯ Actions  ? Help 
+  ▭  │ ‣ Wrap lines  ◷ Timestamps  ≣ Menu  ↻ Reload     
+  ⌔  │ ✕ Quit  ⇤ Close                                  
+  ▬  │  Update of 2 stacks                   running 1/2
+  ▟  │                                                  
+  ⬘  │  demo-stack  running                             
+  ◍  │    APP_VERSION 1.4.2 -> 1.5.0  running           
+ [➤] │      data-dirs  1s                               
+     │      backup  9s                                  
+     │      pull  running 20s                           
      │  mail-relay  waiting                             
      │                                                  
      │  Log of run 20261031T100000Z-demo-stack          
@@ -15,12 +17,10 @@
      │  step data-dirs                                  
      │  step backup                                     
      │  info backup 20261031T100001Z-0123abcd, 12.0 MiB 
-     │  step pull                                       
-     │  info pulling example/app:1.5.0                  
+─────│  step pull                                       
+  ✲  │  info pulling example/app:1.5.0                  
      │                                                  
-     │                                                  
-─────│                                                  
-  ⚙  │                                                  
-  »  │[ following ]  [ search ]           lines 1-6 of 6
+  »  │                                                  
+     │[ Following ]  [ Search ]           lines 1-6 of 6
 ─────┴──────────────────────────────────────────────────
                         ⠋ Update 1/2: demo-stack 0:00 +1

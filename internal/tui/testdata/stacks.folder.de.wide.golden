@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ➤ deploy  ⇩ update  pause  ⌕ Registries prüfen  ⌕ Alle prüfen  Details  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
-  ▸ ◷ Überwachung        ▐│>     [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
-  ▸ ▦ Software           ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
-  ▸ ◌ Netzwerk           ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
-  ▾ ▤ Deployment         ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
-       [Stacks]          ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
-        Änderungen       ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
-        Läufe            ▐│                                                                                             
+  ▸ ⊞ Übersicht          ▐│ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ▸ ⌔ Sicherheit         ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▬ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Überwachung        ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
+  ▸ ⬘ Software           ▐│>     [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+  ▸ ◍ Netzwerk           ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
+  ▾ ➤ Deployment         ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
+       [Stacks]          ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
+        Änderungen       ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
+        Läufe            ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
         Container        ▐│                                                                                             
         Vorschläge       ▐│                                                                                             
         Zugangsdaten     ▐│                                                                                             
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

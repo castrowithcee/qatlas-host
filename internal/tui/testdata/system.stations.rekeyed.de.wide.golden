@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS    SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF     
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS    SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF     
         Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Gruppen           │>╔═ Host ═══════════════════════════════════════════════════ × ═╗        2026-10-28 09:30:00 
         Ordner            │ ║ Schlüssel ersetzt                                            ║        nie                 
@@ -12,12 +12,12 @@
        [Leitstellen]      │ ║ Host für sie behält:                                         ║                            
         Dienste           │ ║                                                              ║                            
         Profile           │ ║ db.example.org:2222 (Leitstelle office): Keine Verbindung    ║                            
-  ▸ ▣ Sicherheit          │ ║ zum Host.                                                    ║                            
-  ▸ ◈ Backups             │ ║ Nächster Schritt: Er wird beim nächsten Kontakt nachgezogen, ║                            
-  ▸ ◷ Überwachung         │ ║ solange der Zweckbereich Leitstelle an ist, oder beim        ║                            
-  ▸ ▦ Software            │ ║ nächsten Tausch des Schlüssels.                              ║                            
-  ▸ ◌ Netzwerk            │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ old.example.org (Leitstelle office): Der Host hat den Tausch ║                            
+  ▸ ⌔ Sicherheit          │ ║ zum Host.                                                    ║                            
+  ▸ ▬ Backups             │ ║ Nächster Schritt: Er wird beim nächsten Kontakt nachgezogen, ║                            
+  ▸ ▟ Überwachung         │ ║ solange der Zweckbereich Leitstelle an ist, oder beim        ║                            
+  ▸ ⬘ Software            │ ║ nächsten Tausch des Schlüssels.                              ║                            
+  ▸ ◍ Netzwerk            │ ║                                                              ║                            
+  ▸ ➤ Deployment          │ ║ old.example.org (Leitstelle office): Der Host hat den Tausch ║                            
                           │ ║ abgelehnt.                                                   ║                            
                           │ ║ Nächster Schritt: Die Schlüsseldatei dort enthält die Zeile  ║                            
                           │ ║ dieser Leitstelle mehrfach oder in anderer Form. Ein Admin   ║                            
@@ -30,11 +30,11 @@
                           │ ║ Leitstelle auf jedem gekoppelten Host und koppele jeden mit  ║                            
                           │ ║ einem neuen Token neu.                                       ║                            
                           │ ║                                                              ║                            
-                          │ ║                                                > schließen < ║                            
+                          │ ║                                                > Schließen < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

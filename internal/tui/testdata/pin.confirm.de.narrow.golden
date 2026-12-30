@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
-  ▣  │      ─────────────────────────────────────────── 
-  ╔═ pin ════════════════════════════════════════ × ═╗… 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
+  ⌔  │      ─────────────────────────────────────────── 
+  ╔═ Pin ════════════════════════════════════════ × ═╗… 
   ║ ⚠ demo-stack pinnen?                             ║… 
   ║                                                  ║… 
   ║ Wartungsfenster und update lassen die Image-     ║… 
  [║ Versionen des Stacks unverändert, bis du den Pin ║… 
   ║ aufhebst.                                        ║… 
   ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
-  ╚══════════════════════════════════════════════════╝  
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║  
+──╚══════════════════════════════════════════════════╝  
+  ✲  │                                                  
      │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

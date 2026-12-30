@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │      HOST                 ZUSTAND                              SCHLÜSSELTAUSCH              
-  ▸ ▣ Sicherheit          │      ─────────────────────────────────────────────────────────────────────────              
-  ▸ ◈ Backups             │ ╔═ Gerät den Hosts vorschlagen ════════════════════════════ × ═╗                            
-  ▸ ◷ Überwachung         │>║ ⚠ Das Gerät laptop mit der Rolle lesen vorschlagen? Hosts,   ║                            
-  ▸ ▦ Software            │ ║   die den Vorschlag bekommen: 2.                             ║                            
-  ▸ ◌ Netzwerk            │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ Ein Vorschlag gibt keinen Zugang: Ein Admin jedes Hosts      ║                            
-    ⌖[Leitstelle]         │ ║ entscheidet dort. Danach erscheint die Liste der Hosts, mit  ║                            
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │      HOST                 ZUSTAND                              SCHLÜSSELTAUSCH              
+  ▸ ⌔ Sicherheit          │      ─────────────────────────────────────────────────────────────────────────              
+  ▸ ▬ Backups             │ ╔═ Gerät den Hosts vorschlagen ════════════════════════════ × ═╗                            
+  ▸ ▟ Überwachung         │>║ ⚠ Das Gerät laptop mit der Rolle lesen vorschlagen? Hosts,   ║                            
+  ▸ ⬘ Software            │ ║   die den Vorschlag bekommen: 2.                             ║                            
+  ▸ ◍ Netzwerk            │ ║                                                              ║                            
+  ▸ ➤ Deployment          │ ║ Ein Vorschlag gibt keinen Zugang: Ein Admin jedes Hosts      ║                            
+    ⊜[Leitstelle]         │ ║ entscheidet dort. Danach erscheint die Liste der Hosts, mit  ║                            
                           │ ║ Adressen, Host-Schlüsseln und Gruppen und ohne Geheimnis.    ║                            
                           │ ║ Berechtigungen und verwahrte Backup-Schlüssel dieser         ║                            
                           │ ║ Leitstelle gehen nicht mit.                                  ║                            
@@ -40,11 +40,11 @@
                           │ ║ $ sudo qhost control device propose --stdin --output json    ║                            
                           │ ║   --role=read --confirm                                      ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
+    ✲ Einstellungen       │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
   « Einklappen            │  ändert von sich aus nichts.                                                                
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

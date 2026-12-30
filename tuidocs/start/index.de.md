@@ -24,7 +24,7 @@ Die Oberfläche hat einen Hauptpunkt für jede Aufgabe am Host. Deployment und L
 - {help} oder {help.f9} öffnet die Hilfe des Bildschirms. Zurück schließt sie und führt zum Bildschirm, den du verlassen hast.
 - {help.outline} öffnet die Übersicht und {search} die Suche.
 - {menu} öffnet das Menü mit allen Hauptpunkten und ihren Seiten, mit Einstellungen am Ende.
-- Die Aktionen einer Seite stehen in der Leiste oben, ein Klick führt eine aus. Viele tragen ein Icon, das du unter Einstellungen > Aussehen mit Symbole wählst. Was dort nicht passt, bleibt in der Aktionsübersicht ({keys}).
+- Die Aktionen einer Seite stehen in der Leiste oben, ein Klick führt eine aus. Viele tragen ein Icon, das du unter Einstellungen > Aussehen mit Symbole wählst. Reicht die Breite nicht, bricht die Leiste in weitere Zeilen um. In einem kleinen Fenster zeigen Schaltflächen nur ihr Icon oder fallen weg, und die Aktionsübersicht ({keys}) führt sie auf.
 - In Listen und Tabellen markiert ein Klick eine Zeile, ein Doppelklick öffnet sie. In der Übersicht öffnet ein Klick.
 - Ein Rechtsklick, ein Klick mit Alt oder ein langes Drücken auf einen Eintrag einer Liste, einer Tabelle oder des Dateibrowsers markiert ihn und öffnet sein Kontextmenü mit den Aktionen, die gerade auf ihn wirken. Jede davon steht auch in der Aktionsübersicht ({keys}). Unter Einstellungen > Allgemein schaltest du den Rechtsklick ab, wenn dein Terminal oder Multiplexer ein eigenes Menü hat. Die beiden anderen Wege bleiben.
 - Bei eingeschalteter Maus ist unter dem Zeiger hervorgehoben, was ein Klick träfe, und ein Tooltip daneben sagt, was der Klick tut, und nennt seine Taste. Unter Einstellungen > Allgemein schaltest du die Tooltips ab.

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Details  ⌕ Suchen  markieren  Menü  ⇄ Neu laden  ✕ Beenden  Zurück      ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │      ART           VON  BEGRÜNDUNG                    EINGEREICHT  LÄUFT AB     ZUSTAND     
-  ▸ ▣ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │> [ ] Stack-Ordner  ana  The demo stacks live in thi…  10-30 16:00  11-13 16:00  offen       
-  ▸ ◷ Überwachung         │  [ ] Stack-Ordner  ben  Clone the shared demo stack…  10-30 09:00  11-13 09:00  offen       
-  ▸ ▦ Software            │  [ ] network-rule  ana  -                             10-29 12:00  11-12 12:00  offen       
-  ▸ ◌ Netzwerk            │  [ ] Stack-Ordner  ben  -                             10-28 08:00  11-11 08:00  abgelehnt   
-  ▾ ▤ Deployment          │  [ ] Stack-Ordner  ana  -                             10-27 15:00  11-10 15:00  gescheitert 
+  ▸ ⊞ Übersicht           │ Details  ⌕ Suchen  Markieren  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │      ART           VON  BEGRÜNDUNG                    EINGEREICHT  LÄUFT AB     ZUSTAND     
+  ▸ ⌔ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups             │> [ ] Stack-Ordner  ana  The demo stacks live in thi…  10-30 16:00  11-13 16:00  offen       
+  ▸ ▟ Überwachung         │  [ ] Stack-Ordner  ben  Clone the shared demo stack…  10-30 09:00  11-13 09:00  offen       
+  ▸ ⬘ Software            │  [ ] network-rule  ana  -                             10-29 12:00  11-12 12:00  offen       
+  ▸ ◍ Netzwerk            │  [ ] Stack-Ordner  ben  -                             10-28 08:00  11-11 08:00  abgelehnt   
+  ▾ ➤ Deployment          │  [ ] Stack-Ordner  ana  -                             10-27 15:00  11-10 15:00  gescheitert 
         Stacks            │                                                                                             
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

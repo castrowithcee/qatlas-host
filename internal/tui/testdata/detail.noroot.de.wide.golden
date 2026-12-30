@@ -1,34 +1,37 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ◷ Überwachung         ││     ✗ Teile des Stacks lassen sich nicht lesen.                                          │▐
-  ▸ ▦ Software            ││     Changelog: Nur root kann das lesen, darum kann diese Seite es nicht zeigen.          │▐
-  ▸ ◌ Netzwerk            ││     [ Neu laden (R) ]                                                                    │▐
-  ▾ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Stacks            │  Modus    automatisch                                                                      ▐
-         [Übersicht]      │  Zustand  deployt                                                                          ▐
-          Update-Regeln   │  Befunde  1 Warnung                                                                        ▐
-          Backup          │                                                                                            ▐
-          Compose         │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
-          Prüfung         ││ APP_VERSION  example/app                                                                 │▐
-        Änderungen        ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
-        Läufe             │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Container         │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
-        Vorschläge        ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
+  ▸ ⊞ Übersicht           │ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor  ⌫ Einstellungen entfernen    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⬚ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ⌔ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  ⊡ Prüfung  ▱ Dateien  + Freigeben  ⬚ Umzugsprüfung  
+  ▸ ▬ Backups             │ ⇪ Export  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                          
+  ▸ ▟ Überwachung         │  demo-stack                                                                                ▐
+  ▸ ⬘ Software            │                                                                                            ▐
+  ▸ ◍ Netzwerk            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▾ ➤ Deployment          ││     ✗ Teile des Stacks lassen sich nicht lesen.                                          │▐
+        Stacks            ││     Changelog: Nur root kann das lesen, darum kann diese Seite es nicht zeigen.          │▐
+         [Übersicht]      ││     [ Neu laden (R) ]                                                                    │▐
+          Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+          Backup          │  Modus    automatisch                                                                      ▐
+          Compose         │  Zustand  deployt                                                                          ▐
+          Prüfung         │  Befunde  1 Warnung                                                                        ▐
+        Änderungen        │                                                                                            ▐
+        Läufe             │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+        Container         ││ APP_VERSION  example/app                                                                 │▐
+        Vorschläge        ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
         Zugangsdaten      │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Wartungsfenster   │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-        Benachrichtigung… ││ Nicht gelesen.                                                                           │▐
+        Wartungsfenster   │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
+        Benachrichtigung… ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
         Webhooks          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Backups           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▐
-        Limits            ││ API_SIGNING_KEY                                                                          │▐
+        Backups           │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Limits            ││ Nicht gelesen.                                                                           │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ API_SIGNING_KEY                                                                          │▐
                           ││ DB_PASSWORD                                                                              │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
                           ││ arbeitet.                                                                                │▕
@@ -37,11 +40,8 @@
                           │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
                           ││ 20261030T140100Z-0123abcd                                                                │▕
                           ││   10-30 14:01  12.0 MiB                                                                  │▕
-                          ││ 20261023T031000Z-4567cdef                                                                │▕
-                          ││   10-23 03:10  11.0 MiB                                                                  │▕
-                          ││ 20261016T031000Z-89abcdef                                                                │▕
-──────────────────────────││   0 B  unvollständig                                                                     │▕
-    ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  « Einklappen            │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────││ 20261023T031000Z-4567cdef                                                                │▕
+    ✲ Einstellungen       ││   10-23 03:10  11.0 MiB                                                                  │▕
+  « Einklappen            ││ 20261016T031000Z-89abcdef                                                                │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

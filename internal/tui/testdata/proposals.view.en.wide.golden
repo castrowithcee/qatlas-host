@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  stack folder                                                                        p-0005▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │  why proposed: The demo stacks live in this folder and should be deployed from it.         ▐
-  ▸ ◷ Monitoring          │                                                                                            ▐
-  ▸ ▦ Software            │  from       ana (1001)                                                                     ▐
-  ▸ ◌ Network             │  submitted  10-30 16:00                                                                    ▐
-  ▾ ▤ Deployment          │  expires    11-13 16:00                                                                    ▐
+  ▸ ⊞ Overview            │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                     ↯ Actions  ? Help 
+  ▸ ▭ Host                │  stack folder                                                                        p-0005▐
+  ▸ ⌔ Security            │                                                                                            ▐
+  ▸ ▬ Backups             │  why proposed: The demo stacks live in this folder and should be deployed from it.         ▐
+  ▸ ▟ Monitoring          │                                                                                            ▐
+  ▸ ⬘ Software            │  from       ana (1001)                                                                     ▐
+  ▸ ◍ Network             │  submitted  10-30 16:00                                                                    ▐
+  ▾ ➤ Deployment          │  expires    11-13 16:00                                                                    ▐
         Stacks            │  state      open                                                                           ▐
         Changes           │                                                                                            ▐
         Runs              │  Proposed                                                                                  ▐
@@ -34,7 +34,7 @@
                           │    demo (folder demo)                                                                      ▕
                           │      works: deploy                                                                         ▕
 ──────────────────────────│      does not work: backup                                                                 ▕
-    ⚙ Settings            │      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore              ▕
+    ✲ Settings            │      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore              ▕
   « Collapse              │      not resolvable: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -397,7 +397,7 @@ scenario_profile_source() {
 	tui_has "Source: $ps_dir (a folder on this host)" || fail "the Profiles page does not show the source: $(tui_screen)"
 	tui_has "commit $(printf '%s' "$c2" | cut -c1-12)" || fail "the Profiles page does not show the commit $c2: $(tui_screen)"
 	tui_has "File role.yaml from the source, commit $(printf '%s' "$c1" | cut -c1-12)" || fail "the Profiles page does not show the file and commit of the layer: $(tui_screen)"
-	tui_has_action take || fail "the Profiles page does not offer to take: $(tui_screen)"
+	tui_has_action Take || fail "the Profiles page does not offer to take: $(tui_screen)"
 	ps_tui_close
 
 	step 'a commit that was not shown is refused and the one that was shown is taken'

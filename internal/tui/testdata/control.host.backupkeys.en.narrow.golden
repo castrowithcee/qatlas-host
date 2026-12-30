@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group  way  ⌾ show keys  back  ↯ actions  ⍰ help 
-  ◎  │╭─ Readings ────────────────────────────────────╮▕
-  ▣  ││ Version               v1.4.0                  │▕
-  ◈  ││ CPU                   12 %                    │▕
-  ◷  ││ Cores                 4                       │▕
-  ▦  ││ Load 1/5/15 min       0.50 / 0.40 / 0.30      │▕
-  ◌  ││ Memory                2.0 GiB / 8.0 GiB  25 % │▐
-  ▤  ││ Swap                  0 B / 2.0 GiB  0 %      │▐
- [⌖] ││ Alerts                2                       │▐
+  ⊞  │ ⟫ Group  ⊤ Way  ◉ Show keys    ↯ Actions  ? Help 
+  ▭  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+  ⌔  ││ Version               v1.4.0                  │▕
+  ▬  ││ CPU                   12 %                    │▕
+  ▟  ││ Cores                 4                       │▕
+  ⬘  ││ Load 1/5/15 min       0.50 / 0.40 / 0.30      │▕
+  ◍  ││ Memory                2.0 GiB / 8.0 GiB  25 % │▕
+  ➤  ││ Swap                  0 B / 2.0 GiB  0 %      │▕
+ [⊜] ││ Alerts                2                       │▐
      ││ Last backup           2026-10-28 03:05:00 ok  │▐
      ││ Open updates          7 (2 security), restart │▐
      ││ Restart needed        yes                     │▐
@@ -51,10 +51,10 @@
      │╭─ Proposals ───────────────────────────────────╮▐
      ││ This station has the role read on the host,   │▐
      ││ so it can only look. To propose changes, an   │▐
-     ││ administrator of that host removes this       │▐
-     ││ station under Host > Control stations and     │▐
-─────││ invites it again with the role propose. Then  │▐
-  ⚙  ││ pair again under Host > Control stations.     │▐
-  »  │╰───────────────────────────────────────────────╯▐
+─────││ administrator of that host removes this       │▐
+  ✲  ││ station under Host > Control stations and     │▐
+     ││ invites it again with the role propose. Then  │▐
+  »  ││ pair again under Host > Control stations.     │▐
+     │╰───────────────────────────────────────────────╯▐
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

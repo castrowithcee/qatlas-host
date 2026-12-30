@@ -101,7 +101,7 @@ const (
 
 func ctlFormsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyCtlUpdates: "install updates", textKeyCtlRecipe: "recipe", textKeyCtlService: "restart a service", textKeyCtlWithdraw: "withdraw",
+		textKeyCtlUpdates: "Install updates", textKeyCtlRecipe: "Recipe", textKeyCtlService: "Restart a service", textKeyCtlWithdraw: "Withdraw",
 
 		textTitleCtlUpdates: "Propose to install updates", textTitleCtlRecipe: "Install or set up a recipe",
 		textTitleCtlService: "Propose to restart a service", textTitleCtlWithdraw: "Withdraw a proposal",
@@ -125,7 +125,7 @@ func ctlFormsEnglish() map[kittui.TextID]string {
 		textWhatCtlSend:    "Nothing changes on %s until an administrator there applies the proposal. That host checks it with its own rules and may refuse it.",
 		textWhatCtlWithdr:  "The proposal is closed on %s and nobody can apply it any more.",
 		textCtlReasonLine:  "Reason: %s",
-		textAnswerCtlSend:  "yes, send the proposal", textAnswerCtlWithd: "yes, withdraw it",
+		textAnswerCtlSend:  "Yes, send the proposal", textAnswerCtlWithd: "Yes, withdraw it",
 
 		textCtlSentTitle:      "Proposal sent to %s.",
 		textCtlSentNote:       "Nothing changes on that host until an administrator there applies it. The list shows its state.",
@@ -211,7 +211,7 @@ func ctlFormsGerman() map[kittui.TextID]string {
 		textWhatCtlSend:    "Auf %s ändert sich nichts, bis dort ein Admin den Vorschlag übernimmt. Der Host prüft ihn mit seinen eigenen Regeln und kann ihn ablehnen.",
 		textWhatCtlWithdr:  "Der Vorschlag wird auf %s geschlossen, und niemand kann ihn mehr übernehmen.",
 		textCtlReasonLine:  "Grund: %s",
-		textAnswerCtlSend:  "ja, Vorschlag senden", textAnswerCtlWithd: "ja, zurückziehen",
+		textAnswerCtlSend:  "Ja, Vorschlag senden", textAnswerCtlWithd: "Ja, zurückziehen",
 
 		textCtlSentTitle:      "Vorschlag an %s gesendet.",
 		textCtlSentNote:       "Auf dem Host ändert sich nichts, bis dort ein Admin ihn übernimmt. Die Liste zeigt seinen Stand.",

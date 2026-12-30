@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Backups › Targets                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + add target  keep keys  ⌖ check  snapshots  back      ↯ actions  ⍰ help 
-  ◎  │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││     ⚠ Copies of keys are missing.                                      │
- [◈] ││     Some control stations have no copy of a backup key yet.            │
-  ◷  ││     [ keep keys (v) ]                                                  │
-  ▦  │╰────────────────────────────────────────────────────────────────────────╯
-  ◌  │                                                                          
-  ▤  │  NAME     KIND    TOOL    REPOSITORY                   LOGIN             
+  ⊞  │ + Add target  ⊸ Keep keys  ⬚ Check  ⇈ Snapshots        ↯ Actions  ? Help 
+  ▭  │ ◉ Show key  ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                   
+  ⌔  │╭────────────────────────────────────────────────────────────────────────╮
+ [▬] ││     ⚠ Copies of keys are missing.                                      │
+  ▟  ││     Some control stations have no copy of a backup key yet.            │
+  ⬘  ││     [ Keep keys (v) ]                                                  │
+  ◍  │╰────────────────────────────────────────────────────────────────────────╯
+  ➤  │                                                                          
+     │  NAME     KIND    TOOL    REPOSITORY                   LOGIN             
      │  ──────────────────────────────────────────────────────────────          
      │> disk     folder  restic  /mnt/backup/restic           none              
      │  offsite  SFTP    restic  sftp:u100@192.0.2.10:restic  password          
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

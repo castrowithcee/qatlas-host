@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals          
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │  Reject a proposal                               
-  ▣  │                                                  
-  ◈  │reason                                            
-  ◷  │ not this host_                                   
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │optional, at most 300 characters. The submitter   
- [▤] │reads it with qhost proposal show                 
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  Reject a proposal                               
+  ⌔  │                                                  
+  ▬  │reason                                            
+  ▟  │ not this host_                                   
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │optional, at most 300 characters. The submitter   
+ [➤] │reads it with qhost proposal show                 
      │                                                  
      │                                                  
      │                                                  
@@ -21,7 +21,7 @@
   ║ $ sudo qhost proposal reject p-0005 --reason     ║  
   ║   'not this host' --output json                  ║  
   ║                                                  ║  
-  ║                   > cancel <  [!yes, with sudo ] ║  
+  ║                   > Cancel <  [!Yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
@@ -31,10 +31,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                            [ discard ]  [ save ] 
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │                            [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

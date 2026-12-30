@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Einstellungen von Testwerkzeug                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Testwerkzeug wird mit diesen Einstellungen eingerichtet. Speichern zeigt, was sich ändert,   
-  ▸ ◷ Überwachung         │und die genauen Befehle, bevor etwas läuft. Ein Geheimnis wird nie angezeigt: Lass sein Feld 
-  ▾ ▦ Software            │leer, um zu behalten, was der Tresor hält.                                                   
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Einstellungen von Testwerkzeug                                                             
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Testwerkzeug wird mit diesen Einstellungen eingerichtet. Speichern zeigt, was sich ändert,   
+  ▸ ▟ Überwachung         │und die genauen Befehle, bevor etwas läuft. Ein Geheimnis wird nie angezeigt: Lass sein Feld 
+  ▾ ⬘ Software            │leer, um zu behalten, was der Tresor hält.                                                   
        [Rezepte]          │                                                                                             
         Routen            │Begrüßung                                                                                    
-  ▸ ◌ Netzwerk            │ hello_                                                                                      
-  ▸ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk            │ hello_                                                                                      
+  ▸ ➤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Ein Wort, das das Werkzeug zeigt.                                                            
                           │Modus                                                                                        
                           │ quiet                                                                                    ▾  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+    ✲ Einstellungen       │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

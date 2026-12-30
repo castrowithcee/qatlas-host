@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ + hinzufügen  entfernen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück           ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  Keine Zugangsdaten gespeichert, darum werden Registries und GitHub ohne Anmeldung          
-  ▸ ▣ Sicherheit         ▐│  abgefragt. n legt eine an.                                                                 
-  ▸ ◈ Backups            ▐│                                                                                             
-  ▸ ◷ Überwachung        ▐│                                                                                             
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Netzwerk           ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ⊞ Übersicht          ▐│ + Hinzufügen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück     ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Keine Zugangsdaten gespeichert, darum werden Registries und GitHub ohne Anmeldung          
+  ▸ ⌔ Sicherheit         ▐│  abgefragt. n legt eine an.                                                                 
+  ▸ ▬ Backups            ▐│                                                                                             
+  ▸ ▟ Überwachung        ▐│                                                                                             
+  ▸ ⬘ Software           ▐│                                                                                             
+  ▸ ◍ Netzwerk           ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│                                                                                             
         Stacks           ▐│                                                                                             
         Änderungen       ▐│                                                                                             
         Läufe            ▐│                                                                                             
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

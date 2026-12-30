@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
-  ╔═ start ══════════════════════════════════════ × ═╗─ 
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │      STACK        CURRENT  AVAILABLE  STATE  FIND
+  ╔═ Start ══════════════════════════════════════ × ═╗─ 
   ║ ⚠ Start mail-relay?                              ║… 
   ║                                                  ║… 
   ║ Starts the containers of the stack, removes the  ║… 
@@ -11,10 +11,10 @@
   ║ without an update or a backup. A stack that was  ║… 
   ║ never deployed needs a deploy.                   ║  
   ║                                                  ║  
-  ║                       > cancel <  [ yes, do it ] ║  
+──║                       > Cancel <  [ Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-─────│                                                  
-  ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -1,7 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Suchen…                                                               ║e 
- [║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║e 
+ [║ │ ⌕ Suchen…                                                            │ ║  
+  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║  
   ║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.     ║  
   ║   Allgemein        │                                                     ║  
   ║ > Host             │  Stunden behalten         365d                     ▕║  
@@ -11,13 +12,12 @@
   ║   Bereiche         │  Container-Metriken     > 90d_                     ▕║  
   ║                    │  behalten               >                          ▕║  
   ║                    │  Stundenwerte von CPU, Speicher und Prozessen je   ▕║  
-  ║                    │  Container, 7d bis 1825d, etwa 90d. Minutenwerte   ▕║  
-  ║                    │  bleiben immer 48 Stunden                          ▐║─╮
+  ║                    │  Container, 7d bis 1825d, etwa 90d. Minutenwerte   ▐║─╮
+  ║                    │  bleiben immer 48 Stunden                          ▐║ │
   ║                    │                                                    ▐║ │
-  ║                    │                                                    ▐║ │
-  ║                    │                                                    ▐║ │
+──║                    │                                                    ▐║ │
   ║                                                                          ║ │
-──║                                                                          ║ │
+  ║                                                                          ║ │
   ║                                                                          ║ │
   ║ esc Schließen                                                            ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

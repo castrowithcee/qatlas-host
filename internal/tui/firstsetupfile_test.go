@@ -58,7 +58,7 @@ func TestSetupFileInTheSessionOfRootCreatesTheAdministratorAndWaits(t *testing.T
 	t.Chdir(t.TempDir())
 	h := &fakeSetup{st: freshHost()}
 	m, f := setupModel(t, i18n.English, wideWidth, 80, 0, h)
-	lacks(t, "page", flat(m.render()), "Or press p and paste a setup file", "setup file")
+	lacks(t, "page", flat(m.render()), "Or press p and paste a setup file", "Setup file")
 	pasteFile(t, m, setupFile(t, fileAdmin, fileSSH, "nothing: 1"))
 	screen := flat(m.render())
 	lacks(t, "overview", screen, "Set up the host from the file?", "- admin: runs", "- nothing: does not fit", "plain text",
@@ -267,7 +267,7 @@ func TestSetupFromAShippedProfileIsOfferedOnlyOnceAnAdministratorExists(t *testi
 		t.Fatalf("a profile is offered without an administrator:\n%s", m.render())
 	}
 	m, _ = setupModel(t, i18n.English, wideWidth, 80, 1001, &fakeSetup{st: openBasics(securedHost(22))})
-	lacks(t, "page", shown(m), "shipped profile")
+	lacks(t, "page", shown(m), "Shipped profile")
 }
 
 func TestSetupFromAShippedProfileShowsItsOwnOverviewAndRunsAfterOneConfirmation(t *testing.T) {

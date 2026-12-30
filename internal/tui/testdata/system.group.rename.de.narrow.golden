@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Gruppen                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
- [◎] │  media umbenennen                                                        
-  ▣  │                                                                          
-  ◈  │Konfigurationen wie sudoers sprechen eine Gruppe über ihren Namen an. Sie 
-  ◷  │behalten den alten Namen.                                                 
-  ▦  │                                                                          
-  ◌  │Neuer Name                                                                
-  ▤  │ studio_                                                                  
+  ⊞  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
+ [▭] │  media umbenennen                                                        
+  ⌔  │                                                                          
+  ▬  │Konfigurationen wie sudoers sprechen eine Gruppe über ihren Namen an. Sie 
+  ▟  │behalten den alten Namen.                                                 
+  ⬘  │                                                                          
+  ◍  │Neuer Name                                                                
+  ➤  │ studio_                                                                  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                          
      │                                                                          
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
-  »  │                                             [ Verwerfen ]  [ speichern ] 
+  ✲  │                                                                          
+     │                                                                          
+  »  │                                                                          
+     │                                             [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

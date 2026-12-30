@@ -47,7 +47,7 @@ func TestSSHVPNOpensAtAnyTimeWithoutADeadline(t *testing.T) {
 	m, f := sshPortModel(t, i18n.English, sshVPNJSON("vpn", revertID), orders)
 	tall(m)
 	s := shown(m)
-	lacks(t, "page", s, "closed, waits for confirmation", "Deadline: 7 min left.", "Open a new SSH login through the VPN, start Qatlas Host there", "open SSH to everyone")
+	lacks(t, "page", s, "closed, waits for confirmation", "Deadline: 7 min left.", "Open a new SSH login through the VPN, start Qatlas Host there", "Open SSH to everyone")
 	send(m, "O", "y")
 	if got := applyActions(f); len(got) != 1 || got[0] != hostchange.ActionSSHOpenExternal+" 192.0.2.0/24" {
 		t.Fatalf("applied %q", got)
@@ -70,7 +70,7 @@ func TestSSHVPNIsNotOfferedWithoutAVPNOrWithUnknownState(t *testing.T) {
 	for name, read := range map[string]string{"no VPN": sshPortJSON(`"22"`, true, 0), "unknown": sshVPNJSON("", "")} {
 		m, _ := sshPortModel(t, i18n.English, read, nil)
 		s := flat(m.render())
-		if strings.Contains(s, "SSH via VPN only") || strings.Contains(s, "open SSH to everyone") {
+		if strings.Contains(s, "SSH via VPN only") || strings.Contains(s, "Open SSH to everyone") {
 			t.Errorf("%s: the key is offered:\n%s", name, s)
 		}
 		send(m, "O")

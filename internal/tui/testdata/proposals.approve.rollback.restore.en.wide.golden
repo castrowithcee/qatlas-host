@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  rollback                                                                            p-0030 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  why proposed: The update of the demo app broke the login.                                  
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │  from       ana (1001)                                                                      
-  ▸ ◌ Network             │  submitted  10-30 18:00                                                                     
-  ▾ ▤ Deployment          │  expires    11-13 18:00                                                                     
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  rollback                                                                            p-0030 
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  why proposed: The update of the demo app broke the login.                                  
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │  from       ana (1001)                                                                      
+  ▸ ◍ Network             │  submitted  10-30 18:00                                                                     
+  ▾ ➤ Deployment          │  expires    11-13 18:00                                                                     
         Stacks            │ ╔═ Approve a proposal ═════════════════════════════════════ × ═╗                            
         Changes           │ ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
         Runs              │ ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
@@ -26,7 +26,7 @@
                           │ ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║                            
                           │ ║   --restore-data --confirm --output json                     ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

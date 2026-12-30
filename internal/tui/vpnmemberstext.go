@@ -53,12 +53,12 @@ const (
 )
 
 var vpnMemberTexts = map[kittui.TextID][2]string{
-	textKeyVPNInvite:       {"invite host", "Host einladen"},
-	textKeyVPNAccept:       {"paste answer", "Antwort einfügen"},
-	textKeyVPNMemberRemove: {"remove member", "Teilnehmer entfernen"},
-	textKeyVPNJoin:         {"join hub", "Zentrale beitreten"},
-	textKeyVPNCopyInvite:   {"copy invitation", "Einladung kopieren"},
-	textKeyVPNCopyAnswer:   {"copy answer", "Antwort kopieren"},
+	textKeyVPNInvite:       {"Invite host", "Host einladen"},
+	textKeyVPNAccept:       {"Paste answer", "Antwort einfügen"},
+	textKeyVPNMemberRemove: {"Remove member", "Teilnehmer entfernen"},
+	textKeyVPNJoin:         {"Join hub", "Zentrale beitreten"},
+	textKeyVPNCopyInvite:   {"Copy invitation", "Einladung kopieren"},
+	textKeyVPNCopyAnswer:   {"Copy answer", "Antwort kopieren"},
 	textVPNMembers:         {"Members", "Teilnehmer"},
 	textVPNMembersCount:    {"%d members, %d open invitations", "%d Teilnehmer, %d offene Einladungen"},
 	textVPNMembersNone: {

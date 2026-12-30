@@ -86,9 +86,9 @@ func routesEnglish() map[kittui.TextID]string {
 		textRtTargetStack:  "service %s of stack %s, port %d",
 		textRtTargetHost:   "port %d on this host",
 		textRtExplain:      "Routes from labels come from the stacks and containers themselves, and Qatlas Host leaves them alone.",
-		textKeyRtAdd:       "add route",
-		textKeyRtRemove:    "remove route",
-		textKeyRtInstead:   "route instead",
+		textKeyRtAdd:       "Add route",
+		textKeyRtRemove:    "Remove route",
+		textKeyRtInstead:   "Route instead",
 		textTitleRoute:     "Add a route",
 		textLeadRoute: "This sends the requests for the domain over HTTPS to one service of one stack, or to a port on this host. A stack service gets a network of its own with the proxy, " +
 			"so no other app can reach it through the proxy. The domain must point at this host.",

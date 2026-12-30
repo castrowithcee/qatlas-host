@@ -30,7 +30,7 @@ const (
 var correctTexts = map[kittui.TextID][2]string{
 	textRcpCorrection: {"correction ready", "Korrektur bereit"},
 	textRcpAsRoot:     {"check as root", "als root prüfen"},
-	textKeyRcpCorrect: {"correct", "korrigieren"},
+	textKeyRcpCorrect: {"Correct", "Korrigieren"},
 	textAskRcpCorrect: {"Apply the correction of %s?", "Die Korrektur für %s anwenden?"},
 	textRcpCorrectNote: {"Qatlas Host brings the tool to what this release sets up. The stored settings stay as they are.",
 		"Qatlas Host bringt das Werkzeug auf den Stand dieses Release. Die gespeicherten Einstellungen bleiben, wie sie sind."},

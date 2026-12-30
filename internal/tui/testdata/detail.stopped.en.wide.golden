@@ -1,29 +1,31 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  clear settings  ⌕ check registries  ✐ update rules  backup  back     ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  mail-relay                                                                                ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ◷ Monitoring          ││   ▾ ⚠ Stopped                                                                            │▐
-  ▸ ▦ Software            ││     Stopped since 10-29 16:40                                                            │▐
-  ▸ ◌ Network             ││     The stack stays stopped: commits, the maintenance window and updates leave it out. s │▐
-  ▾ ▤ Deployment          ││     in Deployment > Stacks starts it and lifts the mark.                                 │▐
-        Stacks            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-         [Overview]       │  mode      manual                                                                          ▐
-          Update rules    │  state     stopped                                                                         ▐
-          Backup          │  findings  none                                                                            ▐
-          Compose         │                                                                                            ▐
-          Check           │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
-        Changes           ││ RELAY_VERSION  example/relay                                                             │▐
-        Runs              ││   3.1  up to date                                                                        │▐
-        Containers        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Proposals         │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
-        Credentials       ││ No containers of this stack. Deploying it creates them.                                  │▐
-        Maintenance wind… │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Notifications     │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-        Webhooks          ││ Never checked for updates, so there are no release notes.                                │▐
-        Backups           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Limits            │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⊞ Overview            │ ▯ Log  ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup     ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  Open or close  ⊡ Checks  ▱ Files  
+  ▸ ⌔ Security            │ + Grant  ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                           
+  ▸ ▬ Backups             │  mail-relay                                                                                ▐
+  ▸ ▟ Monitoring          │                                                                                            ▐
+  ▸ ⬘ Software            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ◍ Network             ││   ▾ ⚠ Stopped                                                                            │▐
+  ▾ ➤ Deployment          ││     Stopped since 10-29 16:40                                                            │▐
+        Stacks            ││     The stack stays stopped: commits, the maintenance window and updates leave it out. s │▐
+         [Overview]       ││     in Deployment > Stacks starts it and lifts the mark.                                 │▐
+          Update rules    │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+          Backup          │  mode      manual                                                                          ▐
+          Compose         │  state     stopped                                                                         ▐
+          Check           │  findings  none                                                                            ▐
+        Changes           │                                                                                            ▐
+        Runs              │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+        Containers        ││ RELAY_VERSION  example/relay                                                             │▐
+        Proposals         ││   3.1  up to date                                                                        │▐
+        Credentials       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Maintenance wind… │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
+        Notifications     ││ No containers of this stack. Deploying it creates them.                                  │▐
+        Webhooks          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Backups           │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Limits            ││ Never checked for updates, so there are no release notes.                                │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▐
                           ││ No secrets.                                                                              │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▐
@@ -38,10 +40,8 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮▐
                           ││ succeeded  10-28 03:10  poll  31s                                                        │▐
-                          ││   20261028T031000Z-0000000e                                                              │▐
-                          ││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▐
-──────────────────────────│╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-    ⚙ Settings            │╭─ Functions ──────────────────────────────────────────────────────────────────────────────╮▐
-  « Collapse              ││ Not checked.                                                                             │▕
+──────────────────────────││   20261028T031000Z-0000000e                                                              │▕
+    ✲ Settings            ││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▕
+  « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

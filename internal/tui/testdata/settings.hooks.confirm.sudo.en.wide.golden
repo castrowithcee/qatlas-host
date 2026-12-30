@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────── running ─╮
-  ▸ ▣ Security           ▐││ Hooks: 2                                                                                  │
-  ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Monitoring         ▐│ ╔═ Webhook receiver ═══════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software           ▐│●║ ⚠ Let the webhook receiver listen on 0.0.0.0:8480?           ║                            
-  ▸ ◌ Network            ▐│ ║                                                              ║       was: 127.0.0.1:8480  
-  ▾ ▤ Deployment         ▐│━║ The receiver restarts on the new address. The hooks stay as  ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────── running ─╮
+  ▸ ⌔ Security           ▐││ Hooks: 2                                                                                  │
+  ▸ ▬ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▟ Monitoring         ▐│ ╔═ Webhook receiver ═══════════════════════════════════════ × ═╗                            
+  ▸ ⬘ Software           ▐│●║ ⚠ Let the webhook receiver listen on 0.0.0.0:8480?           ║                            
+  ▸ ◍ Network            ▐│ ║                                                              ║       was: 127.0.0.1:8480  
+  ▾ ➤ Deployment         ▐│━║ The receiver restarts on the new address. The hooks stay as  ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Stacks           ▐│ ║ they are. The address is not local and the receiver speaks   ║st.                         
         Changes          ▐│ ║ plain HTTP: a reverse proxy should provide HTTPS.            ║                            
         Runs             ▐│ ║ Address: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
         Containers       ▐│ ║ $ sudo qhost hook-service setup --listen 0.0.0.0:8480        ║                            
         Proposals        ▐│ ║   --confirm --yes --output json                              ║                            
         Credentials      ▐│ ║                                                              ║                            
-        Maintenance wind…▐│ ║                               > cancel <  [ yes, with sudo ] ║                            
+        Maintenance wind…▐│ ║                               > Cancel <  [ Yes, with sudo ] ║                            
         Notifications    ▕│ ╚══════════════════════════════════════════════════════════════╝                            
        [Webhooks]        ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+    ✲ Settings            │                                                                                             
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │  Set a secret                                    
-  ▣  │                                                  
-  ◈  │Name                                              
-  ◷  │ SERVICE_TOKEN_                                   
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  Set a secret                                    
+  ⌔  │                                                  
+  ▬  │Name                                              
+  ▟  │ SERVICE_TOKEN_                                   
   ╔═ Quit ═══════════════════════════════════════ × ═╗━ 
   ║ ⚠ Quit anyway?                                   ║r 
  [║                                                  ║  
@@ -15,10 +15,10 @@
   ║                               > Stay <  [!Quit ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

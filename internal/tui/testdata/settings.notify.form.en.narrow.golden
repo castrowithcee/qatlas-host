@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Notifications      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ toggle  discard                ↯ actions  ⍰ help 
-  ◎  │  Add a notification channel                      
-  ▣  │                                                  
-  ◈  │Type                                             ▕
-  ◷  │ webhook                                       ▾ ▕
-  ▦  │─────────────────────────────────────────────────▐
-  ◌  │Events                                           ▐
- [▤] │ >[x] succeeded  [ ] failed  [ ] rolled-back     ▐
+  ⊞  │ Toggle  ⇤ Discard              ↯ Actions  ? Help 
+  ▭  │  Add a notification channel                      
+  ⌔  │                                                  
+  ▬  │Type                                             ▕
+  ▟  │ webhook                                       ▾ ▕
+  ⬘  │─────────────────────────────────────────────────▐
+  ◍  │Events                                           ▐
+ [➤] │ >[x] succeeded  [ ] failed  [ ] rolled-back     ▐
      │  [ ] rollback-failed  [ ] container-failed      ▐
      │  [ ] recovered  [ ] recovery-failed             ▐
      │  [ ] stopped-outside  [ ] stacks-held           ▐
@@ -15,10 +15,10 @@
      │  [ ] not-ready  [ ] ready  [ ] check-failed     ▐
      │  [ ] resource-limit-near  [ ] recurring-failure ▐
      │  [ ] proposal-submitted                         ▐
-     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-     │space ticks. None ticked means all but proposal- ▐
-─────│submitted                                        ▐
-  ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+─────│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+  ✲  │space ticks. None ticked means all but proposal- ▐
+     │submitted                                        ▐
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

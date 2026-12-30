@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Step 18 of 18: Restart the server as a test                                                
-  ▸ ▣ Security            │  Only a restart shows that everything comes up by itself. It ends your session. Afterwards  
-  ▾ ◈ Backups             │  log in again and open this page: the restore goes on here.                                 
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Step 18 of 18: Restart the server as a test                                                
+  ▸ ⌔ Security            │  Only a restart shows that everything comes up by itself. It ends your session. Afterwards  
+  ▾ ▬ Backups             │  log in again and open this page: the restore goes on here.                                 
         Targets           │                                                                                             
         Regular backup    │  Better do these steps first:                                                               
        [Restore a host]   │    Check the host with doctor                                                               
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
                           │ ║ ⚠ Restart the host? Every service and every stack stops for  ║                            
                           │ ║   a short time while it restarts, and everyone who is logged ║                            
                           │ ║   in is disconnected. They start again by themselves when    ║                            
@@ -24,7 +24,7 @@
                           │ ║ $ shutdown -r +1 'qhost: the host restarts to finish         ║                            
                           │ ║   updates'                                                   ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

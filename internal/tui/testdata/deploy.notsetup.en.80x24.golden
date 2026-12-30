@@ -1,13 +1,13 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ set up deploy service  menu  ⇄ reload  ✕ quit          ↯ actions  ⍰ help 
-  ◎  │  The deploy service is not set up yet. O sets it up.                     
-  ▣  │                                                                          
-  ◈  │                                                                          
-  ◷  │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
- [▤] │                                                                          
+  ⊞  │ ✧ Set up deploy service  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+  ▭  │  The deploy service is not set up yet. O sets it up.                     
+  ⌔  │                                                                          
+  ▬  │                                                                          
+  ▟  │                                                                          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +18,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
-                                                                                
+     │                                                                          

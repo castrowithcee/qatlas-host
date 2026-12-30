@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Suchen…                                                               ║e 
-  ║ ──────────────────────────────────────────────────────────────────────── ║  
-  ║   Au╔═ Tresor einrichten ══════════════════════════════════════ × ═╗     ║  
-  ║   Al║ Passphrase                                                   ║     ║  
-  ║   Ze╔═ Tresor ändern ══════════════════════════════════════════ × ═╗     ║  
-  ║ > Ho║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║────╮║  
-  ║   Sp║                                                              ║    │║  
- [║   Be║ Die Zugangsdaten des Hosts wandern in den Tresor und werden  ║    │║  
-  ║     ║ unverschlüsselt entfernt. Der Wiederherstellungsschlüssel    ║nen │║  
-  ║     ║ erscheint einmal: bewahre ihn dort auf, wo der Server ihn    ║    │║  
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║e 
+  ║ │ ⌕ Suchen…                                                            │ ║  
+  ║ ╰───╔═ Tresor einrichten ══════════════════════════════════════ × ═╗───╯ ║  
+  ║   Au║ Passphrase                                                   ║     ║  
+  ║   Al╔═ Tresor ändern ══════════════════════════════════════════ × ═╗     ║  
+  ║   Ze║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║     ║  
+  ║ > Ho║                                                              ║────╮║  
+ [║   Sp║ Die Zugangsdaten des Hosts wandern in den Tresor und werden  ║    │║  
+  ║   Be║ unverschlüsselt entfernt. Der Wiederherstellungsschlüssel    ║    │║  
+  ║     ║ erscheint einmal: bewahre ihn dort auf, wo der Server ihn    ║nen │║  
   ║     ║ nicht hat.                                                   ║    │║  
-  ║     ║ $ sudo qhost vault setup --stdin --output json               ║────╯║  
-  ║     ║                                                              ║     ║  
-  ║     ║                              > abbrechen <  [ ja, mit sudo ] ║     ║  
+  ║     ║ $ sudo qhost vault setup --stdin --output json               ║    │║  
+  ║     ║                                                              ║────╯║  
+  ║     ║                              > Abbrechen <  [ Ja, mit sudo ] ║     ║  
   ║     ╚══════════════════════════════════════════════════════════════╝     ║  
-  ║     ║                                 [ Verwerfen ]  [ speichern ] ║     ║  
+──║     ║                                 [ Verwerfen ]  [ Speichern ] ║     ║  
   ║     ╚══════════════════════════════════════════════════════════════╝     ║  
-──║                    │                                                     ║  
+  ║                    │                                                     ║  
   ║                                                                          ║  
-  ║ n hinzufügen  e ändern  t Test senden  delete/d entfernen  esc Schließen ║  
+  ║ n Hinzufügen  e Ändern  t Test senden  delete/d Entfernen  esc Schließen ║  
 ──╚══════════════════════════════════════════════════════════════════════════╝──
                                                             ⠋ Lauf web-shop 0:42

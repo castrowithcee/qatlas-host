@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ mit Remote  ⊗ abbrechen  ja, ausführen                                  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ⚠ Begründung: „The demo stacks live in this folder and should be deployed from it.“       ▐
-  ▸ ▣ Sicherheit          │    Vorschlag p-0005 freigeben und diese Änderungen an /srv/files-example anwenden?         ▐
-  ▸ ◈ Backups             │                                                                                            ▐
-  ▸ ◷ Überwachung         │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so ▐
-  ▸ ▦ Software            │  wie das Hinzufügen des Ordners von Hand. Direkt davor werden der Vorschlag und seine      ▐
-  ▸ ◌ Netzwerk            │  Wirkung neu gelesen, und nichts wird angewendet, wenn eines von beiden vom Gezeigten      ▐
-  ▾ ▤ Deployment          │  abweicht. Das Ergebnis bleibt am Vorschlag. Container dieser Stacks laufen bereits, ein   ▐
+  ▸ ⊞ Übersicht           │ ⟜ Mit Remote  ⊗ Abbrechen  ✓ Ja, ausführen                              ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Begründung: „The demo stacks live in this folder and should be deployed from it.“       ▐
+  ▸ ⌔ Sicherheit          │    Vorschlag p-0005 freigeben und diese Änderungen an /srv/files-example anwenden?         ▐
+  ▸ ▬ Backups             │                                                                                            ▐
+  ▸ ▟ Überwachung         │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so ▐
+  ▸ ⬘ Software            │  wie das Hinzufügen des Ordners von Hand. Direkt davor werden der Vorschlag und seine      ▐
+  ▸ ◍ Netzwerk            │  Wirkung neu gelesen, und nichts wird angewendet, wenn eines von beiden vom Gezeigten      ▐
+  ▾ ➤ Deployment          │  abweicht. Das Ergebnis bleibt am Vorschlag. Container dieser Stacks laufen bereits, ein   ▐
         Stacks            │  Deploy würde daher doppelte Container erzeugen und deren Ports doppelt belegen. Qatlas    ▐
         Änderungen        │  Host warnt nur.                                                                           ▐
         Läufe             │                                                                                            ▐
@@ -34,7 +34,7 @@
                           │      .env                                                                                  ▕
                           │      Konflikt: Der Container demo-app-1 des Projekts old-demo läuft im Ordner, in der      ▕
 ──────────────────────────│      Engine system                                                                         ▕
-    ⚙ Einstellungen       │                                                                                            ▕
+    ✲ Einstellungen       │                                                                                            ▕
   « Einklappen            │  Änderungen nach Ja                                                                        ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

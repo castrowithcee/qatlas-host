@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve  ⊘ reject  details  ⌕ search  tick  back       ↯ actions  ⍰ help 
- [◎] │      PROPOSAL  KIND         FROM  REASON           SUBMITTED    STATE    
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │> [ ] h-0001    host change  ben   Cleo needs to …  10-30 16:00  open     
-  ◷  │  [ ] h-0002    host change  ada   -                10-30 09:00  open     
-  ▦  │  [ ] h-0003    host change  ada   -                10-29 12:00  applied  
-  ◌  │  [ ] h-0004    host change  ben   -                10-28 08:00  rejected 
-  ▤  │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ ✓ Approve  ⊘ Reject  Details  ⌕ Search  Tick  ≣ Menu   ↯ Actions  ? Help 
+ [▭] │ ↻ Reload  ✕ Quit  ⇤ Back                                                 
+  ⌔  │      PROPOSAL  KIND         FROM  REASON           SUBMITTED    STATE    
+  ▬  │      ─────────────────────────────────────────────────────────────────── 
+  ▟  │> [ ] h-0001    host change  ben   Cleo needs to …  10-30 16:00  open     
+  ⬘  │  [ ] h-0002    host change  ada   -                10-30 09:00  open     
+  ◍  │  [ ] h-0003    host change  ada   -                10-29 12:00  applied  
+  ➤  │  [ ] h-0004    host change  ben   -                10-28 08:00  rejected 
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

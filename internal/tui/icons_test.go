@@ -194,7 +194,7 @@ func TestActionIconsAreOfTheKitSet(t *testing.T) {
 func TestActionIconsFollowTheSymbolsPreference(t *testing.T) {
 	nerdGlyphs := func(screen string) (n int) {
 		for _, icon := range icons.General() {
-			if icon.NerdFont != "" && icon.Name != icons.Server && strings.Contains(screen, icon.NerdFont+" add") {
+			if icon.NerdFont != "" && icon.Name != icons.Server && strings.Contains(screen, icon.NerdFont+" Add") {
 				n++
 			}
 		}
@@ -207,7 +207,7 @@ func TestActionIconsFollowTheSymbolsPreference(t *testing.T) {
 		if got := nerdGlyphs(screen) > 0; got != want {
 			t.Errorf("%s: Nerd Font icon before add = %v:\n%s", value, got, screen)
 		}
-		if unicode := strings.Contains(screen, "+ add"); unicode != (value == uiprefs.IconsUnicode) {
+		if unicode := strings.Contains(screen, "+ Add"); unicode != (value == uiprefs.IconsUnicode) {
 			t.Errorf("%s: Unicode icon before add = %v:\n%s", value, unicode, screen)
 		}
 		if strings.ContainsFunc(screen, func(r rune) bool { return r >= 0x3E000 && r < 0x40000 || r >= 0x10E000 }) {

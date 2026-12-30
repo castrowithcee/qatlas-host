@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Sicherheit         ▕│ ➤ deploy  ⇩ update  pause  ⊗ Lauf abbrechen  ⌕ Registries prüfen        ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◈ Backups            ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
-  ▸ ◷ Überwachung        ▐│      ────────────────────────────────────────────────────────────────────────────           
-  ▸ ▦ Software           ▐│  [x] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
-  ▸ ◌ Netzwerk           ▕│  [ ] mail-relay   3.1          aktuell        man · major   offen     keine                 
-  ▾ ▤ Deployment         ▕│  [ ] old-tool     -            ungeprüft      -             entfernt  keine                 
-       [Stacks]          ▕│  [ ] photo-album  2.0.1        Fehler         auto · major  Rollback  1 Fehler              
-──────────────────────────│> [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     keine                 
-    ⚙ Einstellungen       │  [x] wiki         1.41.0       ungeprüft      keiner        gepinnt   2 Warnungen           
-  « Einklappen            │                                                                                             
+  ▸ ⌔ Sicherheit         ▕│ ➤ Deploy  ✦ Update  ❚ Pause  ⊗ Lauf abbrechen  ⬚ Registries prüfen      ↯ Aktionen  ? Hilfe 
+  ▸ ▬ Backups            ▐│ ⬚ Alle prüfen  Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ 
+  ▸ ▟ Überwachung        ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ⬘ Software           ▐│      ────────────────────────────────────────────────────────────────────────────           
+  ▸ ◍ Netzwerk           ▕│  [x] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
+  ▾ ➤ Deployment         ▕│  [ ] mail-relay   3.1          aktuell        man · major   offen     keine                 
+       [Stacks]          ▕│  [ ] old-tool     -            ungeprüft      -             entfernt  keine                 
+──────────────────────────│  [ ] photo-album  2.0.1        Fehler         auto · major  Rollback  1 Fehler              
+    ✲ Einstellungen       │> [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     keine                 
+  « Einklappen            │  [x] wiki         1.41.0       ungeprüft      keiner        gepinnt   2 Warnungen           
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

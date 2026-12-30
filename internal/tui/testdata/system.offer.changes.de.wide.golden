@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, mit sudo  markieren  nächste Änderung                  ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │    [x] Änderung 1 von 5: updates, updates.auto-setup                                       ▕
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, mit sudo  Markieren  ⇥ Nächste Änderung              ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │    [x] Änderung 1 von 5: updates, updates.auto-setup                                       ▕
         Benutzer          │      Set up automatic updates.                                                             ▕
         Gruppen           │      Diese Änderung lässt sich nicht rückgängig machen.                                    ▕
         Ordner            │      $ apt-get install unattended-upgrades                                                 ▕
@@ -12,12 +12,12 @@
         Leitstellen       │      Create the user demo-user.                                                            ▕
         Dienste           │      SSH-Schlüssel von demo-user: ssh-ed25519 demo@example.test                            ▕
         Profile           │      SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE                                    ▕
-  ▸ ▣ Sicherheit          │      Das Startpasswort dieses Administrators gibst du nach diesem Blatt ein.               ▕
-  ▸ ◈ Backups             │      $ useradd demo-user                                                                   ▕
-  ▸ ◷ Überwachung         │                                                                                            ▕
-  ▸ ▦ Software            │    [x] Änderung 3 von 5: firewall, firewall.close                                          ▕
-  ▸ ◌ Netzwerk            │      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.                      ▐
-  ▸ ▤ Deployment          │      Close port 8080/tcp.                                                                  ▐
+  ▸ ⌔ Sicherheit          │      Das Startpasswort dieses Administrators gibst du nach diesem Blatt ein.               ▕
+  ▸ ▬ Backups             │      $ useradd demo-user                                                                   ▕
+  ▸ ▟ Überwachung         │                                                                                            ▕
+  ▸ ⬘ Software            │    [x] Änderung 3 von 5: firewall, firewall.close                                          ▕
+  ▸ ◍ Netzwerk            │      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.                      ▐
+  ▸ ➤ Deployment          │      Close port 8080/tcp.                                                                  ▐
                           │      Port 8080 (tcp) ist danach von außen nicht mehr erreichbar.                           ▐
                           │      Begründung in der Firewall: old app                                                   ▐
                           │      Darauf lauscht: demo-web                                                              ▐
@@ -34,7 +34,7 @@
                           │      bevor du dich darüber anmeldest, sonst scheitert die Anmeldung, und die Änderung wird ▕
                           │      nach ihrer Frist zurückgenommen.                                                      ▕
 ──────────────────────────│      $ systemctl restart ssh                                                               ▕
-    ⚙ Einstellungen       │                                                                                            ▕
+    ✲ Einstellungen       │                                                                                            ▕
   « Einklappen            │    [-] Änderung 5 von 5: firewall, firewall.enable                                         ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

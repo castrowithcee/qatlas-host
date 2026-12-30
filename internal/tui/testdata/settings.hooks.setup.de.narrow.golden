@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭─ Webhooks ─────────────────────────────────────╮
-  ▣  ││ Der Webhook-Empfänger ist nicht eingerichtet.  │
-  ◈  ││ Er lässt den Aufruf einer geheimen Adresse     │
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │╭─ Webhooks ─────────────────────────────────────╮
+  ⌔  ││ Der Webhook-Empfänger ist nicht eingerichtet.  │
+  ▬  ││ Er lässt den Aufruf einer geheimen Adresse     │
   ╔═ Webhook-Empfänger ══════════════════════════ × ═╗ │
   ║ ⚠ Den Webhook-Empfänger auf 127.0.0.1:8480       ║ │
   ║   einrichten?                                    ║ │
@@ -13,12 +13,12 @@
   ║ und startet sie. An den Stacks ändert sich       ║  
   ║ nichts.                                          ║  
   ║                                                  ║─ 
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                     [ Verwerfen ]  [ speichern ] 
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │                     [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

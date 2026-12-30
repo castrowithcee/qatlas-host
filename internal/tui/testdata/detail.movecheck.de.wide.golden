@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ schließen                                                             ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Was nimmt der Umzug des Stacks demo-stack auf einen anderen Host mit, und was hält ihn    ▐
-  ▸ ▣ Sicherheit          │  auf?                                                                                      ▐
-  ▸ ◈ Backups             │                                                                                            ▐
-  ▸ ◷ Überwachung         │  Das liest nur: Nichts wird geändert, kopiert oder gestartet.                              ▐
-  ▸ ▦ Software            │                                                                                            ▐
-  ▸ ◌ Netzwerk            │  Urteil                                                                                    ▐
-  ▾ ▤ Deployment          │    Export auf einen anderen Host  gesperrt                                                 ▐
+  ▸ ⊞ Übersicht           │ ⊗ Schließen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Was nimmt der Umzug des Stacks demo-stack auf einen anderen Host mit, und was hält ihn    ▐
+  ▸ ⌔ Sicherheit          │  auf?                                                                                      ▐
+  ▸ ▬ Backups             │                                                                                            ▐
+  ▸ ▟ Überwachung         │  Das liest nur: Nichts wird geändert, kopiert oder gestartet.                              ▐
+  ▸ ⬘ Software            │                                                                                            ▐
+  ▸ ◍ Netzwerk            │  Urteil                                                                                    ▐
+  ▾ ➤ Deployment          │    Export auf einen anderen Host  gesperrt                                                 ▐
         Stacks            │    Import in eine bestehende Quelle  gesperrt                                              ▐
          [Übersicht]      │                                                                                            ▐
           Update-Regeln   │  Sperren (2)                                                                               ▐
@@ -41,7 +41,7 @@
                           │  Images (2)                                                                                ▐
                           │    demo/web:1.2, Architektur: amd64                                                        ▕
 ──────────────────────────│    demo/db:9, Architektur: unbekannt                                                       ▕
-    ⚙ Einstellungen       │                                                                                            ▕
+    ✲ Einstellungen       │                                                                                            ▕
   « Einklappen            │  Konnte nicht geprüft werden (2)                                                           ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

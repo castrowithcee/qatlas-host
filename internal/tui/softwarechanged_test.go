@@ -34,7 +34,7 @@ func TestChangedByHandAsksBeforeReplacing(t *testing.T) {
 		apply: []string{"software", "configure", "tailscale", "--secrets-stdin", "--confirm", "--output", "json"}}
 	drain(m, m.runHostChange(a))
 	view := m.render()
-	for _, want := range []string{"/etc/demo/demo.conf", "-mine = 1", "+theirs = 2", "replace"} {
+	for _, want := range []string{"/etc/demo/demo.conf", "-mine = 1", "+theirs = 2", "Replace"} {
 		if !strings.Contains(view, want) {
 			t.Fatalf("the question lacks %q:\n%s", want, view)
 		}

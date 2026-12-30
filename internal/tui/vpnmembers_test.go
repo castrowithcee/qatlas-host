@@ -49,7 +49,7 @@ func TestVPNHubListsMembersAndInvitationsWithTheTextToCopy(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, r)
 	s := shown(m)
 	for _, w := range []string{"1 members, 1 open invitations", "db-1", "10.99.0.2", "last contact: not available", "sudo to see it",
-		"web-1", "invitation open until", "invite host", "paste answer", "remove member", "copy invitation"} {
+		"web-1", "invitation open until", "Invite host", "Paste answer", "Remove member", "Copy invitation"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the tab lacks %q:\n%s", w, s)
 		}
@@ -132,7 +132,7 @@ func TestVPNRemovePicksAMemberOrAnInvitation(t *testing.T) {
 func TestVPNExpiredInvitationHasNoTextToCopy(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, hubRead(time.Now().Add(-time.Hour)))
 	s := flat(m.render())
-	if !strings.Contains(s, "invitation expired") || strings.Contains(s, "qhost-vpn-invitation-") || strings.Contains(s, "copy invitation") {
+	if !strings.Contains(s, "invitation expired") || strings.Contains(s, "qhost-vpn-invitation-") || strings.Contains(s, "Copy invitation") {
 		t.Fatalf("expired invitation:\n%s", s)
 	}
 }
@@ -145,12 +145,12 @@ func memberRead() vpnRead {
 func TestVPNMemberShowsTheMembershipAndTheAnswerAgain(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, memberRead())
 	s := flat(m.render())
-	for _, w := range []string{"Member of a WireGuard network", "reaches the other members", "vpn.example.org:51820", "10.99.0.3/24", "qhost-vpn-answer-v1:0123456789abcdef", "Host > Changes", "copy answer"} {
+	for _, w := range []string{"Member of a WireGuard network", "reaches the other members", "vpn.example.org:51820", "10.99.0.3/24", "qhost-vpn-answer-v1:0123456789abcdef", "Host > Changes", "Copy answer"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the tab lacks %q:\n%s", w, s)
 		}
 	}
-	if strings.Contains(s, "not set up") || strings.Contains(s, "set up hub") {
+	if strings.Contains(s, "not set up") || strings.Contains(s, "Set up hub") {
 		t.Error("offers a hub on a member")
 	}
 	send(m, "c")

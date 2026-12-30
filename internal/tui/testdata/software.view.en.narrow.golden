@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✐ settings  remove  menu  ⇄ reload  ✕ quit  back       ↯ actions  ⍰ help 
-  ◎  │╭─ Test stack ──────────────────────────────────────────────────────────╮ 
-  ▣  ││ Runs one test container as a stack. Only for tests.                   │ 
-  ◈  ││                                                                       │ 
-  ◷  ││ Runs as the stack /srv/qhost/stacks/test-stack and is led by Qatlas   │ 
- [▦] ││ Host. Removing it stops the stack. Its volumes and data stay.         │ 
-  ◌  ││                                                                       │ 
-  ▤  ││ Files: /srv/qhost/stacks/test-stack/compose.yaml,                     │ 
+  ⊞  │ ✎ Settings  ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit         ↯ Actions  ? Help 
+  ▭  │ ⇤ Back                                                                   
+  ⌔  │╭─ Test stack ──────────────────────────────────────────────────────────╮ 
+  ▬  ││ Runs one test container as a stack. Only for tests.                   │ 
+  ▟  ││                                                                       │ 
+ [⬘] ││ Runs as the stack /srv/qhost/stacks/test-stack and is led by Qatlas   │ 
+  ◍  ││ Host. Removing it stops the stack. Its volumes and data stay.         │ 
+  ➤  ││                                                                       │ 
+     ││ Files: /srv/qhost/stacks/test-stack/compose.yaml,                     │ 
      ││ /srv/qhost/stacks/test-stack/.env                                     │ 
      ││                                                                       │ 
      ││ Settings                                                              │ 
      ││ Image (image): registry.example/demo:1 (default)                      │ 
      ││ Greeting (greeting): hi                                               │ 
      ││ Token (token): secret, kept in the vault and never shown              │ 
-     │╰───────────────────────────────────────────────────────────────────────╯ 
+─────│╰───────────────────────────────────────────────────────────────────────╯ 
+  ✲  │                                                                          
      │                                                                          
-     │                                                                          
-─────│                                                                          
-  ⚙  │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

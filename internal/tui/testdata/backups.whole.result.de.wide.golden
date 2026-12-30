@@ -1,16 +1,17 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ nächster Schritt  ⇄ noch einmal  Menü  ⇄ Neu laden  ✕ Beenden  Zurück   ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Schritt 5 von 18: Paketquellen und Pakete                                                  
-  ▸ ▣ Sicherheit          │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen     
-  ▾ ◈ Backups             │  Quellen.                                                                                   
-        Ziele             │                                                                                             
-        Regelmäßiges Bac… │  Erledigt, aber nicht alles Angehakte kam zurück (es fehlen: 1). Es steht oben.             
-       [Host wiederhers…] │                                                                                             
-  ▸ ◷ Überwachung         │  EINTRAG            ERGEBNIS             GUT ZU WISSEN                                      
-  ▸ ▦ Software            │  ─────────────────────────────────────────────────────────────────────────────────────      
-  ▸ ◌ Netzwerk            │> package:demo-tool  ⚠ nicht zurück       keine Paketquelle dieses Servers bietet es an      
-  ▸ ▤ Deployment          │  source:demo.list   ✓ wiederhergestellt                                                     
+  ▸ ⊞ Übersicht           │ Nächster Schritt  ⇄ Noch einmal  ≣ Menü  ↻ Neu laden  ✕ Beenden         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
+  ▸ ⌔ Sicherheit          │  Schritt 5 von 18: Paketquellen und Pakete                                                  
+  ▾ ▬ Backups             │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen     
+        Ziele             │  Quellen.                                                                                   
+        Regelmäßiges Bac… │                                                                                             
+       [Host wiederhers…] │  Erledigt, aber nicht alles Angehakte kam zurück (es fehlen: 1). Es steht oben.             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  EINTRAG            ERGEBNIS             GUT ZU WISSEN                                      
+  ▸ ◍ Netzwerk            │  ─────────────────────────────────────────────────────────────────────────────────────      
+  ▸ ➤ Deployment          │> package:demo-tool  ⚠ nicht zurück       keine Paketquelle dieses Servers bietet es an      
+                          │  source:demo.list   ✓ wiederhergestellt                                                     
                           │  package:restic       war schon da       dieser Server hat es schon                         
                           │                                                                                             
                           │                                                                                             
@@ -32,9 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │  keine Paketquelle dieses Servers bietet es an                                              
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
-  ◎  │  Grant an action                                                         
-  ▣  │                                                                          
-  ◈  │Who                                                                       
-  ◷  │ ada                                                                   ▾  
-  ▦  │━━╔═ Grant an action ════════════════════════════════════════ × ═╗━━━━━━━ 
-  ◌  │A ║ ⚠ Allow ada to restart the stack (demo-stack) without sudo?  ║ole     
- [▤] │pr║                                                              ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  Grant an action                                                         
+  ⌔  │                                                                          
+  ▬  │Who                                                                       
+  ▟  │ ada                                                                   ▾  
+  ⬘  │━━╔═ Grant an action ════════════════════════════════════════ × ═╗━━━━━━━ 
+  ◍  │A ║ ⚠ Allow ada to restart the stack (demo-stack) without sudo?  ║ole     
+ [➤] │pr║                                                              ║        
      │Ac║ The stack has neither a backup nor a check set up.           ║        
      │ r║ The grant does not expire.                                   ║     ▾  
      │──║ $ sudo qhost grant add --confirm --output json -- ada        ║─────── 
      │La║   stack.restart demo-stack                                   ║        
      │ e║                                                              ║        
-     │──║                               > cancel <  [ yes, with sudo ] ║─────── 
+     │──║                               > Cancel <  [ Yes, with sudo ] ║─────── 
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+  ✲  │                                                                          
+     │                                                                          
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ details  ⌕ search  tick  ⇩ update  ➤ deploy  ⌕ check registries           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
-  ▸ ▣ Secu╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗         ║
-  ▸ ◈ Back║  ⌕ Search…                                                                                       ║         ║
-  ▸ ◷ Moni║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║═════════╝
-  ▸ ▦ Soft║   Appearance       │ [ clean up ]                                                                ║─────────╮
-  ▸ ◌ Netw║   General          │                                                                             ║         │
-  ▾ ▤ Depl║   Schedule         │       NAME                              SIZE  RETENTION                     ║         │
-       [St║   Host channels    │       ────────────────────────────────────────────────────                  ║─────────╯
-        Ch║ > Storage          │   ▾ Host                                                                    ║          
-        Ru║   Areas            │ >     Usage history                  3.0 MiB  365d                          ║          
-        Co║                    │   ▾ Deploy rootless:alice                                                   ║          
-        Pr║                    │       Orders of control stations  1023.0 KiB  1000 entries                  ║          
-        Cr║                    │       Stack handovers                   10 B  own rule                      ║          
-        Ma║                    │                                                                             ║          
+  ▸ ⊞ Overview            │ Details  ⌕ Search  Tick  ✦ Update  ➤ Deploy  ⬚ Check registries           ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⬚ Check all  + Add  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit                                      
+  ▸ ⌔ Secu╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗═════════╗
+  ▸ ▬ Back║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║         ║
+  ▸ ▟ Moni║ │ ⌕ Search…                                                                                    │ ║         ║
+  ▸ ⬘ Soft║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║═════════╝
+  ▸ ◍ Netw║   Appearance       │ [ Clean up ]                                                                ║─────────╮
+  ▾ ➤ Depl║   General          │                                                                             ║         │
+       [St║   Schedule         │       NAME                              SIZE  RETENTION                     ║         │
+        Ch║   Host channels    │       ────────────────────────────────────────────────────                  ║─────────╯
+        Ru║ > Storage          │   ▾ Host                                                                    ║          
+        Co║   Areas            │ >     Usage history                  3.0 MiB  365d                          ║          
+        Pr║                    │   ▾ Deploy rootless:alice                                                   ║          
+        Cr║                    │       Orders of control stations  1023.0 KiB  1000 entries                  ║          
+        Ma║                    │       Stack handovers                   10 B  own rule                      ║          
         No║                    │                                                                             ║          
         We║                    │                                                                             ║          
         Ba║                    │                                                                             ║          
@@ -32,9 +32,9 @@
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                                                                                                  ║          
-          ║ enter details  u clean up  R reload  / search  esc close                                         ║          
+          ║ enter Details  u Clean up  R reload  / search  esc close                                         ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

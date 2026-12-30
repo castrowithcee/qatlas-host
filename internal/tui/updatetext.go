@@ -85,9 +85,9 @@ const (
 
 func updateEnglish() map[kittui.TextID]string {
 	return mergeTexts(map[kittui.TextID]string{
-		textKeyUpdateRules: "update rules",
-		textKeyApply:       "apply",
-		textKeyDone:        "done",
+		textKeyUpdateRules: "Update rules",
+		textKeyApply:       "Apply",
+		textKeyDone:        "Done",
 		textTitleUpdate:    "Update rules of a stack",
 		textTitleTags:      "Tag filters",
 		textTitleChangelog: "Changelog repositories",
@@ -167,8 +167,8 @@ func updateEnglish() map[kittui.TextID]string {
 func updateGerman() map[kittui.TextID]string {
 	return mergeTexts(map[kittui.TextID]string{
 		textKeyUpdateRules: "Update-Regeln",
-		textKeyApply:       "übernehmen",
-		textKeyDone:        "fertig",
+		textKeyApply:       "Übernehmen",
+		textKeyDone:        "Fertig",
 		textTitleUpdate:    "Update-Regeln eines Stacks",
 		textTitleTags:      "Tag-Filter",
 		textTitleChangelog: "Changelog-Repositories",

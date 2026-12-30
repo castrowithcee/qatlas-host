@@ -1,13 +1,16 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ➤ deploy  ⇩ update  pause    ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ Eine Engine des Hosts wurde nicht        │
-  ◈  ││       geprüft.                                 │
-  ◷  ││     Engine rootless:bob: its deploy service is │
-  ▦  ││     not running.                               │
-  ◌  ││     [ Neu laden (R) ]                          │
- [▤] │╰────────────────────────────────────────────────╯
+  ⊞  │ ➤ Deploy  ✦ Update  ❚ Pause  ↯ Aktionen  ? Hilfe 
+  ▭  │ ⬚ Registries prüfen  ⬚ Alle prüfen  Details      
+  ⌔  │ ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import      
+  ▬  │ ≣ Menü  ↻ Neu laden  ✕ Beenden                   
+  ▟  │╭────────────────────────────────────────────────╮
+  ⬘  ││   ▾ ⚠ Eine Engine des Hosts wurde nicht        │
+  ◍  ││       geprüft.                                 │
+ [➤] ││     Engine rootless:bob: its deploy service is │
+     ││     not running.                               │
+     ││     [ Neu laden (R) ]                          │
+     │╰────────────────────────────────────────────────╯
      │╔═ Engine system ════════════════════════════════╗
      │║           STACK                    VERSION  VE ║
      │║           ───────────────────────────────────  ║
@@ -20,11 +23,8 @@
      ││           ───────────────────────────────────  │
      ││   ▾ [ ] ■ /home/alice/stacks-example (2)  lo…  │
      ││       [ ] photo-album                     - …  │
-     ││       [ ] wiki                            - …  │
-     │╰────────────────────────────────────────────────╯
+─────││       [ ] wiki                            - …  │
+  ✲  │╰────────────────────────────────────────────────╯
      │╭─ Engine rootless:bob ──────────────────────────╮
-─────│╰────────────────────────────────────────────────╯
-  ⚙  │                                                  
-  »  │                                                  
-─────┴──────────────────────────────────────────────────
-                                                        
+  »  │╰────────────────────────────────────────────────╯
+     │                                                  

@@ -16,7 +16,7 @@ const (
 
 func secureEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeySecure:        "secure",
+		textKeySecure:        "Secure",
 		textFolderGitUnsafe:  "git not run: %s",
 		textDetailGitUnsafe:  "Git is not run in this folder: %s",
 		textDetailGitSecure:  "Nothing is fetched or deployed from it until its .git is secured.",
@@ -30,7 +30,7 @@ func secureEnglish() map[kittui.TextID]string {
 
 func secureGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeySecure:        "absichern",
+		textKeySecure:        "Absichern",
 		textFolderGitUnsafe:  "Git läuft nicht: %s",
 		textDetailGitUnsafe:  "In diesem Ordner läuft kein Git: %s",
 		textDetailGitSecure:  "Bis sein .git abgesichert ist, wird daraus nichts abgerufen oder ausgerollt.",

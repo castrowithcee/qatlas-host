@@ -1,12 +1,12 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│ ✐ switch off  menu  ⇄ reload  ✕ quit  back                                ↯ actions  ⍰ help 
-  ▸ ▣ Security           ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups            ▐││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
-  ▸ ◷ Monitoring         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ▭ Host               ▕│ ✎ Switch off  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                            ↯ Actions  ? Help 
+  ▸ ⌔ Security           ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups            ▐││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
+  ▸ ▟ Monitoring         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ⬘ Software           ▐│                                                                                             
+  ▸ ◍ Network            ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│                                                                                             
         Stacks           ▐│                                                                                             
         Changes          ▐│                                                                                             
         Runs             ▐│                                                                                             
@@ -18,7 +18,7 @@
         Webhooks         ▐│                                                                                             
        [Backups]         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

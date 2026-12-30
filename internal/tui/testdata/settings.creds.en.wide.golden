@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ + add  remove  menu  ⇄ reload  ✕ quit  back                               ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  NAME                STORED                                                                 
-  ▸ ▣ Security           ▐│  ────────────────────────────────────                                                       
-  ▸ ◈ Backups            ▐│> registry.docker.io  2026-10-30 09:00                                                       
-  ▸ ◷ Monitoring         ▐│  github.com          2026-10-29 09:00                                                       
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ⊞ Overview           ▐│ + Add  ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                         ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  NAME                STORED                                                                 
+  ▸ ⌔ Security           ▐│  ────────────────────────────────────                                                       
+  ▸ ▬ Backups            ▐│> registry.docker.io  2026-10-30 09:00                                                       
+  ▸ ▟ Monitoring         ▐│  github.com          2026-10-29 09:00                                                       
+  ▸ ⬘ Software           ▐│                                                                                             
+  ▸ ◍ Network            ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│                                                                                             
         Stacks           ▐│                                                                                             
         Changes          ▐│                                                                                             
         Runs             ▐│                                                                                             
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

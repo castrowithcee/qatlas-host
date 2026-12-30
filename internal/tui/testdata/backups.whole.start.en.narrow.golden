@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ read the state  menu  ⇄ reload  ✕ quit  back           ↯ actions  ⍰ help 
-  ◎  │  Restore an old server onto this one, step by step from its backup.      
-  ▣  │  Reading its state needs your sudo password.                             
- [◈] │                                                                          
-  ◷  │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
-  ▤  │                                                                          
-     │                                                                          
-     │                                                                          
+  ⊞  │ Read the state  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
+  ▭  │  Restore an old server onto this one, step by step from its backup.      
+  ⌔  │  Reading its state needs your sudo password.                             
+ [▬] │                                                                          
+  ▟  │                                                                          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

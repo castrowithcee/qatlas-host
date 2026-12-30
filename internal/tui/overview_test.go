@@ -263,7 +263,7 @@ func TestFollowingAppendsOnlyWhatIsNew(t *testing.T) {
 	if m.log.view.Len() != 8 || strings.Count(screen, "up -d finished") != 1 || strings.Count(screen, "verify") != 1 {
 		t.Fatalf("lines %d:\n%s", m.log.view.Len(), screen)
 	}
-	if !m.log.view.Following() || !strings.Contains(screen, "following") {
+	if !m.log.view.Following() || !strings.Contains(screen, "Following") {
 		t.Fatalf("not following:\n%s", screen)
 	}
 }

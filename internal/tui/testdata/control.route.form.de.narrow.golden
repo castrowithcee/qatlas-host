@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Weg zum Host                                    
-  ▣  │                                                  
-  ◈  │Wie diese Leitstelle den Host erreicht: direkt    
-  ◷  │unter seiner Adresse, über qrelay oder beides.    
-  ▦  │Bei beidem wird zuerst der direkte Weg versucht   
-  ◌  │und qrelay, wenn keine Verbindung zustande kommt. 
-  ▤  │Der Host-Schlüssel wird auf jedem Weg geprüft,    
- [⌖] │und ein falscher führt nie zum anderen Weg. Es    
+  ⊞  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
+  ▭  │  Weg zum Host                                    
+  ⌔  │                                                  
+  ▬  │Wie diese Leitstelle den Host erreicht: direkt    
+  ▟  │unter seiner Adresse, über qrelay oder beides.    
+  ⬘  │Bei beidem wird zuerst der direkte Weg versucht   
+  ◍  │und qrelay, wenn keine Verbindung zustande kommt. 
+  ➤  │Der Host-Schlüssel wird auf jedem Weg geprüft,    
+ [⊜] │und ein falscher führt nie zum anderen Weg. Es    
      │wird nichts an den Host gesendet.                 
      │                                                  
      │Änderung                                         ▐
@@ -25,10 +25,10 @@
      │Dienst in qrelay                                 ▕
      │ ssh                                             ▕
      │─────────────────────────────────────────────────▕
-     │                                                 ▕
-     │                                                 ▕
-─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+─────│                                                 ▕
+  ✲  │                                                 ▕
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

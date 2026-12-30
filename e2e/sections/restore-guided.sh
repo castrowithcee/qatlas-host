@@ -69,7 +69,7 @@ rg_shows() {
 
 # rg_yes answers the question that is about to show with yes. A sheet has a shorter word for it than a dialog.
 rg_yes() {
-	rg_until "the question of $1" 20 rg_match 'yes, (with sudo|do it)'
+	rg_until "the question of $1" 20 rg_match 'Yes, (with sudo|do it)'
 	rg_keys y
 }
 
@@ -123,15 +123,15 @@ rg_counts() {
 
 # rg_take restores the ticked entries of the step $1, which the page shows by then.
 rg_take() {
-	rg_until "the entries of the step $1" 180 rg_shows "$1" 'restore ticked'
+	rg_until "the entries of the step $1" 180 rg_shows "$1" 'Restore ticked'
 	rg_keys Enter
 	rg_yes "the step $1"
 }
 
 # rg_end waits up to $2 seconds for the end of the step $1, after which enter does $3, or the next step.
 rg_end() {
-	rg_until "the end of the step $1" "$2" rg_shows "$1" 'next step|confirm|try again|show entries'
-	rg_shows "$1" "${3:-next step}" || fail "the step $1 did not end as it should, enter does not mean '${3:-next step}'"
+	rg_until "the end of the step $1" "$2" rg_shows "$1" 'Next step|Confirm|Try again|Show entries'
+	rg_shows "$1" "${3:-Next step}" || fail "the step $1 did not end as it should, enter does not mean '${3:-Next step}'"
 }
 
 # rg_mask takes the secrets of the section out of its standard input.
@@ -273,7 +273,7 @@ rg_attach() {
 	rg_keys Enter
 	rg_until 'the list of the steps' 60 rg_match '^> +1 +Connect the backup target'
 	rg_keys Enter
-	rg_until 'the step of the target' 20 rg_shows 1 'connect target'
+	rg_until 'the step of the target' 20 rg_shows 1 'Connect target'
 	rg_keys Enter
 	rg_until 'the form of the target' 15 rg_has 'New backup target'
 	rg_ui tui_type "$rs_target"
@@ -300,19 +300,19 @@ rg_attach() {
 	rg_until 'the target to be set up' 180 rg_has 'Done: '
 	rg_keys Enter
 
-	rg_until 'the snapshots of the target' 120 rg_shows 2 'use snapshot'
+	rg_until 'the snapshots of the target' 120 rg_shows 2 'Use snapshot'
 	rg_keys Enter
 	rg_yes 'the snapshot'
-	rg_until 'the step after the snapshot' 60 rg_shows 3 compare
+	rg_until 'the step after the snapshot' 60 rg_shows 3 Compare
 	docker exec "$host" test -e "$rg_marker" || fail 'the start of the restore leaves no mark that everyone can read'
 	rg_quit
 }
 
 # rg_plan compares the servers, leaves the time zone out of the plan and says that the old server is off.
 rg_plan() {
-	rg_resume e2e-own 3 compare
+	rg_resume e2e-own 3 Compare
 	rg_keys Enter
-	rg_until 'the comparison' 180 rg_has 'take this plan'
+	rg_until 'the comparison' 180 rg_has 'Take this plan'
 	rg_keys c
 	rg_until 'the parts of the plan' 15 rg_match '>\[[x ]\] '
 	rg_n=0
@@ -325,9 +325,9 @@ rg_plan() {
 	rg_keys Space
 	rg_until 'the time zone to be left out' 10 rg_match '>\[ \] Time zone'
 	rg_keys C-s
-	rg_until 'the comparison with the choice' 15 rg_has 'take this plan'
+	rg_until 'the comparison with the choice' 15 rg_has 'Take this plan'
 	rg_keys y
-	rg_until 'the step of the old server' 60 rg_shows 4 'it is off'
+	rg_until 'the step of the old server' 60 rg_shows 4 'It is off'
 	rg_is compare '.state == "done" and .choice.skip == ["timezone"]' 'the choice in the plan is not kept'
 	rg_keys Enter
 	rg_yes 'the old server'
@@ -336,7 +336,7 @@ rg_plan() {
 # rg_base leaves the packages out, then brings the settings of Docker and the accounts. The stack to come needs an
 # external network and the image of the backup helper, which no backup holds.
 rg_base() {
-	rg_until 'the entries of the packages' 120 rg_shows 5 'restore ticked'
+	rg_until 'the entries of the packages' 120 rg_shows 5 'Restore ticked'
 	rg_keys s
 	rg_take 6
 	rg_end 6 240
@@ -375,7 +375,7 @@ rg_data_over() { ! docker exec "$host" pgrep -f 'backup restore-data' >/dev/null
 # rg_cut kills every process of the administrator, the interface and its login among them, while the folder with the large
 # file comes out of the snapshot. The command that runs as root loses its terminal, as when a connection breaks.
 rg_cut() {
-	rg_until 'the entries of the data' 180 rg_shows 8 'restore ticked'
+	rg_until 'the entries of the data' 180 rg_shows 8 'Restore ticked'
 	rg_untick_here
 	rg_take 8
 	rg_until 'the data to come back' 60 rg_data_runs
@@ -391,7 +391,7 @@ rg_after_cut() {
 	case $rg_next in
 	data)
 		rg_is data '.state == "open" and .cause == "interrupted"' 'the step that was cut off is not open again'
-		rg_resume e2e-own 8 'restore ticked'
+		rg_resume e2e-own 8 'Restore ticked'
 		rg_has 'The last run was cut off' || fail 'the page does not say that the step was cut off'
 		rg_take 8
 		rg_end 8 300
@@ -399,7 +399,7 @@ rg_after_cut() {
 		;;
 	services)
 		log 'scenario: the step finished although its login was gone'
-		rg_resume e2e-own 9 'restore ticked'
+		rg_resume e2e-own 9 'Restore ticked'
 		;;
 	*) fail "the restore goes on with '$rg_next' after the abort" ;;
 	esac
@@ -421,7 +421,7 @@ rg_services() {
 
 # rg_vault restores qhost with the passphrase $1 for its vault.
 rg_vault() {
-	rg_until 'the entries of qhost' 120 rg_shows 10 'restore ticked'
+	rg_until 'the entries of qhost' 120 rg_shows 10 'Restore ticked'
 	rg_keys Enter
 	rg_until 'the form of the vault' 15 rg_has 'Open the vault of the old server'
 	rg_keys Down
@@ -433,7 +433,7 @@ rg_vault() {
 rg_qhost() {
 	rg_before=$(st_qhost_sum)
 	rg_vault "$st_wrong_passphrase"
-	rg_end 10 180 'try again'
+	rg_end 10 180 'Try again'
 	rg_has 'The step failed' || fail 'the page does not say that the passphrase is wrong'
 	rg_is qhost '.state == "failed"' 'a wrong passphrase of the vault did not fail the step'
 	[ "$(st_qhost_sum)" = "$rg_before" ] || fail "a wrong passphrase changed something: before $rg_before, now $(st_qhost_sum)"
@@ -466,7 +466,7 @@ rg_stacks() {
 	sleep 0.3
 	rg_ui tui_walk_down 'the step of the packages' grep -Eq '^> +5 '
 	rg_keys Enter
-	rg_until 'the step that was left out' 120 rg_shows 5 'restore ticked'
+	rg_until 'the step that was left out' 120 rg_shows 5 'Restore ticked'
 	rg_has 'You left this step out' || fail 'the page does not say that the step was left out'
 	rg_take 5
 	rg_end 5 300
@@ -480,28 +480,28 @@ rg_stacks() {
 rg_confirm_page() {
 	rg_keys Enter
 	rg_yes "the confirmation of the step $1"
-	rg_until "the step $1 to be confirmed" 60 rg_shows "$1" 'next step'
+	rg_until "the step $1 to be confirmed" 60 rg_shows "$1" 'Next step'
 }
 
 # rg_access opens the ports and brings SSH, then confirms both on the pages of their steps in one new login.
 rg_access() {
 	rg_take 13
-	rg_end 13 120 confirm
+	rg_end 13 120 Confirm
 	ra_reach yes
 	rg_keys N
 	rg_take 14
-	rg_end 14 120 confirm
+	rg_end 14 120 Confirm
 	[ "$(ra_prints)" = "$ra_old_prints" ] || fail 'the second host does not show the SSH keys of the first'
 
 	# The start of a login is known to the second.
 	ra_from=$(($(docker exec "$host" date +%s) + 3))
 	wait_for 'the time of the changes to pass' 10 ra_clock_past "$ra_from"
-	rg_resume e2e-old 13 confirm
+	rg_resume e2e-old 13 Confirm
 	rg_confirm_page 13
 	rg_keys Escape
 	rg_until 'the list of the steps with the mark on the other change' 15 rg_match '^> +14 '
 	rg_keys Enter
-	rg_until 'the step of SSH' 15 rg_shows 14 confirm
+	rg_until 'the step of SSH' 15 rg_shows 14 Confirm
 	rg_confirm_page 14
 	ra_no_orders || fail 'a confirmed change still has its deadline'
 	rg_is firewall '.state == "done"' 'the firewall is not done after its confirmation'
@@ -517,7 +517,7 @@ rg_finish() {
 	sh_on "$sh_station" wait_for 'the station to read the second host' 60 hosts_reachable
 	rg_keys Enter
 
-	rg_until 'the step of the regular backup' 30 rg_shows 16 'switch on'
+	rg_until 'the step of the regular backup' 30 rg_shows 16 'Switch on'
 	rg_keys Enter
 	rg_until 'the choice of the target' 15 rg_has 'Choose the target the backups go to'
 	rg_keys C-s
@@ -529,13 +529,13 @@ rg_finish() {
 	rg_keys Enter
 
 	step 'the doctor finds no error, which ends its step'
-	rg_until 'the step of the doctor' 30 rg_shows 17 'run doctor'
+	rg_until 'the step of the doctor' 30 rg_shows 17 'Run doctor'
 	rg_keys Enter
 	rg_until 'the findings of the doctor' 180 rg_doctor_ran
 	rg_keys Escape
-	rg_until 'the end of the doctor' 30 rg_shows 17 'run doctor|mark as done'
+	rg_until 'the end of the doctor' 30 rg_shows 17 'Run doctor|Mark as done'
 	rg_doctor_known 'after the restore'
-	if rg_shows 17 'mark as done'; then
+	if rg_shows 17 'Mark as done'; then
 		rg_keys Enter
 	else
 		[ -n "$rg_errors" ] || fail 'the page reports an error of the doctor that the command does not have'
@@ -551,7 +551,7 @@ rg_restart_ordered() { docker exec "$host" grep -qx 'MODE=reboot' /run/systemd/s
 
 # rg_restart orders the restart on the page of the last step and restarts the container in its place.
 rg_restart() {
-	rg_until 'the step of the restart' 60 rg_shows 18 'restart host'
+	rg_until 'the step of the restart' 60 rg_shows 18 'Restart host'
 	rg_keys Enter
 	rg_yes 'the restart'
 	rg_until 'the restart to be ordered' 60 rg_restart_ordered

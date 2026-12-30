@@ -1,14 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group  way  ⌾ show keys  back  ↯ actions  ⍰ help 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ✗ The host does not answer.                │
-  ◈  ││     Both ways failed: there is no direct       │
-  ◷  ││     connection, and qrelay does not let this   │
-  ▦  ││     control station connect: its user lacks    │
-  ◌  ││     the right or the access to the client of   │
-  ▤  ││     qrelay. qrelay said: no right assigned to  │
- [⌖] ││     this user                                  │
+  ⊞  │ ⟫ Group  ⊤ Way  ◉ Show keys    ↯ Actions  ? Help 
+  ▭  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+  ⌔  │╭────────────────────────────────────────────────╮
+  ▬  ││   ▾ ✗ The host does not answer.                │
+  ▟  ││     Both ways failed: there is no direct       │
+  ⬘  ││     connection, and qrelay does not let this   │
+  ◍  ││     control station connect: its user lacks    │
+  ➤  ││     the right or the access to the client of   │
+ [⊜] ││     qrelay. qrelay said: no right assigned to  │
+     ││     this user                                  │
      ││     Next step: The host service connects as    │
      ││     the user qhost, which may not use qrelay,  │
      ││     and Qatlas Host cannot grant that from     │
@@ -16,7 +17,7 @@
      ││     the user into the group of qrelay, assigns │
      ││     the right and restarts the host service.   │
      ││     Then press R.                              │
-     ││     [ reload (R) ]                             │
+     ││     [ Reload (R) ]                             │
      │╰────────────────────────────────────────────────╯
      │  db.example.org:2222                            ▐
      │                                                 ▐
@@ -27,18 +28,17 @@
      │╭─ Readings ────────────────────────────────────╮▐
      ││ Version       -                               │▐
      ││ CPU           -                               │▐
-     ││ Alerts        not available                   │▐
+     ││ Alerts        not available                   │▕
      ││ Last backup   not available                   │▕
      ││ Open updates  not available                   │▕
      ││                                               │▕
      ││ The host has not answered yet, so there are   │▕
      ││ no readings.                                  │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Stacks ──────────────────────────────────────╮▕
-     ││ The host did not answer, so its stacks are    │▕
+─────│╭─ Stacks ──────────────────────────────────────╮▕
+  ✲  ││ The host did not answer, so its stacks are    │▕
      ││ not known.                                    │▕
-─────│╰───────────────────────────────────────────────╯▕
-  ⚙  │╭─ Pairing ─────────────────────────────────────╮▕
-  »  ││ Address                         db.example.o… │▕
+  »  │╰───────────────────────────────────────────────╯▕
+     │╭─ Pairing ─────────────────────────────────────╮▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

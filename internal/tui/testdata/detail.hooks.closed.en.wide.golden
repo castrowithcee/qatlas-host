@@ -1,29 +1,32 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  ⇩ update  back to before update  clear settings  back                ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │  mode      automatic, webhook                                                              ▐
-  ▸ ◷ Monitoring          │  state     deployed                                                                        ▐
-  ▸ ▦ Software            │  findings  1 warning                                                                       ▐
-  ▸ ◌ Network             │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
-        Stacks            ││ APP_VERSION  example/app                                                                 │▐
-         [Overview]       ││   1.4.2 -> 1.5.0  update available                                                       │▐
-          Update rules    │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-          Backup          │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
-          Compose         ││ No containers of this stack. Deploying it creates them.                                  │▐
+  ▸ ⊞ Overview            │ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
+  ▸ ⌔ Security            │ Restore backup  Open or close  ⊡ Checks  ▱ Files  + Add hook  ⌫ Remove hook  + Grant        
+  ▸ ▬ Backups             │ ⬚ Move check  ⇪ Export  ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back      
+  ▸ ▟ Monitoring          │  demo-stack                                                                                ▐
+  ▸ ⬘ Software            │                                                                                            ▐
+  ▸ ◍ Network             │  mode      automatic, webhook                                                              ▐
+  ▾ ➤ Deployment          │  state     deployed                                                                        ▐
+        Stacks            │  findings  1 warning                                                                       ▐
+         [Overview]       │                                                                                            ▐
+          Update rules    │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+          Backup          ││ APP_VERSION  example/app                                                                 │▐
+          Compose         ││   1.4.2 -> 1.5.0  update available                                                       │▐
           Check           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Changes           │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-        Runs              ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
-        Containers        ││   source example/app                                                                     │▐
-        Proposals         ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
-        Credentials       ││     Adds a dark theme.                                                                   │▐
-        Maintenance wind… ││                                                                                          │▐
-        Notifications     ││     - faster start                                                                       │▐
-        Webhooks          ││     - fixes the upload limit                                                             │▐
-        Backups           ││   ▸ 1.4.3  2026-10-20                                                                    │▐
-        Limits            ││   more at https://example.invalid/app/releases                                           │▐
+        Changes           │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
+        Runs              ││ No containers of this stack. Deploying it creates them.                                  │▐
+        Containers        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Proposals         │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Credentials       ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
+        Maintenance wind… ││   source example/app                                                                     │▐
+        Notifications     ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
+        Webhooks          ││     Adds a dark theme.                                                                   │▐
+        Backups           ││                                                                                          │▐
+        Limits            ││     - faster start                                                                       │▐
+                          ││     - fixes the upload limit                                                             │▐
+                          ││   ▸ 1.4.3  2026-10-20                                                                    │▐
+                          ││   more at https://example.invalid/app/releases                                           │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▐
                           ││ API_SIGNING_KEY                                                                          │▐
@@ -49,16 +52,13 @@
                           ││   20261030T140200Z-0000000c                                                              │▐
                           ││ failed  10-29 02:00  poll  850ms                                                         │▐
                           ││   20261029T020000Z-00000010                                                              │▐
-                          ││   compose pull failed: registry unreachable                                              │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Functions ──────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ Deploy  works                                                                            │▐
-                          ││   Compose starts the stack from compose.yaml                                             │▐
-                          ││ Update  works, automatic                                                                 │▕
-                          ││   the maintenance window updates APP_VERSION by itself                                   │▕
-                          ││ Rollback with data  works                                                                │▕
-──────────────────────────││   a failed run goes back to the previous commit and restores the backup it made before   │▕
-    ⚙ Settings            ││   the change                                                                             │▕
-  « Collapse              ││ Backup  works                                                                            │▕
+                          ││   compose pull failed: registry unreachable                                              │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Functions ──────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Deploy  works                                                                            │▕
+                          ││   Compose starts the stack from compose.yaml                                             │▕
+──────────────────────────││ Update  works, automatic                                                                 │▕
+    ✲ Settings            ││   the maintenance window updates APP_VERSION by itself                                   │▕
+  « Collapse              ││ Rollback with data  works                                                                │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

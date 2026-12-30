@@ -1,19 +1,19 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  ⇄ restart  stop  Details  ⌕ Suchen  ► start  Zurück                ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS            
-  ▸ ▣ Sicherheit          │      ───────────────────────────────────────────────────────────────────────────            
-  ▸ ◈ Backups             │  ▾ ■ eigener Stack demo-stack (2)                                                           
-  ▸ ◷ Überwachung         │>     demo-stack-app-1   ok        example.invalid/app:1.4.2  3h2m      0                    
-  ▸ ▦ Software            │      demo-stack-db-1    ungesund  example.invalid/db:16      1m        2                    
-  ▸ ◌ Netzwerk            │  ▾ ■ einzelne Container (1)                                                                 
-  ▾ ▤ Deployment          │      example-cache      ok        example.invalid/cache:7    45s       0                    
-        Stacks            │  ▾ ■ fremdes Projekt legacy-blog (2)                                                        
-        Änderungen        │      legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0                    
-        Läufe             │      legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0                    
-       [Container]        │  ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner] (1)                 
-        Vorschläge        │      wiki-app-1         Neustart  example.invalid/wiki:1     -         14                   
-        Zugangsdaten      │                                                                                             
+  ▸ ⊞ Übersicht           │ ▯ Log  ⇄ Restart  ▮ Stop  Details  ⌕ Suchen  ► Start  ◉ Stack-Details   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ Mehrere übernehmen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                
+  ▸ ⌔ Sicherheit          │      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS            
+  ▸ ▬ Backups             │      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ▟ Überwachung         │  ▾ ■ eigener Stack demo-stack (2)                                                           
+  ▸ ⬘ Software            │>     demo-stack-app-1   ok        example.invalid/app:1.4.2  3h2m      0                    
+  ▸ ◍ Netzwerk            │      demo-stack-db-1    ungesund  example.invalid/db:16      1m        2                    
+  ▾ ➤ Deployment          │  ▾ ■ einzelne Container (1)                                                                 
+        Stacks            │      example-cache      ok        example.invalid/cache:7    45s       0                    
+        Änderungen        │  ▾ ■ fremdes Projekt legacy-blog (2)                                                        
+        Läufe             │      legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0                    
+       [Container]        │      legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0                    
+        Vorschläge        │  ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner] (1)                 
+        Zugangsdaten      │      wiki-app-1         Neustart  example.invalid/wiki:1     -         14                   
         Wartungsfenster   │                                                                                             
         Benachrichtigung… │                                                                                             
         Webhooks          │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

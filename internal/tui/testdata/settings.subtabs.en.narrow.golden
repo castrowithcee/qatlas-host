@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Maintenance window 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + own window  follow host      ↯ actions  ⍰ help 
-  ◎  │╭─ system ───────────────────────── host window ─╮
-  ▣  ││ days: sun                                      │
-  ◈  ││ start: 03:00, duration: 2h, time zone: UTC     │
-  ◷  ││ maintenance window closed                      │
-  ▦  ││ next opening: Sat 2026-10-31 03:00             │
-  ◌  │╰────────────────────────────────────────────────╯
->[▤] │    The host window follows the Deployment place  
+  ⊞  │ + Own window  ⌫ Follow host    ↯ Actions  ? Help 
+  ▭  │ ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit                 
+  ⌔  │╭─ system ───────────────────────── host window ─╮
+  ▬  ││ days: sun                                      │
+  ▟  ││ start: 03:00, duration: 2h, time zone: UTC     │
+  ⬘  ││ maintenance window closed                      │
+  ◍  ││ next opening: Sat 2026-10-31 03:00             │
+>[➤] │╰────────────────────────────────────────────────╯
+     │    The host window follows the Deployment place  
      │    of the schedule. Change it in Settings >      
      │    Schedule.                                     
      │                                                  
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

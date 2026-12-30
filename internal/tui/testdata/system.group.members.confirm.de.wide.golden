@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME         GID    MITGLIEDER                                                         
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │      NAME         GID    MITGLIEDER                                                         
         Benutzer          │      ──────────────────────────────                                                         
        [Gruppen]          │  ▾ ■ Gruppen (5)                                                                            
         Ordner            │      ada          1000   ada                                                                
@@ -12,17 +12,17 @@
         Leitstellen       │  ▾ ■ Systemgruppen (8)                                                                      
         Dienste           │      root         0      root                                                               
         Profile           │      daemon       1      daemon                                                             
-  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║                            
-  ▸ ◷ Überwachung         │ ║   media entfernen.                                           ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Netzwerk            │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
-  ▸ ▤ Deployment          │ ║ machen.                                                      ║                            
+  ▸ ⌔ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║                            
+  ▸ ▟ Überwachung         │ ║   media entfernen.                                           ║                            
+  ▸ ⬘ Software            │ ║                                                              ║                            
+  ▸ ◍ Netzwerk            │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
+  ▸ ➤ Deployment          │ ║ machen.                                                      ║                            
                           │ ║ $ gpasswd -a ada media                                       ║                            
                           │ ║ $ gpasswd -a ben media                                       ║                            
                           │ ║ $ gpasswd -d cleo media                                      ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

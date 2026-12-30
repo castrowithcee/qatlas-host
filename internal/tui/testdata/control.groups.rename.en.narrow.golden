@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                        ↯ actions  ⍰ help 
-  ◎  │  Rename group                                    
-  ▣  │                                                  
-  ◈  │The new name counts for every host of the group.  
-  ◷  │Only the list of this control station changes.    
-  ▦  │                                                  
-  ◌  │New name                                          
-  ▤  │ Customers_                                       
- [⌖] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ⊞  │ ⇤ Discard                      ↯ Actions  ? Help 
+  ▭  │  Rename group                                    
+  ⌔  │                                                  
+  ▬  │The new name counts for every host of the group.  
+  ▟  │Only the list of this control station changes.    
+  ⬘  │                                                  
+  ◍  │New name                                          
+  ➤  │ Customers_                                       
+ [⊜] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │1 to 40 characters, without characters that do    
      │not print.                                        
      │                                                  
@@ -21,10 +21,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                            [ discard ]  [ save ] 
+  ✲  │                                                  
+     │                                                  
+  »  │                                                  
+     │                            [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Update rules of a stack                                                                    
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │ Ceiling                                                                                    ▕
-  ▸ ◌ Network             │ patch                                                                                    ▾ ▕
-  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▕
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Update rules of a stack                                                                    
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │ Ceiling                                                                                    ▕
+  ▸ ◍ Network             │ patch                                                                                    ▾ ▕
+  ▾ ➤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▕
         Stacks            │ Major jump                                                                                 ▐
           Overview        │ direct                                                                                   ▾ ▐
          [Update rules]   │────────────────────────────────────────────────────────────────────────────────────────────▐
@@ -34,7 +34,7 @@
                           │ Release lines                                                                              ▐
                           │ APP_VERSION → minor                                                                        ▕
 ──────────────────────────│────────────────────────────────────────────────────────────────────────────────────────────▕
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

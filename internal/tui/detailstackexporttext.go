@@ -32,7 +32,7 @@ const (
 )
 
 var stackExportTexts = map[kittui.TextID][2]string{
-	textKeyStackExport:      {"export", "Export"},
+	textKeyStackExport:      {"Export", "Export"},
 	textTitleStackExport:    {"Export the stack %s", "Den Stack %s exportieren"},
 	textTitleStackExportKey: {"Passphrase of the archive of %s", "Passphrase des Archivs von %s"},
 	textLeadStackExport: {

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Menü  ⇄ Neu laden  ✕ Beenden  Zurück                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Stack-Übergabe: ab                                      m-00000000000000000000000000000004 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Stack         blog                                                                         
-  ▸ ◷ Überwachung         │  anderer Host  host-c                                                                       
-  ▸ ▦ Software            │  Station       office                                                                       
-  ▸ ◌ Netzwerk            │  Zustand       needs-admin                                                                  
-  ▾ ▤ Deployment          │  angelegt      10-30 07:00                                                                  
+  ▸ ⊞ Übersicht           │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Stack-Übergabe: ab                                      m-00000000000000000000000000000004 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Stack         blog                                                                         
+  ▸ ▟ Überwachung         │  anderer Host  host-c                                                                       
+  ▸ ⬘ Software            │  Station       office                                                                       
+  ▸ ◍ Netzwerk            │  Zustand       needs-admin                                                                  
+  ▾ ➤ Deployment          │  angelegt      10-30 07:00                                                                  
         Stacks            │  läuft ab      10-31 07:00                                                                  
         Änderungen        │                                                                                             
         Läufe             │  Wartet auf einen Administrator                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

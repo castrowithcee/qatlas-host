@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  REZEPT           STAND             VERSION  BESCHREIBUNG                                   
-  ▸ ▣ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │  Demo-Betrachter  installiert       2.0-1    Ein erfundenes Werkzeug für die Tests.         
-  ▸ ◷ Überwachung         │  Teststack        Korrektur bereit           Betreibt einen Testcontainer als Stack. Nur f… 
-  ▾ ▦ Software            │> Testwerkzeug     Korrektur bereit  1.0-1    Installiert ein Testpaket. Nur für Tests.      
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  REZEPT           STAND             VERSION  BESCHREIBUNG                                   
+  ▸ ⌔ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups             │  Demo-Betrachter  installiert       2.0-1    Ein erfundenes Werkzeug für die Tests.         
+  ▸ ▟ Überwachung         │  Teststack        Korrektur bereit           Betreibt einen Testcontainer als Stack. Nur f… 
+  ▾ ⬘ Software            │> Testwerkzeug     Korrektur bereit  1.0-1    Installiert ein Testpaket. Nur für Tests.      
        [Rezepte]          │                                                                                             
         Routen            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
                           │ ║ ⚠ Die Korrektur für Testwerkzeug anwenden?                   ║                            
                           │ ║                                                              ║                            
                           │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
@@ -25,7 +25,7 @@
                           │ ║ $ [builtin] recipe-state configure test-tool < <recorded     ║                            
                           │ ║   state>                                                     ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

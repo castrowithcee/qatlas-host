@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  ⚠ Approve proposal p-0011 and apply these settings to the stack demo?                      
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Yes runs the command shown. It marks the proposal as approved and then saves the settings  
-  ▸ ◷ Monitoring          │  shown, the way qhost stack settings set saves them. It refuses and applies nothing if the  
-  ▸ ▦ Software            │  proposal is not the one you see. The result is kept on the proposal.                       
-  ▸ ◌ Network             │    These settings would change:                                                             
-  ▾ ▤ Deployment          │    !! backup.command[0]                                                                     
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Approve proposal p-0011 and apply these settings to the stack demo?                      
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Yes runs the command shown. It marks the proposal as approved and then saves the settings  
+  ▸ ▟ Monitoring          │  shown, the way qhost stack settings set saves them. It refuses and applies nothing if the  
+  ▸ ⬘ Software            │  proposal is not the one you see. The result is kept on the proposal.                       
+  ▸ ◍ Network             │    These settings would change:                                                             
+  ▾ ➤ Deployment          │    !! backup.command[0]                                                                     
         Stacks            │       - before: -                                                                           
         Changes           │       + after:  "sh"                                                                        
         Runs              │    !! backup.command[1]                                                                     
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

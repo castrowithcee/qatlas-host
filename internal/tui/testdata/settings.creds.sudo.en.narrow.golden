@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
-  ◎  │  Set a credential                                                        
-  ▣  │                                                                          
-  ◈  │Credential                                                                
-  ◷  │ registry login                                                        ▾  
-  ▦  │──╔═ Set a credential ═══════════════════════════════════════ × ═╗─────── 
-  ◌  │Re║ ⚠ Store the credential registry.registry.example.test-5000?  ║        
- [▤] │ R║                                                              ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  Set a credential                                                        
+  ⌔  │                                                                          
+  ▬  │Credential                                                                
+  ▟  │ registry login                                                        ▾  
+  ⬘  │──╔═ Set a credential ═══════════════════════════════════════ × ═╗─────── 
+  ◍  │Re║ ⚠ Store the credential registry.registry.example.test-5000?  ║        
+ [➤] │ R║                                                              ║        
      │──║ The service stores the value and never shows it again. A     ║─────── 
      │Re║ credential of that name is replaced.                         ║        
      │ a║ $ sudo qhost credential set --output json --                 ║        
      │──║   registry.registry.example.test-5000                        ║─────── 
      │To║                                                              ║        
-     │ •║                               > cancel <  [ yes, with sudo ] ║        
+     │ •║                               > Cancel <  [ Yes, with sudo ] ║        
      │━━╚══════════════════════════════════════════════════════════════╝━━━━━━━ 
-     │hidden: the registry token, or the GitHub token                           
+─────│hidden: the registry token, or the GitHub token                           
+  ✲  │                                                                          
      │                                                                          
-─────│                                                                          
-  ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

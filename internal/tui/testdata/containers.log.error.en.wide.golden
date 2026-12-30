@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⌕ search  ► follow  period  ≣ wrap lines  timestamps  save log  back      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  demo-stack-app-1                                                                           
-  ▸ ▣ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups             ││     ✗ The log cannot be read.                                                             │
-  ▸ ◷ Monitoring          ││     error: the container engine is not reachable. Start it, then press R                  │
-  ▸ ▦ Software            ││     [ reload (R) ]                                                                        │
-  ▸ ◌ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment          │No lines yet.                                                                                
-        Stacks            │                                                                                             
+  ▸ ⊞ Overview            │ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▸ ⌔ Security            │  demo-stack-app-1                                                                           
+  ▸ ▬ Backups             │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▟ Monitoring          ││     ✗ The log cannot be read.                                                             │
+  ▸ ⬘ Software            ││     error: the container engine is not reachable. Start it, then press R                  │
+  ▸ ◍ Network             ││     [ Reload (R) ]                                                                        │
+  ▾ ➤ Deployment          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Stacks            │No lines yet.                                                                                
         Changes           │                                                                                             
         Runs              │                                                                                             
        [Containers]       │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
-  « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]  [ timestamps off ]           
+    ✲ Settings            │                                                                                             
+  « Collapse              │[ Following ]  [ Search ]  [ Period: all ]  [ Wrap lines off ]  [ Timestamps off ]           
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

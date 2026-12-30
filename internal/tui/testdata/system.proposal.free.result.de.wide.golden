@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ schließen                                                             ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  Vorschlag h-0005: Befehl 2 von 3 war nicht erfolgreich, 1 liefen nicht mehr.               
+  ▸ ⊞ Übersicht           │ ⊗ Schließen                                                             ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  Vorschlag h-0005: Befehl 2 von 3 war nicht erfolgreich, 1 liefen nicht mehr.               
         Benutzer          │                                                                                             
         Gruppen           │  Nichts wurde rückgängig gemacht und die Befehle nach dem gescheiterten liefen nicht.       
         Ordner            │  Journal-Eintrag 20261102T090000-0007.                                                      
@@ -12,12 +12,12 @@
         Leitstellen       │                                                                                             
         Dienste           │     2. echo cleanup done                                                                    
         Profile           │        Exit-Code 3                                                                          
-  ▸ ▣ Sicherheit          │        cleanup failed: demo-cache busy                                                      
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │     3. rm -f /var/tmp/demo-cache.tmp                                                        
-  ▸ ▦ Software            │        lief nicht                                                                           
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │        cleanup failed: demo-cache busy                                                      
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │     3. rm -f /var/tmp/demo-cache.tmp                                                        
+  ▸ ⬘ Software            │        lief nicht                                                                           
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

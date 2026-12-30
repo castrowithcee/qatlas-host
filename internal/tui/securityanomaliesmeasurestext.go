@@ -38,9 +38,9 @@ func anomalyMeasuresEnglish() map[kittui.TextID]string {
 		textAnoGapWhy + "limit":              "As many proposals are open already as may be.",
 		textAnoGapWhy + "more-keys":          "More SSH keys are new than are proposed. Check the keys of the account yourself.",
 		textAnoGapWhy + "not-possible":       "This step does not work for this account, session or address.",
-		textKeyAnoRunOne:                     "run this one",
-		textKeyAnoRunAll:                     "run all proposals",
-		textKeyAnoBanTool:                    "install fail2ban",
+		textKeyAnoRunOne:                     "Run this one",
+		textKeyAnoRunAll:                     "Run all proposals",
+		textKeyAnoBanTool:                    "Install fail2ban",
 		textAskAnoBanTool:                    "Install fail2ban, which can block the address?",
 	}
 }
@@ -64,8 +64,8 @@ func anomalyMeasuresGerman() map[kittui.TextID]string {
 		textAnoGapWhy + "limit":              "Es sind schon so viele Vorschläge offen, wie erlaubt sind.",
 		textAnoGapWhy + "more-keys":          "Es sind mehr SSH-Schlüssel neu, als vorgeschlagen werden. Prüfe die Schlüssel des Kontos selbst.",
 		textAnoGapWhy + "not-possible":       "Dieser Schritt geht bei diesem Konto, dieser Sitzung oder Adresse nicht.",
-		textKeyAnoRunOne:                     "diesen ausführen",
-		textKeyAnoRunAll:                     "alle Vorschläge ausführen",
+		textKeyAnoRunOne:                     "Diesen ausführen",
+		textKeyAnoRunAll:                     "Alle Vorschläge ausführen",
 		textKeyAnoBanTool:                    "fail2ban installieren",
 		textAskAnoBanTool:                    "fail2ban installieren, das die Adresse sperren kann?",
 	}

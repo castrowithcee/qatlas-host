@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │  STACK        STARTED      RESULT                
-  ▣  │  ─────────────────────────────────────────       
-  ◈  │  web-shop     10-30 15:00  running               
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  STACK        STARTED      RESULT                
+  ⌔  │  ─────────────────────────────────────────       
+  ▬  │  web-shop     10-30 15:00  running               
   ╔═ Back to the state before ═══════════════════ × ═╗  
   ║ ⚠ Return demo-stack to the versions before the   ║  
   ║   update run 20261030T140200Z-0000000c?          ║  
@@ -13,12 +13,12 @@
   ║ update is restored and the stack starts on the   ║  
   ║ old versions. The stack is pinned afterwards.    ║  
   ║                                                  ║  
-  ║                       > cancel <  [!yes, do it ] ║  
+  ║                       > Cancel <  [!Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

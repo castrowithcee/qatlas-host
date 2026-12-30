@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│ discard                                                                   ↯ actions  ⍰ help 
-  ▸ ◈ Backups            ▕│  Limits for new stacks                                                                      
-  ▸ ◷ Monitoring         ▐│                                                                                             
-  ▸ ▦ Software           ▐│300 new stacks are held back. Before anything changes you see how many of them start.        
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│ Stacks in total                                                                             
+  ▸ ⌔ Security           ▕│ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▬ Backups            ▕│  Limits for new stacks                                                                      
+  ▸ ▟ Monitoring         ▐│                                                                                             
+  ▸ ⬘ Software           ▐│300 new stacks are held back. Before anything changes you see how many of them start.        
+  ▸ ◍ Network            ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│ Stacks in total                                                                             
         Stacks           ▐│ 256_                                                                                        
         Changes          ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Runs             ▐│ all stacks of the service over all its sources, 1 to 2000, default 256                      
@@ -18,7 +18,7 @@
         Backups          ▐│                                                                                             
        [Limits]          ▐│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

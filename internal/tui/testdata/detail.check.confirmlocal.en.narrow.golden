@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Check                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
-  ◎  │  Check of a stack                                                        
-  ▣  │                                                                          
-  ◈  │  Check of the stack demo-stack. Update rules, backup and compose files   
-  ◷  │  stay as they are.                                                       
-  ▦  │  ╔═ Check of a stack ═══════════════════════════════════════ × ═╗        
-  ◌  │●C║ ⚠ Save the check of the stack demo-stack?                    ║       ▐
- [▤] │ o║                                                              ║as: on ▐
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  Check of a stack                                                        
+  ⌔  │                                                                          
+  ▬  │  Check of the stack demo-stack. Update rules, backup and compose files   
+  ▟  │  stay as they are.                                                       
+  ⬘  │  ╔═ Check of a stack ═══════════════════════════════════════ × ═╗        
+  ◍  │●C║ ⚠ Save the check of the stack demo-stack?                    ║       ▐
+ [➤] │ o║                                                              ║as: on ▐
      │━━║ A commit with the new settings is created in the local stack ║━━━━━━━▐
      │ O║ folder. The check acts on the next deployment, the           ║.      ▕
      │ H║ comparison on the next promotion.                            ║       ▕
      │ o║ check.containers: true -> false                              ║     ▾ ▕
      │──║                                                              ║───────▕
-     │ A║                                   > cancel <  [ yes, do it ] ║       ▕
+     │ A║                                   > Cancel <  [ Yes, do it ] ║       ▕
      │ h╚══════════════════════════════════════════════════════════════╝       ▕
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● 1 unsaved change                                   [ discard ]  [ save ]
+  »  │                                                                          
+     │● 1 unsaved change                                   [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

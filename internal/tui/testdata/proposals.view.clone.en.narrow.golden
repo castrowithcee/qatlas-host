@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
-  ◎  │  stack folder                                                     p-0004▐
-  ▣  │                                                                         ▐
-  ◈  │  why proposed: Clone the shared demo stacks \x1b[31mso the team can     ▐
-  ◷  │  deploy them.                                                           ▐
-  ▦  │                                                                         ▐
-  ◌  │  from       ben (1002)                                                  ▐
- [▤] │  submitted  10-30 09:00                                                 ▐
+  ⊞  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
+  ▭  │  stack folder                                                     p-0004▐
+  ⌔  │                                                                         ▐
+  ▬  │  why proposed: Clone the shared demo stacks \x1b[31mso the team can     ▐
+  ▟  │  deploy them.                                                           ▐
+  ⬘  │                                                                         ▐
+  ◍  │  from       ben (1002)                                                  ▐
+ [➤] │  submitted  10-30 09:00                                                 ▐
      │  expires    11-13 09:00                                                 ▐
      │  state      open                                                        ▐
      │                                                                         ▐
@@ -15,10 +15,10 @@
      │    path: /srv/new-example                                               ▐
      │    address: ssh://git.example.test/demo/stacks.git                      ▕
      │                                                                         ▕
-     │  Effect if applied now                                                  ▕
-     │                                                                         ▕
-─────│    folder: /srv/new-example                                             ▕
-  ⚙  │    case: clone (the folder is missing or empty and gets a clone of a    ▕
-  »  │    repository)                                                          ▕
+─────│  Effect if applied now                                                  ▕
+  ✲  │                                                                         ▕
+     │    folder: /srv/new-example                                             ▕
+  »  │    case: clone (the folder is missing or empty and gets a clone of a    ▕
+     │    repository)                                                          ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

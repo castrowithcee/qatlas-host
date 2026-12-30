@@ -1,29 +1,32 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  ⇩ update  back to before update  clear settings  back                ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │  mode      automatic                                                                       ▐
-  ▸ ◷ Monitoring          │  state     deployed                                                                        ▐
-  ▸ ▦ Software            │  findings  1 warning                                                                       ▐
-  ▸ ◌ Network             │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
-        Stacks            ││ APP_VERSION  example/app                                                                 │▐
-         [Overview]       ││   1.4.2 -> 1.5.0  update available                                                       │▐
-          Update rules    │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-          Backup          │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
-          Compose         ││ No containers of this stack. Deploying it creates them.                                  │▐
+  ▸ ⊞ Overview            │ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
+  ▸ ⌔ Security            │ Restore backup  Open or close  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export           
+  ▸ ▬ Backups             │ + Join network  ✕ End join  ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  
+  ▸ ▟ Monitoring          │  demo-stack                                                                                ▐
+  ▸ ⬘ Software            │                                                                                            ▐
+  ▸ ◍ Network             │  mode      automatic                                                                       ▐
+  ▾ ➤ Deployment          │  state     deployed                                                                        ▐
+        Stacks            │  findings  1 warning                                                                       ▐
+         [Overview]       │                                                                                            ▐
+          Update rules    │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+          Backup          ││ APP_VERSION  example/app                                                                 │▐
+          Compose         ││   1.4.2 -> 1.5.0  update available                                                       │▐
           Check           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Changes           │╭─ Network ────────────────────────────────────────────────────────────────────────────────╮▐
-        Runs              ││ qhost-proxy-demo-stack  Qatlas Host file                                                 │▐
-        Containers        ││ Services: app                                                                            │▐
-        Proposals         ││ File: /var/lib/qhost/join/demo-stack.yaml                                                │▐
-        Credentials       ││ To keep the join in the compose file instead, merge these lines into it:                 │▐
-        Maintenance wind… ││   services:                                                                              │▐
-        Notifications     ││     app:                                                                                 │▐
-        Webhooks          ││       networks:                                                                          │▐
-        Backups           ││         - qhost-proxy-demo-stack                                                         │▐
-        Limits            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Changes           │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
+        Runs              ││ No containers of this stack. Deploying it creates them.                                  │▐
+        Containers        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Proposals         │╭─ Network ────────────────────────────────────────────────────────────────────────────────╮▐
+        Credentials       ││ qhost-proxy-demo-stack  Qatlas Host file                                                 │▐
+        Maintenance wind… ││ Services: app                                                                            │▐
+        Notifications     ││ File: /var/lib/qhost/join/demo-stack.yaml                                                │▐
+        Webhooks          ││ To keep the join in the compose file instead, merge these lines into it:                 │▐
+        Backups           ││   services:                                                                              │▐
+        Limits            ││     app:                                                                                 │▐
+                          ││       networks:                                                                          │▕
+                          ││         - qhost-proxy-demo-stack                                                         │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
                           ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
                           ││   source example/app                                                                     │▕
@@ -37,11 +40,8 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▕
                           ││ API_SIGNING_KEY                                                                          │▕
-                          ││ DB_PASSWORD                                                                              │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
-──────────────────────────││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │▕
-    ⚙ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  « Collapse              │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────││ DB_PASSWORD                                                                              │▕
+    ✲ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  « Collapse              │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

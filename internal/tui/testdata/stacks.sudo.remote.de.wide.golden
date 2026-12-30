@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  setzen und pushen                                          ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ⚠ Den Stand des Hosts in /srv/local-example als einen Commit auf Branch main von           
-  ▸ ▣ Sicherheit          │    ssh://git.example.test/ops/local-example.git setzen und pushen?                          
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Die Dateien unterscheiden sich. Ja fügt einen Commit mit den Dateien des Hosts auf die     
-  ▸ ▦ Software            │  Historie des Remotes und pusht ihn. Die Historie des Remotes bleibt erhalten und wird nie  
-  ▸ ◌ Netzwerk            │  überschrieben.                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Setzen und pushen                                        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Den Stand des Hosts in /srv/local-example als einen Commit auf Branch main von           
+  ▸ ⌔ Sicherheit          │    ssh://git.example.test/ops/local-example.git setzen und pushen?                          
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Die Dateien unterscheiden sich. Ja fügt einen Commit mit den Dateien des Hosts auf die     
+  ▸ ⬘ Software            │  Historie des Remotes und pusht ihn. Die Historie des Remotes bleibt erhalten und wird nie  
+  ▸ ◍ Netzwerk            │  überschrieben.                                                                             
+  ▾ ➤ Deployment          │                                                                                             
        [Stacks]           │    Ordner: /srv/local-example                                                               
         Änderungen        │    Adresse: ssh://git.example.test/ops/local-example.git                                    
         Läufe             │    Branch: main                                                                             
@@ -34,7 +34,7 @@
                           │      --expect-state different --expect-commit 1111111111111111111111111111111111111111      
                           │      --yes --output json -- /srv/local-example ssh://git.example.test/ops/local-example.git 
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42
