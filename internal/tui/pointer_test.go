@@ -144,7 +144,7 @@ func TestOverviewEntriesHaveATooltip(t *testing.T) {
 		t.Fatal("no tooltip on an entry of the overview")
 	}
 	m.Update(cmd())
-	if !strings.Contains(ansi.Strip(m.View().Content), "Open this entry  [enter]") {
+	if !strings.Contains(ansi.Strip(m.View().Content), "Open this entry  enter") {
 		t.Fatalf("the tooltip is missing:\n%s", ansi.Strip(m.View().Content))
 	}
 }
