@@ -13,10 +13,10 @@
   ║                    │  Nerd Font braucht eine gepatchte Schrift. Ein     ▐║  
   ║                    │  Terminal ohne UTF-8 zeigt keine Symbole.          ▐║  
   ║                    │                                                    ▕║─╮
-  ║                    │  Auslastungszeile         aus                    ▾ ▕║ │
-  ║                    │  Die Auslastung dieses Rechners.                   ▕║ │
-──║                    │                                                    ▕║ │
-  ║                    │                                                    ▕║ │
+  ║                    │  Bilder                   automatisch            ▾ ▕║ │
+  ║                    │  Automatisch zeigt die Symbole als Bilder, wo das  ▕║ │
+──║                    │  Terminal sie zeichnet. Aus bleibt immer bei       ▕║ │
+  ║                    │  Schriftzeichen.                                   ▕║ │
   ║                    │                                                    ▕║ │
   ║                                                                          ║ │
   ║ enter Auswählen  / Suchen  esc Schließen                                 ║─╯

@@ -190,7 +190,7 @@ func rhelGaps(wf finalCheckFile, needs map[string][]string, rhel []string) []str
 	return gaps
 }
 
-// commandGaps checks that an existing part runs `just test` and one runs `just test-ext`.
+// commandGaps checks that an existing part runs `just test-ext`.
 func commandGaps(wf finalCheckFile) []string {
 	parts := map[string]bool{}
 	for _, p := range wf.Jobs.Part.Strategy.Matrix.Include {
@@ -198,7 +198,7 @@ func commandGaps(wf finalCheckFile) []string {
 	}
 	ifPart := regexp.MustCompile(`matrix\.part == '([^']+)'`)
 	var gaps []string
-	for _, cmd := range []string{"just test", "just test-ext"} {
+	for _, cmd := range []string{"just test-ext"} {
 		found := false
 		for _, st := range wf.Jobs.Part.Steps {
 			m := ifPart.FindStringSubmatch(st.If)

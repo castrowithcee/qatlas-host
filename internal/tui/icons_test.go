@@ -12,9 +12,29 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
+// glyphSet holds the glyphs the screens of one value of the preference show.
+type glyphSet struct {
+	logo  string
+	areas map[kittui.AreaID]string
+}
+
+func glyphsOf(value string) glyphSet {
+	set := glyphSet{logo: logoFor(value), areas: map[kittui.AreaID]string{}}
+	for _, icon := range icons.General() {
+		for id, name := range areaIcons {
+			if icon.Name == name && value == uiprefs.IconsNerdFont {
+				set.areas[id] = icon.NerdFont
+			} else if icon.Name == name {
+				set.areas[id] = icon.Symbol
+			}
+		}
+	}
+	return set
+}
+
 // allIcons are the glyphs of every set; none has none.
-func allIcons() map[string]iconSet {
-	return map[string]iconSet{uiprefs.IconsUnicode: iconsFor(uiprefs.IconsUnicode), uiprefs.IconsNerdFont: iconsFor(uiprefs.IconsNerdFont)}
+func allIcons() map[string]glyphSet {
+	return map[string]glyphSet{uiprefs.IconsUnicode: glyphsOf(uiprefs.IconsUnicode), uiprefs.IconsNerdFont: glyphsOf(uiprefs.IconsNerdFont)}
 }
 
 func TestIconSetsPassTheKitChecks(t *testing.T) {
@@ -22,11 +42,11 @@ func TestIconSetsPassTheKitChecks(t *testing.T) {
 		if set.logo == "" || len(set.areas) != len(areas()) {
 			t.Fatalf("%s: logo %q and %d area icons, want a logo and %d", name, set.logo, len(set.areas), len(areas()))
 		}
-		spec := kittui.FrameSpec{Product: tuiparts.ProductName, Icon: set.logo, Areas: areasWith(set)}
+		spec := kittui.FrameSpec{Product: tuiparts.ProductName, Icon: set.logo, Areas: areas()}
 		if err := kittui.CheckFrame(spec); err != nil {
 			t.Errorf("%s: CheckFrame: %v", name, err)
 		}
-		if err := kittui.CheckAreas(areasWith(set)); err != nil {
+		if err := kittui.CheckAreas(areas()); err != nil {
 			t.Errorf("%s: CheckAreas: %v", name, err)
 		}
 		for id, glyph := range set.areas {
@@ -100,7 +120,7 @@ func TestGeneralIconsFieldSavesAndTakesEffectAtOnce(t *testing.T) {
 	m.prefs.Icons = uiprefs.IconsUnicode
 	send(m, toLook...)
 	contains(t, m, "icons", "Unicode")
-	if !strings.Contains(m.render(), unicodeIcons.areas[areaDeployment]+" Deployment") {
+	if !strings.Contains(m.render(), glyphsOf(uiprefs.IconsUnicode).areas[areaDeployment]+" Deployment") {
 		t.Fatalf("the unicode icons are not shown before the change:\n%s", m.render())
 	}
 	toGeneralField(t, m, uiprefs.FieldIcons)
@@ -108,7 +128,7 @@ func TestGeneralIconsFieldSavesAndTakesEffectAtOnce(t *testing.T) {
 	if len(s.calls) != 1 || s.calls[0].Icons != uiprefs.IconsNerdFont {
 		t.Fatalf("saved %+v", s.calls)
 	}
-	if m.prefs.Icons != uiprefs.IconsNerdFont || !strings.Contains(m.render(), nerdFontIcons.areas[areaDeployment]+" Deployment") {
+	if m.prefs.Icons != uiprefs.IconsNerdFont || !strings.Contains(m.render(), glyphsOf(uiprefs.IconsNerdFont).areas[areaDeployment]+" Deployment") {
 		t.Fatalf("the nerd font icons are not shown at once:\n%s", m.render())
 	}
 	toGeneralField(t, m, uiprefs.FieldIcons)

@@ -18,6 +18,6 @@ Several pages open the same questions, forms and results. Their pages are collec
 - Update Qatlas Host: the check, the question and the restart after installing a newer release.
 - Running work: the list of what runs on the host and how it ended.
 
-The usage line in the status bar, or under the header when the status is at the top, shows the load of this host in short names. Rest the pointer on a value to see all of them on a card, with their full names and amounts such as the used and the whole memory; the card needs Tooltips in Settings > General. A click on a value opens Monitoring > Usage. Switch the line with the command `usage` or in Settings > Appearance.
+The usage line in the status bar, or under the header when the status is at the top, shows the load of this host, in the status bar always with short names. Rest the pointer on a value to see all of them on a card, with their full names and amounts such as the used and the whole memory; the card needs Tooltips in Settings > General. A click on a value opens Monitoring > Usage. Switch the line with the command `usage` or in Settings > Appearance.
 
 Nothing runs before you answer. {no} cancels every question, and {enter} takes the answer marked as the default, which is always the harmless one.

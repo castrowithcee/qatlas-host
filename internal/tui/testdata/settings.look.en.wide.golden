@@ -14,20 +14,20 @@
         Pr║   Areas            │  icons                                            Unicode                ▾  ║          
   ▸ ⌔ Secu║                    │  Nerd Font needs a patched font. A terminal without UTF-8 shows no icons.   ║          
   ▸ ▬ Back║                    │                                                                             ║          
-  ▸ ▟ Moni║                    │  usage line                                       off                    ▾  ║          
-  ▸ ⬘ Soft║                    │  The load of this machine.                                                  ║          
-  ▸ ◍ Netw║                    │                                                                             ║          
-  ▸ ➤ Depl║                    │  status                                           at the bottom          ▾  ║          
+  ▸ ▟ Moni║                    │  pictures                                         automatic              ▾  ║          
+  ▸ ⬘ Soft║                    │  Automatic shows the icons as pictures where the terminal draws them. Off   ║          
+  ▸ ◍ Netw║                    │  always keeps characters.                                                   ║          
+  ▸ ➤ Depl║                    │                                                                             ║          
+          ║                    │  usage line                                       off                    ▾  ║          
+          ║                    │  The load of this machine.                                                  ║          
+          ║                    │                                                                             ║          
+          ║                    │  status                                           at the bottom          ▾  ║          
           ║                    │  Where states, messages, usage and the note on a release stand. At the      ║          
           ║                    │  bottom they form a status bar.                                             ║          
           ║                    │                                                                             ║          
           ║                    │  footer                                           up to two lines        ▾  ║          
           ║                    │  How many lines the text at the bottom may take. No effect with the status  ║          
           ║                    │  at the bottom.                                                             ║          
-          ║                    │                                                                             ║          
-          ║                    │                                                                             ║          
-          ║                    │                                                                             ║          
-          ║                    │                                                                             ║          
           ║                    │                                                                             ║─────────╮
           ║                    │                                                                             ║         │
           ║                    │                                                                             ║         │

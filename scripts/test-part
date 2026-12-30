@@ -1,0 +1,35 @@
+#!/bin/sh
+# Runs one part of the Go tests, so that CI runs the slow packages beside the others: tui, stationtui, or rest for every
+# other package with formatting and vet of all.
+# Usage: scripts/test-part [-l] <part>; -l only lists the packages.
+set -eu
+
+list=0
+if [ "${1:-}" = -l ]; then
+	list=1
+	shift
+fi
+all=$(go list ./...)
+own='/internal/(tui|stationtui)$'
+case ${1:-} in
+tui | stationtui) packages=$(printf '%s\n' "$all" | grep -E "/internal/$1\$") ;;
+rest) packages=$(printf '%s\n' "$all" | grep -vE "$own") ;;
+*)
+	echo "usage: $0 [-l] tui|stationtui|rest" >&2
+	exit 2
+	;;
+esac
+if [ "$list" = 1 ]; then
+	printf '%s\n' "$packages"
+	exit
+fi
+if [ "$1" = rest ]; then
+	unformatted=$(gofmt -l .)
+	[ -z "$unformatted" ] || {
+		echo "gofmt: $unformatted" >&2
+		exit 1
+	}
+	go vet ./...
+fi
+# shellcheck disable=SC2086 # one argument per package
+exec go test -count=1 $packages

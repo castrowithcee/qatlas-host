@@ -33,7 +33,7 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	}
 	_, cmd := m.dispatch(msg)
 	m.closeSidebar()
-	return m, tea.Batch(tip, cmd, m.msgs.Cmd(msg, m.now()), m.sudoSeen(msg), m.pathCmd(), m.workCmd(), m.pulseCmd(), m.detailTabRead(), m.readStackRuns(), m.syncOverview(), m.tickSeen(), m.advanceProposal(), m.paneCmd())
+	return m, tea.Batch(tip, cmd, m.icons.Update(msg), m.msgs.Cmd(msg, m.now()), m.sudoSeen(msg), m.pathCmd(), m.workCmd(), m.pulseCmd(), m.detailTabRead(), m.readStackRuns(), m.syncOverview(), m.tickSeen(), m.advanceProposal(), m.paneCmd())
 }
 
 func (m *Model) folderForm() *settingsForm {

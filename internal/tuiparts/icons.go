@@ -5,6 +5,7 @@ import (
 	"strings"
 	"sync"
 
+	tea "charm.land/bubbletea/v2"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/tui/icons"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
@@ -91,82 +92,98 @@ func iconFor(id kittui.ActionID) kittui.IconName {
 	return actionIcons[id]
 }
 
-// glyphs holds the icons of the kit by name; the set is built once, as it is read on every screen.
-var glyphs = sync.OnceValue(func() map[kittui.IconName]kittui.Icon {
-	byName := map[kittui.IconName]kittui.Icon{}
-	for _, icon := range icons.General() {
-		byName[icon.Name] = icon
-	}
-	return byName
-})
-
-// Glyph is the icon name as text for the parts of the frame that take no IconName, in the form the preference value
-// chooses; unknown values fall back to unicode.
-func Glyph(name kittui.IconName, value string) string {
-	switch value {
-	case uiprefs.IconsNone:
-		return ""
-	case uiprefs.IconsNerdFont:
-		return glyphs()[name].NerdFont
-	}
-	return glyphs()[name].Symbol
-}
-
-// NewIcons is the icon set of the kit without its pictures, which the interfaces do not offer.
+// NewIcons is the icon set of the kit without its pictures.
 func NewIcons() *kittui.Icons {
 	list := icons.General()
 	for i := range list {
 		list[i].Picture = kittui.Picture{}
 	}
-	set, err := kittui.NewIcons(kittui.IconsSpec{Icons: list, Environ: []string{}})
+	return mustIcons(list, []string{})
+}
+
+func mustIcons(list []kittui.Icon, environ []string) *kittui.Icons {
+	set, err := kittui.NewIcons(kittui.IconsSpec{Icons: list, Environ: environ})
 	if err != nil {
 		panic(err) // the set of the kit is checked by a test of the kit
 	}
 	return set
 }
 
-// iconSets holds one set for each value of the preference. A set is chosen when it is made and never changes
-// after that, so every model draws with the same ones.
-var iconSets = map[string]func() *kittui.Icons{
-	uiprefs.IconsUnicode:  iconSet(uiprefs.IconsUnicode),
-	uiprefs.IconsNerdFont: iconSet(uiprefs.IconsNerdFont),
-	uiprefs.IconsNone:     iconSet(uiprefs.IconsNone),
+// textSets holds one set for each value of the preference. A set is chosen when it is made and never changes
+// after that, so every model without pictures draws with the same ones.
+var textSets = map[string]func() *kittui.Icons{
+	uiprefs.IconsUnicode:  textSet(uiprefs.IconsUnicode),
+	uiprefs.IconsNerdFont: textSet(uiprefs.IconsNerdFont),
+	uiprefs.IconsNone:     textSet(uiprefs.IconsNone),
 }
 
-func iconSet(value string) func() *kittui.Icons {
+func textSet(value string) func() *kittui.Icons {
 	return sync.OnceValue(func() *kittui.Icons {
 		set := NewIcons()
 		choice := uiprefs.Prefs{Icons: value}.IconChoice()
 		choice.NoPictures = true
-		if err := set.Choose(choice); err != nil {
-			panic(err) // the choice of a preference is always known
-		}
+		choose(set, choice)
 		return set
 	})
 }
 
-func iconsOf(prefs uiprefs.Prefs) *kittui.Icons {
-	if set, ok := iconSets[prefs.Icons]; ok {
+func choose(set *kittui.Icons, choice kittui.IconChoice) {
+	if err := set.Choose(choice); err != nil {
+		panic(err) // the choice of a preference is always known
+	}
+}
+
+// Icons draws the icons of one model. The zero value draws them as characters only.
+type Icons struct {
+	// own is the set with pictures; what the terminal of this session reports counts for it alone.
+	own *kittui.Icons
+}
+
+// SessionIcons draws the icons as pictures where the terminal of environ can; a nil environ never does.
+func SessionIcons(environ []string) Icons {
+	if environ == nil {
+		return Icons{}
+	}
+	return Icons{own: mustIcons(icons.General(), environ)}
+}
+
+// Update takes what the terminal reports; the application passes every message and runs the command.
+func (i Icons) Update(msg tea.Msg) tea.Cmd {
+	if i.own == nil {
+		return nil
+	}
+	return i.own.Update(msg)
+}
+
+func (i Icons) set(prefs uiprefs.Prefs) *kittui.Icons {
+	if i.own != nil {
+		choose(i.own, prefs.IconChoice())
+		return i.own
+	}
+	if set, ok := textSets[prefs.Icons]; ok {
 		return set()
 	}
-	return iconSets[uiprefs.IconsUnicode]()
+	return textSets[uiprefs.IconsUnicode]()
 }
 
 // WithIcons are the styles with the icons in the form the preference chooses.
-func WithIcons(styles kittui.Styles, prefs uiprefs.Prefs) kittui.Styles {
-	return styles.WithIcons(iconsOf(prefs))
+func (i Icons) WithIcons(styles kittui.Styles, prefs uiprefs.Prefs) kittui.Styles {
+	return styles.WithIcons(i.set(prefs))
 }
 
-// PlaceIcons turns the icons of a drawn screen into their glyphs; it comes after everything drawn over the screen.
-// Each line is placed on its own, which spares reading the lines without an icon: the screen is painted line by line,
-// and without pictures no icon needs to know its row.
-func PlaceIcons(prefs uiprefs.Prefs, styles kittui.Styles, view string, width int) string {
-	set := iconsOf(prefs)
-	lines := strings.Split(view, "\n")
-	for i := range lines {
-		lines[i], _ = set.Place(styles, lines[i], width, 1)
+// Place turns the icons of a drawn screen into glyphs and pictures; it comes after everything drawn over the screen.
+// Without pictures no icon needs to know its row, so each line is placed on its own, which spares reading the lines
+// without an icon.
+func (i Icons) Place(prefs uiprefs.Prefs, styles kittui.Styles, view string, width, height int) (string, []tea.Image) {
+	set := i.set(prefs)
+	if set.Pictures() {
+		return set.Place(styles, view, width, height)
 	}
-	return strings.Join(lines, "\n")
+	lines := strings.Split(view, "\n")
+	for n := range lines {
+		lines[n], _ = set.Place(styles, lines[n], width, 1)
+	}
+	return strings.Join(lines, "\n"), nil
 }
 
 // ActionIcons are the icons NewKeymap gives the own actions.

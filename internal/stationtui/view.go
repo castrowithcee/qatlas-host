@@ -23,8 +23,8 @@ const (
 
 func (m *model) areas() []kittui.Area {
 	return []kittui.Area{
-		{ID: areaControl, Title: controlview.TextArea, Icon: tuiparts.Glyph(controlIcon, m.prefs.Icons)},
-		{ID: areaPlatform, Title: tuiparts.TextAreaPlatform, Icon: tuiparts.Glyph(platformIcon, m.prefs.Icons), Window: true},
+		{ID: areaControl, Title: controlview.TextArea, IconName: controlIcon},
+		{ID: areaPlatform, Title: tuiparts.TextAreaPlatform, IconName: platformIcon, Window: true},
 	}
 }
 
@@ -186,10 +186,10 @@ func (m *model) refresh() {
 			lines[i] = kittui.Clip(l, m.width)
 		}
 		m.screen, m.mouse = joined(m.height, lines), nil
-		m.ptr.Frame(m.styles, m.screen, nil, kittui.TooltipSpec{})
+		m.ptr.Frame(m.styles, m.screen, nil, nil, kittui.TooltipSpec{})
 		return
 	}
-	m.styles = tuiparts.WithIcons(m.styles, m.prefs)
+	m.styles = m.icons.WithIcons(m.styles, m.prefs)
 	frame := m.frame()
 	spec := m.frameSpec()
 	room := frame.Workspace(m.styles, spec)
@@ -201,16 +201,18 @@ func (m *model) refresh() {
 	} else {
 		targets = append(targets, kittui.OffsetTargets(m.body, room.X, room.Y)...)
 	}
-	m.screen = tuiparts.PlaceIcons(m.prefs, m.styles, m.styles.Paint(view, m.width, m.height), m.width)
+	var pictures []tea.Image
+	m.screen, pictures = m.icons.Place(m.prefs, m.styles, m.styles.Paint(view, m.width, m.height), m.width, m.height)
 	m.clicks.NoRightClick = !m.prefs.RightClick
 	m.mouse = kittui.NewMouseMap(targets, m.prefs.MouseEnabled && m.input() != kittui.InputKeyCapture, &m.clicks)
 	m.ptr.Tip.Off = m.Tooltips.Off
-	m.ptr.Frame(m.styles, m.screen, m.mouse, kittui.TooltipSpec{Keys: m.pageKeys(), Input: m.input(), Text: m.text, Width: m.width, Height: m.height})
+	m.ptr.Frame(m.styles, m.screen, pictures, m.mouse, kittui.TooltipSpec{Keys: m.pageKeys(), Input: m.input(), Text: m.text, Width: m.width, Height: m.height})
 }
 
 func (m *model) View() tea.View {
 	v := tea.NewView(m.ptr.Screen())
 	v.AltScreen = true
+	v.Images = m.ptr.Pictures()
 	if m.prefs.MouseEnabled {
 		v.MouseMode = m.ptr.Hover.MouseMode()
 	}

@@ -467,7 +467,7 @@ scenario_tui() {
 		sleep 0.3
 	done
 	tui_send Home Enter
-	tui_wait 'following' 10
+	tui_wait 'Following' 10
 	tui_screen | grep -qE '^ +demo-cache +running +[0-9]{8}T' || fail "the opened log is not that of the running update: $(tui_screen)"
 	tui_wait 'step ' 10
 	log 'scenario: live run log of the update:'
@@ -701,7 +701,7 @@ scenario_tui() {
 	tui_send Tab
 	tui_send Space Down Enter
 	tui_send C-s
-	tui_wait 'period: last 1 h' 10
+	tui_wait 'Period: last 1 h' 10
 	tui_wait 'demo tick' 10
 	tui_send /
 	tui_type 'demo tick'

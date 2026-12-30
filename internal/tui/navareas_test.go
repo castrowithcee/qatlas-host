@@ -16,7 +16,7 @@ func TestTheSidebarShowsTheAreasInTheirOrder(t *testing.T) {
 		m, at := areaNavModels(t)[name], -1
 		tall(m)
 		for _, title := range want {
-			y := sidebarRow(t, m, m.frameSpec().Areas[slices.IndexFunc(m.frameSpec().Areas, func(a kittui.Area) bool { return m.text.Lookup(a.Title) == title })].Icon+" "+title)
+			y := sidebarRow(t, m, glyphsOf(m.prefs.Icons).areas[m.frameSpec().Areas[slices.IndexFunc(m.frameSpec().Areas, func(a kittui.Area) bool { return m.text.Lookup(a.Title) == title })].ID]+" "+title)
 			if y <= at {
 				t.Errorf("%s: %q not below the area before it", name, title)
 			}

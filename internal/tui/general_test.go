@@ -322,7 +322,7 @@ func TestGeneralTakesTheCommonFieldsOfTheKit(t *testing.T) {
 			t.Errorf("the settings lack the field %s", f.ID)
 		}
 	}
-	if len(common) != 12 || len(values) <= len(common) {
+	if len(common) != 13 || len(values) <= len(common) {
 		t.Errorf("%d common fields of %d", len(common), len(values))
 	}
 }
