@@ -14,10 +14,54 @@ permissions:
   contents: read
 
 jobs:
-  checks:
-    name: checks
+  # The interfaces draw every screen many times, so each has a runner of its own. TestUnitPartsCoverEveryPackage holds the
+  # parts to all packages.
+  tests:
+    name: tests (${{ matrix.unit }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      TEST_SLOTS: "1"
+      TEST_JOBS: "4"
+      TEST_CPU: "400%"
+      TEST_MEM: "8G"
+      TEST_TIMEOUT: "15m"
+      TEST_WAIT_SCALE: "3"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - unit: tui
+          - unit: stationtui
+          - unit: rest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Install just
+        run: scripts/install-just
+      - name: Dependencies
+        run: go mod download
+      - name: Test
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: just test-part "$UNIT"
+
+  repeat:
+    name: repeat
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TEST_SLOTS: "1"
+      TEST_JOBS: "4"
+      TEST_CPU: "400%"
+      TEST_MEM: "8G"
+      TEST_TIMEOUT: "15m"
+      TEST_WAIT_SCALE: "3"
     steps:
       # Full history: the repeated tests are the ones that differ from the base of the pull request.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -32,23 +76,8 @@ jobs:
         run: scripts/install-just
       - name: Dependencies
         run: go mod download
-      - name: Test
-        env:
-          TEST_SLOTS: "1"
-          TEST_JOBS: "4"
-          TEST_CPU: "400%"
-          TEST_MEM: "8G"
-          TEST_TIMEOUT: "15m"
-          TEST_WAIT_SCALE: "3"
-        run: just test
       - name: Repeat new tests
         env:
-          TEST_SLOTS: "1"
-          TEST_JOBS: "4"
-          TEST_CPU: "400%"
-          TEST_MEM: "8G"
-          TEST_TIMEOUT: "15m"
-          TEST_WAIT_SCALE: "3"
           BASE: ${{ github.event.pull_request.base.sha || 'origin/main' }}
         run: just test-repeat "$BASE"
       - name: Build
@@ -57,6 +86,24 @@ jobs:
           GOOS=linux GOARCH=arm64 go build -o /dev/null .
           GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build -o /dev/null .
           GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -o /dev/null .
+
+  # The required check: red as soon as one of its jobs is red, cancelled or skipped.
+  checks:
+    name: checks
+    needs: [tests, repeat]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: All jobs green
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            if [ "$result" != success ]; then
+              echo "::error::check results: $RESULTS"
+              exit 1
+            fi
+          done
 
   # The program for macOS holds the commands and the interface of a control station only. It is vetted and tested on a macOS runner for
   # the packages it contains, which scripts/test-run does not run there, and then called as built.
