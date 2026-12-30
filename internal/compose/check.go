@@ -38,6 +38,8 @@ type Container struct {
 	Health   string `json:"Health"`
 	ExitCode int    `json:"ExitCode"`
 	Labels   string `json:"Labels"`
+
+	finished, working bool // see markOneShots
 }
 
 func (c Container) String() string {
@@ -45,15 +47,22 @@ func (c Container) String() string {
 	if name == "" {
 		name = c.Name
 	}
+	if c.finished {
+		return name + "=finished"
+	}
+	if c.working {
+		return name + "=" + c.State + "/unfinished"
+	}
 	if c.Health != "" {
 		return name + "=" + c.State + "/" + c.Health
 	}
 	return name + "=" + c.State
 }
 
-// isReady reports whether the container runs and, when it has a healthcheck, is healthy.
+// isReady reports whether the container runs and, when it has a healthcheck, is healthy, or, for a one-shot another
+// service waits for, is finished.
 func (c Container) isReady() bool {
-	return c.State == "running" && (c.Health == "" || c.Health == "healthy")
+	return c.finished || !c.working && c.State == "running" && (c.Health == "" || c.Health == "healthy")
 }
 
 // Ps lists every container of the project, stopped ones included.
@@ -100,8 +109,8 @@ func parsePS(out []byte) ([]Container, error) {
 	}
 }
 
-// judge decides whether the containers are up. ready means all run and every container with a healthcheck is
-// healthy; fatal is a state that cannot become ready by waiting.
+// judge decides whether the containers are up. ready means all run or are finished and every running container with a
+// healthcheck is healthy; fatal is a state that cannot become ready by waiting.
 func judge(cs []Container) (ready bool, fatal error, summary string) {
 	if len(cs) == 0 {
 		return false, nil, "no containers"
@@ -112,6 +121,7 @@ func judge(cs []Container) (ready bool, fatal error, summary string) {
 	for i, c := range cs {
 		parts[i] = c.String()
 		switch {
+		case c.finished:
 		case c.State == "exited" || c.State == "dead":
 			fatal = errors.Join(fatal, fmt.Errorf("container %s exited with code %d", c.String(), c.ExitCode))
 		case c.Health == "unhealthy":
@@ -194,6 +204,7 @@ func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logg
 		ready = st.Rules.Check.HTTP.ReadyWithin
 	}
 	wait := k.newProbeLimit(ctx, ready)
+	once := k.Exec.oneShotsOnce(ctx, st, log)
 	for {
 		cs, err := k.Exec.Ps(ctx, st, log)
 		if err != nil {
@@ -204,6 +215,7 @@ func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logg
 			log.Printf("containers: all of them are left off")
 			return nil
 		}
+		markOneShots(cs, once)
 		ready, fatal, summary := judge(cs)
 		log.Printf("containers: %s", summary)
 		if fatal != nil {

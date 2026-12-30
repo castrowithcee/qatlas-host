@@ -34,6 +34,7 @@ func (x *Executor) diagnose(ctx context.Context, st stacks.Stack, log Logger) (f
 		log.Printf("diagnosis: the containers cannot be listed: %v", err)
 		return found
 	}
+	markOneShots(all, x.oneShotsOnce(ctx, st, log))
 	bad := notReady(all)
 	if len(bad) > diagnoseContainers {
 		log.Printf("diagnosis: %d containers are not ready, showing the first %d", len(bad), diagnoseContainers)
@@ -59,7 +60,7 @@ func (x *Executor) diagnose(ctx context.Context, st stacks.Stack, log Logger) (f
 	return found
 }
 
-// notReady returns the containers that do not run or whose healthcheck is not healthy.
+// notReady returns the containers that neither run nor are finished or whose healthcheck is not healthy.
 func notReady(cs []Container) []Container {
 	var bad []Container
 	for _, c := range cs {

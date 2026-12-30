@@ -30,7 +30,7 @@ Fields (all optional except version):
 - backup.enabled: true (default) or false; false switches the automatic backups of the stack off, also with a backup section; older qhost versions reject this field as unknown
 - backup.retention.keep: number of newest backups to keep (default 7 when no retention is set; the default backup without a backup section keeps 3)
 - backup.retention.max_age_days: age limit in days; a backup is kept only while it satisfies every limit that is set
-- check.containers: require all containers to be running (default true)
+- check.containers: require all containers to be running, or finished as a one-shot service with exit code 0 (default true; see qhost help runs)
 - check.http.url: http or https URL to probe; give either it or service with port
 - check.http.service, check.http.port, check.http.path (default /), check.http.scheme (http by default; https does not check the certificate): instead of a URL, a service of the compose files and the port it listens on in its container; every check resolves it anew to the container, independent of any reverse proxy and DNS. A system engine asks the container's address in one of its networks (127.0.0.1 with network_mode: host), a rootless engine the published host port, so a service that publishes no such port is saved with a warning. Of several containers of a service each must pass; none running, or no address, is red with the reason. Saving also warns, and does not refuse, about a service the compose files lack. Until the stack meets the target, every run ends as not ready and an update is rolled back after the observation time; qhost stack check reports it as unmet-http-target
 - check.http.status: expected status code (default 200)
