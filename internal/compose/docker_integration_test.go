@@ -107,8 +107,11 @@ func TestDockerFinishedOneShotPassesTheFirstDeployAndAnUpdate(t *testing.T) {
 	}
 	d := &Deployer{Exec: x, Checker: &Checker{Exec: x, Deadline: 90 * time.Second}}
 	for _, revision := range []string{"1", "2"} {
-		job := "  job:\n    image: " + os.Getenv("QHOST_E2E_IMAGE") + "\n    entrypoint: [\"sh\", \"-c\", \"exit 0\"]\n" +
-			"    healthcheck: {disable: true}\n    restart: \"no\"\n    environment:\n      REVISION: \"" + revision + "\"\n"
+		// The image has no shell: its healthcheck command ends with exit code 0 once it reaches app.
+		image := os.Getenv("QHOST_E2E_IMAGE")
+		job := "  job:\n    image: " + image + "\n    entrypoint: [\"/fakes\", \"healthcheck\"]\n    healthcheck: {disable: true}\n" +
+			"    environment: {DEMO_ADDR: \"app:8080\", REVISION: \"" + revision + "\"}\n    depends_on: {app: {condition: service_healthy}}\n" +
+			"  web:\n    image: " + image + "\n    depends_on: {job: {condition: service_completed_successfully}}\n"
 		if err := os.WriteFile(compose, append(base[:len(base):len(base)], job...), 0o600); err != nil {
 			t.Fatal(err)
 		}
