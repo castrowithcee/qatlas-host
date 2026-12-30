@@ -43,11 +43,12 @@ func (m *Model) View() tea.View {
 	if !m.ptr.Quiet() {
 		screen := m.render()
 		m.ptr.Tip.Off = m.tips.Off
-		m.ptr.Frame(m.styles, screen, m.mouseMap,
+		m.ptr.Frame(m.styles, screen, m.shown, m.mouseMap,
 			kittui.TooltipSpec{Keys: m.pageKeys(), Input: m.input(), Text: m.text, Width: m.width, Height: m.height})
 	}
 	v := tea.NewView(m.ptr.Screen())
 	v.AltScreen = true
+	v.Images = m.ptr.Pictures()
 	if m.mouseOn {
 		v.MouseMode = m.ptr.Hover.MouseMode()
 	}

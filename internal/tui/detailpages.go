@@ -58,8 +58,8 @@ func detailSections() []kittui.NavSection {
 }
 
 // frameAreas are the areas of the sidebar. The pages of a stack stand under Stacks only while its detail is shown.
-func (m *Model) frameAreas(set iconSet) []kittui.Area {
-	as := m.filterAreas(areasWith(set))
+func (m *Model) frameAreas() []kittui.Area {
+	as := m.filterAreas(areas())
 	n := m.openInbox()
 	for i, a := range as {
 		switch {

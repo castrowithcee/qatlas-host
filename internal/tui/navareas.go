@@ -24,7 +24,7 @@ const (
 )
 
 func areas() []kittui.Area {
-	return []kittui.Area{
+	as := []kittui.Area{
 		{ID: areaOverview, Title: textAreaOverview, Tabs: overviewTabs()},
 		{ID: areaHost, Title: textAreaHost, Tabs: hostTabs()},
 		{ID: areaSecurity, Title: textAreaSecurity, Tabs: securityTabs()},
@@ -36,6 +36,10 @@ func areas() []kittui.Area {
 		{ID: areaControl, Title: controlview.TextArea},
 		{ID: areaPlatform, Title: textAreaPlatform, Window: true},
 	}
+	for i := range as {
+		as[i].IconName = areaIcons[as[i].ID]
+	}
+	return as
 }
 
 // overviewTabs are the pages of the Overview: the overview itself and the proposals of all services.

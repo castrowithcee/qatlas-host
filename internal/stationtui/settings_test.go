@@ -2,9 +2,12 @@ package stationtui
 
 import (
 	"errors"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
+
+	tea "charm.land/bubbletea/v2"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -134,5 +137,23 @@ func TestTheSettingsStandInBothLanguagesAndWidths(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+func TestStationShowsIconsAsPicturesWhereTheTerminalDrawsThem(t *testing.T) {
+	c := testConfig(t, english, filepath.Join(t.TempDir(), "control"), nil)
+	c.environ = []string{"TERM=xterm-kitty"}
+	m, err := newModel(c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(m.close)
+	m.Update(tea.WindowSizeMsg{Width: 120, Height: 40})
+	if n := len(m.View().Images); n != 0 {
+		t.Fatalf("%d pictures before the terminal answered", n)
+	}
+	m.Update(tea.ImageSupportMsg{Protocol: tea.ImageProtocolKitty, CellWidth: 10, CellHeight: 20})
+	if len(m.View().Images) == 0 {
+		t.Fatalf("no picture:\n%s", m.View().Content)
 	}
 }
