@@ -18,7 +18,8 @@ const (
 
 // The states of a container or group, worst first: unhealthy, restarting, stopped, starting, running, ok. ok is
 // a running container whose health check passes; running is one without a health check. A group is ok only
-// when all its containers are.
+// when all its containers are. finished is a one-shot container that ended with exit code 0 as planned; it does not
+// count for its group, which is finished only when all its containers are.
 const (
 	ContainerUnhealthy  = "unhealthy"
 	ContainerRestarting = "restarting"
@@ -26,6 +27,7 @@ const (
 	ContainerStarting   = "starting"
 	ContainerRunning    = "running"
 	ContainerOK         = "ok"
+	ContainerFinished   = "finished"
 )
 
 // ContainerListTimeout is how long a client should wait for ContainerListCommand with metrics.

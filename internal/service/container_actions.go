@@ -110,7 +110,6 @@ func (s *containerService) act(ctx context.Context, verb, ref string, grace time
 		if err != nil {
 			return err
 		}
-		res.ContainerSummary = s.summary(after.Container)
 		if kind == control.ContainerKindOwn {
 			var add, remove []string
 			if verb == "stop" {
@@ -122,6 +121,7 @@ func (s *containerService) act(ctx context.Context, verb, ref string, grace time
 				s.log.Warn("container stop marker not stored", "error", err)
 			}
 		}
+		s.describeAfter(ctx, verb, &res, after.Container)
 		return nil
 	}
 	if kind == control.ContainerKindOwn {
@@ -139,6 +139,19 @@ func (s *containerService) act(ctx context.Context, verb, ref string, grace time
 		return res, kind, s.containerRunAnswer(err)
 	}
 	return res, kind, fitAnswer(res, "the container answer is too large for one answer")
+}
+
+// describeAfter puts the container as it is after an action into res. A one-shot that ran to its end has done what
+// a start asks of it; one that was stopped is stopped, whatever its exit code.
+func (s *containerService) describeAfter(ctx context.Context, verb string, res *control.ContainerActionResult, c docker.Container) {
+	if verb == "stop" {
+		res.ContainerSummary = s.summary(c)
+		return
+	}
+	res.ContainerSummary = s.inspectedSummary(ctx, c)
+	if res.State == control.ContainerFinished {
+		res.NotReady = ""
+	}
 }
 
 // ownStack returns the stack of this instance that the container ref belongs to by its Compose labels, under the

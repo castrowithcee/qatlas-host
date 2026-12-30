@@ -97,11 +97,13 @@ func containerColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []
 var containerStateTexts = map[string]kittui.TextID{
 	control.ContainerOK: textCtOK, control.ContainerUnhealthy: textCtUnhealthy, control.ContainerRestarting: textCtRestarting,
 	control.ContainerStopped: textCtStopped, control.ContainerStarting: textCtStarting, control.ContainerRunning: textCtRunning,
+	control.ContainerFinished: textCtFinished,
 }
 
 var containerStateTones = map[string]kittui.TextStyle{
 	control.ContainerOK: kittui.StyleOK, control.ContainerUnhealthy: kittui.StyleFail, control.ContainerRestarting: kittui.StyleFail,
 	control.ContainerStopped: kittui.StyleWarn, control.ContainerStarting: kittui.StyleActive, control.ContainerRunning: kittui.StyleText,
+	control.ContainerFinished: kittui.StyleText,
 }
 
 // stateWord is the word of a container state; a state this version does not know shows as the service wrote it.

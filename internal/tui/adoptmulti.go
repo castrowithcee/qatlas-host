@@ -89,7 +89,7 @@ func (m *Model) foreignSources() []multiRow {
 		}
 		row := multiRow{src: src}
 		for _, c := range g.Containers {
-			if c.State != control.ContainerStopped {
+			if c.State != control.ContainerStopped && c.State != control.ContainerFinished {
 				row.running++
 			}
 		}
