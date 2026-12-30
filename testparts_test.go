@@ -71,18 +71,49 @@ func checksGaps(workflow []byte) (gaps []string) {
 	return gaps
 }
 
-func goPackages(t *testing.T, command string, args ...string) []string {
+func output(t *testing.T, command string, args ...string) []string {
 	t.Helper()
 	out, err := exec.CommandContext(t.Context(), command, args...).Output()
 	if err != nil {
 		t.Fatalf("%s %v: %v", command, args, err)
 	}
-	return strings.Fields(string(out))
+	return strings.Split(strings.TrimSpace(string(out)), "\n")
 }
 
 func TestUnitPartsCoverEveryPackage(t *testing.T) {
-	want := goPackages(t, "go", "list", "./...")
+	var names, whole []string
+	filters := map[string][]string{} // by package
+	for _, line := range output(t, "scripts/test-part", "-l") {
+		f := strings.Fields(line)
+		if !slices.Contains(names, f[0]) {
+			names = append(names, f[0])
+		}
+		if len(f) == 2 {
+			whole = append(whole, f[1])
+			continue
+		}
+		filters[f[1]] = append(filters[f[1]], f[2])
+	}
+	// What one part leaves out by name, others run by that name; internal/tui holds them to every language.
+	for pkg, parts := range filters {
+		skip := slices.IndexFunc(parts, func(p string) bool { return strings.HasPrefix(p, "-skip=") })
+		if skip < 0 || len(parts) < 2 {
+			t.Errorf("no part runs the rest of %s beside %v", pkg, parts)
+			continue
+		}
+		for i, p := range parts {
+			if left := strings.TrimPrefix(parts[skip], "-skip="); i != skip && !strings.HasPrefix(p, "-run="+left+"/") {
+				t.Errorf("%s: %s runs what %s runs too", pkg, p, parts[skip])
+			}
+		}
+		whole = append(whole, pkg)
+	}
+	want := output(t, "go", "list", "./...")
 	slices.Sort(want)
+	slices.Sort(whole)
+	if !slices.Equal(whole, want) {
+		t.Errorf("the parts run %d packages, want each of the %d once", len(whole), len(want))
+	}
 	for file, job := range map[string]string{".github/workflows/ci.yml": "tests", ".github/workflows/final-check.yml": "part"} {
 		workflow, err := os.ReadFile(file)
 		if err != nil {
@@ -92,22 +123,9 @@ func TestUnitPartsCoverEveryPackage(t *testing.T) {
 		for _, gap := range gaps {
 			t.Errorf("%s: %s", file, gap)
 		}
-		var got []string
-		for _, part := range parts {
-			got = append(got, goPackages(t, "scripts/test-part", "-l", part)...)
+		if !slices.Equal(parts, names) {
+			t.Errorf("%s runs the parts %v, scripts/test-part has %v", file, parts, names)
 		}
-		slices.Sort(got)
-		if !slices.Equal(got, want) {
-			t.Errorf("%s: the parts %v run %d packages, want each of the %d once", file, parts, len(got), len(want))
-		}
-	}
-	// Only a run without a filter opens every screen.
-	script, err := os.ReadFile("scripts/test-part")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(string(script), "\nexec go test -count=1 $packages\n") {
-		t.Error("scripts/test-part does not run every test of its packages")
 	}
 }
 

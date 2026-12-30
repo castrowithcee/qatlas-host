@@ -1,28 +1,40 @@
 #!/bin/sh
-# Runs one part of the Go tests, so that CI runs the slow packages beside the others: tui, stationtui, or rest for every
-# other package with formatting and vet of all.
-# Usage: scripts/test-part [-l] <part>; -l only lists the packages.
+# Runs one part of the Go tests, so that CI runs the slow ones beside the others: tui without its check of the screens,
+# that check in one language each, stationtui, or rest for every other package with formatting and vet of all.
+# Usage: scripts/test-part <part> | -l; -l lists the packages of every part with the filter of its tests.
 set -eu
 
-list=0
-if [ "${1:-}" = -l ]; then
-	list=1
-	shift
-fi
+# part sets the packages and the filter of the part $1.
+part() {
+	filter=
+	case $1 in
+	tui) filter='-skip=^TestScreens$' ;;
+	tui-english) filter='-run=^TestScreens$/^english$' ;;
+	tui-german) filter='-run=^TestScreens$/^german$' ;;
+	stationtui) ;;
+	rest)
+		packages=$(printf '%s\n' "$all" | grep -vE '/internal/(tui|stationtui)$')
+		return
+		;;
+	*)
+		echo "unknown part '$1'" >&2
+		exit 2
+		;;
+	esac
+	packages=$(printf '%s\n' "$all" | grep -E "/internal/${1%%-*}\$")
+}
+
 all=$(go list ./...)
-own='/internal/(tui|stationtui)$'
-case ${1:-} in
-tui | stationtui) packages=$(printf '%s\n' "$all" | grep -E "/internal/$1\$") ;;
-rest) packages=$(printf '%s\n' "$all" | grep -vE "$own") ;;
-*)
-	echo "usage: $0 [-l] tui|stationtui|rest" >&2
-	exit 2
-	;;
-esac
-if [ "$list" = 1 ]; then
-	printf '%s\n' "$packages"
+if [ "${1:-}" = -l ]; then
+	for name in tui tui-english tui-german stationtui rest; do
+		part "$name"
+		for package in $packages; do
+			echo "$name $package $filter"
+		done
+	done
 	exit
 fi
+part "${1:-}"
 if [ "$1" = rest ]; then
 	unformatted=$(gofmt -l .)
 	[ -z "$unformatted" ] || {
@@ -32,4 +44,4 @@ if [ "$1" = rest ]; then
 	go vet ./...
 fi
 # shellcheck disable=SC2086 # one argument per package
-exec go test -count=1 $packages
+exec go test -count=1 ${filter:+"$filter"} $packages

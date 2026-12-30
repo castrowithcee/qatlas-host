@@ -5,7 +5,9 @@ import (
 	"flag"
 	"fmt"
 	"maps"
+	"os"
 	"slices"
+	"strings"
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
@@ -270,6 +272,10 @@ func screenRunSetup(t *testing.T) {
 	})
 }
 
+// screenLanguages are the languages of TestScreens by the name of their subtest, which is a part of scripts/test-part.
+var screenLanguages = map[string]i18n.Lang{"english": i18n.English, "german": i18n.German}
+
+// TestScreens checks every screen in each language on its own, so that CI can run the languages side by side.
 func TestScreens(t *testing.T) {
 	// One run opens every screen hundreds of times and fails when two openings differ, so repeating it only adds
 	// minutes; the single run of the whole suite checks it.
@@ -281,10 +287,26 @@ func TestScreens(t *testing.T) {
 	for _, c := range screenCases() {
 		screens = append(screens, tuitest.Screen{ID: c.id, Open: c.openIn, Window: c.window, Settings: c.settings})
 	}
-	tuitest.Check(t, tuitest.App{
-		Width: minWidth, Height: minHeight, Languages: []i18n.Lang{i18n.English, i18n.German}, Catalogs: catalog(),
-		Screens: screens, Deviations: screenDeviations, Exceptions: screenExceptions,
-	})
+	for name, lang := range screenLanguages {
+		t.Run(name, func(t *testing.T) {
+			tuitest.Check(t, tuitest.App{
+				Width: minWidth, Height: minHeight, Languages: []i18n.Lang{lang}, Catalogs: catalog(),
+				Screens: screens, Deviations: screenDeviations, Exceptions: screenExceptions,
+			})
+		})
+	}
+}
+
+func TestEveryLanguageOfTheScreensIsAPart(t *testing.T) {
+	script, err := os.ReadFile("../../scripts/test-part")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name := range screenLanguages {
+		if part := "tui-" + name; !slices.Contains(strings.Fields(string(script)), part+")") {
+			t.Errorf("scripts/test-part has no part %s", part)
+		}
+	}
 }
 
 // TestEveryHelpScreenIsChecked holds the screens of the help against the screens of TestScreens: every ID has a case
