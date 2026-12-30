@@ -76,7 +76,7 @@ func (m *Model) overviewView(width, height int) string {
 	}
 	targets := make([]kittui.Target, len(b.items))
 	for i, it := range b.items {
-		targets[i] = kittui.Target{Rect: it.rect, Zone: kittui.ZoneRows, Item: it.key, Tip: m.keyTip(textTipOpen, actEnter)}
+		targets[i] = m.keyTip(kittui.Target{Rect: it.rect, Zone: kittui.ZoneRows, Item: it.key}, textTipOpen, actEnter)
 	}
 	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Width: width, Height: len(b.lines)}, targets: targets, click: m.overviewClick})
 	return strings.Join(b.lines, "\n")

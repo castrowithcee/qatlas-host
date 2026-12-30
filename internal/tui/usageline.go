@@ -115,11 +115,11 @@ func (m *Model) setUsageValues(snap hostmetrics.Snapshot) {
 	if m.prefs.Icons == uiprefs.IconsNone {
 		charset = kittui.CharsetASCII
 	}
-	m.usage.values, _ = hostusage.Values(snap, hostusage.Options{Charset: charset}) // the default thresholds never fail
+	m.usage.values, _ = hostusage.Values(snap, hostusage.Options{Charset: charset, Text: m.text}) // the default thresholds never fail
 	for i := range m.usage.values {
 		v := &m.usage.values[i]
-		v.Label = v.Short
-		v.Rank += 100 * int(v.Level) // where the status bar runs short, a value in trouble stays longest
+		v.Label = m.text.Lookup(usageNames[v.ID]) // for the card; the status bar draws Short
+		v.Rank += 100 * int(v.Level)              // where the status bar runs short, a value in trouble stays longest
 	}
 }
 
