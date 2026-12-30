@@ -18,6 +18,23 @@ const completed = "service_completed_successfully"
 // says whether another service waits for that.
 type OneShots map[string]bool
 
+// Awaited returns the services that the container with this depends_on label waits for to complete. The label is
+// data of any project: only entries of the exact form service:condition:restart count.
+func Awaited(label string) []string {
+	var out []string
+	for _, entry := range strings.Split(label, ",") {
+		if f := strings.Split(entry, ":"); len(f) == 3 && f[0] != "" && f[1] == completed {
+			out = append(out, f[0])
+		}
+	}
+	return out
+}
+
+// OneShots reads the one-shot services of the stack, see Executor.OneShots.
+func (d *Deployer) OneShots(ctx context.Context, st stacks.Stack, log Logger) (OneShots, error) {
+	return d.Exec.OneShots(ctx, st, log)
+}
+
 // OneShots reads the one-shot services of the stack from its rendered compose configuration.
 func (x *Executor) OneShots(ctx context.Context, st stacks.Stack, log Logger) (OneShots, error) {
 	raw, err := x.renderConfig(ctx, st, log)

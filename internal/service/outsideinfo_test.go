@@ -62,3 +62,10 @@ func TestTheSnapshotOfTheSourcesHoldsTheWorkOfTheSourceThatOwnsTheStack(t *testi
 		t.Fatalf("snapshot = %+v", got)
 	}
 }
+
+func TestAContainerStoppedOutsideIsMarkedStopped(t *testing.T) {
+	st := engine.StackState{Outside: &engine.OutsideStop{Containers: []engine.OutsideContainer{{ID: "a"}, {Service: "db"}}}}
+	if !markedStopped(st, "a") || markedStopped(st, "b") || markedStopped(engine.StackState{}, "a") {
+		t.Fatal("only the container stopped outside is marked")
+	}
+}

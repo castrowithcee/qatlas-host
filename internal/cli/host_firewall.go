@@ -172,7 +172,7 @@ func askFirewallContainers(ctx context.Context) ([]firewall.Container, []firewal
 		}
 		for _, g := range r.value.Groups {
 			for _, s := range g.Containers {
-				if s.State == control.ContainerStopped {
+				if s.State == control.ContainerStopped || s.State == control.ContainerFinished {
 					continue
 				}
 				var d control.ContainerDetail

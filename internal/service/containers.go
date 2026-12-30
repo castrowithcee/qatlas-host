@@ -63,6 +63,9 @@ type containerService struct {
 	dumps *dumpService
 	// history counts the restarts by qhost; nil without a runtime database.
 	history *failurehistory.Store
+	// oneShots reads which services of an own stack are one-shots; nil without a deployer that can.
+	oneShots oneShotReader
+	once     oneShotCache
 }
 
 // text prepares free text of a container for an answer: every registered secret is redacted, then control
@@ -118,6 +121,7 @@ func registerContainerCommands(r *control.Registry, repo *repoService, eng *sour
 		// Secrets of every stack are known before an answer is redacted, also those never deployed since start.
 		return repo.stackDirs(log, secrets.register)
 	}, secrets: secrets}
+	s.oneShots, _ = cfg.Deployer.(oneShotReader)
 	for name, h := range map[string]control.Command{
 		control.ContainerListCommand: reading(s.handleList), control.ContainerGetCommand: reading(s.handleGet),
 		control.ContainerLogsCommand:    reading(s.handleLogs),
@@ -255,6 +259,7 @@ func (s *containerService) handleList(ctx context.Context, raw json.RawMessage) 
 		g    control.ContainerGroup
 		refs []docker.Container
 	}
+	finished := s.finished(ctx, all, own)
 	var entries []entry
 	for _, p := range projects {
 		kind, conflict := classify(p.Name, p.WorkingDir, own)
@@ -292,36 +297,51 @@ func (s *containerService) handleList(ctx context.Context, raw json.RawMessage) 
 	}
 	res := control.ContainerListResult{Groups: make([]control.ContainerGroup, 0, len(entries)), MetricsIncomplete: incomplete}
 	for _, e := range entries {
-		g := e.g
-		worst, shortest := control.ContainerOK, int64(-1)
-		var sum control.ContainerMetrics
-		measured := false
-		for _, c := range e.refs {
-			cs := s.summary(c)
-			if st, ok := readings[c.ID]; ok {
-				cs.Metrics = &control.ContainerMetrics{CPUPercent: st.CPUPercent, MemoryUsed: st.MemoryUsed, MemoryLimit: st.MemoryLimit}
-				sum.CPUPercent += st.CPUPercent
-				sum.MemoryUsed += st.MemoryUsed
-				measured = true
-			}
-			if stateRank[cs.State] > stateRank[worst] {
-				worst = cs.State
-			}
-			if c.State == "running" && (shortest < 0 || cs.UptimeSeconds < shortest) {
-				shortest = cs.UptimeSeconds
-			}
-			g.Restarts += cs.Restarts
-			g.Containers = append(g.Containers, cs)
-		}
-		g.State = worst
-		g.UptimeSeconds = max(0, shortest)
-		if measured {
-			g.Metrics = &sum
-		}
-		res.Groups = append(res.Groups, g)
+		res.Groups = append(res.Groups, s.sumGroup(e.g, e.refs, readings, finished))
 	}
 	s.countRestarts(ctx, res.Groups)
 	return res, fitAnswer(res, "the container list is too large for one answer; ask without metrics or for a single container")
+}
+
+// sumGroup fills g with its containers and what follows from them. A finished one does not count for the state of
+// the group, which is finished only when all are and nobody stopped the stack.
+func (s *containerService) sumGroup(g control.ContainerGroup, refs []docker.Container, readings map[string]docker.Stats, finished map[string]bool) control.ContainerGroup {
+	worst, shortest := control.ContainerOK, int64(-1)
+	var sum control.ContainerMetrics
+	measured, done := false, 0
+	for _, c := range refs {
+		cs := s.summary(c)
+		if finished[c.ID] {
+			cs.State = control.ContainerFinished
+			done++
+		}
+		if st, ok := readings[c.ID]; ok {
+			cs.Metrics = &control.ContainerMetrics{CPUPercent: st.CPUPercent, MemoryUsed: st.MemoryUsed, MemoryLimit: st.MemoryLimit}
+			sum.CPUPercent += st.CPUPercent
+			sum.MemoryUsed += st.MemoryUsed
+			measured = true
+		}
+		if stateRank[cs.State] > stateRank[worst] {
+			worst = cs.State
+		}
+		if c.State == "running" && (shortest < 0 || cs.UptimeSeconds < shortest) {
+			shortest = cs.UptimeSeconds
+		}
+		g.Restarts += cs.Restarts
+		g.Containers = append(g.Containers, cs)
+	}
+	if done > 0 && done == len(refs) {
+		worst = control.ContainerFinished
+		if g.Kind == control.ContainerKindOwn && s.stoppedStack(refs[0].Labels[projectLabel]) {
+			worst = control.ContainerStopped
+		}
+	}
+	g.State = worst
+	g.UptimeSeconds = max(0, shortest)
+	if measured {
+		g.Metrics = &sum
+	}
+	return g
 }
 
 // readMetrics reads the running containers with bounded parallelism. A container whose reading fails has no
@@ -381,7 +401,7 @@ func (s *containerService) handleGet(ctx context.Context, raw json.RawMessage) (
 	project, dir := d.Labels["com.docker.compose.project"], d.Labels["com.docker.compose.project.working_dir"]
 	kind, conflict := classify(project, dir, s.recentDirs.get(s.stackDirs))
 	res := control.ContainerDetail{
-		ContainerSummary: s.summary(d.Container), ID: s.ident(d.ID), Engine: s.engine, Kind: kind, Project: s.ident(project), Conflict: conflict,
+		ContainerSummary: s.inspectedSummary(ctx, d.Container), ID: s.ident(d.ID), Engine: s.engine, Kind: kind, Project: s.ident(project), Conflict: conflict,
 		Ports: []control.ContainerPort{}, Mounts: []control.ContainerMount{}, Networks: []control.ContainerNetwork{},
 		Labels: map[string]string{}, EnvNames: []string{},
 	}

@@ -1,0 +1,40 @@
+◆ Qatlas Host  v1.2.3                                                                                                   
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ log  ► start  + adopt  details  ⌕ search  stop  ⇄ restart  back           ↯ actions  ⍰ help 
+  ▸ ◎ Host                │      NAME                  STATE       IMAGE          UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
+  ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │  ▾ ■ foreign project legacy-blog (2)                                                        
+  ▸ ◷ Monitoring          │>     legacy-blog-db-1      stopped     example.inva…  -       0         -                   
+  ▸ ▦ Software            │      legacy-blog-web-1     ok          example.inva…  5d1h    0         -                   
+  ▸ ◌ Network             │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
+  ▾ ▤ Deployment          │      wiki-app-1            restarting  example.inva…  -       14        -                   
+        Stacks            │  ▾ ■ own stack demo-stack (2)                                                               
+        Changes           │      demo-stack-app-1      ok          example.inva…  3h2m    0         0                   
+        Runs              │      demo-stack-migrate-1  finished    example.inva…  -       0         -                   
+       [Containers]       │  ▾ ■ single containers (1)                                                                  
+        Proposals         │      example-cache         ok          example.inva…  45s     0         -                   
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
+  « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

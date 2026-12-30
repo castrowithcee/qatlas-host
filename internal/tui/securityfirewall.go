@@ -70,7 +70,7 @@ func firewallContainers(ctx context.Context, b Backend) ([]firewall.Container, [
 	}
 	for _, g := range list.Groups {
 		for _, c := range g.Containers {
-			if c.State == control.ContainerStopped {
+			if c.State == control.ContainerStopped || c.State == control.ContainerFinished {
 				continue
 			}
 			d, err := b.Container(WithEngine(ctx, g.Engine), c.Name)
