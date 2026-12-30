@@ -323,7 +323,7 @@ var proposalHandoverTexts = map[kittui.TextID][2]string{
 	},
 	textKeyHovResolve: {
 		"Resolve",
-		"Beenden",
+		"Übergabe klären",
 	},
 	textFieldHovOutcome: {
 		"Outcome",
