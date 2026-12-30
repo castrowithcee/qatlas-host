@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
  [◎] │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
   ▣  │  ║ ⚠ Invite a control station (id: camp, role: read, valid for  ║─────── 
   ◈  │> ║   1h)?                                                       ║9:30:00 
@@ -15,10 +15,10 @@
      │  ║ that only the station reads it. A station that pairs without ║        
      │  ║ this stays without them.                                     ║        
      │  ║ $ sudo qhost control invite --confirm --output json          ║        
-     │  ║   --expires=1h --id=camp --keep-backup-keys=true             ║        
-     │  ║                                                              ║        
-─────│  ║                               > cancel <  [ yes, with sudo ] ║        
-  ⚙  │  ╚══════════════════════════════════════════════════════════════╝        
-  »  │                                                                          
+─────│  ║   --expires=1h --id=camp --keep-backup-keys=true             ║        
+  ⚙  │  ║                                                              ║        
+     │  ║                               > Cancel <  [ Yes, with sudo ] ║        
+  »  │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

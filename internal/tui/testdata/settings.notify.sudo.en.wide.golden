@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │  Settings of the channel                                                                    
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Webhook URL                                                                                  
@@ -21,7 +21,7 @@
         Limits            │ ║ $ sudo qhost notify add --type webhook --events succeeded    ║                            
                           │ ║   --output json -- deploy-hook                               ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

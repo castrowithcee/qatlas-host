@@ -54,7 +54,7 @@ func TestAStoredStartInTheSettingsLoadsAsTheDefault(t *testing.T) {
 }
 
 // room is where the content starts, right of the sidebar.
-func room(u person) int { m := u.model(); return m.frame().Workspace(m.frameSpec()).X }
+func room(u person) int { m := u.model(); return m.frame().Workspace(m.styles, m.frameSpec()).X }
 
 // on checks the focus of the page and whether the settings stand over it.
 func (u person) on(zone kittui.FocusZone, settings bool) {

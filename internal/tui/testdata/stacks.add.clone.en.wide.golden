@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ⊗ cancel  continue                                                        ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│ ⊗ Cancel  ✓ Continue                                                      ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  ⚠ Clone a repository into /srv/new-example?                                                
   ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│  Next the SSH address is asked and the host key shown. Nothing changes before the last      

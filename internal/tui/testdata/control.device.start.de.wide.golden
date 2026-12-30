@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Gerät hinzufügen                                                                           
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Eine neue Leitstelle, auf einem Server oder auf deinem eigenen Rechner, bekommt die Hosts    
@@ -45,6 +45,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

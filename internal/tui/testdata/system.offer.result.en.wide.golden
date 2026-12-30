@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ close  open Profiles                                                    ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⊗ Close  Open Profiles                                                    ↯ Actions  ? Help 
   ▾ ◎ Host                │  The profile is assigned to the layer Role. Matched: 3, failed: 0, open: 3.                 
         Users             │                                                                                             
         Groups            │  What failed or is open stays a difference. Host > Profiles compares the host again and     

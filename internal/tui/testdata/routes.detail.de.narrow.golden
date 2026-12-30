@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Software › Routen                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Route anlegen  Route entfernen  Zone  Menü         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││     ⚠ Nicht jede Route ließ sich lesen.                                │
-  ◈  ││     the stacks could not be read: no answer                            │
-  ◷  ││     [ Neu laden (R) ]                                                  │
- [▦] │╰────────────────────────────────────────────────────────────────────────╯
-  ◌  │  DOMAIN              ZIEL               ZERTIFIKAT         STAND         
-  ▤  │  ─────────────────────────────────────────────────────────────────────── 
+  ◉  │ + Route anlegen  ⌫ Route entfernen  Zone  ≣ Menü     ↯ Aktionen  ? Hilfe 
+  ◎  │ ↻ Neu laden  ✕ Beenden                                                   
+  ▣  │╭────────────────────────────────────────────────────────────────────────╮
+  ◈  ││     ⚠ Nicht jede Route ließ sich lesen.                                │
+  ◷  ││     the stacks could not be read: no answer                            │
+ [▦] ││     [ Neu laden (R) ]                                                  │
+  ◌  │╰────────────────────────────────────────────────────────────────────────╯
+  ▤  │  DOMAIN              ZIEL               ZERTIFIKAT         STAND         
+     │  ─────────────────────────────────────────────────────────────────────── 
      │  app.example.org     Dienst web von S…  vom Proxy erzeugt                
      │  blog.example.org    Dienst web von S…  Let's Encrypt      ersetzt       
      │  blog.example.org    Labels von blog/…                     aktiv         
      │  files.example.org   Labels von files…                     nicht prüfbar 
      │  legacy.example.org  Labels von legac…                     nicht aktiv   
      │  wiki.example.org    Labels von wiki/…                     aktiv         
-     │                                                                          
-     │                                                                          
-     │  Routen aus Labels stammen von den Stacks und Containern selbst, und     
-─────│  Qatlas Host lässt sie in Ruhe.                                          
+─────│                                                                          
 > ⚙  │                                                                          
-  »  │                                                                          
+     │  Routen aus Labels stammen von den Stacks und Containern selbst, und     
+  »  │  Qatlas Host lässt sie in Ruhe.                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

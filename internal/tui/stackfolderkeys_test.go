@@ -152,11 +152,11 @@ func TestAClickOnAFolderRowMarksItAndTheKeysOfTheLineAct(t *testing.T) {
 	if f, ok := m.selectedFolder(); !ok || f.Path != localDir {
 		t.Fatalf("marked %q (%v)", f.Path, ok)
 	}
-	x, y = cellOf(t, m, "release")
+	x, y = cellOf(t, m, "Release")
 	clickAt(m, x, y)
 	contains(t, m, "Release the stack folder "+localDir)
 	send(m, "n")
-	x, y = cellOf(t, m, "add")
+	x, y = cellOf(t, m, "Add")
 	clickAt(m, x, y)
 	if m.set.form == nil || m.set.form.kind != formFolder {
 		t.Fatal("a click on the key to add did not open the form")

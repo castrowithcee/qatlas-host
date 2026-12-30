@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
   ▸ ◎ Host                │  Handover: remove the stack                                                                 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │The stack goes for good, with its data. Type its name and decide for each open port whether  
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

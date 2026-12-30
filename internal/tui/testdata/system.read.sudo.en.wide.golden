@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▾ ◎ Host                │  /etc/secret-demo                                                                           
         Users             │  Reading /etc/secret-demo...                                                                
         Groups            │                                                                                             
@@ -20,7 +20,7 @@
   ▸ ▤ Deployment          │ ║ sudo asks for your password. Nothing is changed.             ║                            
                           │ ║ $ sudo qhost host file --output json -- /etc/secret-demo     ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

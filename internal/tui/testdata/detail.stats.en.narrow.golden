@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log  ⇩ update  back            ↯ actions  ⍰ help 
-  ◎  ││ on it.                                        │▕
-  ▣  │╰───────────────────────────────────────────────╯▕
-  ◈  │╭─ Backups ─────────────────────────────────────╮▕
-  ◷  ││ 20261030T140100Z-0123abcd                     │▕
-  ▦  ││   10-30 14:01  12.0 MiB                       │▕
-  ◌  ││ 20261023T031000Z-4567cdef                     │▕
- [▤] ││   10-23 03:10  11.0 MiB                       │▕
+  ◉  │ ▯ Log  ⇩ Update                ↯ Actions  ? Help 
+  ◎  │ Back to before update  ⌫ Clear settings          
+  ▣  │ ⌕ Check registries  ▿ Period  ✎ Update rules     
+  ◈  │ ▬ Backup  ▯ Compose  + Set secret                
+  ◷  │ ⌫ Delete secret  Restore backup  Open or close   
+  ▦  │ ⬚ Checks  ◿ Files  ◙ Grant  ⬚ Move check         
+  ◌  │ ⇪ Export  Collapse all  Expand all  ≣ Menu       
+ [▤] │ ↻ Reload  ✕ Quit  ⇤ Back                         
      ││ 20261016T031000Z-89abcdef                     │▕
      ││   0 B  incomplete                             │▕
      │╰───────────────────────────────────────────────╯▕
@@ -18,13 +18,13 @@
      ││ the value that stayed below in 95 of 100      │▕
      ││ readings. CPU: 100% is one core.              │▕
      ││ The values of the whole stack are an upper    │▕
-     ││ limit: the hourly values add the highest      │▐
-     ││ value of each container, which may not have   │▐
-     ││ happened at the same time.                    │▐
-     ││                                               │▐
-     ││ Whole stack                                   │▐
-     ││   Memory     peak 1.1 GiB, usually at most    │▐
-     ││   820.0 MiB                                   │▐
+     ││ limit: the hourly values add the highest      │▕
+     ││ value of each container, which may not have   │▕
+     ││ happened at the same time.                    │▕
+     ││                                               │▕
+     ││ Whole stack                                   │▕
+     ││   Memory     peak 1.1 GiB, usually at most    │▕
+     ││   820.0 MiB                                   │▕
      ││   CPU        peak 170%, usually at most 55%   │▐
      ││   Processes  peak 42, usually at most 32      │▐
      ││                                               │▐
@@ -35,16 +35,16 @@
      ││   no limit                                    │▐
      ││   Processes  peak 30, usually at most 22,     │▐
      ││   limit 100, 30% used                         │▐
-     ││                                               │▕
-     ││ demo-stack-db-1                               │▕
+     ││                                               │▐
+     ││ demo-stack-db-1                               │▐
      ││   Memory     peak 300.0 MiB, usually at most  │▕
      ││   250.0 MiB, limit 512.0 MiB, 59% used        │▕
      ││   CPU        peak 80%, usually at most 20%,   │▕
      ││   limit 100%, 80% used                        │▕
-     ││   Processes  peak 12, usually at most 10, no  │▕
-     ││   limit                                       │▕
-─────││   A limit was reached: memory limit 3 times   │▕
-  ⚙  ││   (2 processes ended), 5 new processes        │▕
-  »  ││   refused, CPU held back in 12% of the time   │▕
+─────││   Processes  peak 12, usually at most 10, no  │▕
+  ⚙  ││   limit                                       │▕
+     ││   A limit was reached: memory limit 3 times   │▕
+  »  ││   (2 processes ended), 5 new processes        │▕
+     ││   refused, CPU held back in 12% of the time   │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

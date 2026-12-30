@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group  way  back               ↯ actions  ⍰ help 
-  ◎  │  HOST                 STATE             KEY SWAP 
-  ▣  │  ─────────────────────────────────────────────── 
-  ◈  │> web.example.org      reachable         -        
-  ◷  │  db.example.org:2222  unreachable: ho…  -        
-  ▦  │  new.example.org      not checked yet   -        
-  ◌  │                                                  
-  ▤  │                                                  
- [⌖] │                                                  
+  ◉  │ ⟫ Group  ⊤ Way                 ↯ Actions  ? Help 
+  ◎  │ ➤ Send a profile  ❘ Add device  Details          
+  ▣  │ ⌕ Search  ⇰ Moves  ≣ Menu  ↻ Reload  ✕ Quit      
+  ◈  │ ⇤ Back                                           
+  ◷  │  HOST                 STATE             KEY SWAP 
+  ▦  │  ─────────────────────────────────────────────── 
+  ◌  │> web.example.org      reachable         -        
+  ▤  │  db.example.org:2222  unreachable: ho…  -        
+ [⌖] │  new.example.org      not checked yet   -        
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
-─────│  This host asks every host in the list over SSH  
-  ⚙  │  every 5 minutes only fixed read questions and   
-  »  │  changes nothing on its own.                     
+─────│                                                  
+  ⚙  │                                                  
+     │  This host asks every host in the list over SSH  
+  »  │  every 5 minutes only fixed read questions and   
+     │  changes nothing on its own.                     
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ schließen                  ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊗ Schließen                  ↯ Aktionen  ? Hilfe 
   ◎  │  pin beendet: 2 ok, 1 fehlgeschlagen             
   ▣  │                                                  
   ◈  │  demo-stack  ok                                  
@@ -15,10 +15,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
        ⠋ Lauf web-shop 0:42  ● Pin 3 Stacks: gescheitert

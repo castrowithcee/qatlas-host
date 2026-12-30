@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
  [◎] │  STATION  ROLE     KEY FINGERPRINT        KEYS KEPT  LAST ACCESS         
   ▣  │  ─────────────────────────────────────────────────────────────────────── 
   ◈  │> office   read     SHA256:AbCdEf0123456…  no         2026-10-28 09:30:00 
@@ -13,12 +13,12 @@
      │  ║ This host keeps no backup keys of the other host.            ║        
      │  ║ The token does not work any more.                            ║        
      │  ║                                                              ║        
-     │  ║                                                    > close < ║        
+     │  ║                                                    > Close < ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

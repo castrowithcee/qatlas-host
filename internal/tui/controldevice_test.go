@@ -104,7 +104,7 @@ func addDeviceModel(t *testing.T, lang i18n.Lang, h *fakeHosts) (*Model, *fakeRo
 
 func TestAddDeviceMakesTheTextOfThisStationWithSudo(t *testing.T) {
 	m, f := addDeviceModel(t, i18n.English, &fakeHosts{res: control.HostsResult{AreaOn: true}})
-	contains(t, m, "No host is coupled", "add device")
+	contains(t, m, "No host is coupled", "Add device")
 	if !strings.Contains(flat(m.render()), "A brings its hosts here") {
 		t.Fatalf("the empty list does not name the way:\n%s", m.render())
 	}
@@ -189,13 +189,13 @@ func TestAWaitingHostShowsItsStandAndIsNotAskedForProposals(t *testing.T) {
 	contains(t, m, "waiting for admission: open", "Its view shows the next step")
 	send(m, "down", "enter")
 	contains(t, m, "has not let this one in yet", "Next step: An administrator of the host compares the key", "ID of this station on the host")
-	if screen := m.render(); h.lists != 0 || strings.Contains(screen, "Proposals ─") || strings.Contains(screen, "install updates") || strings.Contains(screen, "backup keys") {
+	if screen := m.render(); h.lists != 0 || strings.Contains(screen, "Proposals ─") || strings.Contains(screen, "Install updates") || strings.Contains(screen, "backup keys") {
 		t.Fatalf("%d reads of the proposals:\n%s", h.lists, screen)
 	}
 	// Once the host lets the station in, the open view reads the proposals by itself.
 	h.res.Hosts[1].State, h.res.Hosts[1].Admission = control.HostReachable, ""
 	send(m, "R", "R")
-	if contains(t, m, "install updates"); h.lists == 0 {
+	if contains(t, m, "Install updates"); h.lists == 0 {
 		t.Fatal("the proposals of an admitted host were not read")
 	}
 	send(m, "esc", "down", "enter")

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Rezepte                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
   ◎  │  Einstellungen von Testwerkzeug                                          
   ▣  │                                                                          
   ◈  │Testwerkzeug wird mit diesen Einstellungen eingerichtet. Speichern zeigt, 
@@ -15,10 +15,10 @@
      │Modus                                                                     
      │ quiet                                                                 ▾  
      │───────────────────────────────────────────────────────────────────────── 
-     │Token                                                                     
-     │ leer                                                                     
-─────│───────────────────────────────────────────────────────────────────────── 
-  ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+─────│Token                                                                     
+  ⚙  │ leer                                                                     
+     │───────────────────────────────────────────────────────────────────────── 
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

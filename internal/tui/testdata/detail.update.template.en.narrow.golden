@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
+  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
   ◎  │  Tag filters                                                             
   ▣  │                                                                          
   ◈  │Variable                                                                  
@@ -15,10 +15,10 @@
      │fills the pattern, which you can edit afterwards                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                   [ discard ]  [ apply ] 
 ─────│                                                                          
-  ⚙  │  Matching tags, newest first: 1.5.0, 1.4.3, 1.4.2, and 7 more            
-  »  │  Qatlas Host would choose: 1.5.0                                         
+  ⚙  │                                                   [ Discard ]  [ Apply ] 
+     │                                                                          
+  »  │  Matching tags, newest first: 1.5.0, 1.4.3, 1.4.2, and 7 more            
+     │  Qatlas Host would choose: 1.5.0                                         
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

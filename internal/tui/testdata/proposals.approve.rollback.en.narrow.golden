@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  ╔═ Approve a proposal ═════════════════════════════════════ × ═╗ p-0030▐
   ▣  │  ║ ⚠ Why proposed: “The update of the demo app broke the        ║       ▐
   ◈  │  ║   login.” Approve proposal p-0030 and set the stack demo     ║       ▐
@@ -15,10 +15,10 @@
      │  ║ backed up if it has backup rules, and the backup of that     ║       ▐
      │  ║ update is put back.                                          ║       ▐
      │  ║ !! Restoring discards everything written to the data since   ║       ▐
-     │  ║ that update. This cannot be undone.                          ║n r-   ▐
-     │  ║                                                              ║       ▐
-─────│  ║                  [ Keep data ]  > cancel <  [!Restore data ] ║       ▕
-  ⚙  │  ╚══════════════════════════════════════════════════════════════╝       ▕
-  »  │       DB_VERSION: 16.2 -> 16.1                                          ▕
+─────│  ║ that update. This cannot be undone.                          ║n r-   ▐
+  ⚙  │  ║                                                              ║       ▐
+     │  ║                  [ Keep data ]  > Cancel <  [!Restore data ] ║       ▕
+  »  │  ╚══════════════════════════════════════════════════════════════╝       ▕
+     │       DB_VERSION: 16.2 -> 16.1                                          ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

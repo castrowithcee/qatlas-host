@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
-  ◎  │  stack action                                                     p-0024▐
-  ▣  │                                                                         ▐
-  ◈  │  from       ana (1001)                                                  ▐
-  ◷  │  submitted  10-30 11:00                                                 ▐
-  ▦  │  expires    11-13 11:00                                                 ▐
-  ◌  │  state      open                                                        ▐
- [▤] │                                                                         ▐
-     │  Proposed                                                               ▐
-     │    stack: demo                                                          ▐
-     │    action: cancel                                                       ▐
-     │    reason: after the import                                             ▐
-     │                                                                         ▐
-     │  Effect if applied now                                                  ▐
-     │    Warning, stack demo: the run in progress ends. A run still waiting or▐
-     │    pulling images ends failed and the stack runs unchanged. A run that  ▐
-     │    already stopped the stack or went further is ROLLED BACK: its data is▐
-─────│    restored from the backup of the run, and a commit that puts the stack▐
-  ⚙  │    folder back is pushed to the branch. That commit counts as failed, so▐
-  »  │    no automatic run starts for it until someone deploys. Without a run  ▕
-─────┴──────────────────────────────────────────────────────────────────────────
-                                                                                
+  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
+  ◎  │  stack action                                                     p-0024 
+  ▣  │                                                                          
+  ◈  │  from       ana (1001)                                                   
+  ◷  │  submitted  10-30 11:00                                                  
+  ▦  │  expires    11-13 11:00                                                  
+  ◌  │  state      open                                                         
+ [▤] │                                                                          
+     │  Proposed                                                                
+     │    stack: demo                                                           
+     │    action: cancel                                                        
+     │    reason: after the import                                              
+     │                                                                          
+     │  Effect if applied now                                                   
+     │    Warning, stack demo: the run in progress ends. A run still waiting or 
+     │    pulling images ends failed and the stack runs unchanged. A run that   
+     │    already stopped the stack or went further is ROLLED BACK: its data is 
+─────│    restored from the backup of the run, and a commit that puts the stack 
+  ⚙  │    folder back is pushed to the branch. That commit counts as failed, so 
+     │    no automatic run starts for it until someone deploys. Without a run   
+  »  │    in progress the command is refused.                                   
+     │                                                                          

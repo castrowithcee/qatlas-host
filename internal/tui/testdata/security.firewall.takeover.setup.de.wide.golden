@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Sicherheit          ││   ▾ ⓘ Qatlas Host kann die Firewall von nftables übernehmen.                             │ 
         Bewertung         ││     Das geht in zwei Schritten, jeder mit eigener Rückfrage. Schritt 1 schaltet ufw mit  │ 
@@ -27,7 +27,7 @@
                           │ ║ $ ufw --force enable                                         ║ darum keine Ports. Du      
                           │ ║ $ systemctl enable --now ufw.service                         ║ewahrt die Notiz in einer   
                           │ ║                                                              ║                            
-                          │╭║                              > abbrechen <  [ ja, mit sudo ] ║────────────────────── 1 ─╮ 
+                          │╭║                              > Abbrechen <  [ Ja, mit sudo ] ║────────────────────── 1 ─╮ 
                           ││╚══════════════════════════════════════════════════════════════╝                          │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │                                                                                             

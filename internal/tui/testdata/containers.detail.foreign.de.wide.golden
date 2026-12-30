@@ -1,24 +1,25 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  ► start  + übernehmen  stop  ⇄ restart  Menü  ⇄ Neu laden  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  legacy-blog-db-1                                                                           
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Gruppe                                fremdes Projekt legacy-blog                          
-  ▸ ◷ Überwachung         │  Zustand                               gestoppt (exited)                                    
-  ▸ ▦ Software            │  Image                                 example.invalid/db:15                                
-  ▸ ◌ Netzwerk            │  Laufzeit                              -                                                    
-  ▾ ▤ Deployment          │  Neustarts                             0                                                    
-        Stacks            │  Neustarts durch Qatlas Host (7 Tage)  -                                                    
-        Änderungen        │  Ordner                                /srv/demo-foreign                                    
-        Läufe             │                                                                                             
-       [Container]        │╭─ Compose-Dateien ────────────────────────────────────────────────────────────────────────╮ 
-        Vorschläge        ││ /srv/demo-foreign/compose.yaml                                                           │ 
-        Zugangsdaten      │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Wartungsfenster   │╭─ Env-Dateien ────────────────────────────────────────────────────────────────────────────╮ 
-        Benachrichtigung… ││ /srv/demo-foreign/.env                                                                   │ 
-        Webhooks          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Backups           │╭─ Healthcheck ────────────────────────────────────────────────────────────────────────────╮ 
-        Limits            ││ kein Healthcheck                                                                         │ 
+  ▸ ◉ Übersicht           │ ▯ Log  ► Start  + Übernehmen  ▮ Stop  ⇄ Restart  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ▣ Sicherheit          │  legacy-blog-db-1                                                                           
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  Gruppe                                fremdes Projekt legacy-blog                          
+  ▸ ▦ Software            │  Zustand                               gestoppt (exited)                                    
+  ▸ ◌ Netzwerk            │  Image                                 example.invalid/db:15                                
+  ▾ ▤ Deployment          │  Laufzeit                              -                                                    
+        Stacks            │  Neustarts                             0                                                    
+        Änderungen        │  Neustarts durch Qatlas Host (7 Tage)  -                                                    
+        Läufe             │  Ordner                                /srv/demo-foreign                                    
+       [Container]        │                                                                                             
+        Vorschläge        │╭─ Compose-Dateien ────────────────────────────────────────────────────────────────────────╮ 
+        Zugangsdaten      ││ /srv/demo-foreign/compose.yaml                                                           │ 
+        Wartungsfenster   │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+        Benachrichtigung… │╭─ Env-Dateien ────────────────────────────────────────────────────────────────────────────╮ 
+        Webhooks          ││ /srv/demo-foreign/.env                                                                   │ 
+        Backups           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+        Limits            │╭─ Healthcheck ────────────────────────────────────────────────────────────────────────────╮ 
+                          ││ kein Healthcheck                                                                         │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │╭─ Ports ──────────────────────────────────────────────────────────────────────────────────╮ 
                           ││ keine                                                                                    │ 
@@ -32,9 +33,8 @@
                           │╭─ Labels ─────────────────────────────────────────────────────────────────────────────────╮ 
                           ││ keine                                                                                    │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │╭─ Umgebungsvariablen (nur Namen) ─────────────────────────────────────────────────────────╮ 
-──────────────────────────││ keine                                                                                    │ 
-    ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  « Einklappen            │                                                                                             
+──────────────────────────│╭─ Umgebungsvariablen (nur Namen) ─────────────────────────────────────────────────────────╮ 
+    ⚙ Einstellungen       ││ keine                                                                                    │ 
+  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

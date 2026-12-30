@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Übersicht › Übersicht           
 ─────┬──────────────────────────────────────────────────
- [◉]▐│ öffnen  Menü  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ◎ ▐│  Überwachung ────────────────────────────────────
-  ▣ ▐│> CPU            42 %                             
-  ◈ ▐│  Last           1.00                             
-  ◷ ▐│  Arbeitsspeich  25 %                             
-  ▦ ▐│  Swap           -                                
-  ◌ ▕│  /srv/example   95 %                             
-─────│                                                  
+ [◉]▐│ Öffnen  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
+  ◎ ▐│ ✕ Beenden  ⇤ Zurück                              
+  ▣ ▐│  Überwachung ────────────────────────────────────
+  ◈ ▐│> CPU            42 %                             
+  ◷ ▐│  Last           1.00                             
+  ▦ ▐│  Arbeitsspeich  25 %                             
+  ◌ ▕│  Swap           -                                
+─────│  /srv/example   95 %                             
   ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────

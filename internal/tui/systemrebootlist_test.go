@@ -66,7 +66,7 @@ func TestTheButtonOfTheRestartAsksAsItsKeyDoes(t *testing.T) {
 		t.Fatalf("the key asks nothing:\n%s", want)
 	}
 	send(m, "n")
-	clickOn(t, m, "restart host (B)")
+	clickOn(t, m, "Restart host (B)")
 	if got := m.render(); m.modal == nil || got != want {
 		t.Fatalf("the button asks:\n%s\nwant what the key asks:\n%s", got, want)
 	}

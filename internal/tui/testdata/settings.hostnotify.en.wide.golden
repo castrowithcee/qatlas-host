@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Secu║   Appearance       │ [ add ]  [ edit ]  [ send test ]  [ remove ]  [ vault ]                     ║          
-  ▸ ◈ Back║   General          │                                                                             ║          
-  ▸ ◷ Moni║   Schedule         │   Vault: open. It encrypts the credentials of the host and opens by itself  ║          
-  ▸ ▦ Soft║ > Host channels    │   after a restart.                                                          ║          
-  ▸ ◌ Netw║   Storage          │   NAME       TYPE     EVENTS  REPORT  TARGET                                ║          
-  ▾ ▤ Depl║   Areas            │   ──────────────────────────────────────────                                ║          
-       [St║                    │ > host-hook  webhook  failed  daily   -                                     ║          
-        Ch║                    │                                                                             ║          
+  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◈ Back║   Appearance       │ [ Add ]  [ Edit ]  [ Send test ]  [ Remove ]  [ Vault ]                     ║          
+  ▸ ◷ Moni║   General          │                                                                             ║          
+  ▸ ▦ Soft║   Schedule         │   Vault: open. It encrypts the credentials of the host and opens by itself  ║          
+  ▸ ◌ Netw║ > Host channels    │   after a restart.                                                          ║          
+  ▾ ▤ Depl║   Storage          │   NAME       TYPE     EVENTS  REPORT  TARGET                                ║          
+       [St║   Areas            │   ──────────────────────────────────────────                                ║          
+        Ch║                    │ > host-hook  webhook  failed  daily   -                                     ║          
         Ru║                    │                                                                             ║          
         Co║                    │                                                                             ║          
         Pr║                    │                                                                             ║          

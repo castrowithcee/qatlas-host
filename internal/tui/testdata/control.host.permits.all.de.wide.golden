@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇩ Updates einspielen  Rezept  ⇄ Einen Dienst neu starten  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭─ Berechtigungen ─────────────────────────────────────────────────────────────────────────╮▕
-  ▸ ▣ Sicherheit          ││ Das läuft direkt, ohne Genehmigung auf dem Host. Alles andere wird ein Vorschlag.        │▕
-  ▸ ◈ Backups             ││ services  Dienste neu starten                                                            │▕
+  ▸ ◉ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⇄ Stack neu starten  ⇩ Stack aktualisieren  ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe     
+  ▸ ▣ Sicherheit          │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen  ⇰ Stacks umziehen  ≣ Menü  ↻ Neu laden          
+  ▸ ◈ Backups             │ ✕ Beenden  ⇤ Zurück                                                                         
   ▸ ◷ Überwachung         ││ updates   Paketliste auffrischen                                                         │▕
   ▸ ▦ Software            ││           alle Updates einspielen                                                        │▕
   ▸ ◌ Netzwerk            ││           Sicherheitsupdates einspielen                                                  │▕
@@ -23,9 +23,9 @@
                           ││   startet ihn neu.                                                                       │▕
                           ││ 10-28 09:03  erledigt: Die Sicherheitsupdates einspielen                                 │▕
                           ││   Es gab nichts zu tun.                                                                  │▕
-                          ││ 10-28 09:02  erledigt: Das Rezept caddy installieren (acme-email=)                       │▐
-                          ││   Es braucht 80/tcp, 443/tcp offen auf dem Host. Kein Port wurde geöffnet, das macht ein │▐
-                          ││   Admin dort.                                                                            │▐
+                          ││ 10-28 09:02  erledigt: Das Rezept caddy installieren (acme-email=)                       │▕
+                          ││   Es braucht 80/tcp, 443/tcp offen auf dem Host. Kein Port wurde geöffnet, das macht ein │▕
+                          ││   Admin dort.                                                                            │▕
                           ││ 10-28 09:01  fehlgeschlagen: Das Rezept caddy einstellen (acme-email=)                   │▐
                           ││   Eine Datei, die es schreiben würde, wurde auf dem Host von Hand geändert, deshalb      │▐
                           ││   blieb alles, wie es war. Ein Admin dort entscheidet.                                   │▐

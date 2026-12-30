@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│  Nicht committete Änderungen in /srv/stacks-example                                         
   ▸ ▣ Sicherheit         ▐│ ╔═ Committen ══════════════════════════════════════════════ × ═╗                            
   ▸ ◈ Backups            ▐│ ║ ⚠ 2 Dateien von /srv/stacks-example committen?               ║                            
@@ -16,7 +16,7 @@
         Zugangsdaten     ▐│ ║   /srv/stacks-example demo-stack/.env                        ║                            
         Wartungsfenster  ▐│ ║   demo-stack/compose.yaml                                    ║                            
         Benachrichtigung…▕│ ║                                                              ║                            
-        Webhooks         ▕│ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+        Webhooks         ▕│ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
 ──────────────────────────│ ╚══════════════════════════════════════════════════════════════╝er und neue Dateien unter   
     ⚙ Einstellungen       │  einem Bind-Mount, der Daten enthält, gehören dem Host und sind nie Teil davon. Neue Dateien
   « Einklappen            │  in einem schreibgeschützt eingebundenen Konfigurationsordner gehören dazu.                 

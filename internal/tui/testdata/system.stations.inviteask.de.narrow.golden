@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗⍰ Hilfe 
+  ◉  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗? Hilfe 
  [◎] │  ║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: lesen,     ║IFF     
   ▣  │  ║   gültig für 1h)?                                            ║─────── 
   ◈  │> ║                                                              ║9:30:00 
@@ -15,10 +15,10 @@
      │  ║ Schlüssel der Backups dieses Hosts verwahren, jeden so       ║        
      │  ║ verschlüsselt, dass nur sie ihn liest. Koppelt sie ohne      ║        
      │  ║ dies, bleibt sie ohne die Schlüssel.                         ║        
-     │  ║ $ sudo qhost control invite --confirm --output json          ║        
-     │  ║   --expires=1h --id=camp --keep-backup-keys=true             ║        
-─────│  ║                                                              ║        
-  ⚙  │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
-  »  │  ╚══════════════════════════════════════════════════════════════╝        
+─────│  ║ $ sudo qhost control invite --confirm --output json          ║        
+  ⚙  │  ║   --expires=1h --id=camp --keep-backup-keys=true             ║        
+     │  ║                                                              ║        
+  »  │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

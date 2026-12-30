@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  clear settings  ⌕ check registries  ✐ update rules  backup  back     ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  mail-relay                                                                                 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  mode         manual                                                                        
-  ▸ ◷ Monitoring          │  state        observed until 12:00                                                          
-  ▸ ▦ Software            │  findings     none                                                                          
-  ▸ ◌ Network             │  Observation  update bbbbbbbbbbbb until 12:00, 35 min left                                  
-  ▾ ▤ Deployment          │  Update       APP_VERSION from 1.0.0 to 2.0.0                                               
-        Stacks            │    A failure until the end gets a restart. If it persists, Qatlas Host rolls the update     
-         [Overview]       │    back with the backup, and data written since the update is lost. After the end the       
-          Update rules    │    normal repair applies, with restarts only.                                               
-          Backup          │                                                                                             
-          Compose         │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮ 
-          Check           ││ RELAY_VERSION  example/relay                                                             │ 
-        Changes           ││   3.1  up to date                                                                        │ 
-        Runs              │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Containers        │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮ 
-        Proposals         ││ No containers of this stack. Deploying it creates them.                                  │ 
-        Credentials       │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Maintenance wind… │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮ 
-        Notifications     ││ Never checked for updates, so there are no release notes.                                │ 
-        Webhooks          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Backups           │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮ 
-        Limits            ││ No secrets.                                                                              │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮ 
-                          ││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮ 
-                          ││ A grant applies to the user and to every agent working under the account of the user.    │ 
-                          ││ No grants for this stack. z grants an action on it.                                      │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮ 
-                          ││ No backups.                                                                              │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮ 
-                          ││ succeeded  10-28 03:10  poll  31s                                                        │ 
-                          ││   20261028T031000Z-0000000e                                                              │ 
-                          ││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-──────────────────────────│╭─ Functions ──────────────────────────────────────────────────────────────────────────────╮ 
-    ⚙ Settings            ││ Not checked.                                                                             │ 
-  « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◉ Overview            │ ▯ Log  ⌫ Clear settings  ⌕ Check registries  ✎ Update rules  ▬ Backup     ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  ⬚ Checks  ◿ Files  ◙ Grant        
+  ▸ ▣ Security            │ ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                    
+  ▸ ◈ Backups             │  mail-relay                                                                                ▐
+  ▸ ◷ Monitoring          │                                                                                            ▐
+  ▸ ▦ Software            │  mode         manual                                                                       ▐
+  ▸ ◌ Network             │  state        observed until 12:00                                                         ▐
+  ▾ ▤ Deployment          │  findings     none                                                                         ▐
+        Stacks            │  Observation  update bbbbbbbbbbbb until 12:00, 35 min left                                 ▐
+         [Overview]       │  Update       APP_VERSION from 1.0.0 to 2.0.0                                              ▐
+          Update rules    │    A failure until the end gets a restart. If it persists, Qatlas Host rolls the update    ▐
+          Backup          │    back with the backup, and data written since the update is lost. After the end the      ▐
+          Compose         │    normal repair applies, with restarts only.                                              ▐
+          Check           │                                                                                            ▐
+        Changes           │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+        Runs              ││ RELAY_VERSION  example/relay                                                             │▐
+        Containers        ││   3.1  up to date                                                                        │▐
+        Proposals         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Credentials       │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
+        Maintenance wind… ││ No containers of this stack. Deploying it creates them.                                  │▐
+        Notifications     │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Webhooks          │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Backups           ││ Never checked for updates, so there are no release notes.                                │▐
+        Limits            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ No secrets.                                                                              │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ A grant applies to the user and to every agent working under the account of the user.    │▐
+                          ││ No grants for this stack. z grants an action on it.                                      │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ No backups.                                                                              │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ succeeded  10-28 03:10  poll  31s                                                        │▐
+                          ││   20261028T031000Z-0000000e                                                              │▐
+──────────────────────────││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▐
+    ⚙ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  « Collapse              │╭─ Functions ──────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

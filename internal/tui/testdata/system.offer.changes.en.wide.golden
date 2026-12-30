@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ cancel  yes, with sudo  tick  next change                               ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Yes, with sudo  Tick  Next change                             ↯ Actions  ? Help 
   ▾ ◎ Host                │    [x] Change 1 of 5: updates, updates.auto-setup                                          ▕
         Users             │      Set up automatic updates.                                                             ▕
         Groups            │      This change cannot be undone.                                                         ▕

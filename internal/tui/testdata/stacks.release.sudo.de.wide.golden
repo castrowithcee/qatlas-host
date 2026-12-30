@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
   ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◈ Backups            ▐│> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
@@ -13,7 +13,7 @@
         Läufe            ▐│ ║ $ sudo qhost source remove --yes --output json --            ║                            
         Container        ▐│ ║   /srv/stacks-example                                        ║                            
         Vorschläge       ▐│ ║                                                              ║                            
-        Zugangsdaten     ▐│ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+        Zugangsdaten     ▐│ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
         Wartungsfenster  ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮

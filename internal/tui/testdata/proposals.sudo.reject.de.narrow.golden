@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge         
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │  Vorschlag ablehnen                              
   ▣  │                                                  
   ◈  │Grund                                             
@@ -21,10 +21,8 @@
   ║ $ sudo qhost proposal reject p-0005 --reason     ║  
   ║   'not this host' --output json                  ║  
   ║                                                  ║  
-  ║                  > abbrechen <  [!ja, mit sudo ] ║  
+  ║                  > Abbrechen <  [!Ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -35,6 +33,8 @@
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │                     [ Verwerfen ]  [ speichern ] 
+     │                                                  
+  »  │                                                  
+     │                     [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

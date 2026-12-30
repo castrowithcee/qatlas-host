@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
  [◎] │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ The host needs a restart.                                        │
   ◈  ││     1 package takes effect only after a restart. Until then the old    │
@@ -14,11 +14,11 @@
      │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║──      
      │> ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
      │  ║                                                              ║        
-     │  ║                               > cancel <  [!yes, with sudo ] ║es      
-     │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-─────│                                                                          
+     │  ║                               > Cancel <  [!Yes, with sudo ] ║es      
+─────│  ╚══════════════════════════════════════════════════════════════╝        
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

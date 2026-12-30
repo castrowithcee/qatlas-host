@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
   ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
   ▸ ◈ Backups            ▐│  [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
@@ -12,7 +12,7 @@
         Changes          ▐│ ║ run already changed it, and its data is restored from the    ║                            
         Runs             ▐│ ║ backup of the run.                                           ║                            
         Containers       ▐│ ║                                                              ║                            
-        Proposals        ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Proposals        ▐│ ║                                   > Cancel <  [!Yes, do it ] ║                            
         Credentials      ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Maintenance wind…▐│                                                                                             
         Notifications    ▕│                                                                                             

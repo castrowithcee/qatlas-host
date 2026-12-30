@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Security           ▐│ ╔═ Back to the state before ═══════════════════════════════ × ═╗                           ▐
   ▸ ◈ Backups            ▐│ ║ ⚠ Set demo-stack back to the state before the update run     ║                           ▐
@@ -15,7 +15,7 @@
           Compose        ▕││║ understand migrated data.                                    ║                          │▕
           Check          ▕│╰║ This run made no backup, so only the version can go back.    ║──────────────────────────╯▕
         Changes          ▕│╭║                                                              ║──────────────────────────╮▕
-        Runs             ▕││║                                 > cancel <  [ version only ] ║                          │▕
+        Runs             ▕││║                                 > Cancel <  [ Version only ] ║                          │▕
         Containers       ▕││╚══════════════════════════════════════════════════════════════╝                          │▕
 ──────────────────────────││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
     ⚙ Settings            ││     Adds a dark theme.                                                                   │▕

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
   ▸ ◎ Host                │  Role of the new device                                                                     
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Compare the name and the key with what the new device shows itself. Next this control        
@@ -45,6 +45,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

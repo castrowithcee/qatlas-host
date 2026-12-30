@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                    ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
   ◎  │  Einstellungen eines Rezepts                     
   ▣  │                                                  
   ◈  │Diese Leitstelle weiß nicht, was für caddy auf    
@@ -35,10 +35,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │                     [ Verwerfen ]  [ speichern ] 
+     │                                                  
+  »  │                                                  
+     │                     [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

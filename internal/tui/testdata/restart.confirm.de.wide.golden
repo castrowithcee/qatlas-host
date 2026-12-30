@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
   ▸ ▣ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
   ▸ ◈ Backups            ▐│>╔═ restart ════════════════════════════════════════════════ × ═╗oyt   1 Warnung             
@@ -10,7 +10,7 @@
   ▾ ▤ Deployment         ▐│ ║ Ein über Qatlas Host gestoppter Stack wird abgelehnt. Starte ║t     keine                 
        [Stacks]          ▐│ ║ ihn stattdessen.                                             ║nnt   2 Warnungen           
         Änderungen       ▕│ ║                                                              ║                            
-        Läufe            ▕│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Läufe            ▕│ ║                             > Abbrechen <  [ Ja, ausführen ] ║                            
         Container        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
         Vorschläge       ▕│                                                                                             
 ──────────────────────────│                                                                                             

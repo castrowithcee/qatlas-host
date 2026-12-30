@@ -36,7 +36,7 @@ func TestUnclearFilesAreShownApartAndNotChosen(t *testing.T) {
 	b := withUnclear(foldersBackend())
 	m := newSettingsModel(t, b)
 	send(m, addKeys(filesDir)...)
-	contains(t, m, "Unclear files (2)", "[ ] "+unclearData+": writable-file", "[ ] "+unclearSecret+": secrets-file", "Left out (2)", "choose files")
+	contains(t, m, "Unclear files (2)", "[ ] "+unclearData+": writable-file", "[ ] "+unclearSecret+": secrets-file", "Left out (2)", "Choose files")
 	if strings.Contains(m.render(), "[x]") {
 		t.Fatalf("an unclear file is chosen by default:\n%s", m.render())
 	}
@@ -49,7 +49,7 @@ func TestUnclearFilesAreShownApartAndNotChosen(t *testing.T) {
 func TestFolderWithoutUnclearFilesOffersNoChoice(t *testing.T) {
 	m := newSettingsModel(t, foldersBackend())
 	send(m, addKeys(filesDir)...)
-	if strings.Contains(m.render(), "choose files") || strings.Contains(m.render(), "Unclear files") {
+	if strings.Contains(m.render(), "Choose files") || strings.Contains(m.render(), "Unclear files") {
 		t.Fatalf("a choice without unclear files:\n%s", m.render())
 	}
 }
@@ -245,7 +245,7 @@ func TestUnusedFileThatMayBeChosenIsOfferedWithTheUnclearOnes(t *testing.T) {
 	b.inspects[filesDir] = r
 	m := newSettingsModel(t, b)
 	send(m, addKeys(filesDir)...)
-	contains(t, m, "Unclear files (1)", "[ ] README.md: not-referenced", "dump.sql: not-referenced", "choose files")
+	contains(t, m, "Unclear files (1)", "[ ] README.md: not-referenced", "dump.sql: not-referenced", "Choose files")
 	send(m, "c", "space", "ctrl+s")
 	contains(t, m, "[x] README.md: not-referenced")
 }

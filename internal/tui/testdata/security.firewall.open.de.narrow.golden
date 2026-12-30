@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
   ◎  │  Port öffnen                                                             
  [▣] │                                                                          
   ◈  │Das fügt der Firewall (ufw) eine Regel hinzu, die jedem im Internet den   
@@ -15,10 +15,10 @@
      │ demo blog_                                                              ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │Pflicht: eine Zeile, höchstens 120 Zeichen, zum Beispiel: Webserver des  ▐
-     │Demo-Shops.                                                              ▐
+─────│Demo-Shops.                                                              ▐
+  ⚙  │                                                                         ▐
      │                                                                         ▐
-─────│                                                                         ▐
-  ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

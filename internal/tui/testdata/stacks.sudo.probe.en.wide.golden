@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │  Address of the repository to clone                                                         
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │SSH URL                                                                                      
@@ -22,7 +22,7 @@
                           │ ║ $ sudo qhost repo probe --output json --                     ║                            
                           │ ║   ssh://git.example.test/ops/stacks.git                      ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

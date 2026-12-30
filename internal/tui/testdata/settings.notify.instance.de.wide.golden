@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ + hinzufügen  entfernen  Instanz  Menü  ⇄ Neu laden  ✕ Beenden  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  Instanz: rootless:alice                                                                    
-  ▸ ▣ Sicherheit         ▐│  NAME     GESPEICHERT                                                                       
-  ▸ ◈ Backups            ▐│  ─────────────────────────                                                                  
-  ▸ ◷ Überwachung        ▐│> ghcr.io  2026-10-29 09:00                                                                  
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Netzwerk           ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│                                                                                             
-        Stacks           ▐│                                                                                             
-        Änderungen       ▐│                                                                                             
-        Läufe            ▐│                                                                                             
-        Container        ▐│                                                                                             
-        Vorschläge       ▐│                                                                                             
-       [Zugangsdaten]    ▐│                                                                                             
-        Wartungsfenster  ▐│                                                                                             
-        Benachrichtigung…▕│                                                                                             
-        Webhooks         ▕│                                                                                             
+  ▸ ◉ Übersicht           │ + Hinzufügen  ⌫ Entfernen  ⊜ Instanz  ≣ Menü  ↻ Neu laden  ✕ Beenden    ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⇤ Zurück                                                                                    
+  ▸ ▣ Sicherheit          │  Instanz: rootless:alice                                                                    
+  ▸ ◈ Backups             │  NAME     GESPEICHERT                                                                       
+  ▸ ◷ Überwachung         │  ─────────────────────────                                                                  
+  ▸ ▦ Software            │> ghcr.io  2026-10-29 09:00                                                                  
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │                                                                                             
+        Änderungen        │                                                                                             
+        Läufe             │                                                                                             
+        Container         │                                                                                             
+        Vorschläge        │                                                                                             
+       [Zugangsdaten]     │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

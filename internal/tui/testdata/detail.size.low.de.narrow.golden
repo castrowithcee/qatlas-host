@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Log  ⇩ update  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ◎  ││ 20261016T031000Z-89abcdef                     │▕
-  ▣  ││   0 B  unvollständig                          │▕
-  ◈  │╰───────────────────────────────────────────────╯▕
-  ◷  │╭─ Größe ───────────────────────────────────────╮▕
-  ▦  ││ Daten (data/): 12.0 MiB                       │▕
-  ◌  ││ Volume db: mindestens 2.0 GiB                 │▕
- [▤] ││ Images (1): 180.0 MiB, Layer, die Images      │▕
-     ││ teilen, zählen je Image                       │▕
-     ││ Letztes Backup: 1.0 GiB                       │▕
-     ││ Nächstes Backup erwartet: 1.0 GiB (letztes    │▕
-     ││ Backup)                                       │▕
-     ││ Frei am Ablageort der Backups: 3.0 MiB        │▐
-     ││ Gemessen 10-30 14:30                          │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Letzte Läufe ────────────────────────────────╮▐
-     ││ erfolgreich  10-30 14:02  update  48s         │▕
-─────││   20261030T140200Z-0000000c                   │▕
-  ⚙  ││ fehlgeschlagen  10-29 02:00  poll  850ms      │▕
-  »  ││   20261029T020000Z-00000010                   │▕
+  ◉  │ ▯ Log  ⇩ Update              ↯ Aktionen  ? Hilfe 
+  ◎  │ Zurück auf Stand davor                           
+  ▣  │ ⌫ Einstellungen entfernen  ⌕ Registries prüfen   
+  ◈  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
+  ◷  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
+  ▦  │ Backup einspielen  Auf- oder zuklappen           
+  ◌  │ ⬚ Prüfung  ◿ Dateien  ◙ Freigeben                
+ [▤] │ ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen       
+     │ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  
+     │ ⇤ Zurück                                         
+     ││   20261029T020000Z-00000010                   │▕
+     ││   compose pull failed: registry unreachable   │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Funktionen ──────────────────────────────────╮▕
+     ││ Deploy  geht                                  │▕
+─────││   Compose starts the stack from compose.yaml  │▕
+  ⚙  ││ Update  geht, automatisch                     │▕
+     ││   the maintenance window updates APP_VERSION  │▕
+  »  ││   by itself                                   │▐
+     ││ Rollback mit Daten  geht                      │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✐ port reason  zone  menu  ⇄ reload  ✕ quit            ↯ actions  ⍰ help 
+  ◉  │ ✎ Port reason  Zone  ≣ Menu  ↻ Reload  ✕ Quit          ↯ Actions  ? Help 
   ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
 >[▣] ││   ▾ ⚠ Qatlas Host does not take over the firewall of nftables.        │▐
   ◈  ││     It would have to guess what the rules marked below mean, so       │▐
@@ -15,10 +15,10 @@
      │╰───────────────────────────────────────────────────────────────────────╯▐
      │╭─ Taking the firewall over into ufw ───────────────────────────────────╮▕
      ││ nftables inet filter input (both): jump demo-chain                    │▕
-     ││   -> cannot be taken over: Qatlas Host cannot read this rule to the   │▕
-     ││   end, such as a jump to another chain or a match it does not know    │▕
-─────││ nftables inet filter input (both): tcp dport 22 accept                │▕
-  ⚙  ││   -> ufw allow 22/tcp                                                 │▕
-  »  ││ nftables inet filter input (both): tcp dport 443 accept               │▕
+─────││   -> cannot be taken over: Qatlas Host cannot read this rule to the   │▕
+  ⚙  ││   end, such as a jump to another chain or a match it does not know    │▕
+     ││ nftables inet filter input (both): tcp dport 22 accept                │▕
+  »  ││   -> ufw allow 22/tcp                                                 │▕
+     ││ nftables inet filter input (both): tcp dport 443 accept               │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

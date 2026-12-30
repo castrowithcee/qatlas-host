@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  demo-stack                                                             ▐
   ▣  │                                                                         ▐
   ◈  │  mode      automatic                                                    ▐
@@ -12,13 +12,13 @@
      ││ ║ rules, backup, compose files and check, and is pushed to its ║      │▕
      │╰─║ remote. Afterwards the stack is deployed but never updated.  ║──────╯▕
      │╭─║                                                              ║──────╮▕
-     ││ ║                                   > cancel <  [!yes, do it ] ║      │▕
+     ││ ║                                   > Cancel <  [!Yes, do it ] ║      │▕
      │╰─╚══════════════════════════════════════════════════════════════╝──────╯▕
      │╭─ Changelog ───────────────────────────────────────────────────────────╮▕
-     ││ APP_VERSION  1.4.2 -> 1.5.0                                           │▕
-     ││   source example/app                                                  │▕
-─────││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
-  ⚙  ││     Adds a dark theme.                                                │▕
-  »  ││                                                                       │▕
+─────││ APP_VERSION  1.4.2 -> 1.5.0                                           │▕
+  ⚙  ││   source example/app                                                  │▕
+     ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
+  »  ││     Adds a dark theme.                                                │▕
+     ││                                                                       │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

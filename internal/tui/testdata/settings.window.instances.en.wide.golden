@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + own window  instance  follow host  zone  menu  ⇄ reload  ✕ quit         ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ + Own window  ⊜ Instance  ⌫ Follow host  Zone  ≣ Menu  ↻ Reload  ✕ Quit   ↯ Actions  ? Help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││     ⚠ The maintenance window has a warning.                                               │
   ▸ ◈ Backups             ││     Warning: the host window file is damaged; the default window applies                  │
@@ -23,8 +23,8 @@
                           │    Schedule.                                                                                
                           │                                                                                             
                           │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

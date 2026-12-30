@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
        [Users]            │      ───────────────────────────────────────────────────────────────────                    
         Groups            │  ▾ ■ Users (3)                                                                              
@@ -21,7 +21,7 @@
                           │ ║ spool are deleted with all their files.                      ║                            
                           │ ║ $ userdel -r cleo                                            ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

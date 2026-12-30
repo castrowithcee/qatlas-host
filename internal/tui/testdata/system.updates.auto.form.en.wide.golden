@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
   ▾ ◎ Host                │  Automatic updates                                                                          
         Users             │                                                                                             
         Groups            │Already running here without Qatlas Host, through unattended-upgrades. Taking them over      
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

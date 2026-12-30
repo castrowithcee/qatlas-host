@@ -23,7 +23,7 @@ func sidebarRow(t *testing.T, m *Model, title string) (y int) {
 	m.sidebar.Wheel(m.frame(), m.frameSpec(), -100)
 	plain := strings.NewReplacer("[", " ", "]", " ") // without colour brackets mark the page shown
 	for range 30 {
-		width := m.frame().Workspace(m.frameSpec()).X
+		width := m.frame().Workspace(m.styles, m.frameSpec()).X
 		for y, line := range strings.Split(ansi.Strip(m.render()), "\n") {
 			if strings.HasSuffix(strings.TrimRight(plain.Replace(ansi.Cut(line, 0, width)), " │█▐"), title) {
 				return y
@@ -43,7 +43,7 @@ func clickSidebar(t *testing.T, m *Model, title string) {
 
 // content is the screen without the sidebar.
 func content(m *Model) string {
-	lines, room := strings.Split(m.render(), "\n"), m.frame().Workspace(m.frameSpec())
+	lines, room := strings.Split(m.render(), "\n"), m.frame().Workspace(m.styles, m.frameSpec())
 	for i, line := range lines {
 		lines[i] = ansi.TruncateLeft(line, room.X, "")
 	}
@@ -305,12 +305,12 @@ func TestTheSidebarKeepsItsWidthAndStateOverARestart(t *testing.T) {
 	m.Update(tea.MouseMotionMsg{X: 31, Y: 7, Button: tea.MouseLeft})
 	m.Update(tea.MouseReleaseMsg{X: 31, Y: 7, Button: tea.MouseLeft})
 	m = start()
-	if room := m.frame().Workspace(m.frameSpec()); room.X != 32 || m.prefs.SidebarCollapsed {
+	if room := m.frame().Workspace(m.styles, m.frameSpec()); room.X != 32 || m.prefs.SidebarCollapsed {
 		t.Fatalf("the content starts at %d, collapsed %v", room.X, m.prefs.SidebarCollapsed)
 	}
 	send(m, "|")
 	m = start()
-	if room := m.frame().Workspace(m.frameSpec()); room.X != 6 || m.prefs.SidebarWidth != 31 {
+	if room := m.frame().Workspace(m.styles, m.frameSpec()); room.X != 6 || m.prefs.SidebarWidth != 31 {
 		t.Fatalf("the content starts at %d, width %d", room.X, m.prefs.SidebarWidth)
 	}
 }

@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + open port  zone  menu  ⇄ reload  ✕ quit                                 ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ + Open port  Zone  ≣ Menu  ↻ Reload  ✕ Quit                               ↯ Actions  ? Help 
   ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Security            ││   ▾ ⚠ The rules of the firewall are not read yet.                                        │ 
         Assessment        ││     Only root can read them, so it is unknown which ports the firewall lets through.     │ 
         SSH               ││     Reading them runs through sudo and changes nothing.                                  │ 
-        Firewall          ││     [ reload (R) ]                                                                       │ 
+        Firewall          ││     [ Reload (R) ]                                                                       │ 
 >        [Rules and por…] │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
           Blocked addres… │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
         Unusual activity  ││   ▸ ⚠ Ports of containers are missing here.                                              │ 

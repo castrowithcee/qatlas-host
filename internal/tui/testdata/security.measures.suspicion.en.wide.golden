@@ -1,20 +1,21 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-> ▸ ◉ Overview            │ run all proposals  install fail2ban  clear suspicion  compare programs    ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▾ ▣ Security            ││     ⚠ The last comparison of the program files is incomplete.                             │
-        Assessment        ││     Run of 2026-10-27 03:10: some programs could not be read.                             │
-        SSH               ││     [ compare programs (G) ]                                                              │
-        Firewall          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-          Rules and ports │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-          Blocked addres… ││     ⚠ The comparison of the program files is old.                                         │
-       [Unusual activity] ││     That is 84 hours ago, so the daily comparison seems to be missing.                    │
-        First setup       ││     [ compare programs (G) ]                                                              │
-  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Monitoring          │  TIME              WHAT HAPPENED                 USER    FROM OR DETAIL         KNOWN PLACE 
-  ▸ ▦ Software            │  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network             │  2026-10-30 09:30  BREAK-IN SUSPECTED            deploy  203.0.113.9 (14 fail…              
-  ▸ ▤ Deployment          │                    proposal                              Lock the account dep…              
+> ▸ ◉ Overview            │ ✓ Run all proposals  ⬘ Install fail2ban  ✓ Clear suspicion                ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ✠ Compare programs  ✎ Automatic reaction  ⌕ Search  Zone  ≣ Menu  ↻ Reload  ✕ Quit          
+  ▾ ▣ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Assessment        ││     ⚠ The last comparison of the program files is incomplete.                             │
+        SSH               ││     Run of 2026-10-27 03:10: some programs could not be read.                             │
+        Firewall          ││     [ Compare programs (G) ]                                                              │
+          Rules and ports │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+          Blocked addres… │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+       [Unusual activity] ││     ⚠ The comparison of the program files is old.                                         │
+        First setup       ││     That is 84 hours ago, so the daily comparison seems to be missing.                    │
+  ▸ ◈ Backups             ││     [ Compare programs (G) ]                                                              │
+  ▸ ◷ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software            │  TIME              WHAT HAPPENED                 USER    FROM OR DETAIL         KNOWN PLACE 
+  ▸ ◌ Network             │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▤ Deployment          │  2026-10-30 09:30  BREAK-IN SUSPECTED            deploy  203.0.113.9 (14 fail…              
+                          │                    proposal                              Lock the account dep…              
                           │                    proposal                              End the session of d…              
                           │  2026-10-30 09:40  new service or timer          root    /etc/systemd/system/…              
                           │  2026-10-30 03:00  program changed                       /usr/bin/demo (packa…              
@@ -25,7 +26,6 @@
                           │  2026-10-30 08:40  login from a new place        ben     198.51.100.7           no          
                           │  2026-10-29 17:02  new open port                         tcp/8443                           
                           │  2026-10-28 07:30  login from a new place        alice   192.0.2.44             yes         
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │  Automatic reaction: off.                                                                   

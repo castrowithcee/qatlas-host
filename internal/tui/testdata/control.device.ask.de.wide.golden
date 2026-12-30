@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │      HOST                 ZUSTAND                              SCHLÜSSELTAUSCH              
   ▸ ▣ Sicherheit          │      ─────────────────────────────────────────────────────────────────────────              
   ▸ ◈ Backups             │ ╔═ Gerät den Hosts vorschlagen ════════════════════════════ × ═╗                            
@@ -40,7 +40,7 @@
                           │ ║ $ sudo qhost control device propose --stdin --output json    ║                            
                           │ ║   --role=read --confirm                                      ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
 ──────────────────────────│                                                                                             

@@ -44,7 +44,7 @@ func changesModel(t *testing.T, b *fakeBackend, root bool) (*Model, *fakeRoot) {
 	f := &fakeRoot{root: root}
 	m.root = f.hook()
 	send(m, "up")
-	contains(t, m, "changes")
+	contains(t, m, "Changes")
 	send(m, "N")
 	if m.shownChanges() == nil {
 		t.Fatalf("= on the folder row did not open its changes:\n%s", m.render())
@@ -148,7 +148,7 @@ func TestCommitRunsTheExactCommand(t *testing.T) {
 	if got := commandsOf(f); len(got) != 1 || !slices.Equal(got[0], want) {
 		t.Fatalf("commands %q, want %q", got, want)
 	}
-	containsFlat(t, m, "Committed 2 files as "+short(commitB)+".", "show runs")
+	containsFlat(t, m, "Committed 2 files as "+short(commitB)+".", "Show runs")
 	send(m, "l")
 	if m.area != areaRuns || m.modal != nil {
 		t.Fatalf("l did not open the runs: area %s\n%s", m.area, m.render())
@@ -239,8 +239,8 @@ func TestChangesOpenFromTheBrowserAndByClick(t *testing.T) {
 	m.euid, m.mouseOn = func() int { return 1000 }, true
 	fakeStackFiles(m)
 	send(m, "up", "I")
-	contains(t, m, "changes")
-	clickOn(t, m, "[ commit (")
+	contains(t, m, "Changes")
+	clickOn(t, m, "[ Commit (")
 	if m.shownChanges() == nil {
 		t.Fatalf("the button of the card did not open the changes:\n%s", m.render())
 	}
@@ -262,9 +262,9 @@ func conflictBackend() *fakeBackend {
 // A conflict shows its operation and marks the unmerged path; the action to abort it exists only then.
 func TestConflictIsShownAndAbortOnlyThere(t *testing.T) {
 	m, _ := changesModel(t, conflictBackend(), false)
-	containsFlat(t, m, "Merge open", "! conflict", "abort conflict")
+	containsFlat(t, m, "Merge open", "! conflict", "Abort conflict")
 	clean, _ := changesModel(t, changesBackend(), false)
-	if strings.Contains(clean.render(), "abort conflict") || strings.Contains(clean.render(), "Merge open") {
+	if strings.Contains(clean.render(), "Abort conflict") || strings.Contains(clean.render(), "Merge open") {
 		t.Fatalf("a folder without conflict offers the abort:\n%s", clean.render())
 	}
 	send(clean, abortKey)

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Groups                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                ↯ actions  ⍰ help 
+  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
  [◎] │  New group                                                               
   ▣  │                                                                          
   ◈  │The system gives the group a regular group number.                        
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │                                                    [ discard ]  [ save ] 
+     │                                                                          
+  »  │                                                                          
+     │                                                    [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

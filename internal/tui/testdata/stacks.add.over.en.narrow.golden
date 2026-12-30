@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
   ◎  │  ⚠ Take over the clone /srv/clone-example with   
   ▣  │    the address                                   
   ◈  │    ssh://git.example.test/ops/stacks.git?        
@@ -21,10 +21,10 @@
      │    over with its address.                        
      │    9 paths get the group of the service account  
      │    with group write; the owner stays             
-     │    The folder is added to the systemd drop-in of 
-     │    the service, which restarts once.             
-─────│                                                  
-  ⚙  │                                                  
+─────│    The folder is added to the systemd drop-in of 
+  ⚙  │    the service, which restarts once.             
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

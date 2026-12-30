@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▾ ◎ Host                │  STATION  ROLE     KEY FINGERPRINT                           KEYS KEPT  LAST ACCESS         
         Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789…  no         2026-10-28 09:30:00 
@@ -21,7 +21,7 @@
                           │ ║ This host keeps no backup keys of the other host.            ║                            
                           │ ║ The token does not work any more.                            ║                            
                           │ ║                                                              ║                            
-                          │ ║                                                    > close < ║                            
+                          │ ║                                                    > Close < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

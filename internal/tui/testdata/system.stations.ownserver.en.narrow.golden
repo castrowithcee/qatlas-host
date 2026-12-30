@@ -1,6 +1,6 @@
 ◆ Qatlas╔═ Change the host ════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Invite a control station (id: camp, role: propose, valid   ║────────
-  ◉  │  ║   for 1h)?                                                   ║ ⍰ help 
+  ◉  │  ║   for 1h)?                                                   ║ ? Help 
  [◎] │  ║                                                              ║        
   ▣  │  ║ Whoever takes over this control station can do everything    ║─────── 
   ◈  │> ║ listed below on this host. This host makes a single-use key  ║9:30:00 
@@ -15,10 +15,10 @@
      │  ║ stays without them.                                          ║        
      │  ║ profiles: Assign a profile and, as root, match updates,     ▐║        
      │  ║ recipes and areas to it without an approval, also with      ▐║        
-     │  ║ recipes off. Never admins, SSH or the firewall.             ▕║        
-     │  ║ recipes: Install and set up software from a fixed list, as  ▕║        
-─────│  ║ root. Never with a secret, and no port is opened.           ▕║        
-  ⚙  │  ║ services: Restart services, except those for access and     ▕║        
-  »  │  ║                                                              ║        
-─────┴──║                               > cancel <  [!yes, with sudo ] ║────────
+─────│  ║ recipes off. Never admins, SSH or the firewall.             ▕║        
+  ⚙  │  ║ recipes: Install and set up software from a fixed list, as  ▕║        
+     │  ║ root. Never with a secret, and no port is opened.           ▕║        
+  »  │  ║ services: Restart services, except those for access and     ▕║        
+     │  ║                                                              ║        
+─────┴──║                               > Cancel <  [!Yes, with sudo ] ║────────
         ╚══════════════════════════════════════════════════════════════╝hop 0:42

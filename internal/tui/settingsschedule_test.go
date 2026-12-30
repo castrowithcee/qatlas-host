@@ -36,6 +36,8 @@ func TestScheduleShowsTheThreePlacesOfTheSchedule(t *testing.T) {
 		m := newTestModel(t, tt.lang, settingsBackend(), wideWidth, 40)
 		send(m, toSchedule...)
 		screen := m.render()
+		m.set.pane.view.Wheel(100) // the last places stand below the window
+		screen += m.render()
 		for _, place := range []string{placeBackup, placeDeployment, placeHostUpdates} {
 			screen += held(m, kittui.FieldID(fieldPlace+place)).Text + "\n"
 		}

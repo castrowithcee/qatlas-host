@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + hinzufügen  Schließen      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │Einstellungen                                   × 
-  ▣  │ ⌕ Suchen…                                        
-  ◈  │───────────────────────────────────────────────── 
-  ◷  │  ‹+1 Allgemein Zeitplan(Host-Kanäle)Speicher +1› 
-  ▦  │                                                  
-  ╔═ Benachrichtigungen ═════════════════════════ × ═╗  
- [║ ⚠ Eine Testnachricht über host-hook senden?      ║  
+  ◉  │ + Hinzufügen  ✎ Ändern       ↯ Aktionen  ? Hilfe 
+  ◎  │ ⨀ Test senden  ⌫ Entfernen  ↻ Neu laden          
+  ▣  │ ⌕ Suchen  ⎈ Tresor  ⇤ Schließen                  
+  ◈  │Einstellungen                                   × 
+  ◷  │╭───────────────────────────────────────────────╮ 
+  ▦  ││ ⌕ Suchen…                                     │ 
+  ╔═ Benachrichtigungen ═════════════════════════ × ═╗╯ 
+ [║ ⚠ Eine Testnachricht über host-hook senden?      ║› 
   ║                                                  ║  
-  ║ Eine kurze Nachricht geht einmal an den Kanal,   ║en
+  ║ Eine kurze Nachricht geht einmal an den Kanal,   ║  
   ║ ohne Wiederholung.                               ║  
   ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║en
   ╚══════════════════════════════════════════════════╝  
+     │  selbst.                                         
+─────│  NAME       TYP      EREIGNISSE  BERICHT  ZIEL   
+  ⚙  │  ─────────────────────────────────────────────   
      │> host-hook  webhook  failed      täglich  -      
-     │                                                  
-     │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

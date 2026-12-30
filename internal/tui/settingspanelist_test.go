@@ -35,7 +35,7 @@ func wantPane(t *testing.T, m *Model, want kittui.SectionID) {
 }
 
 func TestTheSearchOfTheSettingsFindsAndOpensTheSectionsWithAList(t *testing.T) {
-	for query, want := range map[string]kittui.SectionID{"host channels": sectionChannels, "vault": sectionChannels, "storage": sectionStorage, "cleanup": sectionStorage} {
+	for query, want := range map[string]kittui.SectionID{"host channels": sectionChannels, "Vault": sectionChannels, "storage": sectionStorage, "cleanup": sectionStorage} {
 		m, _ := listModel(t, storageBackend(), sectionAreas)
 		send(m, seq(keys("/"), typed(query), keys("enter", "enter"))...)
 		wantPane(t, m, want)
@@ -83,7 +83,7 @@ func TestAnAnswerOfAnEarlierReadIsDropped(t *testing.T) {
 }
 
 func TestEveryActionOfAListHasAButton(t *testing.T) {
-	for button, title := range map[string]kittui.TextID{"[ add ]": textTitleNotify, "[ edit ]": textTitleNotifyEdit, "[ vault ]": textTitleVaultChange} {
+	for button, title := range map[string]kittui.TextID{"[ Add ]": textTitleNotify, "[ Edit ]": textTitleNotifyEdit, "[ Vault ]": textTitleVaultChange} {
 		m, _ := listModel(t, hostChannelBackend(), sectionChannels)
 		send(m, "shift+tab") // the sections have the focus, so the keys of the list do not act
 		if send(m, "$"); m.set.form != nil {
@@ -96,7 +96,7 @@ func TestEveryActionOfAListHasAButton(t *testing.T) {
 		send(m, "esc")
 		wantPane(t, m, sectionChannels)
 	}
-	for button, question := range map[string]string{"[ remove ]": "Remove the channel host-hook", "[ send test ]": "host-hook"} {
+	for button, question := range map[string]string{"[ Remove ]": "Remove the channel host-hook", "[ Send test ]": "host-hook"} {
 		m, _ := listModel(t, hostChannelBackend(), sectionChannels)
 		send(m, "shift+tab")
 		clickOn(t, m, button)
@@ -108,7 +108,7 @@ func TestEveryActionOfAListHasAButton(t *testing.T) {
 		wantPane(t, m, sectionChannels)
 	}
 	m, _ := listModel(t, storageBackend(), sectionStorage)
-	clickOn(t, m, "[ clean up ]")
+	clickOn(t, m, "[ Clean up ]")
 	contains(t, m, "older than its retention")
 }
 
@@ -266,13 +266,13 @@ func TestTheActionsOfAListStandInTheBarOfASmallTerminal(t *testing.T) {
 	m := newSettingsModel(t, storageBackend())
 	m.Update(tea.WindowSizeMsg{Width: 80, Height: 14})
 	send(m, toStorage...)
-	bar := func() string { return strings.Split(m.render(), "\n")[2] }
-	if got := bar(); !strings.Contains(got, "clean up") {
+	bar := func() string { return strings.Join(strings.Split(m.render(), "\n")[2:5], "\n") } // the bar wraps
+	if got := bar(); !strings.Contains(got, "Clean up") {
 		t.Fatalf("the bar lacks the cleanup: %q", got)
 	}
 	m.Update(tea.WindowSizeMsg{Width: 40, Height: 14})
 	send(m, "enter")
-	if got := bar(); !strings.Contains(got, "clean up") {
+	if got := bar(); !strings.Contains(got, "Clean up") {
 		t.Fatalf("the bar of the entry lacks the cleanup: %q", got)
 	}
 }

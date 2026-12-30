@@ -1,36 +1,36 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+  ▸ ◉ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▾ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Suchen…                                                                                       ║          
-        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Vo║   Aussehen         │ Jede Änderung gilt sofort, ohne Speichern.                                  ║          
-        Än║ > Allgemein        │                                                                             ║          
-        Pr║   Zeitplan         │  Sprache                                        > English                ▾ ▐║          
-        Up║   Host-Kanäle      │  Die Sprache der Oberfläche. System folgt diesem Gerät.                    ▐║          
-        Le║   Speicher         │                                                                            ▐║          
-        Di║   Bereiche         │  Startansicht                                     Deployment             ▾ ▐║          
-        Pr║                    │  Die Ansicht, mit der das Programm öffnet. Sie gilt ab dem nächsten Start. ▐║          
-  ▸ ▣ Sich║                    │                                                                            ▐║          
-  ▸ ◈ Back║                    │  Maus                                             an                     ▾ ▐║          
-  ▸ ◷ Über║                    │  Klicks und das Rad im Programm. Aus überlässt die Maus dem Terminal. Die  ▐║          
-  ▸ ▦ Soft║                    │  Tasten gehen immer.                                                       ▐║          
-  ▸ ◌ Netz║                    │                                                                            ▐║          
-  ▸ ▤ Depl║                    │  Rechtsklick                                      an                     ▾ ▐║          
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Or║ │ ⌕ Suchen…                                                                                    │ ║          
+        Vo║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Än║   Aussehen         │ Jede Änderung gilt sofort, ohne Speichern.                                  ║          
+        Pr║ > Allgemein        │                                                                             ║          
+        Up║   Zeitplan         │  Sprache                                        > English                ▾ ▐║          
+        Le║   Host-Kanäle      │  Die Sprache der Oberfläche. System folgt diesem Gerät.                    ▐║          
+        Di║   Speicher         │                                                                            ▐║          
+        Pr║   Bereiche         │  Startansicht                                     Deployment             ▾ ▐║          
+  ▸ ▣ Sich║                    │  Die Ansicht, mit der das Programm öffnet. Sie gilt ab dem nächsten Start. ▐║          
+  ▸ ◈ Back║                    │                                                                            ▐║          
+  ▸ ◷ Über║                    │  Maus                                             an                     ▾ ▐║          
+  ▸ ▦ Soft║                    │  Klicks und das Rad im Programm. Aus überlässt die Maus dem Terminal. Die  ▐║          
+  ▸ ◌ Netz║                    │  Tasten gehen immer.                                                       ▐║          
+  ▸ ▤ Depl║                    │                                                                            ▐║          
+          ║                    │  Rechtsklick                                      an                     ▾ ▐║          
           ║                    │  Öffnet das Menü dessen, was unter dem Zeiger liegt. Aus ignoriert ihn, für▐║          
           ║                    │  ein Terminal, das den Rechtsklick selbst nutzt.                           ▐║          
           ║                    │                                                                            ▐║          
           ║                    │  Tooltips                                         an                     ▾ ▐║          
           ║                    │  Was ein Klick tut und seine Taste, am ruhenden Mauszeiger.                ▐║          
           ║                    │                                                                            ▐║          
-          ║                    │  Editor                                           leer                     ▐║          
-          ║                    │  Die Befehlszeile Ihres Editors. Leer nimmt VISUAL, dann EDITOR, dann      ▐║          
-          ║                    │  micro, nano oder vi.                                                      ▐║          
-          ║                    │                                                                            ▐║          
-          ║                    │  Auf Updates prüfen                               aus                    ▾ ▕║─────────╮
-          ║                    │  Fragt den Release-Server, ob es eine neuere Version gibt. Aus sendet      ▕║         │
-          ║                    │  nichts.                                                                   ▕║         │
+          ║                    │  Editor                                           leer                     ▕║          
+          ║                    │  Die Befehlszeile Ihres Editors. Leer nimmt VISUAL, dann EDITOR, dann      ▕║          
+          ║                    │  micro, nano oder vi.                                                      ▕║          
+          ║                    │                                                                            ▕║─────────╮
+          ║                    │                                                                            ▕║         │
+          ║                    │                                                                            ▕║         │
           ║                                                                                                  ║         │
           ║ enter Auswählen  / Suchen  esc Schließen                                                         ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ close  show changes          ↯ actions  ⍰ help 
+  ◉  │ ⊗ Close  ∓ Show changes        ↯ Actions  ? Help 
   ◎  │  deploy finished: 0 ok, 1 failed                 
   ▣  │                                                  
   ◈  │  demo-stack  failed                              
@@ -15,10 +15,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
  ⠋ 1 running  ● Deploy demo-stack: failed  ● uncommitted

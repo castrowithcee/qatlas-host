@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers         
 ─────┬──────────────────────────────────────────────────
-  ◎ ▕│ ⌕ search  ► follow  back       ↯ actions  ⍰ help 
-  ▣ ▐│  demo-stack-app-1                                
-  ◈ ▐│  app started on port 8080                        
-  ◷ ▐│  GET /health 200                                 
-  ▦ ▐│  token╭────────────────────────────────────────╮ 
-  ◌ ▐│       │ ✓ Log saved to /home/demo/qhost/qhost- │ 
+  ◎ ▕│ ⌕ Search  ► Follow  ▿ Period   ↯ Actions  ? Help 
+  ▣ ▐│ ‣ Wrap lines  ◷ Timestamps  ⬕  ≣  ↻  ✕  ⇤ Back   
+  ◈ ▐│  demo-stack-app-1                                
+  ◷ ▐│  app started on port 8080                        
+  ▦ ▐│  GET /╭────────────────────────────────────────╮ 
+  ◌ ▐│  token│ ✓ Log saved to /home/demo/qhost/qhost- │ 
  [▤]▐│       │   container-demo-stack-app-1-20261030- │ 
 ─────│       │   180000.log                           │ 
   ⚙  │       │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
-  »  │[ follo╰────────────────────────────────────────╯3
+  »  │[ Follo╰────────────────────────────────────────╯3
 ─────┴──────────────────────────────────────────────────
                                   ⠋ Run web-shop 3:00:00

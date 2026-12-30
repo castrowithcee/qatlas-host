@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ mit Remote  ⊗ abbrechen  ja, ausführen               ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⟜ Mit Remote  ⊗ Abbrechen  ✓ Ja, ausführen           ↯ Aktionen  ? Hilfe 
   ◎  │  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?     ▐
   ▣  │                                                                         ▐
   ◈  │  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten       ▐
@@ -15,10 +15,10 @@
      │    Engine: rootless:alice                                               ▕
      │    Eigentümer: root, Gruppe: root, Modus: 0755                          ▕
      │    der Dienst kann ihn schreiben: nein                                  ▕
-     │    Rechte werden gesetzt: ja                                            ▕
-     │                                                                         ▕
-─────│  Dateien des ersten Commits (2)                                         ▕
-  ⚙  │    demo/.env                                                            ▕
-  »  │    demo/compose.yaml                                                    ▕
+─────│    Rechte werden gesetzt: ja                                            ▕
+  ⚙  │                                                                         ▕
+     │  Dateien des ersten Commits (2)                                         ▕
+  »  │    demo/.env                                                            ▕
+     │    demo/compose.yaml                                                    ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  NAME                STORED                                                                 
   ▸ ▣ Security           ▐│  ────────────────────────────────────                                                       
   ▸ ◈ Backups            ▐│> registry.docker.io  2026-10-30 09:00                                                       
@@ -12,7 +12,7 @@
         Changes          ▐│ ║ Without it Qatlas Host queries this service without login.   ║                            
         Runs             ▐│ ║ The value cannot be recovered.                               ║                            
         Containers       ▐│ ║                                                              ║                            
-        Proposals        ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Proposals        ▐│ ║                                   > Cancel <  [!Yes, do it ] ║                            
        [Credentials]     ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Maintenance wind…▐│                                                                                             
         Notifications    ▕│                                                                                             

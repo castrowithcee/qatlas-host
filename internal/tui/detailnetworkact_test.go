@@ -146,7 +146,7 @@ func TestNetworkJoinAsksThenOffersTheRollout(t *testing.T) {
 	if got := b.actions(); !slices.Equal(got, []string{"netjoin:demo-stack/app"}) {
 		t.Fatalf("calls %v", got)
 	}
-	containsDialog(t, m, "takes effect at its next rollout. Roll it out now?", "deploy now")
+	containsDialog(t, m, "takes effect at its next rollout. Roll it out now?", "Deploy now")
 	send(m, "n")
 	if got := b.actions(); !slices.Equal(got, []string{"netjoin:demo-stack/app"}) {
 		t.Fatalf("a rollout started without the answer: %v", got)

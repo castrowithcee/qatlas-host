@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ✐ Adresse  Zone  Menü  ⇄ Neu laden  ✕ Beenden                           ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│ ✎ Adresse  Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│╭─ Webhooks ──────────────────────────────────────────────────────────────────────── läuft ─╮
   ▸ ▣ Sicherheit         ▐││ Hooks: 2                                                                                  │
   ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -19,6 +19,6 @@
 >      [Webhooks]        ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

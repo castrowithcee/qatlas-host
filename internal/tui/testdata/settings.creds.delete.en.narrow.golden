@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials        
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │  NAME                STORED                      
   ▣  │  ────────────────────────────────────            
   ◈  │> registry.docker.io  2026-10-30 09:00            
@@ -12,13 +12,13 @@
   ║ Without it Qatlas Host queries this service      ║  
   ║ without login. The value cannot be recovered.    ║  
   ║                                                  ║  
-  ║                       > cancel <  [!yes, do it ] ║  
+  ║                       > Cancel <  [!Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

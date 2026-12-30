@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
   ▾ ◎ Host                │  Benutzer sperren                                                                           
        [Benutzer]         │                                                                                             
         Gruppen           │Dieser Benutzer hat laufende Prozesse. Sperren lässt sie weiterlaufen, bis sie enden.        
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

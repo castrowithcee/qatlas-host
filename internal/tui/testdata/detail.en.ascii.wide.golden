@@ -1,14 +1,14 @@
 Qatlas Host  v1.2.3                                                                                                     
 --------------------------+---------------------------------------------------------------------------------------------
-  > Backups              || log  update  back to before update  clear settings  check registries  back    actions  help 
-  > Monitoring           #|  demo-stack                                                                                #
-  > Software             #|                                                                                            |
-  > Network              ||  mode      automatic                                                                       |
-  v Deployment           ||  state     deployed                                                                        |
-      Stacks             ||  findings  1 warning                                                                       |
-       [Overview]        ||                                                                                            |
---------------------------|+- Image versions -------------------------------------------------------------------------+|
-    Settings              || APP_VERSION  example/app                                                                 ||
-  << Collapse             ||   1.4.2 -> 1.5.0  update available                                                       ||
+  > Backups              || Log  Update  Back to before update  Clear settings  Check registries          Actions  Help 
+  > Monitoring           #| Update rules  Backup  Compose  Set secret  Delete secret  Restore backup  Back              
+  > Software             #|  demo-stack                                                                                #
+  > Network              ||                                                                                            |
+  v Deployment           ||  mode      automatic                                                                       |
+      Stacks             ||  state     deployed                                                                        |
+       [Overview]        ||  findings  1 warning                                                                       |
+--------------------------|                                                                                            |
+    Settings              |+- Image versions -------------------------------------------------------------------------+|
+  << Collapse             || APP_VERSION  example/app                                                                 ||
 --------------------------+---------------------------------------------------------------------------------------------
                                                                                                      | Run web-shop 0:42

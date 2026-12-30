@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │╭─ Webhooks ─────────────────────────────────────╮
   ▣  ││ Der Webhook-Empfänger ist nicht eingerichtet.  │
   ╔═ Webhook-Empfänger ══════════════════════════ × ═╗ │
@@ -14,11 +14,11 @@
   ║ $ sudo qhost hook-service setup --confirm --yes  ║  
   ║   --output json                                  ║─ 
   ║                                                  ║  
-  ║                  > abbrechen <  [ ja, mit sudo ] ║  
-  ╚══════════════════════════════════════════════════╝  
-     │                                                  
-─────│                                                  
+  ║                  > Abbrechen <  [ Ja, mit sudo ] ║  
+──╚══════════════════════════════════════════════════╝  
   ⚙  │                                                  
-  »  │                     [ Verwerfen ]  [ speichern ] 
+     │                                                  
+  »  │                                                  
+     │                     [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

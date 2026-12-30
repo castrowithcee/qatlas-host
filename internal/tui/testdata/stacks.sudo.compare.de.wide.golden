@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
   ▸ ▣ Sicherheit          │          ────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◈ Backups             │> ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
@@ -23,7 +23,7 @@
                           │ ║   json -- /srv/local-example                                 ║                            
                           │ ║   ssh://git.example.test/ops/local-example.git               ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

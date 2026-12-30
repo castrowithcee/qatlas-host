@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
   ▸ ▣ Security           ▐│  ───────────────────────────────────────────────────────────────────────────────────────    
   ▸ ◈ Backups            ▐│ ╔═ Back to the state before ═══════════════════════════════ × ═╗0261030T150000Z-0000000b    
@@ -15,7 +15,7 @@
         Proposals        ▐│ ║ Version only: The data stays, the old version may not        ║                            
         Credentials      ▐│ ║ understand migrated data.                                    ║                            
         Maintenance wind…▐│ ║                                                              ║                            
-        Notifications    ▕│ ║                  [ version only ]  > cancel <  [!with data ] ║                            
+        Notifications    ▕│ ║                  [ Version only ]  > Cancel <  [!With data ] ║                            
         Webhooks         ▕│ ╚══════════════════════════════════════════════════════════════╝                            
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▦ Software           ▕│ ⌕ search  ► follow  period  ≣ wrap lines  timestamps  save log  back      ↯ actions  ⍰ help 
-  ▸ ◌ Network            ▕│  demo-stack-app-1                                                                           
-  ▾ ▤ Deployment         ▐│  app started on port 8080                                                                   
-        Stacks           ▐│  GET /health 200                                                                            
-        Changes          ▐│  token is ***                                    ╭────────────────────────────────────────╮ 
-        Runs             ▕│                                                  │ ✓ Log saved to /home/demo/qhost/qhost- │ 
+  ▸ ▦ Software           ▕│ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
+  ▸ ◌ Network            ▕│ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▾ ▤ Deployment         ▐│  demo-stack-app-1                                                                           
+        Stacks           ▐│  app started on port 8080                                                                   
+        Changes          ▐│  GET /health 200                                 ╭────────────────────────────────────────╮ 
+        Runs             ▕│  token is ***                                    │ ✓ Log saved to /home/demo/qhost/qhost- │ 
        [Containers]      ▕│                                                  │   container-demo-stack-app-1-20261030- │ 
 ──────────────────────────│                                                  │   180000.log                           │ 
     ⚙ Settings            │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
-  « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap╰────────────────────────────────────────╯3
+  « Collapse              │[ Following ]  [ Search ]  [ Period: all ]  [ Wrap╰────────────────────────────────────────╯3
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                   ⠋ Run web-shop 3:00:00

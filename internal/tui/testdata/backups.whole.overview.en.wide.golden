@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ open step  discard progress  menu  ⇄ reload  ✕ quit  back                 ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ Open step  ⌫ Discard progress  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back           ↯ Actions  ? Help 
   ▸ ◎ Host                │  From the snapshot 89abcdef of the target disk.                                             
   ▸ ▣ Security            │                                                                                             
   ▾ ◈ Backups             │  STEP                                        STATE       RESULT                             

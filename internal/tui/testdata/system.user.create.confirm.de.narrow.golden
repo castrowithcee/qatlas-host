@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                                                      ↯ Aktionen  ? Hilfe 
  [◎] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
   ▣  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
   ◈  │  ║ ⚠ Den Benutzer dora mit einem Startpasswort anlegen, das     ║        
@@ -15,10 +15,10 @@
      │╭─║ $ chage -d 0 dora                                            ║───────╮
      ││ ║ $ [builtin] authorized-keys-add dora < <ssh key              ║       │
      ││ ║   SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE>        ║       │
-     ││ ║                                                              ║       │
-     ││ ║                              > abbrechen <  [ ja, mit sudo ] ║       │
-─────││ ╚══════════════════════════════════════════════════════════════╝       │
-  ⚙  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
-  »  │╰────────────────────────────────────────────────────────────────────────╯
+─────││ ║                                                              ║       │
+  ⚙  ││ ║                              > Abbrechen <  [ Ja, mit sudo ] ║       │
+     ││ ╚══════════════════════════════════════════════════════════════╝       │
+  »  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
+     │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

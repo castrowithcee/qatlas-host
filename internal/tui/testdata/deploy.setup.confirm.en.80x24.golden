@@ -1,6 +1,6 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  The deploy service is not set up yet. O sets it up.                     
   ▣  │  ╔═ Deploy service ═════════════════════════════════════════ × ═╗        
   ◈  │  ║ ⚠ Set up the deploy service now?                             ║        
@@ -15,10 +15,10 @@
      │  ║   /etc/tmpfiles.d/qhost-deploy.conf                          ║        
      │  ║ $ systemctl enable --now qhost-deploy                        ║        
      │  ║                                                              ║        
-     │  ║                                   > cancel <  [ yes, do it ] ║        
+     │  ║                                   > Cancel <  [ Yes, do it ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
-                                                                                
+     │                                                                          

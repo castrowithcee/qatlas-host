@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Limits             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │  Limits for new stacks                           
   ▣  │                                                  
   ◈  │300 new stacks are held back. Before anything     
@@ -13,12 +13,12 @@
   ║ $ sudo qhost stack limits set --max-stacks 400   ║  
   ║   --max-new 300 --yes --output json              ║━ 
   ║                                                  ║  
-  ║                   > cancel <  [ yes, with sudo ] ║  
+  ║                   > Cancel <  [ Yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │● 2 unsaved changes          [ discard ]  [ save ]
+     │                                                  
+  »  │                                                  
+     │● 2 unsaved changes          [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

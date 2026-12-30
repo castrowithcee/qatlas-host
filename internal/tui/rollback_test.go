@@ -53,7 +53,7 @@ func TestRollbackIsOfferedOnlyOnSuccessfulUpdateRuns(t *testing.T) {
 	contains(t, m, "Back to the state before", updateRun)
 	// The action is named on the update run only.
 	send(m, "n")
-	contains(t, m, "back to before update")
+	contains(t, m, "Back to before update")
 }
 
 func TestRollbackFromDetailTakesTheNewestUpdateRun(t *testing.T) {
@@ -71,18 +71,18 @@ func TestRollbackDialogNamesBothConsequences(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	send(m, rollbackFromRuns...)
 	contains(t, m, "With data: Everything written since this update is lost.",
-		"Version only: The data stays", "with data", "version only")
+		"Version only: The data stays", "With data", "Version only")
 	de := newTestModel(t, i18n.German, returnBackend(), wideWidth, 40)
 	send(de, rollbackFromRuns...)
 	contains(t, de, "Mit Daten: Alles seit diesem Update",
-		"Nur Version: Die Daten bleiben", "mit Daten", "nur Version")
+		"Nur Version: Die Daten bleiben", "Mit Daten", "Nur Version")
 }
 
 func TestRollbackWithoutBackupOffersOnlyTheVersion(t *testing.T) {
 	b := noBackupBackend()
 	m := newSettingsModel(t, b)
 	send(m, rollbackFromRuns...)
-	contains(t, m, "made no backup", "version only")
+	contains(t, m, "made no backup", "Version only")
 	if shows(m.render(), "with data") {
 		t.Fatalf("data is offered without a backup:\n%s", m.render())
 	}
@@ -198,7 +198,7 @@ func TestRollbackAsRootShowsTheVersionsOfTheCheck(t *testing.T) {
 	b := returnBackend()
 	m := newSettingsModel(t, b)
 	send(m, rollbackFromRuns...)
-	contains(t, m, "APP_VERSION: 2.0.0 -> 1.9.0", "DB_VERSION: 16.2 -> 16.1", "with data")
+	contains(t, m, "APP_VERSION: 2.0.0 -> 1.9.0", "DB_VERSION: 16.2 -> 16.1", "With data")
 	// The check asks with keep, so a missing backup does not hide the versions.
 	if want := []control.ReturnArgs{{Stack: "demo-stack", Run: updateRun, Data: control.ReturnKeepData}}; !slices.Equal(b.checks, want) {
 		t.Fatalf("checks %v", b.checks)

@@ -1,16 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Host › Dienste                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ öffnen  ⌕ Suchen  Menü  ⇄ Neu laden  Zurück          ↯ Aktionen  ⍰ Hilfe 
- [◎] │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG       
-  ▣  │  ─────────────────────────────────────────────────────────────────────── 
-  ◈  │  demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batc… 
-  ◷  │  demo-web.service    läuft           ja               Demo web server    
-  ▦  │> qhost-hook.service  läuft           ja               von Qatlas Host v… 
-  ◌  │  ssh.service         läuft           ja               OpenBSD Secure Sh… 
-  ▤  │  demo-idle.service   gestoppt        nein             Demo idle service  
-     │                                                                          
-     │                                                                          
-     │                                                                          
+  ◉  │ Öffnen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
+ [◎] │ ⇤ Zurück                                                                 
+  ▣  │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG       
+  ◈  │  ─────────────────────────────────────────────────────────────────────── 
+  ◷  │  demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batc… 
+  ▦  │  demo-web.service    läuft           ja               Demo web server    
+  ◌  │> qhost-hook.service  läuft           ja               von Qatlas Host v… 
+  ▤  │  ssh.service         läuft           ja               OpenBSD Secure Sh… 
+     │  demo-idle.service   gestoppt        nein             Demo idle service  
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +16,9 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │  qhost-hook.service ist ein Dienst von Qatlas Host, den es selbst        
-  »  │  verwaltet, deshalb bietet diese Seite dafür keine Aktion.               
+  ⚙  │                                                                          
+     │                                                                          
+  »  │  qhost-hook.service ist ein Dienst von Qatlas Host, den es selbst        
+     │  verwaltet, deshalb bietet diese Seite dafür keine Aktion.               
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

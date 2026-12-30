@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
   ▸ ▣ Security           ▐│          ────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◈ Backups            ▐│ ╔═ Add a stack folder ═════════════════════════════════════ × ═╗        poll failed: the w… 
@@ -15,7 +15,7 @@
         Proposals        ▐│ ║ fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000 ║                            
         Credentials      ▐│ ║ folder: /srv/clone-example                                   ║                            
         Maintenance wind…▐│ ║                                                              ║                            
-        Notifications    ▕│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Notifications    ▕│ ║                                   > Cancel <  [ Yes, do it ] ║                            
         Webhooks         ▕│ ╚══════════════════════════════════════════════════════════════╝                            
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             

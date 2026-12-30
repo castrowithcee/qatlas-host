@@ -1,19 +1,19 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ held back stacks  ➤ deploy  ⇩ update  pause  ⌕ check registries           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  ⚠ 300 new stacks in /srv/stacks-example are held back and wait for your decision. Over the 
-  ▸ ▣ Security            │  limit: 10 new stacks at once.                                                              
-  ▸ ◈ Backups             │          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
-  ▸ ◷ Monitoring          │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software            │  ▾ [ ] ■ /srv/local-example (0)   local                                 poll failed: the w… 
-  ▸ ◌ Network             │  ▾ [ ] ■ /srv/stacks-example (6)  clone                                 polled 2026-10-30 … 
-  ▾ ▤ Deployment          │>     [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
-       [Stacks]           │      [ ] mail-relay               3.1          up to date     pending   none                
-        Changes           │      [ ] old-tool                 -            unchecked      removed   none                
-        Runs              │      [ ] photo-album              2.0.1        error          rollback  1 error             
-        Containers        │      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  running   none                
-        Proposals         │      [ ] wiki                     1.41.0       unchecked      pinned    2 warnings          
-        Credentials       │                                                                                             
+  ▸ ◉ Overview            │ ❚ Held back stacks  ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Check registries       ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ⌕ Check all  Details  ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit             
+  ▸ ▣ Security            │  ⚠ 300 new stacks in /srv/stacks-example are held back and wait for your decision. Over the 
+  ▸ ◈ Backups             │  limit: 10 new stacks at once.                                                              
+  ▸ ◷ Monitoring          │          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
+  ▸ ▦ Software            │          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network             │  ▾ [ ] ■ /srv/local-example (0)   local                                 poll failed: the w… 
+  ▾ ▤ Deployment          │  ▾ [ ] ■ /srv/stacks-example (6)  clone                                 polled 2026-10-30 … 
+       [Stacks]           │>     [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
+        Changes           │      [ ] mail-relay               3.1          up to date     pending   none                
+        Runs              │      [ ] old-tool                 -            unchecked      removed   none                
+        Containers        │      [ ] photo-album              2.0.1        error          rollback  1 error             
+        Proposals         │      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  running   none                
+        Credentials       │      [ ] wiki                     1.41.0       unchecked      pinned    2 warnings          
         Maintenance wind… │                                                                                             
         Notifications     │                                                                                             
         Webhooks          │                                                                                             

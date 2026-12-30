@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Routen                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
   ◎  │  Route anlegen                                                           
   ▣  │                                                                          
   ◈  │Die Anfragen für die Domain gehen über HTTPS an einen Dienst eines Stacks 
@@ -15,10 +15,10 @@
      │Ziel                                                                     ▐
      │ ein Dienst eines Stacks                                               ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
-     │Stack                                                                    ▕
-     │ leer                                                                    ▕
-─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+─────│Stack                                                                    ▕
+  ⚙  │ leer                                                                    ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

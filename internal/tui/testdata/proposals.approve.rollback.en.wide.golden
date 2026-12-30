@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │  rollback                                                                            p-0030 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  why proposed: The update of the demo app broke the login.                                  
@@ -25,7 +25,7 @@
                           │ ║ !! Restoring discards everything written to the data since   ║                            
                           │ ║ that update. This cannot be undone.                          ║                            
                           │ ║                                                              ║                            
-                          │ ║                  [ Keep data ]  > cancel <  [!Restore data ] ║                            
+                          │ ║                  [ Keep data ]  > Cancel <  [!Restore data ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

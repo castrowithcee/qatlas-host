@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
   ▾ ◎ Host                │  Leitstelle einladen                                                                        
         Benutzer          │                                                                                             
         Gruppen           │Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden: Er darf dann über   
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

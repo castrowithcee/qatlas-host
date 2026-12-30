@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ commit  all ready  folder  files  ⌕ search  tick  menu  ⇄ reload  back    ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security           ▐││     ✗ Not every folder gives its changes.                                                 │
-  ▸ ◈ Backups            ▐││     The changes of /srv/local-example could not be read: cannot open the repository       │
-  ▸ ◷ Monitoring         ▐││     [ reload (R) ]                                                                        │
-  ▸ ▦ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Network            ▐│      STACK                        FOLDER               FILES  STATE                         
-  ▾ ▤ Deployment         ▐│      ──────────────────────────────────────────────────────────────────────                 
-        Stacks           ▐│> [x] ▾ demo-stack                 /srv/stacks-example  2      ready                         
-       [Changes]         ▐│  [x]     demo-stack/.env                                      modified                      
-        Runs             ▐│  [x]     demo-stack/compose.yaml                              modified                      
-        Containers       ▐│  [ ] ▸ mail-relay                 /srv/stacks-example  1      ready                         
-        Proposals        ▐│  [ ] ▸ shop, shop-worker          /srv/stacks-example  1      ready                         
-        Credentials      ▐│  [ ] ▸ wiki                       /srv/stacks-example  1      run under way                 
-        Maintenance wind…▐│  [ ] ▸ Other files                /srv/stacks-example  1      ready                         
+  ▸ ◉ Overview           ▐│ ✓ Commit  ⬚ All ready  ∓ Folder  Files  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ↯ Actions  ? Help 
+  ▸ ◎ Host               ▐│ ✕ Quit  ⇤ Back                                                                              
+  ▸ ▣ Security           ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◈ Backups            ▐││     ✗ Not every folder gives its changes.                                                 │
+  ▸ ◷ Monitoring         ▐││     The changes of /srv/local-example could not be read: cannot open the repository       │
+  ▸ ▦ Software           ▐││     [ Reload (R) ]                                                                        │
+  ▸ ◌ Network            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ▤ Deployment         ▐│      STACK                        FOLDER               FILES  STATE                         
+        Stacks           ▐│      ──────────────────────────────────────────────────────────────────────                 
+       [Changes]         ▐│> [x] ▾ demo-stack                 /srv/stacks-example  2      ready                        ▐
+        Runs             ▐│  [x]     demo-stack/.env                                      modified                     ▐
+        Containers       ▐│  [x]     demo-stack/compose.yaml                              modified                     ▐
+        Proposals        ▐│  [ ] ▸ mail-relay                 /srv/stacks-example  1      ready                        ▐
+        Credentials      ▐│  [ ] ▸ shop, shop-worker          /srv/stacks-example  1      ready                        ▐
+        Maintenance wind…▐│  [ ] ▸ wiki                       /srv/stacks-example  1      run under way                ▕
         Notifications    ▕│╭─ demo-stack ────────────────────────────────────────────────────────────────────── ready ─╮
         Webhooks         ▕││ /srv/stacks-example                                                                       │
 ──────────────────────────││ + commits these files as one commit, pushes it where the folder has a remote, and rolls   │

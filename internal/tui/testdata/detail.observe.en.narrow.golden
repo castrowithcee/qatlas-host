@@ -1,13 +1,18 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log  clear settings  back      ↯ actions  ⍰ help 
-  ◎  │  mail-relay                                     ▐
-  ▣  │                                                 ▐
-  ◈  │  mode         manual                            ▐
-  ◷  │  state        observed until 12:00              ▐
-  ▦  │  findings     none                              ▐
-  ◌  │  Observation  update bbbbbbbbbbbb until 12:00, …▐
- [▤] │  Update       APP_VERSION from 1.0.0 to 2.0.0   ▐
+  ◉  │ ▯ Log  ⌫ Clear settings        ↯ Actions  ? Help 
+  ◎  │ ⌕ Check registries  ✎ Update rules  ▬ Backup     
+  ▣  │ ▯ Compose  + Set secret  ⌫ Delete secret         
+  ◈  │ Restore backup  ⬚ Checks  ◿ Files  ◙ Grant       
+  ◷  │ ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit 
+  ▦  │ ⇤ Back                                           
+  ◌  │  mail-relay                                     ▐
+ [▤] │                                                 ▐
+     │  mode         manual                            ▐
+     │  state        observed until 12:00              ▐
+     │  findings     none                              ▐
+     │  Observation  update bbbbbbbbbbbb until 12:00, …▐
+     │  Update       APP_VERSION from 1.0.0 to 2.0.0   ▐
      │    A failure until the end gets a restart. If it▐
      │    persists, Qatlas Host rolls the update back  ▐
      │    with the backup, and data written since the  ▐
@@ -29,19 +34,14 @@
      │╭─ Secrets ─────────────────────────────────────╮▐
      ││ No secrets.                                   │▐
      │╰───────────────────────────────────────────────╯▐
-     │╭─ Webhooks ────────────────────────────────────╮▐
-     ││ No webhook receiver is set up. Set it up      │▐
-     ││ under Deployment > Webhooks.                  │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Grants ──────────────────────────────────────╮▐
-     ││ A grant applies to the user and to every      │▐
-     ││ agent working under the account of the user.  │▐
-     ││ No grants for this stack. z grants an action  │▐
-     ││ on it.                                        │▕
+     │╭─ Webhooks ────────────────────────────────────╮▕
+     ││ No webhook receiver is set up. Set it up      │▕
+     ││ under Deployment > Webhooks.                  │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Backups ─────────────────────────────────────╮▕
-─────││ No backups.                                   │▕
-  ⚙  │╰───────────────────────────────────────────────╯▕
-  »  │╭─ Last runs ───────────────────────────────────╮▕
+─────│╭─ Grants ──────────────────────────────────────╮▕
+  ⚙  ││ A grant applies to the user and to every      │▕
+     ││ agent working under the account of the user.  │▕
+  »  ││ No grants for this stack. z grants an action  │▕
+     ││ on it.                                        │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:00

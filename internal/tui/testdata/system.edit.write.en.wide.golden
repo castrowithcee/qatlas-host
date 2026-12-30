@@ -1,13 +1,13 @@
 [90m◆ Qatlas Host  v1.2.3                                                                                                   [m
 [90m──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────[m
-[90m  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help [m
+[90m  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help [m
 [90m  ▾ ◎ Host                │  root / srv / media                                                                         [m
-[90m        Users             │ ⌕ motd.txt                                                                                  [m
-[90m        Groups            │─────────────────────────────────────────────────────────────────────────────────────────────[m
-[90m        Folders           │  NAME      SIZE  MODIFIED          RIGHTS     OWNER                                         [m
-[90m        Proposals         │  ──────────────────────────────────────────────────                                         [m
-[90m        Changes           │> motd.txt   9 B  2026-11-02 09:00  rw-r--r--  ada                                           [m
-[90m        Log               │                                                                                             [m
+[90m        Users             │╭───────────────────────────────────────────────────────────────────────────────────────────╮[m
+[90m        Groups            ││ ⌕ motd.txt                                                                                │[m
+[90m        Folders           │╰───────────────────────────────────────────────────────────────────────────────────────────╯[m
+[90m        Proposals         │    NAME      SIZE  MODIFIED          RIGHTS     OWNER                                       [m
+[90m        Changes           │    ──────────────────────────────────────────────────                                       [m
+[90m        Log               │> ▯ motd.txt   9 B  2026-11-02 09:00  rw-r--r--  ada                                         [m
 [90m        Updates           │                                                                                             [m
 [90m        Control stations  │                                                                                             [m
 [90m        Services          │                                                                                             [m
@@ -20,7 +20,7 @@
 [90m  ▸ ▤ Deployment          │ [m[34m│[m [90mRuns with sudo, goes into the journal and can be undone.[m     [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m [90m$ [m[90m[builtin] file-write /srv/media/motd.txt < <content>[m       [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m                                                              [34m│[m[90m                            [m
-[90m                          │ [m[34m│[m                               [1;44m  [m[1;44mcancel  [m  [7m  [m[7myes, with sudo  [m [34m│[m[90m                            [m
+[90m                          │ [m[34m│[m                               [1;44m  [m[1;44mCancel  [m  [7m  [m[7mYes, with sudo  [m [34m│[m[90m                            [m
 [90m                          │ [m[34m╰──────────────────────────────────────────────────────────────╯[m[90m                            [m
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m

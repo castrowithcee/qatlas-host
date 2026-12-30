@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▾ ◎ Host                │      NAME         GID    MITGLIEDER                                                         
         Benutzer          │      ──────────────────────────────                                                         
        [Gruppen]          │  ▾ ■ Gruppen (5)                                                                            
@@ -21,7 +21,7 @@
                           │ ║ Journal und lässt sich rückgängig machen.                    ║                            
                           │ ║ $ groupmod -n studio media                                   ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

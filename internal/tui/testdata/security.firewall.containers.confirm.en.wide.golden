@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Security            ││ Firewall: ufw                                                                            │ 
         Assessment        ││ Who leads it: Qatlas Host can lead it                                                    │ 
@@ -25,7 +25,7 @@
                           │ ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║                            
                           │ ║ $ ufw reload                                                 ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

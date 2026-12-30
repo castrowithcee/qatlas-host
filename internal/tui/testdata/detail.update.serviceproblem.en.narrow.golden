@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ edit  discard                                          ↯ actions  ⍰ help 
+  ◉  │ Edit  ⇤ Discard                                        ↯ Actions  ? Help 
   ◎  │  Update rules of a stack                                                 
   ▣  │                                                                          
   ◈  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
@@ -15,10 +15,10 @@
      │ field.                                                                  ▕
      │ Changelog repositories                                                  ▐
      │ APP_VERSION → example/app                                               ▐
-     │─────────────────────────────────────────────────────────────────────────▐
+─────│─────────────────────────────────────────────────────────────────────────▐
+  ⚙  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● 1 unsaved change                                   [ discard ]  [ save ]
+  »  │                                                                          
+     │● 1 unsaved change                                   [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

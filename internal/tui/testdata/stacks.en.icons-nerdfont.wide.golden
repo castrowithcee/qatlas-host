@@ -1,14 +1,14 @@
  Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸  Security           ▕│ 󰒊 deploy  󰇚 update  󰏤 pause   check registries   check all  details     󱐋 actions   help 
-  ▸  Backups            ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
-  ▸  Monitoring         ▐│      ───────────────────────────────────────────────────────────────────────────            
-  ▸  Software           ▐│> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
-  ▸  Network            ▕│  [ ] mail-relay   3.1          up to date     man · major   pending   none                  
-  ▾  Deployment         ▕│  [ ] old-tool     -            unchecked      -             removed   none                  
-       [Stacks]          ▕│  [ ] photo-album  2.0.1        error          auto · major  rollback  1 error               
-──────────────────────────│  [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                  
-     Settings            │  [ ] wiki         1.41.0       unchecked      none          pinned    2 warnings            
-  « Collapse              │                                                                                             
+  ▸  Security           ▕│ 󰒊 Deploy  󰇚 Update  󰏤 Pause   Check registries   Check all  Details     󱐋 Actions   Help 
+  ▸  Backups            ▐│  Search  Tick  󰐕 Add  󰥥 Import  󰍜 Menu  󰑐 Reload  󰅖 Quit                                   
+  ▸  Monitoring         ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸  Software           ▐│      ───────────────────────────────────────────────────────────────────────────            
+  ▸  Network            ▕│> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
+  ▾  Deployment         ▕│  [ ] mail-relay   3.1          up to date     man · major   pending   none                  
+       [Stacks]          ▕│  [ ] old-tool     -            unchecked      -             removed   none                  
+──────────────────────────│  [ ] photo-album  2.0.1        error          auto · major  rollback  1 error               
+     Settings            │  [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                  
+  « Collapse              │  [ ] wiki         1.41.0       unchecked      none          pinned    2 warnings            
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

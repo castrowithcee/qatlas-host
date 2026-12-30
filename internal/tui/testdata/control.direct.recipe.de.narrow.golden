@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen         ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
   ◎  │  Rezept installieren oder einstellen             
   ▣  │                                                  
   ◈  │Installiert ein Software-Rezept oder stellt das   
@@ -35,10 +35,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+  ⚙  │                                                  
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

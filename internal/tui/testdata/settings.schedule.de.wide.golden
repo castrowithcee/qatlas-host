@@ -1,34 +1,34 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+  ▸ ◉ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▾ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Suchen…                                                                                       ║          
-        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Vo║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
-        Än║   Allgemein        │                                                                             ║          
-        Pr║ > Zeitplan         │  Anker                                          > 01:00_                    ║          
-        Up║   Host-Kanäle      │  HH:MM, Beginn des Backups. Deployment und Updates folgen                   ║          
-        Le║   Speicher         │                                                                             ║          
-        Di║   Bereiche         │  Abstand                                          2h                        ║          
-        Pr║                    │  zwischen zwei Plätzen, 15m bis 8h, etwa 2h                                 ║          
-  ▸ ▣ Sich║                    │                                                                             ║          
-  ▸ ◈ Back║                    │  Tage                                             sun                       ║          
-  ▸ ◷ Über║                    │  daily oder Wochentage wie mon,thu. Gilt für jeden Platz                    ║          
-  ▸ ▦ Soft║                    │                                                                             ║          
-  ▸ ◌ Netz║                    │  Dauer                                            2h                        ║          
-  ▸ ▤ Depl║                    │  wie lange der Platz Deployment offen bleibt, 1m bis 12h, etwa 2h           ║          
-          ║                    │                                                                             ║          
-          ║                    │  Zeitzone                                         UTC                       ║          
-          ║                    │  local oder ein IANA-Name wie Europe/Berlin                                 ║          
-          ║                    │                                                                             ║          
-          ║                    │  Backup                                           01:00, so, noch nicht     ║          
-          ║                    │                                                   eingerichtet              ║          
-          ║                    │                                                                             ║          
-          ║                    │  Deployment                                       03:00, so, Dauer: 2h      ║          
-          ║                    │                                                                             ║          
-          ║                    │  Updates des Hosts                                05:00, so, noch nicht     ║          
-          ║                    │                                                   eingerichtet              ║─────────╮
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Or║ │ ⌕ Suchen…                                                                                    │ ║          
+        Vo║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Än║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+        Pr║   Allgemein        │                                                                             ║          
+        Up║ > Zeitplan         │  Anker                                          > 01:00_                   ▐║          
+        Le║   Host-Kanäle      │  HH:MM, Beginn des Backups. Deployment und Updates folgen                  ▐║          
+        Di║   Speicher         │                                                                            ▐║          
+        Pr║   Bereiche         │  Abstand                                          2h                       ▐║          
+  ▸ ▣ Sich║                    │  zwischen zwei Plätzen, 15m bis 8h, etwa 2h                                ▐║          
+  ▸ ◈ Back║                    │                                                                            ▐║          
+  ▸ ◷ Über║                    │  Tage                                             sun                      ▐║          
+  ▸ ▦ Soft║                    │  daily oder Wochentage wie mon,thu. Gilt für jeden Platz                   ▐║          
+  ▸ ◌ Netz║                    │                                                                            ▐║          
+  ▸ ▤ Depl║                    │  Dauer                                            2h                       ▐║          
+          ║                    │  wie lange der Platz Deployment offen bleibt, 1m bis 12h, etwa 2h          ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  Zeitzone                                         UTC                      ▐║          
+          ║                    │  local oder ein IANA-Name wie Europe/Berlin                                ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  Backup                                           01:00, so, noch nicht    ▐║          
+          ║                    │                                                   eingerichtet             ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  Deployment                                       03:00, so, Dauer: 2h     ▕║          
+          ║                    │                                                                            ▕║          
+          ║                    │                                                                            ▕║─────────╮
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │

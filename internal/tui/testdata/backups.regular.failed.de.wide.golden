@@ -1,22 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ einschalten  durchsuchen  zurückholen  Stack zurückholen  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││   ▾ ✗ Das letzte Backup ist gescheitert.                                                  │
-  ▾ ◈ Backups             ││     Letzter Lauf: fehlgeschlagen um 2026-03-04 10:00 nach 31s im Schritt backup           │
-        Ziele             ││     Fehler: repository is locked, the target /mnt/backup/restic is not reachable          │
-       [Regelmäßiges Ba…] ││     [ jetzt sichern (B) ]                                                                 │
-        Host wiederherst… │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Überwachung         │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▦ Software            ││   ▸ ✗ Die wöchentliche Prüfung des Backups ist gescheitert.                               │
-  ▸ ◌ Netzwerk            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▤ Deployment          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◉ Übersicht           │ ✚ Einschalten  ◿ Durchsuchen  Zurückholen  Stack zurückholen            ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ∓ Vergleichen  ► Jetzt sichern  ⊖ Ausschalten  ⇪ Exportieren  ⇓ Datei einspielen  ≣ Menü    
+  ▸ ▣ Sicherheit          │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▾ ◈ Backups             │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Ziele             ││   ▾ ✗ Das letzte Backup ist gescheitert.                                                  │
+       [Regelmäßiges Ba…] ││     Letzter Lauf: fehlgeschlagen um 2026-03-04 10:00 nach 31s im Schritt backup           │
+        Host wiederherst… ││     Fehler: repository is locked, the target /mnt/backup/restic is not reachable          │
+  ▸ ◷ Überwachung         ││     [ Jetzt sichern (B) ]                                                                 │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Netzwerk            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▤ Deployment          ││   ▸ ✗ Die wöchentliche Prüfung des Backups ist gescheitert.                               │
+                          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
                           ││   ▸ ⚠ Das regelmäßige Backup braucht deine Aufmerksamkeit.                                │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │╭───────────────────────────────────────────────────────────────────────────────────────────╮
                           ││     ⚠ Die Liste der Stände ist alt.                                                       │
                           ││     Der letzte Lauf hat die Liste nicht erneuert: the repository cannot be opened         │
-                          ││     [ jetzt sichern (B) ]                                                                 │
+                          ││     [ Jetzt sichern (B) ]                                                                 │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │╭─ Regelmäßiges Backup ───────────────────────────────────────────────────── eingeschaltet ─╮
                           ││ Ziel: disk (restic)                                                                       │
@@ -29,8 +31,6 @@
                           ││ die Liste der installierten Pakete. Von /usr/local fehlen die Dateien von Qatlas Host.    │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │                                                                                             
-                          │  Stände, wie der letzte Lauf sie sah, um 2026-03-04 01:00                                   
-                          │  Umfang, Ausnahmen und Aufbewahrung (zunächst 7 tägliche, 4 wöchentliche und 12 monatliche  
                           │  STAND     ZEIT              GRÖßE     NEUE DATEN                                           
                           │  ────────────────────────────────────────────────                                           
 ──────────────────────────│> a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                                            

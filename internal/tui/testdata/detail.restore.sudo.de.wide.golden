@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
@@ -23,7 +23,7 @@
         Benachrichtigung… ││║ $ sudo qhost stack backup restore --yes --output json --     ║                          │▕
         Webhooks          ││║   demo-stack 20261023T031000Z-4567cdef                       ║                          │▕
         Backups           ││║                                                              ║                          │▕
-        Limits            ││║                              > abbrechen <  [!ja, mit sudo ] ║                          │▕
+        Limits            ││║                              > Abbrechen <  [!Ja, mit sudo ] ║                          │▕
                           │╰╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▕
                           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
                           ││ API_SIGNING_KEY                                                                          │▕

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
  [◎] │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
   ▣  │      ─────────────────────────────────────────────────────────────────── 
   ◈  │  ▾ ■ Users (3)                                                           
@@ -13,12 +13,12 @@
      │  ║ undone.                                                      ║        
      │  ║ $ usermod -aG sudo,qhost cleo                                ║        
      │╭─║                                                              ║───────╮
-     ││ ║                               > cancel <  [ yes, with sudo ] ║       │
+     ││ ║                               > Cancel <  [ Yes, with sudo ] ║       │
      ││ ╚══════════════════════════════════════════════════════════════╝       │
-     ││ Further groups: media                                                  │
-     ││ Access: no administrator                                               │
-─────││ Login: unknown                                                         │
-  ⚙  ││ Login state and SSH keys are shown to root only.                       │
-  »  │╰────────────────────────────────────────────────────────────────────────╯
+─────││ Further groups: media                                                  │
+  ⚙  ││ Access: no administrator                                               │
+     ││ Login: unknown                                                         │
+  »  ││ Login state and SSH keys are shown to root only.                       │
+     │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

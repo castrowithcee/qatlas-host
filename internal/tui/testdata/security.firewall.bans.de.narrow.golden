@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Gesperrte Adressen              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊖ Sperre aufheben  ⌕ Suchen  Menü  Zurück            ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  fail2ban und CrowdSec laufen beide auf diesem Host. Beide lesen         
- [▣] │  dieselben Anmeldungen und können dieselbe Adresse sperren. Wer die      
-  ◈  │  Sperre in einem Werkzeug aufhebt, lässt die Sperre des anderen bestehen.
-  ◷  │  WERKZEUG  JAIL ODER SZENARIO    ADRESSE         SEIT                    
-  ▦  │  ────────────────────────────────────────────────────────────────        
-  ◌  │> fail2ban  sshd                  192.0.2.7       2026-10-30 09:00        
-  ▤  │  fail2ban  recidive              2001:db8::5     2026-10-30 09:00        
+  ◉  │ ⊖ Sperre aufheben  ⌕ Suchen  ≣ Menü  ↻ Neu laden     ↯ Aktionen  ? Hilfe 
+  ◎  │ ✕ Beenden  ⇤ Zurück                                                      
+ [▣] │  fail2ban und CrowdSec laufen beide auf diesem Host. Beide lesen         
+  ◈  │  dieselben Anmeldungen und können dieselbe Adresse sperren. Wer die      
+  ◷  │  Sperre in einem Werkzeug aufhebt, lässt die Sperre des anderen bestehen.
+  ▦  │  WERKZEUG  JAIL ODER SZENARIO    ADRESSE         SEIT                    
+  ◌  │  ────────────────────────────────────────────────────────────────        
+  ▤  │> fail2ban  sshd                  192.0.2.7       2026-10-30 09:00        
+     │  fail2ban  recidive              2001:db8::5     2026-10-30 09:00        
      │  CrowdSec  crowdsecurity/ssh-bf  198.51.100.9    -                       
      │  CrowdSec  cscli                 203.0.113.0/24  -                       
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │  Diese Adressen sperren fail2ban oder CrowdSec gerade.                   
+     │                                                                          
+  »  │                                                                          
+     │  Diese Adressen sperren fail2ban oder CrowdSec gerade.                   
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

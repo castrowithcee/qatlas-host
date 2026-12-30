@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
+  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
   ◎  │  rollback                                                         p-0030▐
   ▣  │                                                                         ▐
   ◈  │  why proposed: The update of the demo app broke the login.              ▐
@@ -15,10 +15,10 @@
      │    update run: r-0001                                                   ▐
      │                                                                         ▐
      │  Effect if applied now                                                  ▐
-     │    The stack demo would go back to the state before the update run r-   ▐
-     │    0001.                                                                ▐
-─────│    These versions would be set:                                         ▕
-  ⚙  │       APP_VERSION: 2.0.0 -> 1.9.0                                       ▕
-  »  │       DB_VERSION: 16.2 -> 16.1                                          ▕
+─────│    The stack demo would go back to the state before the update run r-   ▐
+  ⚙  │    0001.                                                                ▐
+     │    These versions would be set:                                         ▕
+  »  │       APP_VERSION: 2.0.0 -> 1.9.0                                       ▕
+     │       DB_VERSION: 16.2 -> 16.1                                          ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

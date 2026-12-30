@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✐ update rules  backup  compose  checks  zone  back    ↯ actions  ⍰ help 
-  ◎  │  Backup of a stack                                                       
-  ▣  │                                                                          
-  ◈  │  Backup of the stack demo-stack. Update rules, check and compose files   
-  ◷  │  stay as they are.                                                       
-  ▦  │                                                                          
-  ◌  │ Backups for this stack                                                  ▐
->[▤] │ on                                                                    ▾ ▐
+  ◉  │ ✎ Update rules  ▬ Backup  ▯ Compose  ⬚ Checks  Zone    ↯ Actions  ? Help 
+  ◎  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                         
+  ▣  │  Backup of a stack                                                       
+  ◈  │                                                                          
+  ◷  │  Backup of the stack demo-stack. Update rules, check and compose files   
+  ▦  │  stay as they are.                                                       
+  ◌  │                                                                          
+>[▤] │ Backups for this stack                                                  ▐
+     │ on                                                                    ▾ ▐
      │─────────────────────────────────────────────────────────────────────────▐
      │ Data directories                                                        ▐
      │ data/db                                                                 ▐
-     │─────────────────────────────────────────────────────────────────────────▐
-     │ Volumes                                                                 ▐
-     │  [x] app-data  [x] old-volume (!)  [ ] db-data                          ▕
      │─────────────────────────────────────────────────────────────────────────▕
-     │ Command                                                                 ▕
-     │ pg_dump, --clean                                                        ▕
+     │ Volumes                                                                 ▕
+     │  [x] app-data  [x] old-volume (!)  [ ] db-data                          ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                          
+  ⚙  │                                                                         ▕
+     │                                                                         ▕
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

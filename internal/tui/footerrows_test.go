@@ -37,7 +37,7 @@ func TestScrolledToTheEndShowsTheLastLine(t *testing.T) {
 					m := newTestModel(t, lang, demoBackend(), width, height)
 					send(m, c.keys...)
 					screen := m.render()
-					want := lastLine(c.lines(m, m.frame().Workspace(m.frameSpec()).Width-1))
+					want := lastLine(c.lines(m, m.frame().Workspace(m.styles, m.frameSpec()).Width-1))
 					if !strings.Contains(ansi.Strip(screen), want) {
 						t.Errorf("%s %s %dx%d: last line %q is hidden", c.name, name, width, height, want)
 					}

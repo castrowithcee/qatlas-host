@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + neue Gruppe  ✐ Mitglieder  ✎ umbenennen  löschen  ⌕ Suchen  Zurück    ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME         GID    MITGLIEDER                                                         
-        Benutzer          │      ──────────────────────────────                                                         
-       [Gruppen]          │  ▾ ■ Gruppen (5)                                                                            
-        Ordner            │>     ada          1000   ada                                                                
-        Vorschläge        │      ben          1001   ben                                                                
-        Änderungen        │      cleo         1002   cleo                                                               
-        Protokoll         │      media        1003   cleo                                                               
-        Updates           │      backup-ops   1004                                                                      
-        Leitstellen       │  ▾ ■ Systemgruppen (8)                                                                      
-        Dienste           │      root         0      root                                                               
-        Profile           │      daemon       1      daemon                                                             
-  ▸ ▣ Sicherheit          │      adm          4                                                                         
-  ▸ ◈ Backups             │      sudo         27     ada,ben                                                            
-  ▸ ◷ Überwachung         │      users        100                                                                       
-  ▸ ▦ Software            │      qhost        998    ada                                                                
-  ▸ ◌ Netzwerk            │      docker       999    ada                                                                
-  ▸ ▤ Deployment          │      nogroup      65534  nobody                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht           │ + Neue Gruppe  ✎ Mitglieder  ✐ Umbenennen  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↯ Aktionen  ? Hilfe 
+  ▾ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+        Benutzer          │      NAME         GID    MITGLIEDER                                                         
+       [Gruppen]          │      ──────────────────────────────                                                         
+        Ordner            │  ▾ ■ Gruppen (5)                                                                            
+        Vorschläge        │>     ada          1000   ada                                                                
+        Änderungen        │      ben          1001   ben                                                                
+        Protokoll         │      cleo         1002   cleo                                                               
+        Updates           │      media        1003   cleo                                                               
+        Leitstellen       │      backup-ops   1004                                                                      
+        Dienste           │  ▾ ■ Systemgruppen (8)                                                                      
+        Profile           │      root         0      root                                                               
+  ▸ ▣ Sicherheit          │      daemon       1      daemon                                                             
+  ▸ ◈ Backups             │      adm          4                                                                         
+  ▸ ◷ Überwachung         │      sudo         27     ada,ben                                                            
+  ▸ ▦ Software            │      users        100                                                                       
+  ▸ ◌ Netzwerk            │      qhost        998    ada                                                                
+  ▸ ▤ Deployment          │      docker       999    ada                                                                
+                          │      nogroup      65534  nobody                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▾ ◎ Host                │ ╔═ Change the host ════════════════════════════════════════ × ═╗S KEPT  LAST ACCESS         
         Users             │ ║ ⚠ Invite a control station (id: camp, role: propose, valid   ║─────────────────────────── 
         Groups            │>║   for 1h)?                                                   ║        2026-10-28 09:30:00 
@@ -33,7 +33,7 @@
                           │ ║   --own-server=profiles,recipes,services,stacks,updates      ║                            
                           │ ║   --keep-backup-keys=true                                    ║                            
                           │ ║                                                              ║                            
-──────────────────────────│ ║                               > cancel <  [!yes, with sudo ] ║                            
+──────────────────────────│ ║                               > Cancel <  [!Yes, with sudo ] ║                            
     ⚙ Settings            │ ╚══════════════════════════════════════════════════════════════╝                            
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

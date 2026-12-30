@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Systemprotokoll filtern                                                                    
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Die Einträge werden mit sudo qhost logs --full und diesen Werten gelesen. Ein leeres Feld    
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

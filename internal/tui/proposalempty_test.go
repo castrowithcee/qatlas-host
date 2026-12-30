@@ -68,7 +68,7 @@ func TestProposalApproveEmptyFolderWithoutAddressCreatesItAsRoot(t *testing.T) {
 	m := proposalOpen(t, b, true, 0)
 	send(m, "y")
 	contains(t, m, "Approve proposal p-0005 and apply these changes to "+emptyDir+"?", "no remote")
-	if strings.Contains(m.render(), "clone a repository") {
+	if strings.Contains(m.render(), "Clone a repository") {
 		t.Fatalf("the clone is offered:\n%s", m.render())
 	}
 	send(m, "w")
@@ -92,7 +92,7 @@ func TestProposalApproveEmptyFolderWithoutAddressCreatesItWithoutRoot(t *testing
 	says(t, m, "Approve proposal p-0005 and apply these changes to "+emptyDir+"?")
 	args := approveArgsOf("p-0005", "--expect-effect", effectExample)
 	showsCommand(t, m, args)
-	if strings.Contains(m.render(), "clone a repository") {
+	if strings.Contains(m.render(), "Clone a repository") {
 		t.Fatalf("the clone is offered:\n%s", m.render())
 	}
 	send(m, "y")

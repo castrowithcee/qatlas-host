@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  Step 4 of 18: Make sure that the old server is off                      
   ▣  │  Two servers with the same stacks, VPN keys and SSH keys disturb each    
  [◈] │  other. Switch the old one off before you go on.                         
@@ -13,12 +13,12 @@
      │  ║ $ sudo qhost backup restore-host done old-server-off         ║        
      │  ║   --output json                                              ║        
      │  ║                                                              ║        
-     │  ║                               > cancel <  [ yes, with sudo ] ║        
+     │  ║                               > Cancel <  [ Yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:00

@@ -20,7 +20,6 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/testwait"
-	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 const (
@@ -166,7 +165,7 @@ func testConfig(t testing.TB, env tuitest.Env, dir string, st *fakeStation) conf
 	if err != nil {
 		t.Fatal(err)
 	}
-	prefs := tuiparts.DefaultPrefs(schema)
+	prefs := uiprefs.Default(schema)
 	prefs.Language, prefs.MouseEnabled, prefs.RightClick = uiprefs.LanguageEnglish, true, true
 	if env.Language == i18n.German {
 		prefs.Language = uiprefs.LanguageGerman

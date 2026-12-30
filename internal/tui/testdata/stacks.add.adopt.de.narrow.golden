@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ abbrechen  weiter          ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊗ Abbrechen  ✓ Weiter        ↯ Aktionen  ? Hilfe 
   ◎  │  ⚠ Den Klon /srv/clone-example mit der Adresse  ▐
   ▣  │    ssh://git.example.test/ops/stacks.git        ▐
   ◈  │    übernehmen?                                  ▐
@@ -15,10 +15,10 @@
      │    Eigentümer: admin, Gruppe: admin, Modus: 0755▐
      │    der Dienst kann ihn schreiben: nein          ▐
      │    Rechte werden gesetzt: ja                    ▕
-     │    der Dienst kann .git schreiben: nein         ▕
-     │                                                 ▕
-─────│  Stacks (1)                                     ▕
-  ⚙  │    wiki (Ordner wiki)                           ▕
-  »  │      funktioniert: deploy                       ▕
+─────│    der Dienst kann .git schreiben: nein         ▕
+  ⚙  │                                                 ▕
+     │  Stacks (1)                                     ▕
+  »  │    wiki (Ordner wiki)                           ▕
+     │      funktioniert: deploy                       ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

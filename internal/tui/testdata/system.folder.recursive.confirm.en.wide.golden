@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▾ ◎ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
         Users             ││ Type: folder                                                                              │
         Groups            ││ Owner cleo may: read and write                                                            │
@@ -22,7 +22,7 @@
                           │ ║ $ chmod -R -- u=rwX,g=rX,o= /srv/media                       ║                            
                           │ ║ $ [builtin] folder-acl-group /srv/media recursive            ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▾ ◎ Host                │╭─ /etc/demo ───────────────────────────────────────────────────────────────────────────────╮
         Benutzer          ││ Art: Ordner                                                                               │
         Gruppen           ││ Besitzer cleo darf: lesen und schreiben                                                   │
@@ -23,7 +23,7 @@
                           │ ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║                            
                           │ ║ $ [builtin] folder-acl-group /etc/demo once                  ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

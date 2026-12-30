@@ -35,9 +35,9 @@ func TestBackupsPageShowsTheSwitchOfTheHost(t *testing.T) {
 		want []string
 		not  []string
 	}{
-		{"on", hostBackupsOnInfo, []string{"Backups", "before a run changes it", "switch off"}, []string{"switch on", "not usable"}},
-		{"off", hostBackupsOffInfo, []string{"off for all stacks", "only the commit", "switch on"}, []string{"switch off"}},
-		{"unusable", hostBackupsBadInfo, []string{"cannot be used", "is malformed", "left as it is"}, []string{"switch off", "switch on"}},
+		{"on", hostBackupsOnInfo, []string{"Backups", "before a run changes it", "Switch off"}, []string{"Switch on", "not usable"}},
+		{"off", hostBackupsOffInfo, []string{"off for all stacks", "only the commit", "Switch on"}, []string{"Switch off"}},
+		{"unusable", hostBackupsBadInfo, []string{"cannot be used", "is malformed", "left as it is"}, []string{"Switch off", "Switch on"}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			m := newTestModel(t, i18n.English, hostBackupBackend(tt.info)(), 160, 24)
@@ -156,7 +156,7 @@ func TestBackupsRefusedWriteIsShownAndKeepsTheFile(t *testing.T) {
 	if toldFailure(m) == "" {
 		t.Fatal("no failure shown")
 	}
-	contains(t, m, "switch off")
+	contains(t, m, "Switch off")
 }
 
 func TestGoldenSettingsBackupsOn(t *testing.T) {

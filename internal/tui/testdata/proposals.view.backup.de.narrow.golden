@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Stack sichern                                                    p-0030 
-  ▣  │                                                                          
-  ◈  │  Begründung: before the release                                          
-  ◷  │                                                                          
-  ▦  │  von          ana (1001)                                                 
-  ◌  │  eingereicht  10-30 15:00                                                
- [▤] │  läuft ab     11-13 15:00                                                
-     │  Zustand      offen                                                      
-     │                                                                          
-     │  Vorgeschlagen                                                           
-     │    Stack: demo                                                           
-     │                                                                          
-     │  Wirkung bei Anwendung jetzt                                             
-     │    Der Stack demo wird angehalten, seine Datenordner und Volumes werden  
-     │    gesichert, dann wird er wieder gestartet. Während der Sicherung steht 
-     │    er still, das kann lange dauern. An seinen Dateien ändert sich        
-─────│    nichts.                                                               
-  ⚙  │    Der Stack hat jetzt 2 Backups. Danach werden die Backups über seine   
-  »  │    Aufbewahrungsgrenzen hinaus endgültig gelöscht, die ältesten zuerst.  
+  ◉  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ◎  │ ✕ Beenden  ⇤ Zurück                                                      
+  ▣  │  Stack sichern                                                    p-0030▐
+  ◈  │                                                                         ▐
+  ◷  │  Begründung: before the release                                         ▐
+  ▦  │                                                                         ▐
+  ◌  │  von          ana (1001)                                                ▐
+ [▤] │  eingereicht  10-30 15:00                                               ▐
+     │  läuft ab     11-13 15:00                                               ▐
+     │  Zustand      offen                                                     ▐
+     │                                                                         ▐
+     │  Vorgeschlagen                                                          ▐
+     │    Stack: demo                                                          ▐
+     │                                                                         ▐
+     │  Wirkung bei Anwendung jetzt                                            ▐
+─────│    Der Stack demo wird angehalten, seine Datenordner und Volumes werden ▐
+  ⚙  │    gesichert, dann wird er wieder gestartet. Während der Sicherung steht▐
+     │    er still, das kann lange dauern. An seinen Dateien ändert sich       ▐
+  »  │    nichts.                                                              ▐
+     │    Der Stack hat jetzt 2 Backups. Danach werden die Backups über seine  ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

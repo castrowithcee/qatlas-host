@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  continue             ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel  ✓ Continue           ↯ Actions  ? Help 
   ◎  │  ⚠ Clone a repository into /srv/new-example?    ▐
   ▣  │                                                 ▐
   ◈  │  Next the SSH address is asked and the host key ▐
@@ -15,10 +15,10 @@
      │    owner: root, group: root, mode: 0755         ▐
      │    the service can write it: no                 ▐
      │    permissions are set: no                      ▐
-     │                                                 ▐
-     │  Changes after yes                              ▕
-─────│    The folder is created with owner root:root   ▕
-  ⚙  │    and mode 0755.                               ▕
-  »  │    The host key is stored and the repository is ▕
+─────│                                                 ▐
+  ⚙  │  Changes after yes                              ▕
+     │    The folder is created with owner root:root   ▕
+  »  │    and mode 0755.                               ▕
+     │    The host key is stored and the repository is ▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

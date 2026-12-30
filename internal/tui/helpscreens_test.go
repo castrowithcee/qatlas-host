@@ -128,15 +128,15 @@ func offers(t *testing.T, m *Model, labels ...string) {
 
 // barText is the action bar at the top: the line above the content.
 func barText(m *Model) string {
-	room := m.frame().Workspace(m.frameSpec())
-	return strings.Split(m.render(), "\n")[room.Y-1]
+	room := m.frame().Workspace(m.styles, m.frameSpec())
+	return strings.Join(strings.Split(m.render(), "\n")[2:room.Y], "\n")
 }
 
 // footerText are the lines of the footer, up to two.
 func footerText(m *Model) string {
 	spec := m.frameSpec()
 	lines := strings.Split(strings.TrimRight(m.render(), "\n"), "\n")
-	room := m.frame().Workspace(spec)
+	room := m.frame().Workspace(m.styles, spec)
 	return strings.Join(lines[max(len(lines)-2, room.Y+room.Height):], "\n")
 }
 
@@ -151,7 +151,7 @@ func TestTheActionBarOpensTheHelpFromEveryPart(t *testing.T) {
 		m := newSettingsModel(t, settingsBackend())
 		m.mouseOn = true
 		send(m, keys...)
-		clickOn(t, m, " help ")
+		clickOn(t, m, " Help ")
 		if !m.helpOpen {
 			t.Errorf("%s: a click on the help opened nothing: %q", name, barText(m))
 		}
@@ -160,7 +160,7 @@ func TestTheActionBarOpensTheHelpFromEveryPart(t *testing.T) {
 
 func TestTheHeaderCarriesNoKeyHint(t *testing.T) {
 	m := newActionModel(t, demoBackend())
-	if h := headerLine(m); strings.Contains(h, "help") || strings.Contains(h, "[?]") || strings.Contains(h, "keys") {
+	if h := headerLine(m); strings.Contains(h, "Help") || strings.Contains(h, "[?]") || strings.Contains(h, "keys") {
 		t.Errorf("the header names a key: %q", h)
 	}
 }
@@ -191,7 +191,7 @@ func TestQuestionMarkInADialogInputTypesAndFooterNamesF9(t *testing.T) {
 	if m.helpOpen || d.Value() != "?" {
 		t.Fatalf("help %v, input %q", m.helpOpen, d.Value())
 	}
-	if f := barText(m); !strings.Contains(f, "help") {
+	if f := barText(m); !strings.Contains(f, "Help") {
 		t.Errorf("bar over a dialog input: %q", f)
 	}
 }

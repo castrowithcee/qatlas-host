@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ close  approve                                                          ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⊗ Close  ✓ Approve                                                        ↯ Actions  ? Help 
   ▾ ◎ Host                │  ⚠ Why proposed: “The new web hosts.” Proposal h-0010 from control station office           
         Users             │                                                                                             
         Groups            │  Yes compares the host with the profile through sudo and shows every change with its        

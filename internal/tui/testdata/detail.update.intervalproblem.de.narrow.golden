@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
   ◎  │  Update-Regeln eines Stacks                                              
   ▣  │                                                                          
   ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
@@ -15,10 +15,10 @@
      │ Korrigiere das Feld.                                                    ▐
      │ Tag-Filter                                                              ▐
      │ APP_VERSION → ^1\.[0-9.]+$                                              ▐
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ⚙  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+  »  │                                                                          
+     │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

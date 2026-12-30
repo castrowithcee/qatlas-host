@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ toggle  discard                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│ Toggle  ⇤ Discard                                                         ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  Choose unclear files                                                                       
   ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│Files to take                                                                                
@@ -19,6 +19,6 @@
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,21 +1,21 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Angehaktes wiederherstellen  auslassen  markieren  Menü  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Schritt 12 von 18: Stacks mit ihren Daten                                                  
-  ▸ ▣ Sicherheit          │  Holt Ordner, Volumes und Datenbanken der Stacks zurück und startet sie.                    
-  ▾ ◈ Backups             │                                                                                             
-        Ziele             │  Du hast noch nicht bestätigt, dass der alte Server aus ist (Schritt 4). Solange er läuft,  
-        Regelmäßiges Bac… │  stören sich beide Server hier.                                                             
-       [Host wiederhers…] │  Mache besser zuerst diese Schritte:                                                        
-  ▸ ◷ Überwachung         │    Deploy-Dienste und Quellen                                                               
-  ▸ ▦ Software            │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │          EINTRAG  GUT ZU WISSEN                                                             
+  ▸ ◉ Übersicht           │ Angehaktes wiederherstellen  ⇥ Auslassen  Markieren  ≣ Menü             ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ▣ Sicherheit          │  Schritt 12 von 18: Stacks mit ihren Daten                                                  
+  ▾ ◈ Backups             │  Holt Ordner, Volumes und Datenbanken der Stacks zurück und startet sie.                    
+        Ziele             │                                                                                             
+        Regelmäßiges Bac… │  Du hast noch nicht bestätigt, dass der alte Server aus ist (Schritt 4). Solange er läuft,  
+       [Host wiederhers…] │  stören sich beide Server hier.                                                             
+  ▸ ◷ Überwachung         │  Mache besser zuerst diese Schritte:                                                        
+  ▸ ▦ Software            │    Deploy-Dienste und Quellen                                                               
+  ▸ ◌ Netzwerk            │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
+  ▸ ▤ Deployment          │                                                                                             
+                          │          EINTRAG  GUT ZU WISSEN                                                             
                           │          ────────────────────────────────────────────────────────────────────               
                           │  ▾ Stacks                                                                                   
                           │      [x] shop     ist hier gestoppt                                                         
                           │>     [ ] blog     läuft hier schon: Die Wiederherstellung ERSETZT seine Daten               
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

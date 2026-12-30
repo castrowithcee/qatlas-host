@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + add route  remove route  zone  menu  ⇄ reload  ✕ quit                   ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ + Add route  ⌫ Remove route  Zone  ≣ Menu  ↻ Reload  ✕ Quit               ↯ Actions  ? Help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││     ⚠ Not every route could be read.                                                      │
   ▸ ◈ Backups             ││     the stacks could not be read: no answer                                               │
-  ▸ ◷ Monitoring          ││     [ reload (R) ]                                                                        │
+  ▸ ◷ Monitoring          ││     [ Reload (R) ]                                                                        │
   ▾ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Recipes           │  DOMAIN              GOES TO                               CERTIFICATE        STATE         
 >      [Routes]           │  ─────────────────────────────────────────────────────────────────────────────────────────  

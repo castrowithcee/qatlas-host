@@ -1,17 +1,17 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht           │ öffnen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                            ↯ Aktionen  ⍰ Hilfe 
+  ▾ ◉ Übersicht           │ Öffnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                        ↯ Aktionen  ? Hilfe 
        [Übersicht]        │  Host ──────────────────────────────────────────────────────────────────────────────────────
         Vo╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-  ▸ ◎ Host║  ⌕ Suchen…                                                                                       ║          
-  ▸ ▣ Sich║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║──────────
-  ▸ ◈ Back║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
-  ▸ ◷ Über║   Allgemein        │                                                                             ║          
-  ▸ ▦ Soft║   Zeitplan         │  Deployment                                     > ausgeblendet           ▾  ║          
-  ▸ ◌ Netz║   Host-Kanäle      │  Deployment ist ausgeblendet, aber ein eingerichteter Deploy-Dienst deployt ║          
+  ▸ ◎ Host║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+  ▸ ▣ Sich║ │ ⌕ Suchen…                                                                                    │ ║──────────
+  ▸ ◈ Back║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◷ Über║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+  ▸ ▦ Soft║   Allgemein        │                                                                             ║          
+  ▸ ◌ Netz║   Zeitplan         │  Deployment                                     > ausgeblendet           ▾  ║          
+          ║   Host-Kanäle      │  Deployment ist ausgeblendet, aber ein eingerichteter Deploy-Dienst deployt ║          
           ║   Speicher         │  weiter im Zeitplan, und nichts wird entfernt.                              ║          
           ║ > Bereiche         │                                                                             ║          
-          ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
@@ -33,8 +33,8 @@
           ║                                                                                                  ║          
           ║                                                                                                  ║          
           ║ enter Auswählen  / Suchen  esc Schließen                                                         ║          
-──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
+          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
+                          │                                                                                             
+──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

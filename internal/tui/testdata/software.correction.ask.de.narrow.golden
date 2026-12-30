@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Rezepte                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                                                      ↯ Aktionen  ? Hilfe 
   ◎  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
   ▣  │  ║ ⚠ Die Korrektur für Testwerkzeug anwenden?                   ║─────── 
   ◈  │  ║                                                              ║eug fü… 
@@ -15,10 +15,10 @@
      │  ║   <content>                                                  ║        
      │  ║ $ systemctl try-restart -- demo-tool.service                 ║        
      │  ║ $ [builtin] recipe-state configure test-tool < <recorded     ║        
-     │  ║   state>                                                     ║        
-     │  ║                                                              ║        
-─────│  ║                              > abbrechen <  [ ja, mit sudo ] ║        
-  ⚙  │  ╚══════════════════════════════════════════════════════════════╝        
-  »  │                                                                          
+─────│  ║   state>                                                     ║        
+  ⚙  │  ║                                                              ║        
+     │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
+  »  │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

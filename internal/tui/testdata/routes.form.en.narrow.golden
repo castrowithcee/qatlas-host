@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Routes                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                ↯ actions  ⍰ help 
+  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
   ◎  │  Add a route                                                             
   ▣  │                                                                          
   ◈  │This sends the requests for the domain over HTTPS to one service of one   
@@ -15,10 +15,10 @@
      │Goes to                                                                  ▐
      │ a service of a stack                                                  ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
-     │Stack                                                                    ▕
-     │ empty                                                                   ▕
-─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+─────│Stack                                                                    ▕
+  ⚙  │ empty                                                                   ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

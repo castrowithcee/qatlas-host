@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ + add  follow host  ✐ edit  ⌖ send test  remove  menu  ⇄ reload  back     ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  This instance sends through its own channels below, not through those of the host.         
-  ▸ ▣ Security           ▐│  No notification channels. n adds one.                                                      
-  ▸ ◈ Backups            ▐│                                                                                             
+  ▸ ◉ Overview           ▐│ + Add  Follow host  ✎ Edit  ⨀ Send test  ⌫ Remove  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
+  ▸ ◎ Host               ▐│ ✕ Quit  ⇤ Back                                                                              
+  ▸ ▣ Security           ▐│  This instance sends through its own channels below, not through those of the host.         
+  ▸ ◈ Backups            ▐│  No notification channels. n adds one.                                                      
   ▸ ◷ Monitoring         ▐│                                                                                             
   ▸ ▦ Software           ▐│                                                                                             
   ▸ ◌ Network            ▐│                                                                                             

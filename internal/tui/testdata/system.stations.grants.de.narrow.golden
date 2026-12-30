@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ einschalten  Menü  ⇄ Neu laden  ✕ Beenden  Zurück    ↯ Aktionen  ⍰ Hilfe 
- [◎] │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ Einige Freigaben oder Ausführungen dieser Leitstelle fehlen      │
-  ◈  ││       hier.                                                            │
-  ◷  ││     rootless:away wurde nicht gefragt: not running. Freigaben und      │
-  ▦  ││     Ausführungen dort fehlen.                                          │
-  ◌  ││     [ Neu laden (R) ]                                                  │
-  ▤  │╰────────────────────────────────────────────────────────────────────────╯
+  ◉  │ Einschalten  ≣ Menü  ↻ Neu laden  ✕ Beenden          ↯ Aktionen  ? Hilfe 
+ [◎] │ ⇤ Zurück                                                                 
+  ▣  │╭────────────────────────────────────────────────────────────────────────╮
+  ◈  ││   ▾ ⚠ Einige Freigaben oder Ausführungen dieser Leitstelle fehlen      │
+  ◷  ││       hier.                                                            │
+  ▦  ││     rootless:away wurde nicht gefragt: not running. Freigaben und      │
+  ◌  ││     Ausführungen dort fehlen.                                          │
+  ▤  ││     [ Neu laden (R) ]                                                  │
+     │╰────────────────────────────────────────────────────────────────────────╯
      │  Berechtigungen der Leitstelle lab                                       
      │                                                                          
      │  BERECHTIGUNG                        ZUSTAND              BIS            
      │  ──────────────────────────────────────────────────────────────────      
      │  gone: Updates prüfen (system)       Stack fehlt          ohne Ende     ▕
      │> alle Stacks von rootless:demo       aus                  -             ▐
-     │                                                                          
-     │    Einschalten, damit diese Leitstelle alle Aktionen an allen Stacks von 
+─────│                                                                          
+  ⚙  │    Einschalten, damit diese Leitstelle alle Aktionen an allen Stacks von 
      │    rootless:demo, auch späteren, ohne Freigabe ausführen darf. Das       
-─────│    erlaubt nur ein Admin mit sudo auf diesem Host.                       
-  ⚙  │                                                                          
-  »  │  Ohne Freigabe ausgeführt                                                
+  »  │    erlaubt nur ein Admin mit sudo auf diesem Host.                       
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

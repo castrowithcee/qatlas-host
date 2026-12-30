@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ resolve  menu  ⇄ reload  ✕ quit  back                  ↯ actions  ⍰ help 
+  ◉  │ ✓ Resolve  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back            ↯ Actions  ? Help 
   ◎  │  stack handover: in                   m-00000000000000000000000000000002▐
   ▣  │                                                                         ▐
   ◈  │  stack            shop                                                  ▐
@@ -15,10 +15,10 @@
      │  expires          10-31 08:00                                           ▐
      │                                                                         ▐
      │  Compare the fingerprint and the checksum with what the other host shows▐
-     │  in Deployment > Proposals or in 'qhost stack handover list'. They must ▐
-     │  be the same.                                                           ▕
-─────│                                                                         ▕
-  ⚙  │  Note: the import broke off                                             ▕
-  »  │                                                                         ▕
+─────│  in Deployment > Proposals or in 'qhost stack handover list'. They must ▐
+  ⚙  │  be the same.                                                           ▕
+     │                                                                         ▕
+  »  │  Note: the import broke off                                             ▕
+     │                                                                         ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │  Datenordner anlegen                             
   ╔═ Datenordner anlegen ════════════════════════ × ═╗  
   ║ ⚠ Die fehlenden Datenordner des Stacks demo-     ║  
@@ -15,10 +15,10 @@
   ║ Modus: 0750                                      ║  
   ║   data/db                                        ║  
   ║   data/files                                     ║─ 
-  ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
-──╚══════════════════════════════════════════════════╝  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+──║                                                  ║  
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║  
+  ╚══════════════════════════════════════════════════╝  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

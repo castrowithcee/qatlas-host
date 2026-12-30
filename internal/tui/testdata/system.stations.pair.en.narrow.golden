@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                ↯ actions  ⍰ help 
+  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
  [◎] │  Pair with a host                                                        
   ▣  │                                                                          
   ◈  │Paste the token that the other host made. It stays hidden, is never       
@@ -15,10 +15,10 @@
      │ empty                                                                   ▐
      │─────────────────────────────────────────────────────────────────────────▐
      │Machine in qrelay                                                        ▕
-     │ empty                                                                   ▕
-     │─────────────────────────────────────────────────────────────────────────▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+─────│ empty                                                                   ▕
+  ⚙  │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

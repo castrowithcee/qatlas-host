@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Angehaktes wiederherstellen  auslassen  Zurück       ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Schritt 12 von 18: Stacks mit ihren Daten                               
-  ▣  │  Holt Ordner, Volumes und Datenbanken der Stacks zurück und startet sie. 
- [◈] │                                                                          
-  ◷  │  Du hast noch nicht bestätigt, dass der alte Server aus ist (Schritt 4). 
-  ▦  │  Solange er läuft, stören sich beide Server hier.                        
-  ◌  │  Mache besser zuerst diese Schritte:                                     
-  ▤  │    Deploy-Dienste und Quellen                                            
+  ◉  │ Angehaktes wiederherstellen  ⇥ Auslassen  Markieren  ↯ Aktionen  ? Hilfe 
+  ◎  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                 
+  ▣  │  Schritt 12 von 18: Stacks mit ihren Daten                               
+ [◈] │  Holt Ordner, Volumes und Datenbanken der Stacks zurück und startet sie. 
+  ◷  │                                                                          
+  ▦  │  Du hast noch nicht bestätigt, dass der alte Server aus ist (Schritt 4). 
+  ◌  │  Solange er läuft, stören sich beide Server hier.                        
+  ▤  │  Mache besser zuerst diese Schritte:                                     
+     │    Deploy-Dienste und Quellen                                            
      │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.     
      │                                                                          
      │          EINTRAG  GUT ZU WISSEN                                          
      │          ─────────────────────────────────────────────────────────────── 
      │  ▾ Stacks                                                                
      │      [x] shop     ist hier gestoppt                                      
-     │>     [ ] blog     läuft hier schon: Die Wiederherstellung ERSETZT seine… 
+─────│>     [ ] blog     läuft hier schon: Die Wiederherstellung ERSETZT seine… 
+  ⚙  │                                                                          
      │                                                                          
-     │                                                                          
-─────│                                                                          
-  ⚙  │  ausgelassen, wenn du es nicht anhakst                                   
-  »  │  läuft hier schon: Die Wiederherstellung ERSETZT seine Daten             
+  »  │  ausgelassen, wenn du es nicht anhakst                                   
+     │  läuft hier schon: Die Wiederherstellung ERSETZT seine Daten             
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:00

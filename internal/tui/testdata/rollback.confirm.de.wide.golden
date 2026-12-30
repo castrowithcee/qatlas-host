@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│  STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                   
   ▸ ▣ Sicherheit         ▐│  ────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◈ Backups            ▐│  web-shop     10-30 15:00  läuft                    manual    -      20261030T150000Z-0000… 
@@ -13,7 +13,7 @@
        [Läufe]           ▐│ ║ Updates wird eingespielt und der Stack startet auf den alten ║                            
         Container        ▐│ ║ Versionen. Danach ist der Stack festgehalten.                ║                            
         Vorschläge       ▐│ ║                                                              ║                            
-        Zugangsdaten     ▐│ ║                             > abbrechen <  [!ja, ausführen ] ║                            
+        Zugangsdaten     ▐│ ║                             > Abbrechen <  [!Ja, ausführen ] ║                            
         Wartungsfenster  ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             

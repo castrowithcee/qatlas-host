@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück             ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Kanal entfernen                                                                     p-0050 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Begründung: the channel is not read any more                                               
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

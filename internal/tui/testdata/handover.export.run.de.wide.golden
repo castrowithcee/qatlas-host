@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Stack-Übergabe: Export                                                              p-0030 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  von          Leitstelle office                                                             
@@ -24,7 +24,7 @@
                           │ ║   --confirm --expect-effect SHA256:effectfingerprintexample  ║                            
                           │ ║   --output json                                              ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

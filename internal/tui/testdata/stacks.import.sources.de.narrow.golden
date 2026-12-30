@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                    ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
   ◎  │  Einen Stack importieren                         
   ▣  │                                                  
   ◈  │Hier wird ein Stack aus dem Archiv eingerichtet,  
@@ -31,10 +31,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+  ⚙  │                                                  
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

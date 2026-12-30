@@ -54,7 +54,7 @@ func keptFile() backuptarget.KeptKeys {
 func TestBackupTargetsNameWhoKeepsEachKeyAndOfferToKeepTheOpenOnes(t *testing.T) {
 	m, f := keptModel(t, i18n.English, wideWidth, 40, keptFile())
 	screen := flat(m.render())
-	for _, want := range []string{"kept by office, open for lab", "kept by office, lab", "keep keys"} {
+	for _, want := range []string{"kept by office, open for lab", "kept by office, lab", "Keep keys"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the page lacks %q:\n%s", want, screen)
 		}
@@ -77,7 +77,7 @@ func TestBackupTargetsWithEveryKeyKeptOfferNothing(t *testing.T) {
 	kept := keptFile()
 	kept.Targets["disk"][demoRecipientLab] = "sealed-example"
 	m, _ := keptModel(t, i18n.English, wideWidth, 40, kept)
-	if screen := flat(m.render()); strings.Contains(screen, "keep keys") || strings.Contains(screen, "open for") {
+	if screen := flat(m.render()); strings.Contains(screen, "Keep keys") || strings.Contains(screen, "open for") {
 		t.Fatalf("the page offers to keep keys that are kept:\n%s", screen)
 	}
 	send(m, "v")
@@ -135,7 +135,7 @@ func TestControlHostViewShowsWhichBackupKeysAreKept(t *testing.T) {
 	m := controlModel(t, i18n.English, keysHost(), wideWidth, 60)
 	send(m, "enter")
 	screen := flat(m.render())
-	for _, want := range []string{"Backup keys", "kept since 2026-11-20", "open", "keep-keys"} {
+	for _, want := range []string{"Backup keys", "kept since 2026-11-20", "Open", "keep-keys"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the view lacks %q:\n%s", want, screen)
 		}

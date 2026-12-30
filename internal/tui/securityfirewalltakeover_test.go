@@ -52,7 +52,7 @@ func takeoverModel(t *testing.T, lang i18n.Lang, unclear bool, size ...int) (*Mo
 func TestFirewallPageSetsTheRulesNextToTheUFWRules(t *testing.T) {
 	m, _ := takeoverModel(t, i18n.English, false)
 	s := flat(m.render())
-	for _, w := range []string{"tcp dport 22 accept", "-> ufw allow 22/tcp", "-> ufw allow 443/tcp", "-> not needed: ufw blocks incoming connections by default too", "every rule can be taken over", "take over firewall"} {
+	for _, w := range []string{"tcp dport 22 accept", "-> ufw allow 22/tcp", "-> ufw allow 443/tcp", "-> not needed: ufw blocks incoming connections by default too", "every rule can be taken over", "Take over firewall"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the page lacks %q:\n%s", w, s)
 		}

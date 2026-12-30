@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Changelog-Repositories                                                                     
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Variable                                                                                     
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                               [ Verwerfen ]  [ übernehmen ] 
+  « Einklappen            │                                                               [ Verwerfen ]  [ Übernehmen ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge         
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │  Stack-Ordner                             p-0005 
   ▣  │                                                  
   ◈  │  Begründung: The demo stacks live in this folder 
@@ -21,10 +21,8 @@
   ║ Gib den Vorschlag erneut frei, um ihn im         ║  
   ║ aktuellen Stand zu prüfen.                       ║  
   ║                                                  ║  
-  ║                                    > schließen < ║  
+  ║                                    > Schließen < ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -35,6 +33,8 @@
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

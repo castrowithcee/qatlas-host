@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group  way  ⌾ show keys  menu  ⇄ reload  ✕ quit  back                     ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││   ▾ ✗ The host does not answer.                                                           │
   ▸ ◈ Backups             ││     The host key the host showed is not the one saved when it was paired. Nothing was     │
@@ -8,7 +8,7 @@
   ▸ ▦ Software            ││     reinstalled, or someone sits in between.                                              │
   ▸ ◌ Network             ││     Next step: Find out why the key changed. If you trust the change, pair the host again │
   ▸ ▤ Deployment          ││     under Host > Control stations. If not, do not use the host until you know.            │
-    ⌖[Control]            ││     [ reload (R) ]                                                                        │
+    ⌖[Control]            ││     [ Reload (R) ]                                                                        │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │  db.example.org:2222                                                                       ▐
                           │                                                                                            ▐

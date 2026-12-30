@@ -1,27 +1,27 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ freigeben  ⊘ ablehnen  ✐ Ablauf  Menü  ⇄ Neu laden  ✕ Beenden  Zurück   ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Dauerfreigabe                                                                       p-0020 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  von          ana (1001)                                                                    
-  ▸ ◷ Überwachung         │  eingereicht  10-30 18:00                                                                   
-  ▸ ▦ Software            │  läuft ab     11-13 18:00                                                                   
-  ▸ ◌ Netzwerk            │  Zustand      offen                                                                         
-  ▾ ▤ Deployment          │                                                                                             
-        Stacks            │  Vorgeschlagen                                                                              
-        Änderungen        │    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als dauerhafte Freigabe.     
-        Läufe             │    angefragter Ablauf: nach Ende von 2030-01-31 (UTC)                                       
-        Container         │    Begründung des Einreichers, wie geschrieben                                              
-       [Vorschläge]       │    > Our deploy bot restarts the demo app after each release.                               
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │  Wirkung bei Anwendung jetzt                                                                
-        Benachrichtigung… │    Ablauf der Freigabe: nach Ende von 2030-01-15 (UTC)                                      
-        Webhooks          │    Du hast diesen Ablauf gesetzt, er ist nicht der angefragte.                              
-        Backups           │    Backup des Stacks: eingerichtet                                                          
-        Limits            │    Prüfung des Stacks: nicht eingerichtet                                                   
+  ▸ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ✎ Ablauf  ≣ Menü  ↻ Neu laden  ✕ Beenden       ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⇤ Zurück                                                                                    
+  ▸ ▣ Sicherheit          │  Dauerfreigabe                                                                       p-0020 
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  von          ana (1001)                                                                    
+  ▸ ▦ Software            │  eingereicht  10-30 18:00                                                                   
+  ▸ ◌ Netzwerk            │  läuft ab     11-13 18:00                                                                   
+  ▾ ▤ Deployment          │  Zustand      offen                                                                         
+        Stacks            │                                                                                             
+        Änderungen        │  Vorgeschlagen                                                                              
+        Läufe             │    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als dauerhafte Freigabe.     
+        Container         │    angefragter Ablauf: nach Ende von 2030-01-31 (UTC)                                       
+       [Vorschläge]       │    Begründung des Einreichers, wie geschrieben                                              
+        Zugangsdaten      │    > Our deploy bot restarts the demo app after each release.                               
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │  Wirkung bei Anwendung jetzt                                                                
+        Webhooks          │    Ablauf der Freigabe: nach Ende von 2030-01-15 (UTC)                                      
+        Backups           │    Du hast diesen Ablauf gesetzt, er ist nicht der angefragte.                              
+        Limits            │    Backup des Stacks: eingerichtet                                                          
+                          │    Prüfung des Stacks: nicht eingerichtet                                                   
                           │    !! Ein Update, das mit dieser Freigabe startet, committet und pusht in die Quelle des    
                           │    Stacks.                                                                                  
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

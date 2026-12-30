@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │  mode      automatic, webhook                   ▐
@@ -32,7 +32,7 @@
   ║ A secret address is created. It is shown once    ║│▐
   ║ after this and cannot be read again.             ║╯▐
   ║                                                  ║╮▐
-  ║                       > cancel <  [ yes, do it ] ║│▐
+  ║                       > Cancel <  [ Yes, do it ] ║│▐
   ╚══════════════════════════════════════════════════╝╯▐
      │╭─ Grants ──────────────────────────────────────╮▐
      ││ A grant applies to the user and to every      │▐
@@ -55,10 +55,10 @@
      ││   20261029T020000Z-00000010                   │▕
      ││   compose pull failed: registry unreachable   │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Functions ───────────────────────────────────╮▕
-     ││ Deploy  works                                 │▕
-─────││   Compose starts the stack from compose.yaml  │▕
-  ⚙  ││ Update  works, automatic                      │▕
-  »  ││   the maintenance window updates APP_VERSION  │▕
+─────│╭─ Functions ───────────────────────────────────╮▕
+  ⚙  ││ Deploy  works                                 │▕
+     ││   Compose starts the stack from compose.yaml  │▕
+  »  ││ Update  works, automatic                      │▕
+     ││   the maintenance window updates APP_VERSION  │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

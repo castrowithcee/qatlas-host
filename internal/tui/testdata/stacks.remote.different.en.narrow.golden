@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  put and push         ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel  ✓ Put and push       ↯ Actions  ? Help 
   ◎  │  ⚠ Put the state of the host in /srv/local-     ▐
   ▣  │    example as one commit on branch main of      ▐
   ◈  │    ssh://git.example.test/ops/local-example.git ▐
@@ -15,10 +15,10 @@
      │    address: ssh://git.example.test/ops/local-   ▕
      │    example.git                                  ▕
      │    branch: main                                 ▕
-     │    commit: 111111111111                         ▕
-     │                                                 ▕
-─────│  Paths that differ (12)                         ▕
-  ⚙  │    demo/compose.yaml                            ▕
-  »  │    demo/.env                                    ▕
+─────│    commit: 111111111111                         ▕
+  ⚙  │                                                 ▕
+     │  Paths that differ (12)                         ▕
+  »  │    demo/compose.yaml                            ▕
+     │    demo/.env                                    ▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

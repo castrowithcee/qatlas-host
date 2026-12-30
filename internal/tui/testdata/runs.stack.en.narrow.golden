@@ -1,12 +1,12 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◎ ▕│ back to before update  back    ↯ actions  ⍰ help 
-  ▣ ▐│  Runs of demo-stack only. f shows all stacks.    
-  ◈ ▐│  STACK       STARTED      RESULT     TRIGGER     
-  ◷ ▐│  ───────────────────────────────────────────     
-  ▦ ▐│> demo-stack  10-30 14:02  succeeded  update      
-  ◌ ▐│  demo-stack  10-29 02:00  failed     poll        
- [▤]▐│                                                  
+  ◎ ▕│ Back to before update          ↯ Actions  ? Help 
+  ▣ ▐│ ▯ Service log  ▿  Log  ⌕  ◉  ≣  ↻  ✕  ⇤ Back     
+  ◈ ▐│  Runs of demo-stack only. f shows all stacks.    
+  ◷ ▐│  STACK       STARTED      RESULT     TRIGGER     
+  ▦ ▐│  ───────────────────────────────────────────     
+  ◌ ▐│> demo-stack  10-30 14:02  succeeded  update      
+ [▤]▐│  demo-stack  10-29 02:00  failed     poll        
 ─────│                                                  
   ⚙  │                                                  
   »  │                                                  

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
   ▸ ◎ Host                │  ⚠ Does the stack demo-stack go on, into the folder /srv/demo-stack, once you have read    ▐
   ▸ ▣ Security            │    what it may do on this host?                                                            ▐
   ▸ ◈ Backups             │                                                                                            ▐
@@ -26,15 +26,15 @@
                           │  Images (2)                                                                                ▐
                           │    demo/web:1.2: here already                                                              ▐
                           │    demo/db:9: NOT for this architecture                                                    ▐
-                          │                                                                                            ▕
-                          │  Data                                                                                      ▕
-                          │    12.0 MiB in all                                                                         ▕
+                          │                                                                                            ▐
+                          │  Data                                                                                      ▐
+                          │    12.0 MiB in all                                                                         ▐
                           │    Folder data                                                                             ▕
                           │    Volume demo-stack_db                                                                    ▕
                           │    Volume demo-stack_cache, which had no data yet                                          ▕
                           │                                                                                            ▕
-──────────────────────────│  Dumps (2)                                                                                 ▕
-    ⚙ Settings            │    postgres db: loaded into the database                                                   ▕
-  « Collapse              │    mysql: not loaded, qhost cannot load it into a database                                 ▕
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        
+                          │  Dumps (2)                                                                                 ▕
+                          │    postgres db: loaded into the database                                                   ▕
+──────────────────────────│    mysql: not loaded, qhost cannot load it into a database                                 ▕
+    ⚙ Settings            │                                                                                            ▕
+  « Collapse              │  Notes of the export (1)                                                                   ▕

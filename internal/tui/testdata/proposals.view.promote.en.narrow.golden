@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
+  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
   ◎  │  stack promote                                                    p-0020▐
   ▣  │                                                                         ▐
   ◈  │  from       ana (1001)                                                  ▐
@@ -15,10 +15,10 @@
      │                                                                         ▐
      │  Effect if applied now                                                  ▐
      │    The versions are read from the commit                                ▐
-     │    89abcdef0123456789abcdef0123456789abcdef that the source mail-relay  ▕
-     │    deployed last, not from its working copy. If it deploys another      ▕
-─────│    commit before the approval runs, nothing is applied.                 ▕
+     │    89abcdef0123456789abcdef0123456789abcdef that the source mail-relay  ▐
+     │    deployed last, not from its working copy. If it deploys another      ▐
+─────│    commit before the approval runs, nothing is applied.                 ▐
   ⚙  │    APP_VERSION: 1.4.2 -> 1.5.0                                          ▕
-  »  │    The image fingerprints are not compared (setting                     ▕
-─────┴──────────────────────────────────────────────────────────────────────────
-                                                                                
+     │    The image fingerprints are not compared (setting                     ▕
+  »  │    promote.compare_images is off).                                      ▕
+     │    Stack demo: a run starts that sets these versions. The new images are▕

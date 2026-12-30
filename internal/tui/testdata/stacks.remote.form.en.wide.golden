@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ discard                                                                   ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│ ⇤ Discard                                                                 ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  Add a remote                                                                               
   ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│SSH URL                                                                                      
@@ -19,6 +19,6 @@
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

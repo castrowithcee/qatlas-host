@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ turn on  menu  ⇄ reload  ✕ quit  back                  ↯ actions  ⍰ help 
+  ◉  │ Turn on  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back              ↯ Actions  ? Help 
  [◎] │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ Some grants or runs of this control station are missing here.    │
   ◈  ││     rootless:away was not asked: not running. Its grants and runs are  │
   ◷  ││     not shown.                                                         │
-  ▦  ││     [ reload (R) ]                                                     │
+  ▦  ││     [ Reload (R) ]                                                     │
   ◌  │╰────────────────────────────────────────────────────────────────────────╯
   ▤  │  Permissions of the control station lab                                  
      │                                                                          
@@ -15,10 +15,10 @@
      │> all stacks of rootless:demo       off          -                       ▐
      │                                                                          
      │    Turn on to let this control station run every action on every stack of
-     │    rootless:demo, also later ones, without an approval. Only an admin    
-     │    with sudo on this host allows this.                                   
-─────│                                                                          
-  ⚙  │  Run without an approval                                                 
-  »  │    2026-10-29 09:00  restart the stack: shop (system)  done              
+─────│    rootless:demo, also later ones, without an approval. Only an admin    
+  ⚙  │    with sudo on this host allows this.                                   
+     │                                                                          
+  »  │  Run without an approval                                                 
+     │    2026-10-29 09:00  restart the stack: shop (system)  done              
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

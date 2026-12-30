@@ -18,7 +18,7 @@ func demoGroupHosts() *fakeHosts {
 
 func TestControlGroupsStayFlatUntilAHostHasOne(t *testing.T) {
 	m := controlModel(t, i18n.English, demoHosts(), wideWidth, 30)
-	if strings.Contains(m.render(), "Without a group") || strings.Contains(m.render(), "rename group") {
+	if strings.Contains(m.render(), "Without a group") || strings.Contains(m.render(), "Rename group") {
 		t.Fatalf("a list without any group is sectioned or offers to rename one:\n%s", m.render())
 	}
 	m = controlModel(t, i18n.English, demoGroupHosts(), wideWidth, 30)
@@ -42,7 +42,7 @@ func TestControlSearchFindsTheGroupName(t *testing.T) {
 func TestControlGroupRowOffersOnlyRename(t *testing.T) {
 	m := controlModel(t, i18n.English, demoGroupHosts(), wideWidth, 30)
 	send(m, "home")
-	if s := m.render(); strings.Contains(s, "• group ") || !strings.Contains(s, " rename group ") {
+	if s := m.render(); strings.Contains(s, "• group ") || !strings.Contains(s, " Rename group ") {
 		t.Fatalf("bar on a group row:\n%s", s)
 	}
 	send(m, "g")
@@ -55,7 +55,7 @@ func TestControlGroupRowOffersOnlyRename(t *testing.T) {
 	}
 	// The group without a name cannot be renamed.
 	send(m, "esc", "end")
-	if s := m.render(); strings.Contains(s, "rename group") || !strings.Contains(s, " group ") {
+	if s := m.render(); strings.Contains(s, "Rename group") || !strings.Contains(s, " Group ") {
 		t.Fatalf("bar on a host without a group:\n%s", s)
 	}
 }
@@ -89,7 +89,7 @@ func TestControlGroupRenameRefusesATakenName(t *testing.T) {
 func TestControlHostViewShowsTheGroup(t *testing.T) {
 	m := controlModel(t, i18n.English, demoGroupHosts(), wideWidth, 50)
 	send(m, "enter")
-	contains(t, m, "web.example.org", "Group", "Customers", " group ", " rename group ")
+	contains(t, m, "web.example.org", "Group", "Customers", " Group ", " Rename group ")
 }
 
 func TestGoldenControlGroups(t *testing.T) {

@@ -1,7 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Suchen…                                                               ║e 
- [║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║e 
+ [║ │ ⌕ Suchen…                                                            │ ║  
+  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║  
   ║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.     ║  
   ║   Allgemein        │                                                     ║  
   ║ > Host             │  Anzeigename              leer                     ▐║  
@@ -11,13 +12,12 @@
   ║   Bereiche         │                                                    ▐║  
   ║                    │  Freie Vorschläge       > aus                    ▾ ▕║  
   ║                    │  Agenten dürfen Befehle vorschlagen, die Qatlas    ▕║  
-  ║                    │  Host nicht prüft und nicht rückgängig machen kann ▕║  
-  ║                    │                                                    ▕║─╮
+  ║                    │  Host nicht prüft und nicht rückgängig machen kann ▕║─╮
   ║                    │                                                    ▕║ │
   ║                    │                                                    ▕║ │
-  ║                    │                                                    ▕║ │
+──║                    │                                                    ▕║ │
   ║                                                                          ║ │
-──║                                                                          ║ │
+  ║                                                                          ║ │
   ║                                                                          ║ │
   ║ enter Auswählen  / Suchen  esc Schließen                                 ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

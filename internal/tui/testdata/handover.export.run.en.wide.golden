@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │  stack handover: export                                                              p-0030 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  from       control station office                                                          
@@ -23,7 +23,7 @@
                           │ ║   --confirm --expect-effect SHA256:effectfingerprintexample  ║                            
                           │ ║   --output json                                              ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

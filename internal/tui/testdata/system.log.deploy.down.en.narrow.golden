@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Host › Log                                              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ service  menu  ⇄ reload  ✕ quit  back                  ↯ actions  ⍰ help 
+  ◉  │ ⊜ Service  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back            ↯ Actions  ? Help 
  [◎] │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││   ▾ ✗ The action log of this deploy service cannot be read.            │
   ◈  ││     The deploy service of engine rootless:alice is not set up or not   │
   ◷  ││     running.                                                           │
-  ▦  ││     [ reload (R) ]                                                     │
+  ▦  ││     [ Reload (R) ]                                                     │
   ◌  │╰────────────────────────────────────────────────────────────────────────╯
   ▤  │  Service: deploy, engine rootless:alice                                  
      │                                                                          
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück             ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Update auf eine Version                                                             p-0030 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Begründung: The new major version fixes the export we need.                                

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │╭─ Firewall ────────────────────────────────────────────────────────────╮ 
 >[▣] ││ Firewall: ufw                                                         │ 
   ◈  ││ Who leads it: Qatlas Host can lead it                                 │ 
@@ -13,12 +13,12 @@
      ││ ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║      │ 
      ││ ║   < <content>                                                ║ let  │ 
      │╰─║                                                              ║──────╯ 
-     │  ║                               > cancel <  [ yes, with sudo ] ║        
+     │  ║                               > Cancel <  [ Yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

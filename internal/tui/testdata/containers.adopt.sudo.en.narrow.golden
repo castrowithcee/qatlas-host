@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  yes, do it                                   ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel  ✓ Yes, do it                                 ↯ Actions  ? Help 
   ◎  │  ⚠ Take over the repository /srv/demo-foreign as a local stack folder?   
   ▣  │                                                                          
   ◈  │  Yes makes the changes listed below.                                     
@@ -31,10 +31,10 @@
      │    $ sudo qhost source add --expect-effect                               
      │      sha256:example-effect-for-tests-only-0000000000000000000000000000   
      │      --yes --output json -- /srv/demo-foreign                            
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

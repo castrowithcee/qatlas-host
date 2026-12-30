@@ -49,10 +49,10 @@ func TestTheCardOfAHostFoldsByKeyAndClickAndItsButtonReads(t *testing.T) {
 	}
 	u.p.Press("enter")
 	const title, next = "The host does not answer.", "Next step:"
-	u.sees(title, next, "reload (R)")
+	u.sees(title, next, "Reload (R)")
 
 	u.p.Press("up")
-	u.sees("open or close")
+	u.sees("Open or close")
 	u.p.Press("enter")
 	u.sees(title)
 	u.misses(next)
@@ -60,6 +60,6 @@ func TestTheCardOfAHostFoldsByKeyAndClickAndItsButtonReads(t *testing.T) {
 	u.sees(next)
 
 	st.hosts[1].State, st.hosts[1].Reason = control.HostReachable, ""
-	u.click("reload (R)")
+	u.click("Reload (R)")
 	u.misses(title)
 }

@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Administrator anlegen  Einrichtungsdatei  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Sicherheit          ││ Administrator mit SSH-Schlüssel: offen                                                   │ 
-        Bewertung         ││ Anmeldung mit dem Schlüssel getestet: offen                                              │ 
-        SSH               ││ SSH: nur Schlüssel, keine Anmeldung als root: offen                                      │ 
-        Firewall          ││ Passwort von root gesperrt: offen                                                        │ 
-          Regeln und Por… ││ SSH-Port (optional): 22                                                                  │ 
-          Gesperrte Adre… │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Auffälligkeiten   │                                                                                             
-       [Ersteinrichtung]  │  Nächster Schritt                                                                           
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Lege den Administrator an, als der du ab jetzt arbeitest: ein Benutzer mit sudo, einem     
-  ▸ ▦ Software            │  Passwort und deinem SSH-Schlüssel. Lässt du das Passwort leer, erzeugt Qatlas Host ein     
-  ▸ ◌ Netzwerk            │  zufälliges und zeigt es einmal an.                                                         
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ◉ Übersicht           │ Administrator anlegen  ▯ Einrichtungsdatei  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▾ ▣ Sicherheit          │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
+        Bewertung         ││ Administrator mit SSH-Schlüssel: offen                                                   │ 
+        SSH               ││ Anmeldung mit dem Schlüssel getestet: offen                                              │ 
+        Firewall          ││ SSH: nur Schlüssel, keine Anmeldung als root: offen                                      │ 
+          Regeln und Por… ││ Passwort von root gesperrt: offen                                                        │ 
+          Gesperrte Adre… ││ SSH-Port (optional): 22                                                                  │ 
+        Auffälligkeiten   │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+       [Ersteinrichtung]  │                                                                                             
+  ▸ ◈ Backups             │  Nächster Schritt                                                                           
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │  Lege den Administrator an, als der du ab jetzt arbeitest: ein Benutzer mit sudo, einem     
+  ▸ ◌ Netzwerk            │  Passwort und deinem SSH-Schlüssel. Lässt du das Passwort leer, erzeugt Qatlas Host ein     
+  ▸ ▤ Deployment          │  zufälliges und zeigt es einmal an.                                                         
+                          │                                                                                             
                           │  Danach meldest du dich in einer neuen Sitzung mit deinem Schlüssel als dieser Benutzer an, 
                           │  um es zu testen.                                                                           
                           │                                                                                             
                           │  Oder drücke p und füge eine Einrichtungsdatei ein: Qatlas Host prüft sie, zeigt, was sie   
                           │  tut, und führt nach einer Bestätigung alles aus, soweit es in dieser Anmeldung geht.       
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

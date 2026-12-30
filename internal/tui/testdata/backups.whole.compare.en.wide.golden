@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose parts  ⊗ close  take this plan                                     ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ Choose parts  ⊗ Close  ✓ Take this plan                                   ↯ Actions  ? Help 
   ▸ ◎ Host                │  ⚠ The snapshot 89abcdef of the target disk compared with this server                       
   ▸ ▣ Security            │                                                                                             
   ▾ ◈ Backups             │  Possible conflicts: 1, notes: 1. No finding stops a restore.                               

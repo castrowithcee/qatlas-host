@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
   ▾ ◎ Host                │  Berechtigung einschalten                                                                   
         Benutzer          │                                                                                             
         Gruppen           │Die Leitstelle darf dann die Aktionen dieser Gruppe auf diesem Host ohne Freigabe ausführen. 
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

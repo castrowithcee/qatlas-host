@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ abbrechen  ja, ausführen                           ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊗ Abbrechen  ✓ Ja, ausführen                         ↯ Aktionen  ? Hilfe 
   ◎  │  ⚠ Vorschlag p-0020 freigeben und diese Freigabe anlegen?               ▐
   ▣  │                                                                         ▐
   ◈  │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als       ▐
@@ -15,10 +15,10 @@
      │    > Our deploy bot restarts the demo app after each release.           ▐
      │    Ablauf der Freigabe: nach Ende von 2030-01-15 (UTC)                  ▐
      │    Du hast diesen Ablauf gesetzt, er ist nicht der angefragte.          ▐
-     │    Backup des Stacks: eingerichtet                                      ▐
-     │    Prüfung des Stacks: nicht eingerichtet                               ▐
-─────│    !! Ein Update, das mit dieser Freigabe startet, committet und pusht  ▐
-  ⚙  │    in die Quelle des Stacks.                                            ▕
-  »  │                                                                         ▕
+─────│    Backup des Stacks: eingerichtet                                      ▐
+  ⚙  │    Prüfung des Stacks: nicht eingerichtet                               ▐
+     │    !! Ein Update, das mit dieser Freigabe startet, committet und pusht  ▐
+  »  │    in die Quelle des Stacks.                                            ▕
+     │                                                                         ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

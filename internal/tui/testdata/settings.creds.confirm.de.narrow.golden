@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten       
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │  Zugangsdaten setzen                             
   ▣  │                                                  
   ◈  │Zugangsdaten                                      
@@ -13,12 +13,12 @@
   ║ wieder. Zugangsdaten gleichen Namens werden      ║  
   ║ ersetzt.                                         ║─ 
   ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝━ 
-     │verborgen: das Registry-Token oder das GitHub-    
-     │Token                                             
-─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+─────│verborgen: das Registry-Token oder das GitHub-    
+  ⚙  │Token                                             
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

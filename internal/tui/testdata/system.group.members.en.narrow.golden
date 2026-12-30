@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Groups                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ toggle  discard                                        ↯ actions  ⍰ help 
+  ◉  │ Toggle  ⇤ Discard                                      ↯ Actions  ? Help 
  [◎] │  Members of media                                                        
   ▣  │                                                                          
   ◈  │One confirmation covers all changes. A user whose primary group this is   
@@ -15,10 +15,10 @@
      │ Space ticks a user. Several at once are fine.                            
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │● 2 unsaved changes                                  [ discard ]  [ save ]
+     │                                                                          
+  »  │                                                                          
+     │● 2 unsaved changes                                  [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

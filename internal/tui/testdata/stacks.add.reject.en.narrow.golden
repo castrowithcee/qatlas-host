@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ close                        ↯ actions  ⍰ help 
+  ◉  │ ⊗ Close                        ↯ Actions  ? Help 
   ◎  │  /srv/reject-example cannot be taken over.       
   ▣  │                                                  
   ◈  │  Nothing was changed.                            
@@ -15,10 +15,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

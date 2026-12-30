@@ -1,19 +1,19 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Secu║   Appearance       │ [ clean up ]                                                                ║          
-  ▸ ◈ Back║   General          │                                                                             ║          
-  ▸ ◷ Moni║   Schedule      ╔═ Clean up stored data ═══════════════════════════════════ × ═╗TION             ║          
-  ▸ ▦ Soft║   Host channels ║ ⚠ Delete everything that is older than its retention in      ║─────            ║          
-  ▸ ◌ Netw║ > Storage       ║   every store, and give the space back?                      ║                 ║          
-  ▾ ▤ Depl║   Areas         ║                                                              ║ule              ║          
-       [St║                 ║ Only expired data goes, and it is gone for good. A store     ║                 ║          
+  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◈ Back║   Appearance       │ [ Clean up ]                                                                ║          
+  ▸ ◷ Moni║   General       ╔═ Clean up stored data ═══════════════════════════════════ × ═╗                 ║          
+  ▸ ▦ Soft║   Schedule      ║ ⚠ Delete everything that is older than its retention in      ║TION             ║          
+  ▸ ◌ Netw║   Host channels ║   every store, and give the space back?                      ║─────            ║          
+  ▾ ▤ Depl║ > Storage       ║                                                              ║                 ║          
+       [St║   Areas         ║ Only expired data goes, and it is gone for good. A store     ║ule              ║          
         Ch║                 ║ with no retention keeps all it has. Backups of a stack keep  ║                 ║          
         Ru║                 ║ following the rules of their stack.                          ║                 ║          
-        Co║                 ║ $ sudo qhost storage clean --yes --output json               ║tries            ║          
-        Pr║                 ║                                                              ║                 ║          
-        Cr║                 ║                               > cancel <  [!yes, with sudo ] ║                 ║          
+        Co║                 ║ $ sudo qhost storage clean --yes --output json               ║                 ║          
+        Pr║                 ║                                                              ║tries            ║          
+        Cr║                 ║                               > Cancel <  [!Yes, with sudo ] ║                 ║          
         Ma║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
         No║                    │                                                                             ║          
         We║                    │                                                                             ║          

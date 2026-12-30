@@ -1,38 +1,38 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✐ update rules  backup  compose  checks  zone  menu  ⇄ reload  back       ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Check of a stack                                                                           
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Check of the stack demo-stack. Update rules, backup and compose files stay as they are.    
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │ Container check                                                                            ▐
-  ▸ ◌ Network             │ on                                                                                       ▾ ▐
-  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Stacks            │ HTTP check                                                                                 ▐
-          Overview        │ on                                                                                       ▾ ▐
-          Update rules    │────────────────────────────────────────────────────────────────────────────────────────────▐
-          Backup          │ Address (URL)                                                                              ▐
-          Compose         │ http://localhost:8080/health                                                               ▐
->        [Check]          │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Changes           │ Service                                                                                    ▐
-        Runs              │ empty                                                                                      ▐
-        Containers        │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Proposals         │ Port of the service                                                                        ▐
-        Credentials       │ empty                                                                                      ▐
-        Maintenance wind… │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Notifications     │ Path                                                                                       ▐
-        Webhooks          │ /                                                                                          ▐
-        Backups           │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Limits            │ Scheme                                                                                     ▐
+  ▸ ◉ Overview            │ ✎ Update rules  ▬ Backup  ▯ Compose  ⬚ Checks  Zone  ≣ Menu  ↻ Reload     ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ✕ Quit  ⇤ Back                                                                              
+  ▸ ▣ Security            │  Check of a stack                                                                           
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │  Check of the stack demo-stack. Update rules, backup and compose files stay as they are.    
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │ Container check                                                                            ▐
+  ▾ ▤ Deployment          │ on                                                                                       ▾ ▐
+        Stacks            │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Overview        │ HTTP check                                                                                 ▐
+          Update rules    │ on                                                                                       ▾ ▐
+          Backup          │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Compose         │ Address (URL)                                                                              ▐
+>        [Check]          │ http://localhost:8080/health                                                               ▐
+        Changes           │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Runs              │ Service                                                                                    ▐
+        Containers        │ empty                                                                                      ▐
+        Proposals         │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Credentials       │ Port of the service                                                                        ▐
+        Maintenance wind… │ empty                                                                                      ▐
+        Notifications     │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Webhooks          │ Path                                                                                       ▐
+        Backups           │ /                                                                                          ▐
+        Limits            │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Scheme                                                                                     ▐
                           │ http                                                                                     ▾ ▐
                           │────────────────────────────────────────────────────────────────────────────────────────────▐
-                          │ Expected status                                                                            ▐
+                          │ Expected status                                                                            ▕
                           │ 200                                                                                        ▕
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │ Ready within                                                                               ▕
                           │ 5m                                                                                         ▕
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
-                          │                                                                                            ▕
 ──────────────────────────│                                                                                            ▕
     ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             

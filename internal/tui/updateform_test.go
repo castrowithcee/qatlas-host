@@ -189,7 +189,7 @@ func TestEditorShowsTheEntriesAndTheVariablesOfTheStack(t *testing.T) {
 	m := newSettingsModel(t, updateBackend())
 	send(m, toTags...)
 	send(m, "enter")
-	contains(t, m, "Tag filters", "VARIABLE", `APP_VERSION  ^1\.[0-9.]+$`, "add", "edit", "remove")
+	contains(t, m, "Tag filters", "VARIABLE", `APP_VERSION  ^1\.[0-9.]+$`, "Add", "Edit", "Remove")
 	send(m, "e")
 	contains(t, m, "APP_VERSION", `^1\.[0-9.]+$`)
 }

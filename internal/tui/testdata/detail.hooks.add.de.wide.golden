@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Modus    automatisch, Webhook                                                             ▐
@@ -32,7 +32,7 @@
                           │╭║ Es entsteht eine geheime Adresse. Sie wird danach einmal     ║──────────────────────────╮▐
                           ││║ gezeigt und ist nicht wieder lesbar.                         ║                          │▐
                           │╰║                                                              ║──────────────────────────╯▐
-                          │╭║                             > abbrechen <  [ ja, ausführen ] ║──────────────────────────╮▐
+                          │╭║                             > Abbrechen <  [ Ja, ausführen ] ║──────────────────────────╮▐
                           ││╚══════════════════════════════════════════════════════════════╝unter seinem Konto        │▐
                           ││ arbeitet.                                                                                │▐
                           ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▐

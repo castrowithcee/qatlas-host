@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Stack-Ordner                                                     p-0004▐
-  ▣  │                                                                         ▐
-  ◈  │  Begründung: Clone the shared demo stacks \x1b[31mso the team can deploy▐
-  ◷  │  them.                                                                  ▐
-  ▦  │                                                                         ▐
-  ◌  │  von          ben (1002)                                                ▐
- [▤] │  eingereicht  10-30 09:00                                               ▐
+  ◉  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ◎  │ ✕ Beenden  ⇤ Zurück                                                      
+  ▣  │  Stack-Ordner                                                     p-0004▐
+  ◈  │                                                                         ▐
+  ◷  │  Begründung: Clone the shared demo stacks \x1b[31mso the team can deploy▐
+  ▦  │  them.                                                                  ▐
+  ◌  │                                                                         ▐
+ [▤] │  von          ben (1002)                                                ▐
+     │  eingereicht  10-30 09:00                                               ▐
      │  läuft ab     11-13 09:00                                               ▐
      │  Zustand      offen                                                     ▐
      │                                                                         ▐
-     │  Vorgeschlagen                                                          ▐
-     │    Pfad: /srv/new-example                                               ▐
+     │  Vorgeschlagen                                                          ▕
+     │    Pfad: /srv/new-example                                               ▕
      │    Adresse: ssh://git.example.test/demo/stacks.git                      ▕
+─────│                                                                         ▕
+  ⚙  │  Wirkung bei Anwendung jetzt                                            ▕
      │                                                                         ▕
-     │  Wirkung bei Anwendung jetzt                                            ▕
-     │                                                                         ▕
-─────│    Ordner: /srv/new-example                                             ▕
-  ⚙  │    Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon   ▕
-  »  │    eines Repositorys)                                                   ▕
+  »  │    Ordner: /srv/new-example                                             ▕
+     │    Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon   ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

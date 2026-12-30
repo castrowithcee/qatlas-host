@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
  [◎] │  Mit einem Host koppeln                                                  
   ▣  │                                                                          
   ◈  │Füge das Token ein, das der andere Host erzeugt hat. Es bleibt verdeckt,  
@@ -15,10 +15,10 @@
      │ leer                                                                    ▐
      │─────────────────────────────────────────────────────────────────────────▐
      │Rechner in qrelay                                                        ▕
-     │ leer                                                                    ▕
-     │─────────────────────────────────────────────────────────────────────────▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+─────│ leer                                                                    ▕
+  ⚙  │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

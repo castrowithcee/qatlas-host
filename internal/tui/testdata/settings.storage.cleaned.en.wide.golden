@@ -1,27 +1,27 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
   ▸ ▣ Secu╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
-  ▸ ◈ Back║  ⌕ Search…                                                                                       ║          
-  ▸ ◷ Moni║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▦ Soft║   Appearance       │ [ clean up ]                                                                ║          
-  ▸ ◌ Netw║   General          │                                                                             ║          
-  ▾ ▤ Depl║   Schedule         │       NAME                    SIZE  OLDEST ENTRY      RETENTION             ║          
-       [St║   Host channels    │       ──────────────────────────────────────────────────────────            ║          
-        Ch║ > Storage          │   ▾ Host                                                                    ║          
-        Ru║   Areas            │ >     Usage history        3.0 MiB  2026-10-02 03:04  own rule              ║          
-        Co║                    │       Host change records  4.0 KiB  -                 none                  ║          
-        Pr║                    │   ▾ Deploy system                                                           ║          
+  ▸ ◈ Back║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+  ▸ ◷ Moni║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ▦ Soft║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◌ Netw║   Appearance       │ [ Clean up ]                                                                ║          
+  ▾ ▤ Depl║   General          │                                                                             ║          
+       [St║   Schedule         │       NAME                    SIZE  OLDEST ENTRY      RETENTION             ║          
+        Ch║   Host channels    │       ──────────────────────────────────────────────────────────            ║          
+        Ru║ > Storage          │   ▾ Host                                                                    ║          
+        Co║   Areas            │ >     Usage history        3.0 MiB  2026-10-02 03:04  own rule              ║          
+        Pr║                    │       Host change records  4.0 KiB  -                 none                  ║          
         Cr║                 ╔═ Done ═══════════════════════════════════════════════════ × ═╗                 ║          
-        Ma║                 ║ Cleaned up. 1.0 KiB given back.                              ║tries            ║          
-        No║                 ║                                                              ║                 ║          
+        Ma║                 ║ Cleaned up. 1.0 KiB given back.                              ║                 ║          
+        No║                 ║                                                              ║tries            ║          
         We║                 ║ Host, Usage history: freed 0 B, the file was not compacted   ║                 ║          
         Ba║                 ║ because there is too little free space (the folder has 1.0M  ║                 ║          
         Li║                 ║ free, the file needs 3.0M)                                   ║                 ║          
           ║                 ║ Deploy system, Action log: freed 1.0 KiB                     ║                 ║          
           ║                 ║                                                              ║                 ║          
-          ║                 ║                                                    > close < ║                 ║          
+          ║                 ║                                                    > Close < ║                 ║          
           ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          

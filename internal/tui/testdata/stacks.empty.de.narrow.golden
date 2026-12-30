@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + hinzufügen  Import  Menü   ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Noch keine Stack-Ordner. n fügt einen hinzu.    
-  ▣  │                                                  
+  ◉  │ + Hinzufügen  ⇓ Import       ↯ Aktionen  ? Hilfe 
+  ◎  │ ≣ Menü  ↻ Neu laden  ✕ Beenden                   
+  ▣  │  Noch keine Stack-Ordner. n fügt einen hinzu.    
   ◈  │                                                  
   ◷  │                                                  
   ▦  │                                                  
@@ -19,6 +19,6 @@
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
-─────┴──────────────────────────────────────────────────
-                                                        
+     │                                                  

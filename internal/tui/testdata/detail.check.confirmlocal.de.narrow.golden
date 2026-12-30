@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                                                      ↯ Aktionen  ? Hilfe 
   ◎  │  Prüfung eines Stacks                                                    
   ▣  │                                                                          
   ◈  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
@@ -13,12 +13,12 @@
      │ H║ Vergleich bei der nächsten Übernahme.                        ║       ▕
      │ a║ check.containers: true -> false                              ║     ▾ ▕
      │──║                                                              ║───────▕
-     │ A║                             > abbrechen <  [ ja, ausführen ] ║       ▕
+     │ A║                             > Abbrechen <  [ Ja, ausführen ] ║       ▕
      │ h╚══════════════════════════════════════════════════════════════╝       ▕
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ⚙  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+  »  │                                                                          
+     │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -137,7 +137,7 @@ func TestStationPermissionIsTurnedOnOnlyWithATypedFingerprint(t *testing.T) {
 func TestStationPermissionIsTurnedOffAfterAQuestion(t *testing.T) {
 	group := stationperms.Groups()[0]
 	m, f := permissionsModel(t, i18n.English, "lab", fakeGrants{map[string]string{group: stationgate.StateValid}})
-	contains(t, m, "2027-01-31", "turn off")
+	contains(t, m, "2027-01-31", "Turn off")
 	send(m, "enter")
 	if m.set.form != nil {
 		t.Fatal("a permission that is on opened the form")

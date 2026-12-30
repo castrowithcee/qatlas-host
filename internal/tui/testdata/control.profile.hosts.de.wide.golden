@@ -1,14 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Profil wählen  anhaken  ⌕ Suchen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Profil senden                                                                              
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Hake die Hosts an, die das Profil bekommen. Ein Host weist es direkt zu, wo er das erlaubt,
-  ▸ ◷ Überwachung         │  sonst bekommt er einen Vorschlag.                                                          
-  ▸ ▦ Software            │  1 angehakt                                                                                 
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │      HOST                 PROFIL                GRUPPE  ZUSTAND                             
-    ⌖[Leitstelle]         │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◉ Übersicht           │ Profil wählen  Anhaken  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden        ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⇤ Zurück                                                                                    
+  ▸ ▣ Sicherheit          │  Profil senden                                                                              
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  Hake die Hosts an, die das Profil bekommen. Ein Host weist es direkt zu, wo er das erlaubt,
+  ▸ ▦ Software            │  sonst bekommt er einen Vorschlag.                                                          
+  ▸ ◌ Netzwerk            │  1 angehakt                                                                                 
+  ▸ ▤ Deployment          │                                                                                             
+    ⌖[Leitstelle]         │      HOST                 PROFIL                GRUPPE  ZUSTAND                             
+                          │      ────────────────────────────────────────────────────────────────────────────────────── 
                           │  [-] Alle, die ein Profil annehmen (4)                                                      
                           │  [ ] Gruppe Family (2)                                                                      
                           │> [x] web.example.org      möglich               -       erreichbar                          
@@ -18,7 +19,6 @@
                           │  [ ] far.example.org      möglich               Family  erreichbar                          
                           │  [ ] slow.example.org     möglich               -       erreichbar                          
                           │  [ ] old.example.org      braucht v0.13.0-rc.1  -       erreichbar                          
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

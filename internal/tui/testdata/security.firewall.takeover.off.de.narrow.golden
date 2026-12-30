@@ -1,6 +1,6 @@
 ◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Firewall von nftables übernehmen, Schritt 2 von 2:         ║────────
-  ◉  │  ║   nftables abschalten?                                       ║⍰ Hilfe 
+  ◉  │  ║   nftables abschalten?                                       ║? Hilfe 
   ◎  │╭─║                                                              ║──────╮ 
 >[▣] ││ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║      │ 
   ◈  ││ ║ machen.                                                      ║tet s │ 
@@ -15,10 +15,10 @@
      │╰─║ sudo qhost host apply firewall.takeover-other-off aus.      ▐║──────╯ 
      │  ║ Melde dich vor Ablauf der Frist aus einem anderen Terminal  ▐║        
      │  ║ neu an und führe sudo qhost host confirm <id> aus (die      ▐║        
-     │  ║ Übersicht nennt sie), sonst nimmt Qatlas Host diesen Schritt▐║        
-     │  ║ zurück. Die Frist beträgt 10m.                              ▐║        
-─────│  ║ $ nft 'flush chain <family> <table> <chain>; delete chain   ▐║        
-  ⚙  │  ║   <family> <table> <chain>'                                 ▕║        
-  »  │  ║                                                              ║        
-─────┴──║                              > abbrechen <  [!ja, mit sudo ] ║────────
+─────│  ║ Übersicht nennt sie), sonst nimmt Qatlas Host diesen Schritt▐║        
+  ⚙  │  ║ zurück. Die Frist beträgt 10m.                              ▐║        
+     │  ║ $ nft 'flush chain <family> <table> <chain>; delete chain   ▐║        
+  »  │  ║   <family> <table> <chain>'                                 ▕║        
+     │  ║                                                              ║        
+─────┴──║                              > Abbrechen <  [!Ja, mit sudo ] ║────────
         ╚══════════════════════════════════════════════════════════════╝hop 0:42

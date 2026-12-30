@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  ⚠ Update von demo-stack ausführen?                                                         
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Jeder Stack wird gesichert, per Commit geändert und Schritt für Schritt ausgerollt, ein    

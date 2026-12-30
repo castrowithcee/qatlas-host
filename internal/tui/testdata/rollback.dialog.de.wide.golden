@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│  STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                   
   ▸ ▣ Sicherheit         ▐│ ╔═ Zurück auf den Stand davor ═════════════════════════════ × ═╗─────────────────────────── 
   ▸ ◈ Backups            ▐│ ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║     20261030T150000Z-0000… 
@@ -16,7 +16,7 @@
         Zugangsdaten     ▐│ ║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                            
         Wartungsfenster  ▐│ ║ migrierte Daten womöglich nicht.                             ║                            
         Benachrichtigung…▕│ ║                                                              ║                            
-        Webhooks         ▕│ ║                [ nur Version ]  > abbrechen <  [!mit Daten ] ║                            
+        Webhooks         ▕│ ║                [ Nur Version ]  > Abbrechen <  [!Mit Daten ] ║                            
 ──────────────────────────│ ╚══════════════════════════════════════════════════════════════╝                            
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             

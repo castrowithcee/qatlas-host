@@ -1,15 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ approve  ⊘ reject  filter  details  ⌕ search  tick  menu  ⇄ reload  back  ↯ actions  ⍰ help 
-        Overview          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-       [Proposals (3)]    ││   ▾ ⚠ Not every service gives its proposals.                                              │
-  ▸ ◎ Host                ││     The deploy service rootless:alice does not answer, its proposals are missing: no      │
-  ▸ ▣ Security            ││     answer                                                                                │
-  ▸ ◈ Backups             ││     [ reload (R) ]                                                                        │
-  ▸ ◷ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │      AREA                 KIND                FROM  REASON            EXPIRES      STATE    
-  ▸ ◌ Network             │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▤ Deployment          │> [ ] Host                 host change         ada   -                 11-13 09:00  open     
+  ▾ ◉ Overview            │ ✓ Approve  ⊘ Reject  ▿ Filter  Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ↯ Actions  ? Help 
+        Overview          │ ✕ Quit  ⇤ Back                                                                              
+       [Proposals (3)]    │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◎ Host                ││   ▾ ⚠ Not every service gives its proposals.                                              │
+  ▸ ▣ Security            ││     The deploy service rootless:alice does not answer, its proposals are missing: no      │
+  ▸ ◈ Backups             ││     answer                                                                                │
+  ▸ ◷ Monitoring          ││     [ Reload (R) ]                                                                        │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Network             │      AREA                 KIND                FROM  REASON            EXPIRES      STATE    
+  ▸ ▤ Deployment          │      ────────────────────────────────────────────────────────────────────────────────────── 
+                          │> [ ] Host                 host change         ada   -                 11-13 09:00  open     
                           │  [ ] Deployment (system)  maintenance window  ana   -                 11-13 12:00  open     
                           │  [ ] Host                 host change         ben   Cleo needs to b…  11-13 16:00  open     
                           │  [ ] Host                 host change         ada   -                 11-12 12:00  applied  
@@ -33,8 +34,7 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
+                          │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

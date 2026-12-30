@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  ⚠ demo-stack auf die Version 2.0.0 aktualisieren?                                          
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Nur dieses eine Mal: Der Stack geht über jede Major-Version auf dem Weg, ein Lauf je       

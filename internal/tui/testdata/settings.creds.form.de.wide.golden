@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│  Zugangsdaten setzen                                                                        
   ▸ ▣ Sicherheit         ▐│                                                                                             
   ▸ ◈ Backups            ▐│Zugangsdaten                                                                                 
@@ -19,6 +19,6 @@
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

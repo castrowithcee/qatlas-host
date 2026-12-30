@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Benachrichtigungen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                                                      ↯ Aktionen  ? Hilfe 
   ◎  │  Einstellungen des Kanals                                                
   ▣  │                                                                          
   ◈  │Webhook-URL                                                               
@@ -13,12 +13,12 @@
      │Lo║ $ sudo qhost notify add --type webhook --events succeeded    ║        
      │ a║   --output json -- deploy-hook                               ║     ▾  
      │──║                                                              ║─────── 
-     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+     │                                                                          
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

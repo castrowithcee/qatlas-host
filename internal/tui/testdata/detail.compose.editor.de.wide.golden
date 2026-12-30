@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + hinzufügen  ✐ ändern  entfernen  ▴ nach oben  ▾ nach unten  fertig    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Compose-Dateien                                                                            
-  ▸ ▣ Sicherheit          │  Eine spätere Datei überschreibt eine frühere, und K und J ändern die Reihenfolge.          
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  DATEI                                                                                      
-  ▸ ▦ Software            │  ─────────────────                                                                          
-  ▸ ◌ Netzwerk            │> compose.yaml                                                                               
-  ▾ ▤ Deployment          │  compose.prod.yaml                                                                          
-        Stacks            │                                                                                             
+  ▸ ◉ Übersicht           │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ▴ Nach oben  ⇅ Nach unten          ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⇤ Fertig                                                                                    
+  ▸ ▣ Sicherheit          │  Compose-Dateien                                                                            
+  ▸ ◈ Backups             │  Eine spätere Datei überschreibt eine frühere, und K und J ändern die Reihenfolge.          
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │  DATEI                                                                                      
+  ▸ ◌ Netzwerk            │  ─────────────────                                                                          
+  ▾ ▤ Deployment          │> compose.yaml                                                                               
+        Stacks            │  compose.prod.yaml                                                                          
           Übersicht       │                                                                                             
           Update-Regeln   │                                                                                             
           Backup          │                                                                                             

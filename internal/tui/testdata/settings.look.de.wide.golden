@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+  ▸ ◉ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▾ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Suchen…                                                                                       ║          
-        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Vo║ > Aussehen         │ Jede Änderung gilt sofort, ohne Speichern.                                  ║          
-        Än║   Allgemein        │                                                                             ║          
-        Pr║   Zeitplan         │  Theme                                          > terminal               ▾  ║          
-        Up║   Host-Kanäle      │  Farben der Oberfläche. Der Wert terminal übernimmt die Ihres Terminals.    ║          
-        Le║   Speicher         │                                                                             ║          
-        Di║   Bereiche         │  Symbole                                          Unicode                ▾  ║          
-        Pr║                    │  Nerd Font braucht eine gepatchte Schrift. Ein Terminal ohne UTF-8 zeigt    ║          
-  ▸ ▣ Sich║                    │  keine Symbole.                                                             ║          
-  ▸ ◈ Back║                    │                                                                             ║          
-  ▸ ◷ Über║                    │  Auslastungszeile                                 aus                    ▾  ║          
-  ▸ ▦ Soft║                    │  Die Auslastung dieses Rechners.                                            ║          
-  ▸ ◌ Netz║                    │                                                                             ║          
-  ▸ ▤ Depl║                    │  Statusangaben                                    unten                  ▾  ║          
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Or║ │ ⌕ Suchen…                                                                                    │ ║          
+        Vo║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Än║ > Aussehen         │ Jede Änderung gilt sofort, ohne Speichern.                                  ║          
+        Pr║   Allgemein        │                                                                             ║          
+        Up║   Zeitplan         │  Theme                                          > terminal               ▾  ║          
+        Le║   Host-Kanäle      │  Farben der Oberfläche. Der Wert terminal übernimmt die Ihres Terminals.    ║          
+        Di║   Speicher         │                                                                             ║          
+        Pr║   Bereiche         │  Symbole                                          Unicode                ▾  ║          
+  ▸ ▣ Sich║                    │  Nerd Font braucht eine gepatchte Schrift. Ein Terminal ohne UTF-8 zeigt    ║          
+  ▸ ◈ Back║                    │  keine Symbole.                                                             ║          
+  ▸ ◷ Über║                    │                                                                             ║          
+  ▸ ▦ Soft║                    │  Auslastungszeile                                 aus                    ▾  ║          
+  ▸ ◌ Netz║                    │  Die Auslastung dieses Rechners.                                            ║          
+  ▸ ▤ Depl║                    │                                                                             ║          
+          ║                    │  Statusangaben                                    unten                  ▾  ║          
           ║                    │  Wo Zustände, Meldungen, Auslastung und der Hinweis auf ein Release stehen. ║          
           ║                    │  Unten bilden sie eine Statusleiste.                                        ║          
           ║                    │                                                                             ║          
           ║                    │  Fußzeile                                         bis zu zwei Zeilen     ▾  ║          
           ║                    │  Wie viele Zeilen der Text unten belegen darf. Wirkt nicht mit dem Status   ║          
           ║                    │  unten.                                                                     ║          
-          ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          

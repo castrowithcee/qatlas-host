@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ⍰ help 
+  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ? Help 
  [◎] │╭─║ ⚠ Install the security updates listed below?                 ║───────╮
   ▣  ││ ║                                                              ║       │
   ◈  ││ ║ Only these packages are updated, nothing else. This can take ║old    │
@@ -15,10 +15,10 @@
      │> ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║        
      │  ║   Dpkg::Options::=--force-confdef -o                         ║        
      │  ║   Dpkg::Options::=--force-confold install --only-upgrade     ║es      
-     │  ║   libdemo1                                                   ║        
-     │  ║                                                              ║        
-─────│  ║                               > cancel <  [!yes, with sudo ] ║        
-  ⚙  │  ╚══════════════════════════════════════════════════════════════╝        
-  »  │                                                                          
+─────│  ║   libdemo1                                                   ║        
+  ⚙  │  ║                                                              ║        
+     │  ║                               > Cancel <  [!Yes, with sudo ] ║        
+  »  │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

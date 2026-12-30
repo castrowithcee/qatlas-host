@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │      HOST                 STATE                          KEY SWAP        FAILING  VERSION   
   ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────   
   ▸ ◈ Backups             │ ╔═ Propose the device to the hosts ════════════════════════ × ═╗                            
@@ -40,7 +40,7 @@
                           │ ║ $ sudo qhost control device propose --stdin --output json    ║                            
                           │ ║   --role=read --confirm                                      ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
 ──────────────────────────│                                                                                             

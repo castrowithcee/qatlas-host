@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  ⇩ update  ⇩ Auf neueste aktualisieren  Zurück                      ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
-  ▸ ◷ Überwachung         │  Zustand  deployt                                                                          ▐
-  ▸ ▦ Software            │  Befunde  1 Warnung                                                                        ▐
+  ▸ ◉ Übersicht           │ ▯ Log  ⇩ Update  ⇩ Auf neueste aktualisieren  Zurück auf Stand davor    ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⌫ Einstellungen entfernen  ⌕ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose        
+  ▸ ▣ Sicherheit          │ + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  
+  ▸ ◈ Backups             │ ◿ Dateien  ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen  Alle ausklappen  ≣ Menü 
+  ▸ ◷ Überwachung         │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ▦ Software            │  demo-stack                                                                                ▐
   ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
-        Stacks            ││ APP_VERSION  example/app                                                                 │▐
-         [Übersicht]      ││   1.4.2 -> 1.5.0  neuere Version 2.0.0  Update verfügbar                                 │▐
-          Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-          Backup          │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
-          Compose         ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
-          Prüfung         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Änderungen        │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-        Läufe             ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
-        Container         ││   Quelle example/app                                                                     │▐
-        Vorschläge        ││   ▾ 1.5.0  Spring release                                                                │▐
-        Zugangsdaten      ││     Adds a dark theme.                                                                   │▕
-        Wartungsfenster   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-        Benachrichtigung… │╭─ Major ──────────────────────────────────────────────────────────────────────────────────╮▕
-        Webhooks          ││ APP_VERSION  1.5.0 -> 2.0.0                                                              │▕
-        Backups           ││   Quelle example/app                                                                     │▕
-        Limits            ││   ▾ 2.0.0  Big release                                                                   │▕
+  ▾ ▤ Deployment          │  Modus    automatisch                                                                      ▐
+        Stacks            │  Zustand  deployt                                                                          ▐
+         [Übersicht]      │  Befunde  1 Warnung                                                                        ▐
+          Update-Regeln   │                                                                                            ▐
+          Backup          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+          Compose         ││ APP_VERSION  example/app                                                                 │▐
+          Prüfung         ││   1.4.2 -> 1.5.0  neuere Version 2.0.0  Update verfügbar                                 │▐
+        Änderungen        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Läufe             │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
+        Container         ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
+        Vorschläge        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Zugangsdaten      │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Wartungsfenster   ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
+        Benachrichtigung… ││   Quelle example/app                                                                     │▕
+        Webhooks          ││   ▾ 1.5.0  Spring release                                                                │▕
+        Backups           ││     Adds a dark theme.                                                                   │▕
+        Limits            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Major ──────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ APP_VERSION  1.5.0 -> 2.0.0                                                              │▕
+                          ││   Quelle example/app                                                                     │▕
+                          ││   ▾ 2.0.0  Big release                                                                   │▕
                           ││     mehr unter https://example.invalid/app/releases/2.0.0                                │▕
                           ││     Aus den Release-Notes, vom Projekt verfasst und von Qatlas Host nicht geprüft:       │▕
                           ││       excerpt only, read the full notes                                                  │▕
                           ││       Breaking: the old API is gone.                                                     │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ API_SIGNING_KEY                                                                          │▕
-                          ││ DB_PASSWORD                                                                              │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-──────────────────────────│╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
-    ⚙ Einstellungen       ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
-  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────│╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
+    ⚙ Einstellungen       ││ API_SIGNING_KEY                                                                          │▕
+  « Einklappen            ││ DB_PASSWORD                                                                              │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  continue                                     ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel  ✓ Continue                                   ↯ Actions  ? Help 
   ◎  │  ⚠ Export the stack shop for the host host-b? Read the whole effect     ▐
   ▣  │    below.                                                               ▐
   ◈  │                                                                         ▐
@@ -15,10 +15,10 @@
      │                                                                         ▐
      │  Proposal p-0030, kind stack-handover-export, from station office,      ▐
      │  submitted 2026-10-30 15:00, expires 2026-11-06 15:00:                  ▐
-     │    handover: m-00000000000000000000000000000001                         ▕
-     │    stack:    shop                                                       ▕
-─────│    station:  office leads the handover and carries the archive, which it▕
-  ⚙  │  cannot read                                                            ▕
-  »  │    target:   host-b (the name the control station gives it; nothing     ▕
+─────│    handover: m-00000000000000000000000000000001                         ▕
+  ⚙  │    stack:    shop                                                       ▕
+     │    station:  office leads the handover and carries the archive, which it▕
+  »  │  cannot read                                                            ▕
+     │    target:   host-b (the name the control station gives it; nothing     ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

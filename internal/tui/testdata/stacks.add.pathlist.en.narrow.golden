@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                        ↯ actions  ⍰ help 
+  ◉  │ ⇤ Discard                      ↯ Actions  ? Help 
   ◎  │  Add a stack folder                              
   ▣  │                                                  
   ◈  │Folder                                            
@@ -15,10 +15,10 @@
      │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

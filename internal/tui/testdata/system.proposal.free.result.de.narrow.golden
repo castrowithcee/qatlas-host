@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Vorschläge                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ schließen                                          ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
  [◎] │  Vorschlag h-0005: Befehl 2 von 3 war nicht erfolgreich, 1 liefen nicht  
   ▣  │  mehr.                                                                   
   ◈  │                                                                          
@@ -15,10 +15,10 @@
      │        Exit-Code 3                                                       
      │        cleanup failed: demo-cache busy                                   
      │                                                                          
-     │     3. rm -f /var/tmp/demo-cache.tmp                                     
-     │        lief nicht                                                        
-─────│                                                                          
-  ⚙  │                                                                          
+─────│     3. rm -f /var/tmp/demo-cache.tmp                                     
+  ⚙  │        lief nicht                                                        
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

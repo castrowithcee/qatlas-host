@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                    ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
   ◎  │  Remote hinzufügen                               
   ▣  │                                                  
   ◈  │SSH-URL                                           
@@ -15,10 +15,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │                     [ Verwerfen ]  [ speichern ] 
+     │                                                  
+  »  │                                                  
+     │                     [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ + set up receiver  ✐ address  zone  menu  ⇄ reload  ✕ quit                ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│ + Set up receiver  ✎ Address  Zone  ≣ Menu  ↻ Reload  ✕ Quit              ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security           ▐││ The webhook receiver is not set up. It lets a call of a secret address make Qatlas Host   │
   ▸ ◈ Backups            ▐││ check a stack at once. A first setup listens only on this host, on 127.0.0.1:8480, unless │
@@ -19,6 +19,6 @@
 >      [Webhooks]        ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

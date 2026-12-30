@@ -1,20 +1,21 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Port ändern  überspringen  Einrichtungsdatei  Zurück                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Sicherheit          ││ Administrator mit SSH-Schlüssel: demo-admin                                              │ 
-        Bewertung         ││ Anmeldung mit dem Schlüssel getestet: erledigt                                           │ 
-        SSH               ││ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                                   │ 
-        Firewall          ││ Passwort von root gesperrt: erledigt                                                     │ 
-          Regeln und Por… ││ SSH-Port (optional): 22                                                                  │ 
-          Gesperrte Adre… ││ Firewall: auf diesem System nicht angeboten                                              │ 
-        Auffälligkeiten   ││ Automatische Sicherheitsupdates: auf diesem System nicht angeboten                       │ 
-       [Ersteinrichtung]  ││ Sperre bei Fehlanmeldungen: auf diesem System nicht angeboten                            │ 
-  ▸ ◈ Backups             ││ Bereiche von Qatlas Host: gewählt                                                        │ 
-  ▸ ◷ Überwachung         │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │  Nächster Schritt                                                                           
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ◉ Übersicht           │ Port ändern  ⇥ Überspringen  ▯ Einrichtungsdatei                        ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ▯ Profil von Qatlas Host  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                          
+  ▾ ▣ Sicherheit          │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
+        Bewertung         ││ Administrator mit SSH-Schlüssel: demo-admin                                              │ 
+        SSH               ││ Anmeldung mit dem Schlüssel getestet: erledigt                                           │ 
+        Firewall          ││ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                                   │ 
+          Regeln und Por… ││ Passwort von root gesperrt: erledigt                                                     │ 
+          Gesperrte Adre… ││ SSH-Port (optional): 22                                                                  │ 
+        Auffälligkeiten   ││ Firewall: auf diesem System nicht angeboten                                              │ 
+       [Ersteinrichtung]  ││ Automatische Sicherheitsupdates: auf diesem System nicht angeboten                       │ 
+  ▸ ◈ Backups             ││ Sperre bei Fehlanmeldungen: auf diesem System nicht angeboten                            │ 
+  ▸ ◷ Überwachung         ││ Bereiche von Qatlas Host: gewählt                                                        │ 
+  ▸ ▦ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │  Nächster Schritt                                                                           
+                          │                                                                                             
                           │  Die Ersteinrichtung ist erledigt: Du meldest dich als demo-admin mit deinem Schlüssel an,  
                           │  root und Anmeldungen mit Passwort sind aus.                                                
                           │                                                                                             
@@ -24,8 +25,7 @@
                           │  Eine Firewall deines Anbieters, etwa in seinem Webpanel, liegt außerhalb dieses Hosts, und 
                           │  Qatlas Host kann sie weder sehen noch ändern: Gib den neuen Port auch dort frei, bevor du  
                           │  dich darüber anmeldest, sonst scheitert die Anmeldung, und die Änderung wird nach ihrer    
-                          │  Frist zurückgenommen.                                                                      
-──────────────────────────│                                                                                             
+──────────────────────────│  Frist zurückgenommen.                                                                      
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ clone a repository  ⊗ cancel  create empty                                ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│ ⟜ Clone a repository  ⊗ Cancel  ✓ Create empty                            ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  ⚠ Create /srv/empty-example as an empty stack folder, or clone a repository into it?      ▐
   ▸ ▣ Security           ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│  Yes makes the changes listed below and sets no remote. Add one later on its row. The other▐

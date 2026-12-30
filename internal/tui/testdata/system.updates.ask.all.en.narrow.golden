@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ⍰ help 
+  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ? Help 
  [◎] │╭─║ ⚠ Install all available updates, as listed below?            ║───────╮
   ▣  ││ ║                                                              ║       │
   ◈  ││ ║ The updates are installed now. This can take several         ║old    │
@@ -15,10 +15,10 @@
      │> ║ - demo-tools  2.0-1 -> 2.1-1                                 ║        
      │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
      │  ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║es      
-     │  ║   Dpkg::Options::=--force-confdef -o                         ║        
-     │  ║   Dpkg::Options::=--force-confold upgrade                    ║        
-─────│  ║                                                              ║        
-  ⚙  │  ║                               > cancel <  [!yes, with sudo ] ║        
-  »  │  ╚══════════════════════════════════════════════════════════════╝        
+─────│  ║   Dpkg::Options::=--force-confdef -o                         ║        
+  ⚙  │  ║   Dpkg::Options::=--force-confold upgrade                    ║        
+     │  ║                                                              ║        
+  »  │  ║                               > Cancel <  [!Yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

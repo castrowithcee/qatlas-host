@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Prüfung eines Stacks                                                                       
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
@@ -35,6 +35,6 @@
                           │                                                                                            ▐
 ──────────────────────────│                                                                                            ▐
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

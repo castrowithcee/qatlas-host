@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │          STACK                    VERSION  VERFÜG
   ▣  │          ─────────────────────────────────────── 
   ◈  │  ▾ [ ] ■ /srv/local-example (0)   lokal        … 
@@ -20,10 +20,8 @@
   ║ Füge den Ordner erneut hinzu, um seinen          ║  
   ║ aktuellen Stand zu sehen.                        ║  
   ║                                                  ║  
-  ║                                    > schließen < ║  
+  ║                                    > Schließen < ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -35,6 +33,8 @@
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

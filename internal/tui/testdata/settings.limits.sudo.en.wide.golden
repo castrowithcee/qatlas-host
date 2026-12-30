@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│                                                                           ↯ actions  ⍰ help 
+  ▸ ▣ Security           ▕│                                                                           ↯ Actions  ? Help 
   ▸ ◈ Backups            ▕│  Limits for new stacks                                                                      
   ▸ ◷ Monitoring         ▐│                                                                                             
   ▸ ▦ Software           ▐│300 new stacks are held back. Before anything changes you see how many of them start.        
@@ -13,12 +13,12 @@
         Proposals        ▐│━║ $ sudo qhost stack limits set --max-stacks 400 --max-new 300 ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Credentials      ▐│ ║   --yes --output json                                        ║0, default 10               
         Maintenance wind…▐│ ║                                                              ║                            
-        Notifications    ▐│ ║                               > cancel <  [ yes, with sudo ] ║                            
+        Notifications    ▐│ ║                               > Cancel <  [ Yes, with sudo ] ║                            
         Webhooks         ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Backups          ▐│                                                                                             
        [Limits]          ▐│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │● 2 unsaved changes                                                     [ discard ]  [ save ]
+  « Collapse              │● 2 unsaved changes                                                     [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

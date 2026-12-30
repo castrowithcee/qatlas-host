@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
   ◎  │  Tag-Filter                                                              
   ▣  │                                                                          
   ◈  │Variable                                                                  
@@ -15,10 +15,10 @@
      │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
-─────│                                            [ Verwerfen ]  [ übernehmen ] 
+─────│                                                                          
   ⚙  │                                                                          
-  »  │  Keine Vorschau: the registry did not answer                             
+     │                                            [ Verwerfen ]  [ Übernehmen ] 
+  »  │                                                                          
+     │  Keine Vorschau: the registry did not answer                             
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

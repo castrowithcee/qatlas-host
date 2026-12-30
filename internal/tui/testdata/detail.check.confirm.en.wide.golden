@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │  Check of a stack                                                                           
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Check of the stack demo-stack. Update rules, backup and compose files stay as they are.    
@@ -21,7 +21,7 @@
         Credentials       │ ║ next deployment, the comparison on the next promotion.       ║                           ▐
         Maintenance wind… │ ║ check.containers: true -> false                              ║                           ▐
         Notifications     │─║                                                              ║───────────────────────────▐
-        Webhooks          │ ║                                   > cancel <  [ yes, do it ] ║                           ▐
+        Webhooks          │ ║                                   > Cancel <  [ Yes, do it ] ║                           ▐
         Backups           │ ╚══════════════════════════════════════════════════════════════╝                           ▐
         Limits            │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │ Scheme                                                                                     ▐
@@ -35,6 +35,6 @@
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
 ──────────────────────────│                                                                                            ▕
     ⚙ Settings            │                                                                                             
-  « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
+  « Collapse              │● 1 unsaved change                                                      [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log  ⇩ update  back            ↯ actions  ⍰ help 
-  ◎  │  demo-stack                                     ▐
-  ▣  │                                                 ▐
-  ◈  │╭───────────────────────────────────────────────╮▐
-  ◷  ││   ▾ ⚠ The stack is missing data directories.  │▐
-  ▦  ││     data/db  owner 1000:1000                  │▕
-  ◌  ││     data/files  owner 1000:1000               │▕
- [▤] ││     The stack waits until these directories   │▕
-     ││     exist. D creates them with an owner and   │▕
-     ││     mode you confirm, then deploys the stack. │▕
-     ││     [ create data directories (D) ]           │▕
-     │╰───────────────────────────────────────────────╯▕
-     │  mode      automatic                            ▕
-     │  state     needs data dirs                      ▕
-     │  findings  1 warning                            ▕
-     │                                                 ▕
-     │╭─ Image versions ──────────────────────────────╮▕
-─────││ APP_VERSION  example/app                      │▕
-  ⚙  ││   1.4.2 -> 1.5.0  update available            │▕
+  ◉  │ ▯ Log  ⇩ Update                ↯ Actions  ? Help 
+  ◎  │ Back to before update  ▱ Create data directories 
+  ▣  │ ⌫ Clear settings  ⌕ Check registries             
+  ◈  │ ✎ Update rules  ▬ Backup  ▯ Compose              
+  ◷  │ + Set secret  ⌫ Delete secret  Restore backup    
+  ▦  │ Open or close  ⬚ Checks  ◿ Files  ◙ Grant        
+  ◌  │ ⬚ Move check  ⇪ Export  Collapse all  Expand all 
+ [▤] │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+     │  demo-stack                                     ▐
+     │                                                 ▐
+     │╭───────────────────────────────────────────────╮▕
+     ││   ▾ ⚠ The stack is missing data directories.  │▕
+     ││     data/db  owner 1000:1000                  │▕
+     ││     data/files  owner 1000:1000               │▕
+     ││     The stack waits until these directories   │▕
+─────││     exist. D creates them with an owner and   │▕
+  ⚙  ││     mode you confirm, then deploys the stack. │▕
+     ││     [ Create data directories (D) ]           │▕
   »  │╰───────────────────────────────────────────────╯▕
+     │  mode      automatic                            ▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

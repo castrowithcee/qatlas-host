@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│  Zugangsdaten setzen                                                                        
   ▸ ▣ Sicherheit         ▐│                                                                                             
   ▸ ◈ Backups            ▐│Zugangsdaten                                                                                 
@@ -12,13 +12,13 @@
         Änderungen       ▐│R║ Der Dienst speichert den Wert und zeigt ihn nie wieder.      ║                            
         Läufe            ▐│ ║ Zugangsdaten gleichen Namens werden ersetzt.                 ║                            
         Container        ▐│─║                                                              ║─────────────────────────── 
-        Vorschläge       ▐│T║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Vorschläge       ▐│T║                             > Abbrechen <  [ Ja, ausführen ] ║                            
        [Zugangsdaten]    ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Wartungsfenster  ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Benachrichtigung…▕│verborgen: das Registry-Token oder das GitHub-Token                                          
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

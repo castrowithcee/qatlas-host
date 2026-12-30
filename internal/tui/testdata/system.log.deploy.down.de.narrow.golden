@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Protokoll                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Dienst  Menü  ⇄ Neu laden  ✕ Beenden  Zurück         ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊜ Dienst  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück   ↯ Aktionen  ? Hilfe 
  [◎] │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││   ▾ ✗ Das Aktionsprotokoll dieses Deploy-Dienstes lässt sich nicht     │
   ◈  ││       lesen.                                                           │
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

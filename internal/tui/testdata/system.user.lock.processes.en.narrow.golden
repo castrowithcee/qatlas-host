@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
+  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
  [◎] │  Lock user                                                               
   ▣  │                                                                          
   ◈  │This user has running processes. Locking keeps them running until they    
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │                                                    [ discard ]  [ save ] 
+     │                                                                          
+  »  │                                                                          
+     │                                                    [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

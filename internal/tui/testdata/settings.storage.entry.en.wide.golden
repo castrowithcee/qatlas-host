@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║═════════╗
-  ▸ ▣ Secu║   Appearance       │ [ clean up ]                                                                ║         ║
-  ▸ ◈ Back║   General       ╔═ Stored data ════════════════════════════════════════════ × ═╗                 ║         ║
-  ▸ ◷ Moni║   Schedule      ║ What this store holds and how long it keeps it.              ║                 ║═════════╝
-  ▸ ▦ Soft║   Host channels ║                                                              ║                 ║─────────╮
-  ▸ ◌ Netw║ > Storage       ║ Service       Host                                           ║                 ║         │
-  ▾ ▤ Depl║   Areas         ║ Name          Usage history                                  ║                 ║         │
-       [St║                 ║ Size          3.0 MiB                                        ║                 ║─────────╯
+  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║═════════╗
+  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║         ║
+  ▸ ◈ Back║   Appearance    ╔═ Stored data ════════════════════════════════════════════ × ═╗                 ║         ║
+  ▸ ◷ Moni║   General       ║ What this store holds and how long it keeps it.              ║                 ║═════════╝
+  ▸ ▦ Soft║   Schedule      ║                                                              ║                 ║─────────╮
+  ▸ ◌ Netw║   Host channels ║ Service       Host                                           ║                 ║         │
+  ▾ ▤ Depl║ > Storage       ║ Name          Usage history                                  ║                 ║         │
+       [St║   Areas         ║ Size          3.0 MiB                                        ║                 ║─────────╯
         Ch║                 ║ Oldest entry  2026-10-02 03:04                               ║                 ║          
         Ru║                 ║ Retention     365d                                           ║                 ║          
         Co║                 ║               1000 entries                                   ║                 ║          
         Pr║                 ║               raw 24h, minutes 7d                            ║                 ║          
         Cr║                 ║                                                              ║                 ║          
-        Ma║                 ║                                      > close <  [ clean up ] ║                 ║          
+        Ma║                 ║                                      > Close <  [ Clean up ] ║                 ║          
         No║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          

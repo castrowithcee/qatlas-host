@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ➤ deploy  ⇩ update  pause  ⌕ check registries  ⌕ check all  details       ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
-  ▸ ▣ Security           ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/stacks-example (6)  clone                                 polled 2026-10-30 … 
-  ▸ ◷ Monitoring         ▐│>     [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
-  ▸ ▦ Software           ▐│      [ ] mail-relay               3.1          up to date     pending   none                
-  ▸ ◌ Network            ▐│      [ ] old-tool                 -            unchecked      removed   none                
-  ▾ ▤ Deployment         ▐│      [ ] photo-album              2.0.1        error          rollback  1 error             
-       [Stacks]          ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  running   none                
-        Changes          ▐│      [ ] wiki                     1.41.0       unchecked      pinned    2 warnings          
-        Runs             ▐│                                                                                             
+  ▸ ◉ Overview           ▐│ ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Check registries  ⌕ Check all  Details     ↯ Actions  ? Help 
+  ▸ ◎ Host               ▐│ ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit                                   
+  ▸ ▣ Security           ▐│          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
+  ▸ ◈ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◷ Monitoring         ▐│  ▾ [ ] ■ /srv/stacks-example (6)  clone                                 polled 2026-10-30 … 
+  ▸ ▦ Software           ▐│>     [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
+  ▸ ◌ Network            ▐│      [ ] mail-relay               3.1          up to date     pending   none                
+  ▾ ▤ Deployment         ▐│      [ ] old-tool                 -            unchecked      removed   none                
+       [Stacks]          ▐│      [ ] photo-album              2.0.1        error          rollback  1 error             
+        Changes          ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  running   none                
+        Runs             ▐│      [ ] wiki                     1.41.0       unchecked      pinned    2 warnings          
         Containers       ▐│                                                                                             
         Proposals        ▐│                                                                                             
         Credentials      ▐│                                                                                             

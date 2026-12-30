@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ mit Remote  ⊗ abbrechen  ja, ausführen               ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⟜ Mit Remote  ⊗ Abbrechen  ✓ Ja, ausführen           ↯ Aktionen  ? Hilfe 
   ◎  │  ⚠ Begründung: „The demo stacks live in this folder and should be       ▐
   ▣  │    deployed from it.“ Vorschlag p-0005 freigeben und diese Änderungen an▐
   ◈  │    /srv/files-example anwenden?                                         ▐
@@ -15,10 +15,10 @@
      │                                                                         ▕
      │    Ordner: /srv/files-example                                           ▕
      │    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die    ▕
-     │    aufgeführten Dateien)                                                ▕
-     │    Eigentümer: root, Gruppe: root, Modus: 0755                          ▕
-─────│    der Dienst kann ihn schreiben: nein                                  ▕
-  ⚙  │    Rechte werden gesetzt: ja                                            ▕
-  »  │                                                                         ▕
+─────│    aufgeführten Dateien)                                                ▕
+  ⚙  │    Eigentümer: root, Gruppe: root, Modus: 0755                          ▕
+     │    der Dienst kann ihn schreiben: nein                                  ▕
+  »  │    Rechte werden gesetzt: ja                                            ▕
+     │                                                                         ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

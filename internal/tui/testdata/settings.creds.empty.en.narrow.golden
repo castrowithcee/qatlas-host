@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials        
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + add  remove  menu  back      ↯ actions  ⍰ help 
-  ◎  │  No credentials stored, so registries and GitHub 
-  ▣  │  are queried without login. n adds one.          
-  ◈  │                                                  
+  ◉  │ + Add  ⌫ Remove  ≣ Menu        ↯ Actions  ? Help 
+  ◎  │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ▣  │  No credentials stored, so registries and GitHub 
+  ◈  │  are queried without login. n adds one.          
   ◷  │                                                  
   ▦  │                                                  
   ◌  │                                                  
@@ -15,10 +15,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

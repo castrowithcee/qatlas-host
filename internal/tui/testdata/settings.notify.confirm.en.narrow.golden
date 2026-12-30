@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Notifications      
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │  Settings of the channel                         
   ▣  │                                                  
   ◈  │Webhook URL                                       
@@ -12,13 +12,13 @@
   ║ The service stores the secret parts and never    ║  
   ║ shows them again.                                ║  
   ║                                                  ║  
-  ║                       > cancel <  [ yes, do it ] ║─ 
+  ║                       > Cancel <  [ Yes, do it ] ║─ 
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

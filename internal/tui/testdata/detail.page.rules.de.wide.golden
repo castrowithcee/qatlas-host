@@ -1,38 +1,38 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✐ Update-Regeln  Backup  Compose  Prüfung  Zone  Menü  Zurück           ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │ Modus                                                                                      ▐
-  ▸ ◌ Netzwerk            │ automatisch                                                                              ▾ ▐
-  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Stacks            │ Obergrenze                                                                                 ▐
-          Übersicht       │ patch                                                                                    ▾ ▐
->        [Update-Regeln]  │────────────────────────────────────────────────────────────────────────────────────────────▐
-          Backup          │ Major-Sprung                                                                               ▐
-          Compose         │ direct                                                                                   ▾ ▐
-          Prüfung         │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Änderungen        │ Beobachtung (Minuten)                                                                      ▐
-        Läufe             │ 15                                                                                         ▐
-        Container         │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Vorschläge        │ Höchstdauer eines Laufs                                                                    ▐
-        Zugangsdaten      │ 30m                                                                                        ▐
-        Wartungsfenster   │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Benachrichtigung… │ Auslöser                                                                                   ▐
-        Webhooks          │ Wartungsfenster                                                                          ▾ ▐
-        Backups           │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Limits            │ Abstand (Sekunden)                                                                         ▐
+  ▸ ◉ Übersicht           │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⬚ Prüfung  Zone  ≣ Menü           ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ▣ Sicherheit          │  Update-Regeln eines Stacks                                                                 
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │ Modus                                                                                      ▐
+  ▾ ▤ Deployment          │ automatisch                                                                              ▾ ▐
+        Stacks            │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Übersicht       │ Obergrenze                                                                                 ▐
+>        [Update-Regeln]  │ patch                                                                                    ▾ ▐
+          Backup          │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Compose         │ Major-Sprung                                                                               ▐
+          Prüfung         │ direct                                                                                   ▾ ▐
+        Änderungen        │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Läufe             │ Beobachtung (Minuten)                                                                      ▐
+        Container         │ 15                                                                                         ▐
+        Vorschläge        │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Zugangsdaten      │ Höchstdauer eines Laufs                                                                    ▐
+        Wartungsfenster   │ 30m                                                                                        ▐
+        Benachrichtigung… │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Webhooks          │ Auslöser                                                                                   ▐
+        Backups           │ Wartungsfenster                                                                          ▾ ▐
+        Limits            │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Abstand (Sekunden)                                                                         ▐
                           │ 60                                                                                         ▐
                           │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │ Tag-Filter                                                                                 ▐
                           │ APP_VERSION → ^1\.[0-9.]+$                                                                 ▐
-                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │ Changelog-Repositories                                                                     ▕
                           │ APP_VERSION → example/app                                                                  ▕
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
-                          │                                                                                            ▕
 ──────────────────────────│                                                                                            ▕
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             

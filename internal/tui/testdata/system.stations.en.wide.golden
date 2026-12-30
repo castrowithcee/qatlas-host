@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + invite station  + pair with a host  replace key  permissions  back      ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  STATION  ROLE     KEY FINGERPRINT                           KEYS KEPT  LAST ACCESS         
-        Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
-        Groups            │> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789…  no         2026-10-28 09:30:00 
-        Folders           │  lab      propose  SHA256:ZyXwVu9876543210ZyXwVu9876543210…  no         never               
-        Proposals         │                                                                                             
+  ▸ ◉ Overview            │ + Invite station  + Pair with a host  ⊸ Replace key  Permissions          ↯ Actions  ? Help 
+  ▾ ◎ Host                │ ⌫ Remove  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                        
+        Users             │  STATION  ROLE     KEY FINGERPRINT                           KEYS KEPT  LAST ACCESS         
+        Groups            │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Folders           │> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789…  no         2026-10-28 09:30:00 
+        Proposals         │  lab      propose  SHA256:ZyXwVu9876543210ZyXwVu9876543210…  no         never               
         Changes           │                                                                                             
         Log               │                                                                                             
         Updates           │                                                                                             

@@ -48,8 +48,8 @@ func TestSSHPortChangeThatDoesNotStandLeadsToTheJournal(t *testing.T) {
 	read := strings.TrimSuffix(sshTrialJSON(`"22","40222"`, true, 40222, revertID), "}") + `,"port_trial_unfinished":true}`
 	m, f := sshPortModel(t, i18n.English, read, stuckOrder())
 	s := flat(m.render())
-	lacks(t, "page", s, "change did not finish", "The host takes it back at", "Host > Changes", "open journal")
-	fsHasNot(t, "page", s, "host confirm", "confirm port change", "waits for confirmation")
+	lacks(t, "page", s, "change did not finish", "The host takes it back at", "Host > Changes", "Open journal")
+	fsHasNot(t, "page", s, "host confirm", "Confirm port change", "waits for confirmation")
 	send(m, "n")
 	if m.modal != nil || len(applyActions(f)) != 0 || m.area != areaSystem || m.sys.page != pageChanges {
 		t.Errorf("modal %v, page %s/%s", m.modal, m.area, m.sys.page)
@@ -78,7 +78,7 @@ func lacks(t *testing.T, what, screen string, words ...string) {
 func TestSSHPortWithUFWOpensTheFirewallThenMovesSSH(t *testing.T) {
 	m, f := sshPortModel(t, i18n.English, sshPortJSON(`"22"`, true, 0), nil)
 	s := flat(m.render())
-	lacks(t, "page", s, "SSH listens on port: 22", "Suggested new port: 24680", "firewall of your provider", "change port")
+	lacks(t, "page", s, "SSH listens on port: 22", "Suggested new port: 24680", "firewall of your provider", "Change port")
 	if strings.Contains(s, "does not lead the firewall") || strings.Contains(s, "finish port change") {
 		t.Errorf("page shows the wrong note or step:\n%s", s)
 	}
@@ -125,12 +125,12 @@ func TestSSHPortWaitingShowsTheTimeAndTheWayAndConfirmsWithTheOverview(t *testin
 	m, f := sshPortModel(t, i18n.English, sshTrialJSON(`"22","40222"`, true, 0, revertID), orders)
 	s := flat(m.render())
 	for _, w := range []string{"change waits for confirmation", "Deadline: 7 min left.", "The move of SSH to port 40222 waits for your confirmation.",
-		"Open a new SSH login through port 40222, start Qatlas Host there", "confirm port change (n)", "firewall of your provider"} {
+		"Open a new SSH login through port 40222, start Qatlas Host there", "Confirm port change (n)", "firewall of your provider"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("page lacks %q:\n%s", w, s)
 		}
 	}
-	if strings.Contains(s, "finish port change") {
+	if strings.Contains(s, "Finish port change") {
 		t.Errorf("the finish is offered before the confirmation:\n%s", s)
 	}
 	send(m, "n")
@@ -143,7 +143,7 @@ func TestSSHPortWaitingShowsTheTimeAndTheWayAndConfirmsWithTheOverview(t *testin
 func TestSSHPortFinishIsOfferedOnlyAfterTheConfirmationFromTheNewPort(t *testing.T) {
 	// No order is left and the login came in on 40222: confirmed.
 	m, f := sshPortModel(t, i18n.English, sshPortJSON(`"22","40222"`, true, 40222), nil)
-	if s := flat(m.render()); !strings.Contains(s, "finish port change") || !strings.Contains(s, "The new port 40222 works and the change is confirmed.") {
+	if s := flat(m.render()); !strings.Contains(s, "Finish port change") || !strings.Contains(s, "The new port 40222 works and the change is confirmed.") {
 		t.Fatalf("finish not offered:\n%s", s)
 	}
 	send(m, "n")
@@ -176,7 +176,7 @@ func TestSSHPortWaitsOnlyForTheChangeOfSSHPort(t *testing.T) {
 	// Another change waits for its confirmation, the one of ssh.port was confirmed: the move goes on.
 	orders := []roothelper.OpenOrder{{ID: revertID, Made: testNow, At: testNow.Add(7 * time.Minute)}}
 	m, _ := sshPortModel(t, i18n.English, sshPortJSON(`"22","40222"`, true, 40222), orders)
-	if s := flat(m.render()); !strings.Contains(s, "finish port change") || strings.Contains(s, "confirm port change") {
+	if s := flat(m.render()); !strings.Contains(s, "Finish port change") || strings.Contains(s, "Confirm port change") {
 		t.Fatalf("another change counts as the one of the port:\n%s", s)
 	}
 	// The deadline of the change of ssh.port passed: the page names its port and asks for no confirmation.
@@ -191,7 +191,7 @@ func TestSSHPortWaitsOnlyForTheChangeOfSSHPort(t *testing.T) {
 	}
 	// Its order is gone, as after a confirmation: the change no longer waits.
 	m, _ = sshPortModel(t, i18n.English, sshTrialJSON(`"22","40222"`, true, 40222, revertID), nil)
-	if s := flat(m.render()); !strings.Contains(s, "finish port change") {
+	if s := flat(m.render()); !strings.Contains(s, "Finish port change") {
 		t.Fatalf("the change still waits without its order:\n%s", s)
 	}
 }

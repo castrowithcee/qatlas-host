@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Rückweg                                                                             p-0030 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Begründung: The update of the demo app broke the login.                                    
@@ -25,7 +25,7 @@
                           │ ║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║                            
                           │ ║ rückgängig machen.                                           ║                            
                           │ ║                                                              ║                            
-                          │ ║                            [ Daten behalten ]  > abbrechen < ║                            
+                          │ ║                            [ Daten behalten ]  > Abbrechen < ║                            
                           │ ║                                   [!Daten wiederherstellen ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             

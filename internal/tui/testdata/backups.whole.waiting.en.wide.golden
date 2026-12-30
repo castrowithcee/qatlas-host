@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ confirm  next step  menu  ⇄ reload  ✕ quit  back                          ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ Confirm  ⇥ Next step  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                    ↯ Actions  ? Help 
   ▸ ◎ Host                │  Step 13 of 18: Open ports of the firewall                                                  
   ▸ ▣ Security            │  Opens the ports that everyone could reach on the old server. No port is closed, and your   
   ▾ ◈ Backups             │  SSH access stays.                                                                          

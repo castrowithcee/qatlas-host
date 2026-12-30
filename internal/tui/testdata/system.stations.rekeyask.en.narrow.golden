@@ -1,6 +1,6 @@
 ◆ Qatlas╔═ Change the host ════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Replace the key of this host as a control station on every ║────────
-  ◉  │  ║   coupled host?                                              ║ ⍰ help 
+  ◉  │  ║   coupled host?                                              ║ ? Help 
  [◎] │  ║                                                              ║        
   ▣  │  ║ This host makes a new key and saves it first, keeping the    ║─────── 
   ◈  │> ║ old one. Then it logs in to each coupled host with the old   ║9:30:00 
@@ -15,10 +15,10 @@
      │  ║ can take several minutes if a host hangs.                    ║        
      │  ║ If the key is lost or may be in other hands, replacing it    ║        
      │  ║ does not help, because whoever holds the old key could       ║        
-     │  ║ replace it too. Then remove this control station on every    ║        
-     │  ║ coupled host and pair again with a new token from each.      ║        
-─────│  ║ $ sudo qhost control rekey --confirm --output json           ║        
-  ⚙  │  ║                                                              ║        
-  »  │  ║                               > cancel <  [ yes, with sudo ] ║        
+─────│  ║ replace it too. Then remove this control station on every    ║        
+  ⚙  │  ║ coupled host and pair again with a new token from each.      ║        
+     │  ║ $ sudo qhost control rekey --confirm --output json           ║        
+  »  │  ║                                                              ║        
+     │  ║                               > Cancel <  [ Yes, with sudo ] ║        
 ─────┴──╚══════════════════════════════════════════════════════════════╝────────
                                                              ⠋ Run web-shop 0:42

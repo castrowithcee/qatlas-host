@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  Set a credential                                                                           
   ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│Credential                                                                                   
@@ -12,13 +12,13 @@
         Changes          ▐│R║ The service stores the value and never shows it again. A     ║                            
         Runs             ▐│ ║ credential of that name is replaced.                         ║                            
         Containers       ▐│─║                                                              ║─────────────────────────── 
-        Proposals        ▐│T║                                   > cancel <  [ yes, do it ] ║                            
+        Proposals        ▐│T║                                   > Cancel <  [ Yes, do it ] ║                            
        [Credentials]     ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Maintenance wind…▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Notifications    ▕│hidden: the registry token, or the GitHub token                                              
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

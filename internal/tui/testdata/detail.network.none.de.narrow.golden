@@ -1,13 +1,22 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Log  ⇩ update  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  demo-stack                                     ▐
-  ▣  │                                                 ▐
-  ◈  │  Modus    automatisch                           ▐
-  ◷  │  Zustand  deployt                               ▐
-  ▦  │  Befunde  1 Warnung                             ▐
-  ◌  │                                                 ▐
- [▤] │╭─ Image-Versionen ─────────────────────────────╮▐
+  ◉  │ ▯ Log  ⇩ Update              ↯ Aktionen  ? Hilfe 
+  ◎  │ Zurück auf Stand davor                           
+  ▣  │ ⌫ Einstellungen entfernen  ⌕ Registries prüfen   
+  ◈  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
+  ◷  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
+  ▦  │ Backup einspielen  Auf- oder zuklappen           
+  ◌  │ ⬚ Prüfung  ◿ Dateien  ◙ Freigeben                
+ [▤] │ ⬚ Umzugsprüfung  ⇪ Export  ◛ Netz beitreten      
+     │ Alle einklappen  Alle ausklappen  ≣ Menü         
+     │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
+     │  demo-stack                                     ▐
+     │                                                 ▐
+     │  Modus    automatisch                           ▐
+     │  Zustand  deployt                               ▐
+     │  Befunde  1 Warnung                             ▐
+     │                                                 ▐
+     │╭─ Image-Versionen ─────────────────────────────╮▐
      ││ APP_VERSION  example/app                      │▐
      ││   1.4.2 -> 1.5.0  Update verfügbar            │▐
      │╰───────────────────────────────────────────────╯▐
@@ -15,33 +24,24 @@
      ││ Keine Container dieses Stacks. Sein Deploy    │▐
      ││ legt sie an.                                  │▐
      │╰───────────────────────────────────────────────╯▐
-     │╭─ Netz ────────────────────────────────────────╮▐
-     ││ Kein Beitritt: Kein Dienst dieses Stacks      │▐
-     ││ teilt ein Netz mit dem Reverse-Proxy.         │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Changelog ───────────────────────────────────╮▐
-     ││ APP_VERSION  1.4.2 -> 1.5.0                   │▐
-     ││   Quelle example/app                          │▐
-     ││   ▾ 1.5.0  Spring release  2026-10-29         │▐
+     │╭─ Netz ────────────────────────────────────────╮▕
+     ││ Kein Beitritt: Kein Dienst dieses Stacks      │▕
+     ││ teilt ein Netz mit dem Reverse-Proxy.         │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Changelog ───────────────────────────────────╮▕
+     ││ APP_VERSION  1.4.2 -> 1.5.0                   │▕
+     ││   Quelle example/app                          │▕
+     ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
      ││     Adds a dark theme.                        │▕
      ││                                               │▕
      ││     - faster start                            │▕
      ││     - fixes the upload limit                  │▕
      ││   ▸ 1.4.3  2026-10-20                         │▕
      ││   mehr unter                                  │▕
-     ││   https://example.invalid/app/releases        │▕
-     │╰───────────────────────────────────────────────╯▕
+─────││   https://example.invalid/app/releases        │▕
+  ⚙  │╰───────────────────────────────────────────────╯▕
      │╭─ Geheimnisse ─────────────────────────────────╮▕
-     ││ API_SIGNING_KEY                               │▕
+  »  ││ API_SIGNING_KEY                               │▕
      ││ DB_PASSWORD                                   │▕
-     │╰───────────────────────────────────────────────╯▕
-     │╭─ Webhooks ────────────────────────────────────╮▕
-     ││ Kein Webhook-Empfänger eingerichtet. Richte   │▕
-     ││ ihn unter Deployment > Webhooks ein.          │▕
-     │╰───────────────────────────────────────────────╯▕
-     │╭─ Freigaben ───────────────────────────────────╮▕
-─────││ Eine Freigabe gilt für den Benutzer und für   │▕
-  ⚙  ││ jeden Agenten, der unter seinem Konto         │▕
-  »  ││ arbeitet.                                     │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

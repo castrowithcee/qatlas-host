@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
   ▸ ◎ Host                │  ⚠ Why proposed: “Clone the shared demo stacks \x1b[31mso the team can deploy them.”        
   ▸ ▣ Security            │    Approve proposal p-0004 and apply these changes to /srv/new-example?                     
   ▸ ◈ Backups             │                                                                                             

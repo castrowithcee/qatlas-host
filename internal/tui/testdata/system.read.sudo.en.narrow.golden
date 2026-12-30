@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
  [◎] │  /etc/secret-demo                                                        
   ▣  │  Reading /etc/secret-demo...                                             
   ◈  │                                                                          
@@ -12,13 +12,13 @@
      │  ║ sudo asks for your password. Nothing is changed.             ║        
      │  ║ $ sudo qhost host file --output json -- /etc/secret-demo     ║        
      │  ║                                                              ║        
-     │  ║                               > cancel <  [ yes, with sudo ] ║        
+     │  ║                               > Cancel <  [ Yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
      │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

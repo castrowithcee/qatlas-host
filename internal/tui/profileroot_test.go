@@ -45,9 +45,9 @@ func TestProfilesPageComparesWithSudoAndMovesSSHWithItsDeadline(t *testing.T) {
 		before, got []string
 		question    []string
 	}{
-		{i18n.English, []string{"Only root can read this", "compare with sudo"}, []string{"The host differs: SSH port 22 -> 23456.", "the profile wants them off", "match host"},
+		{i18n.English, []string{"Only root can read this", "Compare with sudo"}, []string{"The host differs: SSH port 22 -> 23456.", "the profile wants them off", "Match host"},
 			[]string{"Move SSH to port 23456?", "Unless you confirm from a new login through port 23456 within 10m", "firewall of your provider", "Compare with sudo again"}},
-		{i18n.German, []string{"Das kann nur root lesen", "mit sudo vergleichen"}, []string{"Der Host weicht ab: SSH-Port 22 -> 23456.", "Host angleichen"},
+		{i18n.German, []string{"Das kann nur root lesen", "Mit sudo vergleichen"}, []string{"Der Host weicht ab: SSH-Port 22 -> 23456.", "Host angleichen"},
 			[]string{"SSH auf Port 23456 umstellen?", "nimmt der Host die Änderung von selbst zurück", "Vergleiche danach erneut mit sudo"}},
 	} {
 		m, f := rootDriftModel(t, tt.lang, sshBlocks(profile.SSHPortDiffers+"22 -> 23456", `{"action":"ssh.port","args":["23456"]}`))

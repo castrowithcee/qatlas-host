@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                     ↯ Actions  ? Help 
   ▸ ◎ Host                │  rollback                                                                            p-0030 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  why proposed: The update of the demo app broke the login.                                  

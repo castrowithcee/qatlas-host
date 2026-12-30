@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ schließen  Änderungen zeigen     Aktionen  Hilfe 
-  ◎  │  deploy beendet: 0 ok, 1 fehlgeschlagen          
-  ▣  │                                                  
-  ◈  │  demo-stack  fehlgeschlagen                      
-  ◷  │    der Dienst hat die Anfrage abgelehnt: the     
-  ▦  │    stack has local changes in the working copy   
-  ◌  │    and is skipped                                
- [▤] │                                                  
-     │                                                  
-     │                                                  
+  ◉  │ ⊗ Schließen                  ↯ Aktionen  ? Hilfe 
+  ◎  │ ∓ Änderungen zeigen                              
+  ▣  │  deploy beendet: 0 ok, 1 fehlgeschlagen          
+  ◈  │                                                  
+  ◷  │  demo-stack  fehlgeschlagen                      
+  ▦  │    der Dienst hat die Anfrage abgelehnt: the     
+  ◌  │    stack has local changes in the working copy   
+ [▤] │    and is skipped                                
      │                                                  
      │                                                  
      │                                                  
@@ -19,6 +17,8 @@
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
            ⠋ 1 laufend  ● Deploy demo-stack: gescheitert

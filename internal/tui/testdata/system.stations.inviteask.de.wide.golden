@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▾ ◎ Host                │  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS    SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF     
         Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Gruppen           │> office   lesen     SHA256:AbCdEf0123456789AbCdEf…  nein                2026-10-28 09:30:00 
@@ -26,7 +26,7 @@
                           │ ║ $ sudo qhost control invite --confirm --output json          ║                            
                           │ ║   --expires=1h --id=camp --keep-backup-keys=true             ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

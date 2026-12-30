@@ -1,6 +1,6 @@
 ◆ Qatlas╔═ Host ═══════════════════════════════════════════════════ × ═╗        
 ─────┬──║ Key replaced                                                 ║────────
-  ◉  │  ║                                                              ║ ⍰ help 
+  ◉  │  ║                                                              ║ ? Help 
  [◎] │  ║ The new key is on 1 of 3 coupled hosts.                     ▐║        
   ▣  │  ║                                                             ▐║─────── 
   ◈  │> ║ 2 hosts still accept only the older key, which this host    ▐║9:30:00 
@@ -15,10 +15,10 @@
      │  ║ Next step: The key file there holds the line of this station▐║        
      │  ║ more than once or in another form. An administrator of that ▐║        
      │  ║ host removes the station, then you pair again with a new    ▐║        
-     │  ║ token.                                                      ▐║        
-     │  ║                                                             ▐║        
-─────│  ║ If the key is lost or may be in other hands, replacing it   ▕║        
-  ⚙  │  ║ does not help, because whoever holds the old key could      ▕║        
-  »  │  ║                                                              ║        
-─────┴──║                                                    > close < ║────────
+─────│  ║ token.                                                      ▐║        
+  ⚙  │  ║                                                             ▐║        
+     │  ║ If the key is lost or may be in other hands, replacing it   ▕║        
+  »  │  ║ does not help, because whoever holds the old key could      ▕║        
+     │  ║                                                              ║        
+─────┴──║                                                    > Close < ║────────
         ╚══════════════════════════════════════════════════════════════╝hop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│ ╔═ Create data directories ════════════════════════════════ × ═╗                            
   ▸ ▣ Security           ▐│ ║ ⚠ Create the missing data directories of the stack demo-     ║                            
   ▸ ◈ Backups            ▐│ ║   stack and deploy it?                                       ║                            
@@ -16,9 +16,9 @@
           Check          ▕│─║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║─────────────────────────── 
         Changes          ▕│ ║   --yes --output json -- demo-stack                          ║                            
         Runs             ▕│ ║                                                              ║                            
-        Containers       ▕│ ║                               > cancel <  [ yes, with sudo ] ║                            
+        Containers       ▕│ ║                               > Cancel <  [ Yes, with sudo ] ║                            
 ──────────────────────────│ ╚══════════════════════════════════════════════════════════════╝                            
     ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                        ↯ actions  ⍰ help 
+  ◉  │ ⇤ Discard                      ↯ Actions  ? Help 
   ◎  │  Import a stack                                  
   ▣  │                                                  
   ◈  │A stack is set up here from the archive that      
@@ -31,10 +31,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

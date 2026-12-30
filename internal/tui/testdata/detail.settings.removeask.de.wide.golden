@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
@@ -21,7 +21,7 @@
         Zugangsdaten      ││║ zum Remote gepusht. Danach wird der Stack nur noch deployt   ║                          │▐
         Wartungsfenster   ││║ und nie aktualisiert.                                        ║                          │▕
         Benachrichtigung… ││║                                                              ║                          │▕
-        Webhooks          ││║                             > abbrechen <  [!ja, ausführen ] ║                          │▕
+        Webhooks          ││║                             > Abbrechen <  [!Ja, ausführen ] ║                          │▕
         Backups           ││╚══════════════════════════════════════════════════════════════╝                          │▕
         Limits            ││   mehr unter https://example.invalid/app/releases                                        │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕

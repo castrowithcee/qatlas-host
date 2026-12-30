@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ close                                                                   ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⊗ Close                                                                   ↯ Actions  ? Help 
   ▸ ◎ Host                │  The stack demo-stack cannot be imported yet.                                              ▐
   ▸ ▣ Security            │                                                                                            ▐
   ▸ ◈ Backups             │  Nothing was changed. Resolve what stands against the import, then start it again.         ▐
@@ -23,9 +23,9 @@
                           │  WARNING: What the stack may do on this host                                               ▐
                           │    Anyone can make an archive. Read every line before you confirm.                         ▐
                           │    !! web: privileged true (full control over this host)                                   ▐
-                          │    !! web mounts /var/run/docker.sock, which reaches the socket of the container engine    ▕
-                          │    (full control over this host)                                                           ▕
-                          │    ! db mounts the folder /etc/hosts of this host (read-only)                              ▕
+                          │    !! web mounts /var/run/docker.sock, which reaches the socket of the container engine    ▐
+                          │    (full control over this host)                                                           ▐
+                          │    ! db mounts the folder /etc/hosts of this host (read-only)                              ▐
                           │    ! The setting backup.command runs this command: "sh" "-c" "echo hi"                     ▕
                           │    ! web: cap_add NET_ADMIN                                                                ▕
                           │                                                                                            ▕
@@ -33,8 +33,8 @@
                           │    demo/web:1.2: here already                                                              ▕
                           │    demo/db:9: NOT for this architecture                                                    ▕
                           │                                                                                            ▕
-──────────────────────────│  Data                                                                                      ▕
-    ⚙ Settings            │    12.0 MiB in all                                                                         ▕
-  « Collapse              │    Folder data                                                                             ▕
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        
+                          │  Data                                                                                      ▕
+                          │    12.0 MiB in all                                                                         ▕
+──────────────────────────│    Folder data                                                                             ▕
+    ⚙ Settings            │    Volume demo-stack_db                                                                    ▕
+  « Collapse              │    Volume demo-stack_cache, which had no data yet                                          ▕

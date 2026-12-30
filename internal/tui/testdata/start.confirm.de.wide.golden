@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
   ▸ ▣ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
   ▸ ◈ Backups            ▐│ ╔═ start ══════════════════════════════════════════════════ × ═╗oyt   1 Warnung             
@@ -11,7 +11,7 @@
        [Stacks]          ▐│ ║ werden aus dem letzten Rollout angelegt, ohne Update und     ║nnt   2 Warnungen           
         Änderungen       ▕│ ║ ohne Backup. Ein nie ausgerollter Stack braucht ein deploy.  ║                            
         Läufe            ▕│ ║                                                              ║                            
-        Container        ▕│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Container        ▕│ ║                             > Abbrechen <  [ Ja, ausführen ] ║                            
         Vorschläge       ▕│ ╚══════════════════════════════════════════════════════════════╝                            
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             

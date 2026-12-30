@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║═════════╗
-  ▸ ▣ Sich║   Aussehen         │ [ aufräumen ]                                                               ║         ║
-  ▸ ◈ Back║   Allgemein        │                                                                             ║         ║
-  ▸ ◷ Über║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║═════════╝
-  ▸ ▦ Soft║   Host-Kanäle      │ │   ▾ ⚠ Ein Dienst ließ sich nicht lesen.                                  │║─────────╮
-  ▸ ◌ Netz║ > Speicher         │ │     Deploy rootless:alice: keine Verbindung zum Dienst: not running.     │║         │
-  ▾ ▤ Depl║   Bereiche         │ │     Seine Speicher werden nicht gezeigt.                                 │║         │
-       [St║                    │ │     [ Neu laden (R) ]                                                    │║─────────╯
-        Än║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
-        Lä║                    │       NAME             GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                ║          
-        Co║                    │       ──────────────────────────────────────────────────────                ║          
-        Vo║                    │   ▾ Host                                                                    ║          
-        Zu║                    │ >     Usage history  1.0 KiB  -                 keine                       ║          
-        Wa║                    │                                                                             ║          
+  ▸ ◉ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ◎ Host║ │ ⌕ Suchen…                                                                                    │ ║          
+  ▸ ▣ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║═════════╗
+  ▸ ◈ Back║   Aussehen         │ [ Aufräumen ]                                                               ║         ║
+  ▸ ◷ Über║   Allgemein        │                                                                             ║         ║
+  ▸ ▦ Soft║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║═════════╝
+  ▸ ◌ Netz║   Host-Kanäle      │ │   ▾ ⚠ Ein Dienst ließ sich nicht lesen.                                  │║─────────╮
+  ▾ ▤ Depl║ > Speicher         │ │     Deploy rootless:alice: keine Verbindung zum Dienst: not running.     │║         │
+       [St║   Bereiche         │ │     Seine Speicher werden nicht gezeigt.                                 │║         │
+        Än║                    │ │     [ Neu laden (R) ]                                                    │║─────────╯
+        Lä║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
+        Co║                    │       NAME             GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                ║          
+        Vo║                    │       ──────────────────────────────────────────────────────                ║          
+        Zu║                    │   ▾ Host                                                                    ║          
+        Wa║                    │ >     Usage history  1.0 KiB  -                 keine                       ║          
         Be║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          

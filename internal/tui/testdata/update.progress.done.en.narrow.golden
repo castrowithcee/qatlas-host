@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⌕ search  log  close           ↯ actions  ⍰ help 
-  ◎  │  Update of 2 stacks      finished: 2 ok, 0 failed
-  ▣  │                                                  
-  ◈  │  demo-stack  ok                                  
-  ◷  │    APP_VERSION 1.4.2 -> 1.5.0  succeeded         
-  ▦  │      data-dirs  1s                               
-  ◌  │      backup  9s                                  
- [▤] │      pull  30s                                   
+  ◉  │ ⌕ Search  Log  ► Follow        ↯ Actions  ? Help 
+  ◎  │ ‣ Wrap lines  ◷ Timestamps  ≣ Menu  ↻ Reload     
+  ▣  │ ✕ Quit  ⇤ Close                                  
+  ◈  │  Update of 2 stacks      finished: 2 ok, 0 failed
+  ◷  │                                                  
+  ▦  │  demo-stack  ok                                  
+  ◌  │    APP_VERSION 1.4.2 -> 1.5.0  succeeded         
+ [▤] │      data-dirs  1s                               
+     │      backup  9s                                  
+     │      pull  30s                                   
      │      up  12s                                     
      │    APP_VERSION: 1.4.2 -> 1.5.0, succeeded        
      │  mail-relay  ok                                  
      │    APP_VERSION: 1.4.2 -> 1.5.0, succeeded        
      │                                                  
      │  Log of run 20261031T100000Z-demo-stack          
-     │  step   backup                                  ▕
-     │  info   backup 20261031T100001Z-0123abcd, 12.0 …▕
-     │  step   pull                                    ▐
-     │  info   pulling example/app:1.5.0               ▐
-     │  info   half a line                             ▐
-─────│  step   up                                      ▐
-  ⚙  │  result succeeded                               ▐
-  »  │[ following ]  [ search ]           lines 3-9 of 9
+     │  step   pull                                    ▕
+─────│  info   pulling example/app:1.5.0               ▕
+  ⚙  │  info   half a line                             ▐
+     │  step   up                                      ▐
+  »  │  result succeeded                               ▐
+     │[ Following ]  [ Search ]           lines 5-9 of 9
 ─────┴──────────────────────────────────────────────────
    ⠋ Run web-shop 19:00:30  ● Update 2 stacks: succeeded

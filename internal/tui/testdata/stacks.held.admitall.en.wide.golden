@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
   ▸ ◎ Host                │  ⚠ Let 300 new stacks in past the limit?                                                    
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  After this 297 stacks start. 3 of them cannot start yet, the list of stacks then says why. 

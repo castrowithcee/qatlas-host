@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ close  approve                                       ↯ actions  ⍰ help 
+  ◉  │ ⊗ Close  ✓ Approve                                     ↯ Actions  ? Help 
  [◎] │  ⚠ Why proposed: “Cleo needs to build images for the demo stacks.”       
   ▣  │    Proposal h-0001 from ben                                              
   ◈  │                                                                          
@@ -15,10 +15,10 @@
      │                                                                          
      │  The change                                                              
      │    Give cleo access to Docker (group docker).                            
-     │                                                                          
-     │    ⚠ The Docker right means full control over this host.                 
 ─────│                                                                          
-  ⚙  │  Commands, as typed by hand                                              
-  »  │    $ usermod -aG docker cleo                                             
+  ⚙  │    ⚠ The Docker right means full control over this host.                 
+     │                                                                          
+  »  │  Commands, as typed by hand                                              
+     │    $ usermod -aG docker cleo                                             
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

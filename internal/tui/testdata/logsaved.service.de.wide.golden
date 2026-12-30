@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Überwachung        ▕│ ⌕ Suchen  ► mitlaufen  Zeitraum  ≣ Zeilen umbrechen  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▸ ▦ Software           ▐│  Dienstlog                                                                       alle Stufen
-  ▸ ◌ Netzwerk           ▐│  INFO service started version=1.2.3                                                         
-  ▾ ▤ Deployment         ▐│  DEBUG poll tick                                                                            
-        Stacks           ▕│  WARN maintenance window without a bound source ╭─────────────────────────────────────────╮ 
-        Änderungen       ▕│  ERROR registry unreachable                     │ ✓ Log gespeichert unter                 │ 
-       [Läufe]           ▕│                                                 │   /home/demo/qhost/qhost-service-qhost- │ 
+  ▸ ◷ Überwachung        ▕│ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ◷ Zeitstempel    ↯ Aktionen  ? Hilfe 
+  ▸ ▦ Software           ▐│ ⬕ Log speichern  ▿ Stufe  ⬘ Diagnose  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              
+  ▸ ◌ Netzwerk           ▐│  Dienstlog                                                                       alle Stufen
+  ▾ ▤ Deployment         ▐│  INFO service started version=1.2.3                                                         
+        Stacks           ▕│  DEBUG poll tick                                ╭─────────────────────────────────────────╮ 
+        Änderungen       ▕│  WARN maintenance window without a bound source │ ✓ Log gespeichert unter                 │ 
+       [Läufe]           ▕│  ERROR registry unreachable                     │   /home/demo/qhost/qhost-service-qhost- │ 
 ──────────────────────────│                                                 │   20261030-180000.log                   │ 
     ⚙ Einstellungen       │                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
-  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [╰─────────────────────────────────────────╯4
+  « Einklappen            │[ Mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [╰─────────────────────────────────────────╯4
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                  ⠋ Lauf web-shop 3:00:00

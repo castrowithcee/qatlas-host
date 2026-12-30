@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │  Stack-Ordner hinzufügen                         
   ▣  │                                                  
   ◈  │Ordner                                            
@@ -12,13 +12,13 @@
   ║ Die Änderungen, die Sie hier gemacht haben,      ║  
   ║ gehen verloren.                                  ║─ 
   ║                                                  ║  
-  ║                 > abbrechen <  [!ja, ausführen ] ║  
+  ║                 > Abbrechen <  [!Ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+  ⚙  │                                                  
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

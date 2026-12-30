@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
  [◎] │  Leitstelle einladen                                                     
   ▣  │                                                                          
   ◈  │Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden:  
@@ -15,10 +15,10 @@
      │höchstens 32. Leer erzeugt eine.                                         ▕
      │Rolle                                                                    ▕
      │ lesen                                                                 ▾ ▕
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ⚙  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

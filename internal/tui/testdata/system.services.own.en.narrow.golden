@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Services                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ open  ⌕ search  menu  ⇄ reload  ✕ quit  back           ↯ actions  ⍰ help 
+  ◉  │ Open  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
  [◎] │  SERVICE             STATE    AT BOOT      DESCRIPTION                   
   ▣  │  ─────────────────────────────────────────────────────────────────────── 
   ◈  │  demo-batch.service  failed   when needed  Demo nightly batch job        
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
-  ⚙  │  qhost-hook.service is a service of Qatlas Host, which manages it itself,
-  »  │  so this page offers no action for it.                                   
+  ⚙  │                                                                          
+     │                                                                          
+  »  │  qhost-hook.service is a service of Qatlas Host, which manages it itself,
+     │  so this page offers no action for it.                                   
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

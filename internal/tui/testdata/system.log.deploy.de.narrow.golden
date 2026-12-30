@@ -1,16 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Host › Protokoll                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Log speichern  Dienst  ⌕ Suchen  Menü  Zurück        ↯ Aktionen  ⍰ Hilfe 
- [◎] │  Dienst: Deploy, Engine system                                           
-  ▣  │                                                                          
-  ◈  │  ZEIT                 BENUTZER  FUNKTION       STACK  ERGEBNIS           
-  ◷  │  ─────────────────────────────────────────────────────────────────       
-  ▦  │> 2026-11-02 09:05:00  ada       stacks.deploy  web    Erfolg             
-  ◌  │  2026-11-02 09:04:00  4242      stacks.update  db     Fehler: busy       
-  ▤  │  2026-11-02 09:03:00  root      log.list       -      Erfolg             
-     │                                                                          
-     │                                                                          
-     │                                                                          
+  ◉  │ ⬕ Log speichern  ⊜ Dienst  ⌕ Suchen  ≣ Menü          ↯ Aktionen  ? Hilfe 
+ [◎] │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
+  ▣  │  Dienst: Deploy, Engine system                                           
+  ◈  │                                                                          
+  ◷  │  ZEIT                 BENUTZER  FUNKTION       STACK  ERGEBNIS           
+  ▦  │  ─────────────────────────────────────────────────────────────────       
+  ◌  │> 2026-11-02 09:05:00  ada       stacks.deploy  web    Erfolg             
+  ▤  │  2026-11-02 09:04:00  4242      stacks.update  db     Fehler: busy       
+     │  2026-11-02 09:03:00  root      log.list       -      Erfolg             
      │                                                                          
      │                                                                          
      │                                                                          
@@ -19,6 +17,8 @@
      │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

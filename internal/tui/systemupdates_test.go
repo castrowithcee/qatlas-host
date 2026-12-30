@@ -80,12 +80,12 @@ func TestUpdatesNameTheSourceWithoutAListAndOfferTheRefresh(t *testing.T) {
 	ov, err := noListOverview()
 	toUpdatesPage(t, m, ov, err)
 	screen := m.render()
-	for _, want := range []string{"demo-baseos is not loaded yet", "refresh list", "Automatic updates"} {
+	for _, want := range []string{"demo-baseos is not loaded yet", "Refresh list", "Automatic updates"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the updates page lacks %q:\n%s", want, screen)
 		}
 	}
-	for _, never := range []string{"No updates are available", "cannot be read", "install all"} {
+	for _, never := range []string{"No updates are available", "cannot be read", "Install all"} {
 		if strings.Contains(screen, never) {
 			t.Errorf("the updates page shows %q:\n%s", never, screen)
 		}

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│ ╔═ Versionen übernehmen ═══════════════════════════════════ × ═╗                           ▐
   ▸ ▣ Sicherheit         ▐│ ║ ⚠ Die Image-Versionen von demo-stack auf die setzen, die     ║                           ▐
   ▸ ◈ Backups            ▐│ ║   mail-relay betreibt?                                       ║                           ▐
@@ -16,7 +16,7 @@
           Prüfung        ▕│╰║ (Einstellung promote.compare_images ist aus).                ║──────────────────────────╯▕
         Änderungen       ▕│╭║ APP_VERSION: 1.4.2 -> 1.5.0                                  ║──────────────────────────╮▕
         Läufe            ▕││║                                                              ║                          │▕
-        Container        ▕││║                             > abbrechen <  [ ja, ausführen ] ║                          │▕
+        Container        ▕││║                             > Abbrechen <  [ Ja, ausführen ] ║                          │▕
 ──────────────────────────││╚══════════════════════════════════════════════════════════════╝                          │▕
     ⚙ Einstellungen       ││     Adds a dark theme.                                                                   │▕
   « Einklappen            ││                                                                                          │▕

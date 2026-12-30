@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS            
   ▸ ▣ Sicherheit          │      ───────────────────────────────────────────────────────────────────────────            
   ▸ ◈ Backups             │  ▾ ■ eigener Stack demo-stack (2)                                                           
@@ -24,7 +24,7 @@
                           │ ║ $ sudo qhost container stop --yes --output json --           ║                            
                           │ ║   0123456789ab                                               ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

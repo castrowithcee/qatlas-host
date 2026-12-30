@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  RECIPE       STATE             VERSION  DESCRIPTION                     
   ▣  │  ╔═ Change the host ════════════════════════════════════════ × ═╗─────── 
   ◈  │  ║ ⚠ Apply the correction of Test tool?                         ║ tests. 
@@ -15,10 +15,10 @@
      │  ║ $ systemctl try-restart -- demo-tool.service                 ║        
      │  ║ $ [builtin] recipe-state configure test-tool < <recorded     ║        
      │  ║   state>                                                     ║        
-     │  ║                                                              ║        
-     │  ║                               > cancel <  [ yes, with sudo ] ║        
-─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+─────│  ║                                                              ║        
+  ⚙  │  ║                               > Cancel <  [ Yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

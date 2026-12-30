@@ -1,13 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Übersicht › Übersicht           
 ─────┬──────────────────────────────────────────────────
- [◉] │ öffnen  Menü  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Host ───────────────────────────────────────────
-  ▣  │> Host-Dienst       -                             
-  ◈  │  Vorschläge        -                             
-  ◷  │  Überwachung ────────────────────────────────────
-  ▦  │  Die Auslastung des Hosts kann nicht gelesen     
-  ◌  │  werden.                                         
-  ▤  │  Deployment ─────────────────────────────────────
+ [◉] │ Öffnen  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
+  ◎  │ ✕ Beenden  ⇤ Zurück                              
+  ▣  │  Host ───────────────────────────────────────────
+  ◈  │> Host-Dienst       -                             
+  ◷  │  Vorschläge        -                             
+  ▦  │  Überwachung ────────────────────────────────────
+  ◌  │  Die Auslastung des Hosts kann nicht gelesen     
+  ▤  │  werden.                                         
+     │  Deployment ─────────────────────────────────────
      │╭─ Laufend ─────────────╮ ╭─ Gestoppt ───────────╮
      ││           4           │ │          0           │
      │╰───────────────────────╯ ╰──────────────────────╯
@@ -30,11 +31,10 @@
      │  demo-stack        ⚠ Warnungen                   
      │  wiki              ⚠ Warnungen                   
      │  Letzte Läufe                                    
-     │  web-shop          10-30 15:00  läuft            
-     │  demo-stack        10-30 14:02  erfolgreich      
+─────│  web-shop          10-30 15:00  läuft            
+  ⚙  │  demo-stack        10-30 14:02  erfolgreich      
      │  web-shop          10-30 12:00  zurückgerollt    
-─────│  photo-album       10-29 03:10  Rollback         
-  ⚙  │                                 fehlgeschlagen   
-  »  │  demo-stack        10-29 02:00  fehlgeschlagen   
+  »  │  photo-album       10-29 03:10  Rollback         
+     │                                 fehlgeschlagen   
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

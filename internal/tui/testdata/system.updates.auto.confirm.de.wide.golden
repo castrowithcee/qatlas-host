@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3       ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
 ──────────────────────────┬─║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║────────────────────────────
-  ▸ ◉ Übersicht           │ ║   mit Neustart, wenn ein Update ihn braucht?                 ║        ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ║   mit Neustart, wenn ein Update ihn braucht?                 ║        ↯ Aktionen  ? Hilfe 
   ▾ ◎ Host                │╭║                                                              ║───────────────────────────╮
         Benutzer          ││║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║                           │
         Gruppen           ││║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║e alten Versionen weiter.  │
@@ -36,5 +36,5 @@
 ──────────────────────────│ ║ $ [builtin] file-write                                      ▕║                            
     ⚙ Einstellungen       │ ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║                            
   « Einklappen            │ ║                                                              ║                            
-──────────────────────────┴─║                              > abbrechen <  [!ja, mit sudo ] ║────────────────────────────
+──────────────────────────┴─║                              > Abbrechen <  [!Ja, mit sudo ] ║────────────────────────────
                             ╚══════════════════════════════════════════════════════════════╝        ⠋ Lauf web-shop 0:42

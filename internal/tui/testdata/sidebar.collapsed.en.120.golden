@@ -1,6 +1,6 @@
 ◆ Qatlas Host   Host › Groups                                                                                           
 ─────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ◉  │ + new group  ✐ members  ✎ rename  delete  ⌕ search  zone  menu  ⇄ reload  ✕ quit               ↯ actions  ⍰ help 
+  ◉  │ + New group  ✎ Members  ✐ Rename  ⌫ Delete  ⌕ Search  Zone  ≣ Menu  ↻ Reload  ✕ Quit           ↯ Actions  ? Help 
 >[◎] │      NAME        GID    MEMBERS                                                                                  
   ▣  │      ──────────────────────────                                                                                  
   ◈  │  ▾ ■ Groups (5)                                                                                                  
@@ -15,10 +15,10 @@
      │      adm         4                                                                                               
      │      sudo        27     ada,ben                                                                                  
      │      users       100                                                                                             
-     │      qhost       998    ada                                                                                      
-     │      docker      999    ada                                                                                      
-─────│      nogroup     65534  nobody                                                                                   
-  ⚙  │                                                                                                                  
+─────│      qhost       998    ada                                                                                      
+  ⚙  │      docker      999    ada                                                                                      
+     │      nogroup     65534  nobody                                                                                   
   »  │                                                                                                                  
+     │                                                                                                                  
 ─────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

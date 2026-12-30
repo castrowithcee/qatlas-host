@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + take over firewall  ✐ port reason  zone  menu  ⇄ reload  ✕ quit         ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ + Take over firewall  ✎ Port reason  Zone  ≣ Menu  ↻ Reload  ✕ Quit       ↯ Actions  ? Help 
   ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Security            ││   ▾ ⓘ Qatlas Host can take over the firewall of nftables.                                │ 
         Assessment        ││     It takes two steps, each with its own question. Step 1 turns ufw on with the rules   │ 
         SSH               ││     below while nftables stays on. Step 2 turns nftables off. If you do not log in anew  │ 
         Firewall          ││     and confirm within 10m, Qatlas Host takes the step back. Each step can also be       │ 
 >        [Rules and por…] ││     undone on Host > Changes.                                                            │ 
-          Blocked addres… ││     [ take over firewall (n) ]                                                           │ 
+          Blocked addres… ││     [ Take over firewall (n) ]                                                           │ 
         Unusual activity  │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
         First setup       │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
   ▸ ◈ Backups             ││ Firewall: nftables                                                                       │ 

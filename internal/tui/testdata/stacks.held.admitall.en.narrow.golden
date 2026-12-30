@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
   ◎  │  ⚠ Let 300 new stacks in past the limit?         
   ▣  │                                                  
   ◈  │  After this 297 stacks start. 3 of them cannot   
@@ -17,10 +17,10 @@
      │    new-008                                       
      │    new-009                                       
      │    new-010                                       
-     │    ... and 290 more                              
-     │                                                  
-─────│                                                  
+─────│    ... and 290 more                              
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

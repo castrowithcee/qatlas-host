@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose  discard                ↯ actions  ⍰ help 
+  ◉  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
   ◎  │  Propose to install updates                      
   ▣  │                                                  
   ◈  │Proposes to update the host when an administrator 
@@ -21,10 +21,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

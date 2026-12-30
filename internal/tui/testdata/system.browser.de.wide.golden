@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✐ bearbeiten  + Neu  ✎ Umbenennen  ❐ Kopieren  Löschen  Rechte  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  Wurzel / etc                                                                               
-        Benutzer          │  NAME                         GRÖßE  GEÄNDERT          RECHTE     BESITZER                  
-        Gruppen           │  ─────────────────────────────────────────────────────────────────────────                  
-       [Ordner]           │> demo-app/                           2026-11-02 09:00  rwxr-xr-x  root                      
-        Vorschläge        │  hosts                         20 B  2026-11-02 09:00  rw-r--r--  root                      
-        Änderungen        │  motd -> /srv/media/motd.txt         2026-11-02 09:00  rwxrwxrwx  root                      
-        Protokoll         │  secret-demo                   21 B  2026-11-02 09:00  rw-------  root                      
-        Updates           │  vault-demo/                         2026-11-02 09:00  rwx------  root                      
-        Leitstellen       │                                                                                             
+  ▸ ◉ Übersicht           │ ✎ Bearbeiten  + Neu  ✐ Umbenennen  ❐ Kopieren  ⌫ Löschen  i Rechte      ↯ Aktionen  ? Hilfe 
+  ▾ ◎ Host                │ Öffnen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                  
+        Benutzer          │  Wurzel / etc                                                                               
+        Gruppen           │    NAME                         GRÖßE  GEÄNDERT          RECHTE     BESITZER                
+       [Ordner]           │    ─────────────────────────────────────────────────────────────────────────                
+        Vorschläge        │> ▱ demo-app/                           2026-11-02 09:00  rwxr-xr-x  root                    
+        Änderungen        │  ▯ hosts                         20 B  2026-11-02 09:00  rw-r--r--  root                    
+        Protokoll         │  ▯ motd -> /srv/media/motd.txt         2026-11-02 09:00  rwxrwxrwx  root                    
+        Updates           │  ▯ secret-demo                   21 B  2026-11-02 09:00  rw-------  root                    
+        Leitstellen       │  ▱ vault-demo/                         2026-11-02 09:00  rwx------  root                    
         Dienste           │                                                                                             
         Profile           │                                                                                             
   ▸ ▣ Sicherheit          │                                                                                             

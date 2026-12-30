@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals          
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
   ◎  │  ⚠ Approve proposal p-0011 and apply these       
   ▣  │    settings to the stack demo?                   
   ◈  │                                                  
@@ -31,10 +31,10 @@
      │       + after:  "automatic"                      
      │                                                  
      │    !! The backup command runs on the host later, 
-     │    before each update. Read every word of it.    
-     │                                                  
-─────│    $ sudo qhost proposal approve p-0011          
-  ⚙  │      --fingerprint fp-p-0011 --confirm --output  
-  »  │      json                                        
+─────│    before each update. Read every word of it.    
+  ⚙  │                                                  
+     │    $ sudo qhost proposal approve p-0011          
+  »  │      --fingerprint fp-p-0011 --confirm --output  
+     │      json                                        
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

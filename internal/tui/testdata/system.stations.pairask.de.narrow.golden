@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗⍰ Hilfe 
+  ◉  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗? Hilfe 
  [◎] │  ║ ⚠ Mit dem Host unter 203.0.113.7, Port 22, als seine         ║IFF     
   ▣  │  ║   Leitstelle office koppeln?                                 ║─────── 
   ◈  │> ║                                                              ║9:30:00 
@@ -15,10 +15,10 @@
      │  ║ annimmt. Es bleibt kein Geheimnis zurück. Das Token gilt     ║        
      │  ║ einmal.                                                      ║        
      │  ║ Erwarteter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo   ║        
-     │  ║ Das Token endet um 2026-10-30 16:00:42 UTC.                  ║        
-     │  ║ $ sudo qhost control redeem --stdin --output json            ║        
-─────│  ║                                                              ║        
-  ⚙  │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
-  »  │  ╚══════════════════════════════════════════════════════════════╝        
+─────│  ║ Das Token endet um 2026-10-30 16:00:42 UTC.                  ║        
+  ⚙  │  ║ $ sudo qhost control redeem --stdin --output json            ║        
+     │  ║                                                              ║        
+  »  │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

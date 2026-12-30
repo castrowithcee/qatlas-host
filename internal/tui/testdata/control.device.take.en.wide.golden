@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │      HOST                 STATE                          KEY SWAP        FAILING  VERSION   
   ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────   
   ▸ ◈ Backups             │  ▾ ■ Customers (1)                                                                          
@@ -35,7 +35,7 @@
                           │ ║ $ sudo qhost control device import --stdin --output json     ║                            
                           │ ║   --confirm                                                  ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

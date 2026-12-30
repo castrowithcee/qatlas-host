@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ turn on  menu  ⇄ reload  ✕ quit  back                                     ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ Turn on  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                 ↯ Actions  ? Help 
   ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Users             ││     ⚠ Some grants or runs of this control station are missing here.                       │
         Groups            ││     rootless:away was not asked: not running. Its grants and runs are not shown.          │
-        Folders           ││     [ reload (R) ]                                                                        │
+        Folders           ││     [ Reload (R) ]                                                                        │
         Proposals         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Changes           │  Permissions of the control station lab                                                     
         Log               │                                                                                             

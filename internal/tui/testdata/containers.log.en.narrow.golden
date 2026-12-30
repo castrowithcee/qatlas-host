@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⌕ search  ► follow  period  ≣ wrap lines  back         ↯ actions  ⍰ help 
-  ◎  │  demo-stack-app-1                                                        
-  ▣  │  app started on port 8080                                                
-  ◈  │  GET /health 200                                                         
-  ◷  │  token is ***                                                            
-  ▦  │                                                                          
+  ◉  │ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines             ↯ Actions  ? Help 
+  ◎  │ ◷ Timestamps  ⬕ Save log  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back               
+  ▣  │  demo-stack-app-1                                                        
+  ◈  │  app started on port 8080                                                
+  ◷  │  GET /health 200                                                         
+  ▦  │  token is ***                                                            
   ◌  │                                                                          
  [▤] │                                                                          
      │                                                                          
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │[ following ]  [ search ]  [ period: all ]                  lines 1-3 of 3
+     │                                                                          
+  »  │                                                                          
+     │[ Following ]  [ Search ]  [ Period: all ]                  lines 1-3 of 3
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

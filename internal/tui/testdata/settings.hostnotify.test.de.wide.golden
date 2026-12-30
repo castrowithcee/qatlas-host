@@ -1,18 +1,18 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Sich║   Aussehen         │ [ hinzufügen ]  [ ändern ]  [ Test senden ]  [ entfernen ]  [ Tresor ]      ║          
-  ▸ ◈ Back║   Allgemein        │                                                                             ║          
-  ▸ ◷ Über║   Zeitplan         │   Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich║          
-  ▸ ▦ Soft║ > Host-Kanäle      │   nach einem Neustart selbst.                                               ║          
-  ▸ ◌ Netz║   Speicher      ╔═ Benachrichtigungen ═════════════════════════════════════ × ═╗                 ║          
-  ▾ ▤ Depl║   Bereiche      ║ ⚠ Eine Testnachricht über host-hook senden?                  ║                 ║          
-       [St║                 ║                                                              ║                 ║          
+  ▸ ◉ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ◎ Host║ │ ⌕ Suchen…                                                                                    │ ║          
+  ▸ ▣ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◈ Back║   Aussehen         │ [ Hinzufügen ]  [ Ändern ]  [ Test senden ]  [ Entfernen ]  [ Tresor ]      ║          
+  ▸ ◷ Über║   Allgemein        │                                                                             ║          
+  ▸ ▦ Soft║   Zeitplan         │   Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich║          
+  ▸ ◌ Netz║ > Host-Kanäle   ╔═ Benachrichtigungen ═════════════════════════════════════ × ═╗                 ║          
+  ▾ ▤ Depl║   Speicher      ║ ⚠ Eine Testnachricht über host-hook senden?                  ║                 ║          
+       [St║   Bereiche      ║                                                              ║                 ║          
         Än║                 ║ Eine kurze Nachricht geht einmal an den Kanal, ohne          ║                 ║          
         Lä║                 ║ Wiederholung.                                                ║                 ║          
         Co║                 ║                                                              ║                 ║          
-        Vo║                 ║                             > abbrechen <  [ ja, ausführen ] ║                 ║          
+        Vo║                 ║                             > Abbrechen <  [ Ja, ausführen ] ║                 ║          
         Zu║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
         Wa║                    │                                                                             ║          
         Be║                    │                                                                             ║          

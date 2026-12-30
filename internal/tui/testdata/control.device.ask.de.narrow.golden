@@ -41,10 +41,10 @@
   ║ dort unter Host > Leitstellen ein Token für das  ║  
   ║ Gerät, und du koppelst das Gerät damit.          ║  
   ║ $ sudo qhost control device propose --stdin      ║  
-  ║   --output json --role=read --confirm            ║  
+──║   --output json --role=read --confirm            ║  
   ║                                                  ║  
-──║                  > abbrechen <  [ ja, mit sudo ] ║  
+  ║                  > Abbrechen <  [ Ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝t 
-  »  │  von sich aus nichts.                            
+     │  von sich aus nichts.                            
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

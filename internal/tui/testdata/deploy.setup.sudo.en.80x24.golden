@@ -1,6 +1,6 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  ╔═ Deploy service ═════════════════════════════════════════ × ═╗        
   ▣  │  ║ ⚠ Set up the deploy service now?                             ║        
   ◈  │  ║                                                              ║        
@@ -16,9 +16,9 @@
      │  ║ $ sudo qhost deploy-service setup --confirm --yes --output   ║        
      │  ║   json                                                       ║        
      │  ║                                                              ║        
-     │  ║                               > cancel <  [ yes, with sudo ] ║        
+     │  ║                               > Cancel <  [ Yes, with sudo ] ║        
 ─────│  ╚══════════════════════════════════════════════════════════════╝        
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
-                                                                                
+     │                                                                          

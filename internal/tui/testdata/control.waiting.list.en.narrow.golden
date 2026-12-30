@@ -1,22 +1,22 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group  way  back               ↯ actions  ⍰ help 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││     ⚠ A host has not let this control station  │
-  ◈  ││       in yet.                                  │
-  ◷  ││     Its view shows the next step.              │
-  ▦  ││     [ reload (R) ]                             │
-  ◌  │╰────────────────────────────────────────────────╯
-  ▤  │  HOST                 STATE             KEY SWAP 
- [⌖] │  ─────────────────────────────────────────────── 
+  ◉  │ ⟫ Group  ⊤ Way                 ↯ Actions  ? Help 
+  ◎  │ ➤ Send a profile  ❘ Add device  Details          
+  ▣  │ ⌕ Search  ⇰ Moves  ≣ Menu  ↻ Reload  ✕ Quit      
+  ◈  │ ⇤ Back                                           
+  ◷  │╭────────────────────────────────────────────────╮
+  ▦  ││     ⚠ A host has not let this control station  │
+  ◌  ││       in yet.                                  │
+  ▤  ││     Its view shows the next step.              │
+ [⌖] ││     [ Reload (R) ]                             │
+     │╰────────────────────────────────────────────────╯
+     │  HOST                 STATE             KEY SWAP 
+     │  ─────────────────────────────────────────────── 
      │> web.example.org      reachable         -        
-     │  db.example.org:2222  waiting for adm…  -        
-     │  new.example.org      unreachable: no…  -        
+─────│  db.example.org:2222  waiting for adm…  -        
+  ⚙  │  new.example.org      unreachable: no…  -        
      │                                                  
+  »  │                                                  
      │                                                  
-     │                                                  
-─────│  This host asks every host in the list over SSH  
-  ⚙  │  every 5 minutes only fixed read questions and   
-  »  │  changes nothing on its own.                     
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

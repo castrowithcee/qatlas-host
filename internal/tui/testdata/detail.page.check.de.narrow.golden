@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✐ Update-Regeln  Backup  Compose  Prüfung  Zurück    ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Prüfung eines Stacks                                                    
-  ▣  │                                                                          
-  ◈  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │ Container-Prüfung                                                       ▐
->[▤] │ an                                                                    ▾ ▐
+  ◉  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⬚ Prüfung      ↯ Aktionen  ? Hilfe 
+  ◎  │ Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                           
+  ▣  │  Prüfung eines Stacks                                                    
+  ◈  │                                                                          
+  ◷  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
+  ▦  │  bleiben unverändert.                                                    
+  ◌  │                                                                          
+>[▤] │ Container-Prüfung                                                       ▐
+     │ an                                                                    ▾ ▐
      │─────────────────────────────────────────────────────────────────────────▐
-     │ HTTP-Prüfung                                                            ▐
+     │ HTTP-Prüfung                                                            ▕
      │ an                                                                    ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │ Adresse (URL)                                                           ▕
      │ http://localhost:8080/health                                            ▕
-     │─────────────────────────────────────────────────────────────────────────▕
-     │ Dienst                                                                  ▕
-     │ leer                                                                    ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                          
+  ⚙  │                                                                         ▕
+     │                                                                         ▕
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                        ↯ actions  ⍰ help 
+  ◉  │ ⇤ Discard                      ↯ Actions  ? Help 
   ◎  │  Settings of a recipe                            
   ▣  │                                                  
   ◈  │This station does not know what is set for caddy  
@@ -35,10 +35,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │                            [ discard ]  [ save ] 
+     │                                                  
+  »  │                                                  
+     │                            [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

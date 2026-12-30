@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ remove  menu  ⇄ reload  ✕ quit  back                   ↯ actions  ⍰ help 
+  ◉  │ ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
   ◎  │╭─ Qatlas Argus ────────────────────────────────────────────────────────╮ 
   ▣  ││ Installs Qatlas Argus (qargus) for one user, which makes a codebase   │ 
   ◈  ││ and its tests visible and runs the tests on this host. Qatlas Host    │ 
@@ -15,10 +15,10 @@
      ││ User: ben                                                             │ 
      ││ Program: /home/ben/.local/bin/qargus                                  │ 
      │╰───────────────────────────────────────────────────────────────────────╯ 
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -46,7 +46,7 @@ func TestServiceCmdViewsShowTheEffectInPlainWords(t *testing.T) {
 	b := serviceCmdBackend()
 	m := proposalOpen(t, b, true, actionBackupRow)
 	containsFlat(t, m, "stack backup", "stack: demo", "before the release", "Stack demo is stopped", "down while the backup runs",
-		"The stack has 2 backups now", "deleted for good", "approve", "reject")
+		"The stack has 2 backups now", "deleted for good", "Approve", "Reject")
 	m = proposalOpen(t, b, true, actionTestRow)
 	containsFlat(t, m, "channel test", "channel: ops", "channel ops (smtp)", "mail to ops@example.test through mail.example.test",
 		"The message leaves this host")

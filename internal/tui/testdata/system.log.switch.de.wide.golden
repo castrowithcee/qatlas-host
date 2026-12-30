@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log speichern  Dienst  ⌕ Suchen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück   ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  Dienst: Host                                                                               
-        Benutzer          │  Kette der Hashes intakt: 2 Tage mit 42 Einträgen geprüft.                                  
-        Gruppen           │                                                                                             
-        Ordner            │  ZEIT                 BENUTZER  AKTION          ERGEBNIS           ÄNDERUNG                 
-        Vorschläge        │  ────────────────────────────────────────────────────────────────────────────────────────── 
-        Änderungen        │> 2026-11-02 09:05:00  ada       host.change     Erfolg             folder.set-permissions … 
-       [Protokoll]        │  2026-11-02 09:04:00  root      control.refuse  Fehler: not-admin                           
-        Updates           │  2026-11-02 09:03:00  ada       log.list        Erfolg                                      
-        Leitstellen       │                                                                                             
+  ▸ ◉ Übersicht           │ ⬕ Log speichern  ⊜ Dienst  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
+  ▾ ◎ Host                │ ⇤ Zurück                                                                                    
+        Benutzer          │  Dienst: Host                                                                               
+        Gruppen           │  Kette der Hashes intakt: 2 Tage mit 42 Einträgen geprüft.                                  
+        Ordner            │                                                                                             
+        Vorschläge        │  ZEIT                 BENUTZER  AKTION          ERGEBNIS           ÄNDERUNG                 
+        Änderungen        │  ────────────────────────────────────────────────────────────────────────────────────────── 
+       [Protokoll]        │> 2026-11-02 09:05:00  ada       host.change     Erfolg             folder.set-permissions … 
+        Updates           │  2026-11-02 09:04:00  root      control.refuse  Fehler: not-admin                           
+        Leitstellen       │  2026-11-02 09:03:00  ada       log.list        Erfolg                                      
         Dienste           │                                                                                             
         Profile           │                                                                                             
   ▸ ▣ Sicherheit          │                                                                                             

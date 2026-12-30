@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                                                      ↯ Aktionen  ? Hilfe 
   ◎  │  Update-Regeln eines Stacks                                              
   ▣  │                                                                          
   ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
@@ -12,13 +12,13 @@
      │ a║ Regeln. Die Regeln wirken beim nächsten Update.              ║rderung▐
      │ O║ update.mode: "automatic" -> "manual"                         ║       ▕
      │ p║                                                              ║     ▾ ▕
-     │──║                             > abbrechen <  [ ja, ausführen ] ║───────▕
+     │──║                             > Abbrechen <  [ Ja, ausführen ] ║───────▕
      │ M╚══════════════════════════════════════════════════════════════╝       ▕
      │ direct                                                                ▾ ▕
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ⚙  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+  »  │                                                                          
+     │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

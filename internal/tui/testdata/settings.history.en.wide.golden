@@ -1,23 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + new user  ✐ change  delete  ⌕ search  menu  ⇄ reload  ✕ quit  back      ↯ actions  ⍰ help 
-  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+  ▸ ◉ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▾ ◎ Host                │ ⇤ Back                                                                                      
        [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Search…                                                                                       ║          
-        Fo║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Pr║   Appearance       │ Changes here take effect once you save them.                                ║          
-        Ch║   General          │                                                                             ║          
-        Lo║ > Host             │  Display name                                     empty                     ║          
-        Up║   Schedule         │  a short name for people, such as Shop production, shown next to the host   ║          
-        Co║   Host channels    │  name in messages. Changing it needs sudo                                   ║          
-        Se║   Storage          │                                                                             ║          
-        Pr║   Areas            │  Free proposals                                   off                    ▾  ║          
-  ▸ ▣ Secu║                    │  agents may propose commands that Qatlas Host does not check and cannot     ║          
-  ▸ ◈ Back║                    │  undo                                                                       ║          
-  ▸ ◷ Moni║                    │                                                                             ║          
-  ▸ ▦ Soft║                    │  Usage history                                  > on                     ▾  ║          
-  ▸ ◌ Netw║                    │  records the load of the host. With off, recording stops and existing data  ║          
-  ▸ ▤ Depl║                    │  ages out                                                                   ║          
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Fo║ │ ⌕ Search…                                                                                    │ ║          
+        Pr║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Ch║   Appearance       │ Changes here take effect once you save them.                                ║          
+        Lo║   General          │                                                                             ║          
+        Up║ > Host             │  Display name                                     empty                     ║          
+        Co║   Schedule         │  a short name for people, such as Shop production, shown next to the host   ║          
+        Se║   Host channels    │  name in messages. Changing it needs sudo                                   ║          
+        Pr║   Storage          │                                                                             ║          
+  ▸ ▣ Secu║   Areas            │  Free proposals                                   off                    ▾  ║          
+  ▸ ◈ Back║                    │  agents may propose commands that Qatlas Host does not check and cannot     ║          
+  ▸ ◷ Moni║                    │  undo                                                                       ║          
+  ▸ ▦ Soft║                    │                                                                             ║          
+  ▸ ◌ Netw║                    │  Usage history                                  > on                     ▾  ║          
+  ▸ ▤ Depl║                    │  records the load of the host. With off, recording stops and existing data  ║          
+          ║                    │  ages out                                                                   ║          
           ║                    │                                                                             ║          
           ║                    │  Keep raw values                                  1d                        ║          
           ║                    │  10-second values, 1h to 7d, such as 24h or 1d                              ║          
@@ -27,7 +28,6 @@
           ║                    │                                                                             ║          
           ║                    │  Keep hours                                       365d                      ║          
           ║                    │  values per hour, 7d to 1825d, at least as long as minutes                  ║          
-          ║                    │                                                                             ║          
           ║                    │                                                                             ║─────────╮
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │

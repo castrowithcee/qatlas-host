@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │  mode      automatic, webhook                   ▐
@@ -33,7 +33,7 @@
   ║ $ sudo qhost hook add --output json --           ║╯▐
   ║   demo-stack                                     ║╮▐
   ║                                                  ║│▐
-  ║                   > cancel <  [ yes, with sudo ] ║╯▐
+  ║                   > Cancel <  [ Yes, with sudo ] ║╯▐
   ╚══════════════════════════════════════════════════╝╮▐
      ││ A grant applies to the user and to every      │▐
      ││ agent working under the account of the user.  │▐
@@ -55,10 +55,10 @@
      ││   20261029T020000Z-00000010                   │▕
      ││   compose pull failed: registry unreachable   │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Functions ───────────────────────────────────╮▕
-     ││ Deploy  works                                 │▕
-─────││   Compose starts the stack from compose.yaml  │▕
-  ⚙  ││ Update  works, automatic                      │▕
-  »  ││   the maintenance window updates APP_VERSION  │▕
+─────│╭─ Functions ───────────────────────────────────╮▕
+  ⚙  ││ Deploy  works                                 │▕
+     ││   Compose starts the stack from compose.yaml  │▕
+  »  ││ Update  works, automatic                      │▕
+     ││   the maintenance window updates APP_VERSION  │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

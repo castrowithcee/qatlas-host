@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ approve  ⊘ reject  details  ⌕ search  tick  menu  ⇄ reload  ✕ quit  back  ↯ actions  ⍰ help 
-  ▾ ◎ Host                │      PROPOSAL  KIND         FROM  REASON                 SUBMITTED    EXPIRES      STATE    
-        Users             │      ────────────────────────────────────────────────────────────────────────────────────── 
-        Groups            │> [ ] h-0001    host change  ben   Cleo needs to build …  10-30 16:00  11-13 16:00  open     
-        Folders           │  [ ] h-0002    host change  ada   -                      10-30 09:00  11-13 09:00  open     
-       [Proposals]        │  [ ] h-0003    host change  ada   -                      10-29 12:00  11-12 12:00  applied  
-        Changes           │  [ ] h-0004    host change  ben   -                      10-28 08:00  11-11 08:00  rejected 
-        Log               │                                                                                             
+  ▸ ◉ Overview            │ ✓ Approve  ⊘ Reject  Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ✕ Quit    ↯ Actions  ? Help 
+  ▾ ◎ Host                │ ⇤ Back                                                                                      
+        Users             │      PROPOSAL  KIND         FROM  REASON                 SUBMITTED    EXPIRES      STATE    
+        Groups            │      ────────────────────────────────────────────────────────────────────────────────────── 
+        Folders           │> [ ] h-0001    host change  ben   Cleo needs to build …  10-30 16:00  11-13 16:00  open     
+       [Proposals]        │  [ ] h-0002    host change  ada   -                      10-30 09:00  11-13 09:00  open     
+        Changes           │  [ ] h-0003    host change  ada   -                      10-29 12:00  11-12 12:00  applied  
+        Log               │  [ ] h-0004    host change  ben   -                      10-28 08:00  11-11 08:00  rejected 
         Updates           │                                                                                             
         Control stations  │                                                                                             
         Services          │                                                                                             

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                                                      ↯ Aktionen  ? Hilfe 
   ◎  │      STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE          
   ▣  │      ──────────────────────────────────────────────────────────────      
   ◈  │  [x] demo-stack   1.4.2        1.5.0          deployt   1 Warnung        
@@ -14,11 +14,11 @@
      │  ║ $ sudo qhost stack pause --output json -- demo-stack         ║        
      │  ║ $ sudo qhost stack pause --output json -- mail-relay         ║        
      │  ║                                                              ║        
-     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-─────│                                                                          
+     │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
+─────│  ╚══════════════════════════════════════════════════════════════╝        
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

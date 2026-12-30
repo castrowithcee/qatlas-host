@@ -1,7 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Suchen…                                                               ║e 
- [║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║e 
+ [║ │ ⌕ Suchen…                                                            │ ║  
+  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║  
   ║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.     ║  
   ║   Allgemein        │                                                     ║  
   ║ > Host             │  Freie Vorschläge         aus                    ▾ ▕║  
@@ -11,13 +12,12 @@
   ║   Bereiche         │  Verlauf der Auslastung > an                     ▾ ▐║  
   ║                    │  zeichnet die Last des Hosts auf. Mit aus endet das▐║  
   ║                    │  Aufzeichnen, vorhandene Daten altern aus          ▐║  
-  ║                    │                                                    ▐║  
-  ║                    │  Rohwerte behalten        1d                       ▕║─╮
+  ║                    │                                                    ▕║─╮
+  ║                    │  Rohwerte behalten        1d                       ▕║ │
   ║                    │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder  ▕║ │
-  ║                    │  1d                                                ▕║ │
-  ║                    │                                                    ▕║ │
+──║                    │  1d                                                ▕║ │
   ║                                                                          ║ │
-──║                                                                          ║ │
+  ║                                                                          ║ │
   ║                                                                          ║ │
   ║ enter Auswählen  / Suchen  esc Schließen                                 ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

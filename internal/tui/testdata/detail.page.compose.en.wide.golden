@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✐ update rules  backup  compose  checks  zone  menu  ⇄ reload  back       ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Compose files of a stack                                                                   
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Compose files of the stack demo-stack. Update rules, backup and check stay as they are.    
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │ Files                                                                                       
-  ▸ ◌ Network             │ compose.yaml, compose.prod.yaml                                                             
-  ▾ ▤ Deployment          │──────────────────────────────────────────────────────────────────────────────────────────── 
-        Stacks            │                                                                                             
+  ▸ ◉ Overview            │ ✎ Update rules  ▬ Backup  ▯ Compose  ⬚ Checks  Zone  ≣ Menu  ↻ Reload     ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ✕ Quit  ⇤ Back                                                                              
+  ▸ ▣ Security            │  Compose files of a stack                                                                   
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │  Compose files of the stack demo-stack. Update rules, backup and check stay as they are.    
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │ Files                                                                                       
+  ▾ ▤ Deployment          │ compose.yaml, compose.prod.yaml                                                             
+        Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
           Overview        │                                                                                             
           Update rules    │                                                                                             
           Backup          │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

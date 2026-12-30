@@ -213,7 +213,7 @@ func TestCheckShowsAnotherServiceRefusalAboveTheForm(t *testing.T) {
 func TestDetailOffersTheCheckFormAndTheRemoval(t *testing.T) {
 	m := newTestModel(t, i18n.English, updateBackend(), footerWidth, 40)
 	send(m, "enter")
-	contains(t, m, "checks", "clear settings")
+	contains(t, m, "Checks", "Clear settings")
 }
 
 func TestRemovingTheSettingsCallsTheServiceOnlyAfterTheQuestion(t *testing.T) {
@@ -263,7 +263,7 @@ func TestAClickOnTheHintsOpensTheCheckFormAndTheRemovalLikeTheKeys(t *testing.T)
 	m := newTestModel(t, i18n.English, b, footerWidth, 40)
 	m.mouseOn = true
 	send(m, "enter")
-	x, y := cellOf(t, m, "checks")
+	x, y := cellOf(t, m, "Checks")
 	clickAt(m, x, y)
 	if m.set.form == nil || m.set.form.kind != formCheck {
 		t.Fatal("the click did not open the check form")
@@ -271,7 +271,7 @@ func TestAClickOnTheHintsOpensTheCheckFormAndTheRemovalLikeTheKeys(t *testing.T)
 	// Esc leaves the form for the sidebar, where home and enter lead to an entry; the overview of the stack has its bar.
 	send(m, "esc", "prev", "prev", "prev", "prev")
 	m.render()
-	x, y = cellOf(t, m, "clear settings")
+	x, y = cellOf(t, m, "Clear settings")
 	clickAt(m, x, y)
 	if m.modal == nil {
 		t.Fatal("the click did not open the question")

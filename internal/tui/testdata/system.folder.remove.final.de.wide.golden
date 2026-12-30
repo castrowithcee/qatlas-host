@@ -1,13 +1,13 @@
 [90m◆ Qatlas Host  v1.2.3                                                                                                   [m
 [90m──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────[m
-[90m  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe [m
+[90m  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe [m
 [90m  ▾ ◎ Host                │  Wurzel / srv                                                                               [m
-[90m        Benutzer          │ ⌕ media                                                                                     [m
-[90m        Gruppen           │─────────────────────────────────────────────────────────────────────────────────────────────[m
-[90m        Ordner            │  NAME    GRÖßE  GEÄNDERT          RECHTE     BESITZER                                       [m
-[90m        Vorschläge        │  ────────────────────────────────────────────────────                                       [m
-[90m        Änderungen        │> media/         2026-11-02 09:00  rwxr-x---  ada                                            [m
-[90m        Protokoll         │                                                                                             [m
+[90m        Benutzer          │╭───────────────────────────────────────────────────────────────────────────────────────────╮[m
+[90m        Gruppen           ││ ⌕ media                                                                                   │[m
+[90m        Ordner            │╰───────────────────────────────────────────────────────────────────────────────────────────╯[m
+[90m        Vorschläge        │    NAME    GRÖßE  GEÄNDERT          RECHTE     BESITZER                                     [m
+[90m        Änderungen        │    ────────────────────────────────────────────────────                                     [m
+[90m        Protokoll         │> ▱ media/         2026-11-02 09:00  rwxr-x---  ada                                          [m
 [90m        Updates           │                                                                                             [m
 [90m        Leitstellen       │                                                                                             [m
 [90m        Dienste           │                                                                                             [m
@@ -21,7 +21,7 @@
 [90m                          │ [m[34m│[m [1;33mJournal nichts davon, es lässt sich nicht rückgängig machen.[m [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m [90m$ [m[90m[builtin] file-remove /srv/media permanent[m                 [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m                                                              [34m│[m[90m                            [m
-[90m                          │ [m[34m│[m                              [1;44m  [m[1;44mabbrechen  [m  [1;41m  [m[1;41mja, mit sudo  [m [34m│[m[90m                            [m
+[90m                          │ [m[34m│[m                              [1;44m  [m[1;44mAbbrechen  [m  [1;41m  [m[1;41mJa, mit sudo  [m [34m│[m[90m                            [m
 [90m                          │ [m[34m╰──────────────────────────────────────────────────────────────╯[m[90m                            [m
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m

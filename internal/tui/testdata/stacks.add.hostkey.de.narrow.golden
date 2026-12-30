@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ╔═ Stack-Ordner hinzufügen ════════════════════ × ═╗ÜG
   ║ ⚠ Diesem Hostschlüssel für                       ║─ 
   ║   ssh://git.example.test/ops/stacks.git          ║… 
@@ -15,10 +15,10 @@
   ║ Fingerabdruck:                                   ║  
   ║ SHA256:ExampleFingerprintForTestsOnly0000000000  ║  
   ║ Ordner: /srv/clone-example                       ║  
-  ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
-──╚══════════════════════════════════════════════════╝  
-  ⚙  │                                                  
+──║                                                  ║  
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║  
+  ╚══════════════════════════════════════════════════╝  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

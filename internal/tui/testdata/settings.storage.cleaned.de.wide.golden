@@ -1,27 +1,27 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
   ▸ ▣ Sich╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-  ▸ ◈ Back║  ⌕ Suchen…                                                                                       ║          
-  ▸ ◷ Über║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▦ Soft║   Aussehen         │ [ aufräumen ]                                                               ║          
-  ▸ ◌ Netz║   Allgemein        │                                                                             ║          
-  ▾ ▤ Depl║   Zeitplan         │       NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG          ║          
-       [St║   Host-Kanäle      │       ────────────────────────────────────────────────────────────          ║          
-        Än║ > Speicher         │   ▾ Host                                                                    ║          
-        Lä║   Bereiche         │ >     Usage history        3.0 MiB  2026-10-02 03:04  eigene Regel          ║          
-        Co║                    │       Host change records  4.0 KiB  -                 keine                 ║          
-        Vo║                    │   ▾ Deploy system                                                           ║          
+  ▸ ◈ Back║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+  ▸ ◷ Über║ │ ⌕ Suchen…                                                                                    │ ║          
+  ▸ ▦ Soft║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◌ Netz║   Aussehen         │ [ Aufräumen ]                                                               ║          
+  ▾ ▤ Depl║   Allgemein        │                                                                             ║          
+       [St║   Zeitplan         │       NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG          ║          
+        Än║   Host-Kanäle      │       ────────────────────────────────────────────────────────────          ║          
+        Lä║ > Speicher         │   ▾ Host                                                                    ║          
+        Co║   Bereiche         │ >     Usage history        3.0 MiB  2026-10-02 03:04  eigene Regel          ║          
+        Vo║                    │       Host change records  4.0 KiB  -                 keine                 ║          
         Zu║                 ╔═ Erledigt ═══════════════════════════════════════════════ × ═╗                 ║          
-        Wa║                 ║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║nträge           ║          
-        Be║                 ║                                                              ║                 ║          
+        Wa║                 ║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║                 ║          
+        Be║                 ║                                                              ║nträge           ║          
         We║                 ║ Host, Usage history: 0 B freigegeben, die Datei wurde nicht  ║                 ║          
         Ba║                 ║ verdichtet, weil zu wenig Platz frei ist (the folder has     ║                 ║          
         Li║                 ║ 1.0M free, the file needs 3.0M)                              ║                 ║          
           ║                 ║ Deploy system, Action log: 1.0 KiB freigegeben               ║                 ║          
           ║                 ║                                                              ║                 ║          
-          ║                 ║                                                > schließen < ║                 ║          
+          ║                 ║                                                > Schließen < ║                 ║          
           ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          

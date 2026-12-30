@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗⍰ Hilfe 
+  ◉  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗? Hilfe 
   ◎  │╭─║ ⚠ ufw auch für die Ports von Containern entscheiden lassen?  ║──────╮ 
 >[▣] ││ ║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║      │ 
   ◈  ││ ║   mit dem Grund "published by Docker" geöffnet, und Qatlas   ║      │ 
@@ -15,10 +15,10 @@
      │  ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║ eines  
      │  ║   < <content>                                                ║päter   
      │  ║ $ [builtin] ufw-container-block write /etc/ufw/after.rules   ║chst du 
-     │  ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║        
-     │╭─║ $ ufw reload                                                 ║── 2 ─╮ 
-─────││ ║                                                              ║      │ 
-  ⚙  ││ ║                              > abbrechen <  [ ja, mit sudo ] ║      │ 
-  »  │╰─╚══════════════════════════════════════════════════════════════╝──────╯ 
+─────│  ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║        
+  ⚙  │╭─║ $ ufw reload                                                 ║── 2 ─╮ 
+     ││ ║                                                              ║      │ 
+  »  ││ ║                              > Abbrechen <  [ Ja, mit sudo ] ║      │ 
+     │╰─╚══════════════════════════════════════════════════════════════╝──────╯ 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

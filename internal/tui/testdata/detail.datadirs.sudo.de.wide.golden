@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│ ╔═ Datenordner anlegen ════════════════════════════════════ × ═╗                            
   ▸ ▣ Sicherheit         ▐│ ║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║                            
   ▸ ◈ Backups            ▐│ ║   und ihn ausrollen?                                         ║                            
@@ -16,9 +16,9 @@
           Prüfung        ▕│─║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║─────────────────────────── 
         Änderungen       ▕│ ║   --yes --output json -- demo-stack                          ║                            
         Läufe            ▕│ ║                                                              ║                            
-        Container        ▕│ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+        Container        ▕│ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
 ──────────────────────────│ ╚══════════════════════════════════════════════════════════════╝                            
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

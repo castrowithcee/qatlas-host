@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Vorschläge                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ schließen  Profile öffnen                          ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊗ Schließen  Profile öffnen                          ↯ Aktionen  ? Hilfe 
  [◎] │  Das Profil ist der Ebene Rolle zugewiesen. Angeglichen: 3, gescheitert:▐
   ▣  │  0, offen: 3.                                                           ▐
   ◈  │                                                                         ▐
@@ -15,10 +15,10 @@
      │    Create the user demo-user.                                           ▐
      │                                                                         ▕
      │  Änderung 3 von 5: firewall, firewall.close  angeglichen                ▕
-     │    Close port 8080/tcp.                                                 ▕
-     │    Journaleintrag 20261102T090003-0002. Host > Änderungen nimmt ihn     ▕
-─────│    zurück.                                                              ▕
-  ⚙  │                                                                         ▕
-  »  │  Änderung 4 von 5: ssh, ssh.port  angeglichen, aus einer neuen Anmeldun…▕
+─────│    Close port 8080/tcp.                                                 ▕
+  ⚙  │    Journaleintrag 20261102T090003-0002. Host > Änderungen nimmt ihn     ▕
+     │    zurück.                                                              ▕
+  »  │                                                                         ▕
+     │  Änderung 4 von 5: ssh, ssh.port  angeglichen, aus einer neuen Anmeldun…▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

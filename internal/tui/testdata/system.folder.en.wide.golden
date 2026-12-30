@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✐ change  access list  menu  ⇄ reload  ✕ quit  back                       ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ✎ Change  ☻ Access list  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 ↯ Actions  ? Help 
   ▾ ◎ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
         Users             ││ Type: folder                                                                              │
         Groups            ││ Owner cleo may: read and write                                                            │

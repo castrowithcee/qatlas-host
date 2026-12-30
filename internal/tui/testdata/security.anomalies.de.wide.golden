@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ als bekannt markieren  ✐ automatische Reaktion  ⌕ Suchen  Menü  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ZEIT              WAS GESCHAH                     BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
-  ▾ ▣ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────────────────── 
-        Bewertung         │> 2026-10-30 09:05  viele fehlgeschlagene Anmeldu…            203.0.113.9 12…  nein          
-        SSH               │  2026-10-30 08:40  Anmeldung von einem neuen Ort   ben       198.51.100.7     nein          
-        Firewall          │  2026-10-29 17:02  neuer offener Port                        tcp/8443                       
-          Regeln und Por… │  2026-10-28 07:30  Anmeldung von einem neuen Ort   alice     192.0.2.44       ja            
-          Gesperrte Adre… │                                                                                             
+  ▸ ◉ Übersicht           │ ✓ Als bekannt markieren  ✎ Automatische Reaktion  ⌕ Suchen  ≣ Menü      ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▾ ▣ Sicherheit          │  ZEIT              WAS GESCHAH                     BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
+        Bewertung         │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        SSH               │> 2026-10-30 09:05  viele fehlgeschlagene Anmeldu…            203.0.113.9 12…  nein          
+        Firewall          │  2026-10-30 08:40  Anmeldung von einem neuen Ort   ben       198.51.100.7     nein          
+          Regeln und Por… │  2026-10-29 17:02  neuer offener Port                        tcp/8443                       
+          Gesperrte Adre… │  2026-10-28 07:30  Anmeldung von einem neuen Ort   alice     192.0.2.44       ja            
        [Auffälligkeiten]  │                                                                                             
         Ersteinrichtung   │                                                                                             
   ▸ ◈ Backups             │                                                                                             

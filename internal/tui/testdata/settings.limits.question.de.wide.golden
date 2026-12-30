@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Sicherheit         ▕│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ▣ Sicherheit         ▕│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◈ Backups            ▕│  Grenzen für neue Stacks                                                                    
   ▸ ◷ Überwachung        ▐│                                                                                             
   ▸ ▦ Software           ▐│300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
@@ -12,13 +12,13 @@
         Container        ▐│●║ Stacks insgesamt: 256 -> 400                                 ║                            
         Vorschläge       ▐│ ║ Neue Stacks auf einmal: 10 -> 300                            ║                vorher: 10  
         Zugangsdaten     ▐│━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        Wartungsfenster  ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║ Voreinstellung 10          
+        Wartungsfenster  ▐│ ║                             > Abbrechen <  [ Ja, ausführen ] ║ Voreinstellung 10          
         Benachrichtigung…▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Webhooks         ▐│                                                                                             
         Backups          ▐│                                                                                             
        [Limits]          ▐│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● 2 ungespeicherte Änderungen                                    [ Verwerfen ]  [ speichern ]
+  « Einklappen            │● 2 ungespeicherte Änderungen                                    [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇄ Liste auffrischen  ✐ automatische Updates  ⌕ Suchen  Menü  Zurück     ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-        Benutzer          ││   ▾ ⚠ Die Paketliste der Quelle demo-baseos ist noch nicht geladen.                       │
-        Gruppen           ││     Ohne sie ist nicht bekannt, welche Updates es gibt. Das Auffrischen fragt die         │
-        Ordner            ││     Paketquellen über das Netzwerk und installiert nichts.                                │
-        Vorschläge        ││     [ Liste auffrischen (l) ]                                                             │
-        Änderungen        │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-        Protokoll         │  Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades.                    
-       [Updates]          │                                                                                             
+  ▸ ◉ Übersicht           │ ⇄ Liste auffrischen  ✎ Automatische Updates  ⌕ Suchen  ≣ Menü           ↯ Aktionen  ? Hilfe 
+  ▾ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+        Benutzer          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Gruppen           ││   ▾ ⚠ Die Paketliste der Quelle demo-baseos ist noch nicht geladen.                       │
+        Ordner            ││     Ohne sie ist nicht bekannt, welche Updates es gibt. Das Auffrischen fragt die         │
+        Vorschläge        ││     Paketquellen über das Netzwerk und installiert nichts.                                │
+        Änderungen        ││     [ Liste auffrischen (l) ]                                                             │
+        Protokoll         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+       [Updates]          │  Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades.                    
         Leitstellen       │                                                                                             
         Dienste           │                                                                                             
         Profile           │                                                                                             

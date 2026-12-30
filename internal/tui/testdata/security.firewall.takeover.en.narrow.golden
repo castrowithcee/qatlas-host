@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + take over firewall  ✐ port reason  zone  menu        ↯ actions  ⍰ help 
-  ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
->[▣] ││   ▾ ⓘ Qatlas Host can take over the firewall of nftables.             │▐
-  ◈  ││     It takes two steps, each with its own question. Step 1 turns ufw  │▐
-  ◷  ││     on with the rules below while nftables stays on. Step 2 turns     │▐
-  ▦  ││     nftables off. If you do not log in anew and confirm within 10m,   │▐
-  ◌  ││     Qatlas Host takes the step back. Each step can also be undone on  │▐
-  ▤  ││     Host > Changes.                                                   │▐
-     ││     [ take over firewall (n) ]                                        │▐
+  ◉  │ + Take over firewall  ✎ Port reason  Zone  ≣ Menu      ↯ Actions  ? Help 
+  ◎  │ ↻ Reload  ✕ Quit                                                         
+>[▣] │╭───────────────────────────────────────────────────────────────────────╮▐
+  ◈  ││   ▾ ⓘ Qatlas Host can take over the firewall of nftables.             │▐
+  ◷  ││     It takes two steps, each with its own question. Step 1 turns ufw  │▐
+  ▦  ││     on with the rules below while nftables stays on. Step 2 turns     │▐
+  ◌  ││     nftables off. If you do not log in anew and confirm within 10m,   │▐
+  ▤  ││     Qatlas Host takes the step back. Each step can also be undone on  │▐
+     ││     Host > Changes.                                                   │▐
+     ││     [ Take over firewall (n) ]                                        │▐
      │╰───────────────────────────────────────────────────────────────────────╯▐
      │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
      ││ Firewall: nftables                                                    │▐
-     ││ Who leads it: another tool leads it, Qatlas Host only assesses it     │▐
+     ││ Who leads it: another tool leads it, Qatlas Host only assesses it     │▕
      ││ Rules: read                                                           │▕
-     ││ Docker uses: Docker is not installed                                  │▕
-     │╰───────────────────────────────────────────────────────────────────────╯▕
+─────││ Docker uses: Docker is not installed                                  │▕
+  ⚙  │╰───────────────────────────────────────────────────────────────────────╯▕
      │╭─ Taking the firewall over into ufw ──── every rule can be taken over ─╮▕
-─────││ nftables inet filter input (both): tcp dport 22 accept                │▕
-  ⚙  ││   -> ufw allow 22/tcp                                                 │▕
-  »  ││ nftables inet filter input (both): tcp dport 443 accept               │▕
+  »  ││ nftables inet filter input (both): tcp dport 22 accept                │▕
+     ││   -> ufw allow 22/tcp                                                 │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

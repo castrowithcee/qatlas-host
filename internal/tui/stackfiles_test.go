@@ -188,7 +188,7 @@ func TestStackSettingsAndGitAreOnlyRead(t *testing.T) {
 func TestSecretsEnvValuesAreMasked(t *testing.T) {
 	m, _, _ := stackFilesModel(t, i18n.English, stackFilesBackend(), wideWidth, 40)
 	openStackEntries(t, m, "demo-stack/secrets.env")
-	contains(t, m, "DB_PASSWORD", "API_TOKEN", "# invented values", "reveal")
+	contains(t, m, "DB_PASSWORD", "API_TOKEN", "# invented values", "Reveal")
 	noLeak(t, m.render(), stackSecretA, stackSecretB)
 	send(m, "V")
 	contains(t, m, stackSecretA, stackSecretB)

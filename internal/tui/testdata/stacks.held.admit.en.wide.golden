@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││   ▾ ⚠ New stacks wait for your decision.                                                  │
   ▸ ◈ Backups             ││     300 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the  │
@@ -14,7 +14,7 @@
         Containers        │ ║ new-003                                                      ║                            
         Proposals         │ ║ new-004                                                      ║                           ▐
         Credentials       │ ║                                                              ║                           ▕
-        Maintenance wind… │ ║                                   > cancel <  [ yes, do it ] ║                           ▕
+        Maintenance wind… │ ║                                   > Cancel <  [ Yes, do it ] ║                           ▕
         Notifications     │ ╚══════════════════════════════════════════════════════════════╝                           ▕
         Webhooks          │> [x] new-004  apps/new-004  starts                                                         ▕
         Backups           │  [ ] new-005  apps/new-005  starts                                                         ▕

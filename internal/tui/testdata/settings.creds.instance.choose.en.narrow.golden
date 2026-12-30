@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials        
 ─────┬──────────────────────────────────────────────────
-  ◉  │ instance  + add  remove  back  ↯ actions  ⍰ help 
-  ◎  │  Several deploy services exist and none is the   
-  ▣  │  default. I chooses the instance whose settings  
-  ◈  │  this page shows.                                
-  ◷  │                                                  
+  ◉  │ ⊜ Instance  + Add  ⌫ Remove    ↯ Actions  ? Help 
+  ◎  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+  ▣  │  Several deploy services exist and none is the   
+  ◈  │  default. I chooses the instance whose settings  
+  ◷  │  this page shows.                                
   ▦  │                                                  
   ◌  │                                                  
  [▤] │                                                  
@@ -19,6 +19,6 @@
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
-─────┴──────────────────────────────────────────────────
-                                                        
+     │                                                  

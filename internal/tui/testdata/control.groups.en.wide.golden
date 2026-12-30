@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group  ✎ rename group  way  ➤ send a profile  add device  details  back   ↯ actions  ⍰ help 
-  ▸ ◎ Host                │      HOST                 STATE                          KEY SWAP        FAILING  VERSION   
-  ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────   
-  ▸ ◈ Backups             │  ▾ ■ Customers (1)                                                                          
-  ▸ ◷ Monitoring          │>     web.example.org      reachable                      -         not available  v1.4.0    
-  ▸ ▦ Software            │  ▾ ■ Family (1)                                                                             
-  ▸ ◌ Network             │      db.example.org:2222  unreachable: host key changed  -         not available  -         
-  ▸ ▤ Deployment          │  ▾ ■ Without a group (1)                                                                    
-    ⌖[Control]            │      new.example.org      not checked yet                -         not available  -         
-                          │                                                                                             
+  ▸ ◉ Overview            │ ⟫ Group  ✐ Rename group  ⊤ Way  ➤ Send a profile  ❘ Add device  Details   ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ⌕ Search  ⇰ Moves  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                         
+  ▸ ▣ Security            │      HOST                 STATE                          KEY SWAP        FAILING  VERSION   
+  ▸ ◈ Backups             │      ────────────────────────────────────────────────────────────────────────────────────   
+  ▸ ◷ Monitoring          │  ▾ ■ Customers (1)                                                                          
+  ▸ ▦ Software            │>     web.example.org      reachable                      -         not available  v1.4.0    
+  ▸ ◌ Network             │  ▾ ■ Family (1)                                                                             
+  ▸ ▤ Deployment          │      db.example.org:2222  unreachable: host key changed  -         not available  -         
+    ⌖[Control]            │  ▾ ■ Without a group (1)                                                                    
+                          │      new.example.org      not checked yet                -         not available  -         
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

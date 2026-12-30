@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Tag-Filter                                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │ Variable                                                                                    
@@ -33,7 +33,7 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-──────────────────────────│                                                               [ Verwerfen ]  [ übernehmen ] 
+──────────────────────────│                                                               [ Verwerfen ]  [ Übernehmen ] 
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │  Die Tags werden abgefragt…                                                                 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

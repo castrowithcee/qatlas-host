@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ✐ bearbeiten  + Neu  ✎ Umbenennen  ❐ Kopieren  Löschen  Öffnen  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  /srv/stacks-example                                                                        
-  ▸ ▣ Sicherheit         ▐│  NAME         GRÖßE  GEÄNDERT          RECHTE     BESITZER                                  
-  ▸ ◈ Backups            ▐│  ─────────────────────────────────────────────────────────                                  
-  ▸ ◷ Überwachung        ▐│> .git/               2026-11-02 09:00  rwxrwxr-x  ada                                       
-  ▸ ▦ Software           ▐│  .qatlas/            2026-11-02 09:00  rwxrwxr-x  ada                                       
-  ▸ ◌ Netzwerk           ▐│  demo-stack/         2026-11-02 09:00  rwxrwxr-x  ada                                       
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ◉ Übersicht          ▐│ ✎ Bearbeiten  + Neu  ✐ Umbenennen  ❐ Kopieren  ⌫ Löschen  Öffnen        ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host               ▐│ ⌕ Suchen  ◷ Verlauf  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                               
+  ▸ ▣ Sicherheit         ▐│  /srv/stacks-example                                                                        
+  ▸ ◈ Backups            ▐│    NAME         GRÖßE  GEÄNDERT          RECHTE     BESITZER                                
+  ▸ ◷ Überwachung        ▐│    ─────────────────────────────────────────────────────────                                
+  ▸ ▦ Software           ▐│> ▱ .git/               2026-11-02 09:00  rwxrwxr-x  ada                                     
+  ▸ ◌ Netzwerk           ▐│  ▱ .qatlas/            2026-11-02 09:00  rwxrwxr-x  ada                                     
+  ▾ ▤ Deployment         ▐│  ▱ demo-stack/         2026-11-02 09:00  rwxrwxr-x  ada                                     
        [Stacks]          ▐│                                                                                             
         Änderungen       ▐│                                                                                             
         Läufe            ▐│                                                                                             

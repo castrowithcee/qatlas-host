@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Overview › Proposals (4)                                
 ─────┬──────────────────────────────────────────────────────────────────────────
- [◉] │ filter  details  ⌕ search  tick  menu  ⇄ reload  back  ↯ actions  ⍰ help 
-  ◎  │      AREA                         KIND  FROM  REASON      EXPIRES  STATE 
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │> [ ] Deployment (rootless:alice)  mai…  ana   -           11-12 …  open  
-  ◷  │  [ ] Host                         hos…  ada   -           11-13 …  open  
-  ▦  │  [ ] Deployment (system)          mai…  ana   -           11-13 …  open  
-  ◌  │  [ ] Host                         hos…  ben   Cleo need…  11-13 …  open  
-  ▤  │  [ ] Host                         hos…  ada   -           11-12 …  appl… 
+ [◉] │ ▿ Filter  Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload    ↯ Actions  ? Help 
+  ◎  │ ✕ Quit  ⇤ Back                                                           
+  ▣  │      AREA                         KIND  FROM  REASON      EXPIRES  STATE 
+  ◈  │      ─────────────────────────────────────────────────────────────────── 
+  ◷  │> [ ] Deployment (rootless:alice)  mai…  ana   -           11-12 …  open  
+  ▦  │  [ ] Host                         hos…  ada   -           11-13 …  open  
+  ◌  │  [ ] Deployment (system)          mai…  ana   -           11-13 …  open  
+  ▤  │  [ ] Host                         hos…  ben   Cleo need…  11-13 …  open  
+     │  [ ] Host                         hos…  ada   -           11-12 …  appl… 
      │  [ ] Host                         hos…  ben   -           11-11 …  reje… 
-     │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -19,6 +19,6 @@
      │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
-                                                                                
+     │                                                                          

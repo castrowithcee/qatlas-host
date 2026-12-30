@@ -1,14 +1,16 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Gruppe  Weg  Zurück          ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ✗ Der Host antwortet nicht.                │
-  ◈  ││     Der Host-Key, den der Host gezeigt hat,    │
-  ◷  ││     ist nicht der, der beim Koppeln            │
-  ▦  ││     gespeichert wurde. Es wurde nichts         │
-  ◌  ││     gesendet: Die Verbindung endete, bevor     │
-  ▤  ││     sich dieser Host angemeldet hat. Der Host  │
- [⌖] ││     kann neu installiert worden sein, oder     │
+  ◉  │ ⟫ Gruppe  ⊤ Weg              ↯ Aktionen  ? Hilfe 
+  ◎  │ ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden          
+  ▣  │ ✕ Beenden  ⇤ Zurück                              
+  ◈  │╭────────────────────────────────────────────────╮
+  ◷  ││   ▾ ✗ Der Host antwortet nicht.                │
+  ▦  ││     Der Host-Key, den der Host gezeigt hat,    │
+  ◌  ││     ist nicht der, der beim Koppeln            │
+  ▤  ││     gespeichert wurde. Es wurde nichts         │
+ [⌖] ││     gesendet: Die Verbindung endete, bevor     │
+     ││     sich dieser Host angemeldet hat. Der Host  │
+     ││     kann neu installiert worden sein, oder     │
      ││     jemand sitzt dazwischen.                   │
      ││     Nächster Schritt: Finde heraus, warum sich │
      ││     der Schlüssel geändert hat. Traust du der  │
@@ -26,19 +28,17 @@
      │╭─ Messwerte ───────────────────────────────────╮▐
      ││ Version         -                             │▐
      ││ CPU             -                             │▐
-     ││ Alarme          nicht verfügbar               │▐
-     ││ Letztes Backup  nicht verfügbar               │▐
+     ││ Alarme          nicht verfügbar               │▕
+     ││ Letztes Backup  nicht verfügbar               │▕
      ││ Offene Updates  nicht verfügbar               │▕
      ││                                               │▕
      ││ Der Host hat noch nicht geantwortet, darum    │▕
      ││ gibt es keine Messwerte.                      │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Stacks ──────────────────────────────────────╮▕
-     ││ Der Host hat nicht geantwortet, seine Stacks  │▕
+─────│╭─ Stacks ──────────────────────────────────────╮▕
+  ⚙  ││ Der Host hat nicht geantwortet, seine Stacks  │▕
      ││ sind daher nicht bekannt.                     │▕
-     │╰───────────────────────────────────────────────╯▕
-─────│╭─ Kopplung ────────────────────────────────────╮▕
-  ⚙  ││ Adresse                                 db.e… │▕
-  »  ││ Port                                    2222  │▕
+  »  │╰───────────────────────────────────────────────╯▕
+     │╭─ Kopplung ────────────────────────────────────╮▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

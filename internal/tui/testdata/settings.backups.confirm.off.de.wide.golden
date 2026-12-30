@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▕│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ▣ Sicherheit         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
   ▸ ◈ Backups            ▐││ Backups auf diesem Host sind an, und die Daten eines Stacks werden gesichert, bevor ein   │
   ▸ ◷ Überwachung        ▐││ Lauf ihn ändert.                                                                          │
@@ -12,7 +12,7 @@
         Läufe            ▐│ ║ gesichert, und ein Rollback nimmt nur den Commit zurück,     ║                            
         Container        ▐│ ║ nicht die Daten.                                             ║                            
         Vorschläge       ▐│ ║                                                              ║                            
-        Zugangsdaten     ▐│ ║                             > abbrechen <  [!ja, ausführen ] ║                            
+        Zugangsdaten     ▐│ ║                             > Abbrechen <  [!Ja, ausführen ] ║                            
         Wartungsfenster  ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Benachrichtigung…▐│                                                                                             
         Webhooks         ▐│                                                                                             

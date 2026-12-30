@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ send a profile  menu  ⇄ reload  ✕ quit  back           ↯ actions  ⍰ help 
+  ◉  │ Send a profile  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
   ◎  │  Send web-host-traefik                                                  ▐
   ▣  │                                                                         ▐
   ◈  │    Layer  Role                                                          ▐
@@ -15,10 +15,10 @@
      │                                                                         ▐
      │    recipes:                                                             ▕
      │      - docker                                                           ▕
-     │      - traefik                                                          ▕
-     │      - fail2ban                                                         ▕
-─────│                                                                         ▕
-  ⚙  │    firewall:                                                            ▕
-  »  │      ports:                                                             ▕
+─────│      - traefik                                                          ▕
+  ⚙  │      - fail2ban                                                         ▕
+     │                                                                         ▕
+  »  │    firewall:                                                            ▕
+     │      ports:                                                             ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

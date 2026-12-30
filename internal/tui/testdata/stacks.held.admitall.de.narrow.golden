@@ -1,13 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ abbrechen  ja, ausführen   ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ⚠ 300 neue Stacks trotz der Grenze zulassen?    
-  ▣  │                                                  
-  ◈  │  Danach starten 297 Stacks. 3 davon können noch  
-  ◷  │  nicht starten, die Liste der Stacks nennt dann  
-  ▦  │  den Grund. Die Grenzen bleiben, wie sie sind.   
-  ◌  │                                                  
- [▤] │    new-001                                       
+  ◉  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
+  ◎  │ ✓ Ja, ausführen                                  
+  ▣  │  ⚠ 300 neue Stacks trotz der Grenze zulassen?    
+  ◈  │                                                  
+  ◷  │  Danach starten 297 Stacks. 3 davon können noch  
+  ▦  │  nicht starten, die Liste der Stacks nennt dann  
+  ◌  │  den Grund. Die Grenzen bleiben, wie sie sind.   
+ [▤] │                                                  
+     │    new-001                                       
      │    new-002                                       
      │    new-003                                       
      │    new-004                                       
@@ -16,11 +17,10 @@
      │    new-007                                       
      │    new-008                                       
      │    new-009                                       
-     │    new-010                                       
-     │    ... und 290 weitere                           
+─────│    new-010                                       
+  ⚙  │    ... und 290 weitere                           
      │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

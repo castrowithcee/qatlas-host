@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ with a remote  ⊗ cancel  yes, do it                    ↯ actions  ⍰ help 
+  ◉  │ ⟜ With a remote  ⊗ Cancel  ✓ Yes, do it                ↯ Actions  ? Help 
   ◎  │  ⚠ Start a git repository in /srv/files-example and take it over?       ▐
   ▣  │                                                                         ▐
   ◈  │  Yes looks at the folder once more and makes the changes listed below   ▐
@@ -15,10 +15,10 @@
      │    engine: rootless:alice                                               ▕
      │    owner: root, group: root, mode: 0755                                 ▕
      │    the service can write it: no                                         ▕
-     │    permissions are set: yes                                             ▕
-     │                                                                         ▕
-─────│  Files of the first commit (2)                                          ▕
-  ⚙  │    demo/.env                                                            ▕
-  »  │    demo/compose.yaml                                                    ▕
+─────│    permissions are set: yes                                             ▕
+  ⚙  │                                                                         ▕
+     │  Files of the first commit (2)                                          ▕
+  »  │    demo/.env                                                            ▕
+     │    demo/compose.yaml                                                    ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

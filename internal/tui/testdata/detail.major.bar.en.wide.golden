@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  ⇩ update  ⇩ Update to newest  back to before update  back            ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │  mode      automatic                                                                       ▐
-  ▸ ◷ Monitoring          │  state     deployed                                                                        ▐
-  ▸ ▦ Software            │  findings  1 warning                                                                       ▐
-  ▸ ◌ Network             │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
-        Stacks            ││ APP_VERSION  example/app                                                                 │▐
-         [Overview]       ││   1.4.2 -> 1.5.0  newer version 2.0.0  update available                                  │▐
-          Update rules    │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-          Backup          │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
-          Compose         ││ No containers of this stack. Deploying it creates them.                                  │▐
+  ▸ ◉ Overview            │ ▯ Log  ⇩ Update  ⇩ Update to newest  Back to before update                ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ⌫ Clear settings  ⌕ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret     
+  ▸ ▣ Security            │ ⌫ Delete secret  Restore backup  Open or close  ⬚ Checks  ◿ Files  ◙ Grant  ⬚ Move check    
+  ▸ ◈ Backups             │ ⇪ Export  Collapse all  Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                        
+  ▸ ◷ Monitoring          │  demo-stack                                                                                ▐
+  ▸ ▦ Software            │                                                                                            ▐
+  ▸ ◌ Network             │  mode      automatic                                                                       ▐
+  ▾ ▤ Deployment          │  state     deployed                                                                        ▐
+        Stacks            │  findings  1 warning                                                                       ▐
+         [Overview]       │                                                                                            ▐
+          Update rules    │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+          Backup          ││ APP_VERSION  example/app                                                                 │▐
+          Compose         ││   1.4.2 -> 1.5.0  newer version 2.0.0  update available                                  │▐
           Check           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Changes           │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-        Runs              ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
-        Containers        ││   source example/app                                                                     │▐
-        Proposals         ││   ▾ 1.5.0  Spring release                                                                │▐
-        Credentials       ││     Adds a dark theme.                                                                   │▐
-        Maintenance wind… │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-        Notifications     │╭─ Major ──────────────────────────────────────────────────────────────────────────────────╮▕
-        Webhooks          ││ APP_VERSION  1.5.0 -> 2.0.0                                                              │▕
-        Backups           ││   source example/app                                                                     │▕
-        Limits            ││   ▾ 2.0.0  Big release                                                                   │▕
+        Changes           │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
+        Runs              ││ No containers of this stack. Deploying it creates them.                                  │▐
+        Containers        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Proposals         │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Credentials       ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
+        Maintenance wind… ││   source example/app                                                                     │▕
+        Notifications     ││   ▾ 1.5.0  Spring release                                                                │▕
+        Webhooks          ││     Adds a dark theme.                                                                   │▕
+        Backups           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+        Limits            │╭─ Major ──────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ APP_VERSION  1.5.0 -> 2.0.0                                                              │▕
+                          ││   source example/app                                                                     │▕
+                          ││   ▾ 2.0.0  Big release                                                                   │▕
                           ││     more at https://example.invalid/app/releases/2.0.0                                   │▕
                           ││     From the release notes, written by the project and not checked by Qatlas Host:       │▕
                           ││       excerpt only, read the full notes                                                  │▕
                           ││       Breaking: the old API is gone.                                                     │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ API_SIGNING_KEY                                                                          │▕
-                          ││ DB_PASSWORD                                                                              │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-──────────────────────────│╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
-    ⚙ Settings            ││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │▕
+──────────────────────────││ API_SIGNING_KEY                                                                          │▕
+    ⚙ Settings            ││ DB_PASSWORD                                                                              │▕
   « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

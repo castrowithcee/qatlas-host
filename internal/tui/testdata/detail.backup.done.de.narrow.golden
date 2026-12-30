@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                                                      ↯ Aktionen  ? Hilfe 
   ◎  │  Backup eines Stacks                                                     
   ▣  │                                                                          
   ◈  │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien
@@ -11,14 +11,14 @@
      │──║                                                              ║───────▕
      │●A║ Commit: 222222222222                                         ║       ▕
      │ 5║                                                              ║her: 3 ▕
-     │━━║                                                > schließen < ║━━━━━━━▕
+     │━━║                                                > Schließen < ║━━━━━━━▕
      │ s╚══════════════════════════════════════════════════════════════╝nn kein▐
      │ Alter gesetzt ist                                                       ▐
      │ Höchstalter (Tage)                                                      ▐
-     │ 30                                                                      ▐
-     │─────────────────────────────────────────────────────────────────────────▐
-─────│                                                                         ▐
-  ⚙  │                                                                          
-  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────│ 30                                                                      ▐
+  ⚙  │─────────────────────────────────────────────────────────────────────────▐
+     │                                                                         ▐
+  »  │                                                                          
+     │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

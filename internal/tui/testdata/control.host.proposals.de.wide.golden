@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇩ Updates einspielen  Rezept  ⇄ Einen Dienst neu starten  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                ││ shop  gestört                                                                            │▕
-  ▸ ▣ Sicherheit          ││   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2, letzter Lauf: failed 10-28 03:05      │▕
-  ▸ ◈ Backups             ││ web  läuft                                                                               │▕
+  ▸ ◉ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⇄ Stack neu starten  ⇩ Stack aktualisieren  ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe     
+  ▸ ▣ Sicherheit          │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen  ⇰ Stacks umziehen  ≣ Menü  ↻ Neu laden          
+  ▸ ◈ Backups             │ ✕ Beenden  ⇤ Zurück                                                                         
   ▸ ◷ Überwachung         ││   1.2.3, Update auf 1.3.0, letzter Lauf: ok 10-28 03:05                                  │▕
   ▸ ▦ Software            ││ blog  rootless:alice  pausiert                                                           │▕
   ▸ ◌ Netzwerk            ││ mail  rootless:alice  gesperrt                                                           │▕
@@ -17,9 +17,9 @@
                           ││ Typ des Host-Keys                       ssh-ed25519                                      │▕
                           ││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
                           ││ Rolle                                   anfragen                                         │▕
-                          ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▐
-                          ││ Gruppe                                  -                                                │▐
-                          ││ Fingerabdruck des Host-Keys                                                              │▐
+                          ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
+                          ││ Gruppe                                  -                                                │▕
+                          ││ Fingerabdruck des Host-Keys                                                              │▕
                           ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Backup-Schlüssel ───────────────────────────────────────────────────────────────────────╮▐

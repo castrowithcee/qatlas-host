@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▾ ◎ Host                │  ZEIT              VON   ÄNDERUNG                            ERGEBNIS            RÜCKGÄNGIG 
         Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Gruppen           │> 2026-11-02 09:00  ada   Change /srv/media: owner cleo, gr…  erledigt            möglich    
@@ -23,7 +23,7 @@
                           │ ║ $ chown -h -- 1000:1000 /srv/media                           ║                            
                           │ ║ $ chmod -- 0755 /srv/media                                   ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

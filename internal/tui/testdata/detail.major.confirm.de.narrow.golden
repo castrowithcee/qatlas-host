@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ abbrechen  ja, ausführen                           ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊗ Abbrechen  ✓ Ja, ausführen                         ↯ Aktionen  ? Hilfe 
   ◎  │  ⚠ demo-stack auf die Version 2.0.0 aktualisieren?                      ▐
   ▣  │                                                                         ▐
   ◈  │  Nur dieses eine Mal: Der Stack geht über jede Major-Version auf dem    ▐
@@ -15,10 +15,10 @@
      │    APP_VERSION  example/app                                             ▐
      │      1.4.2 -> 1.5.0  neuere Version 2.0.0  Update verfügbar             ▐
      │    APP_VERSION -> 2.0.0                                                 ▐
-     │                                                                         ▐
-     │  Changelog                                                              ▕
-─────│    APP_VERSION  1.5.0 -> 2.0.0                                          ▕
-  ⚙  │      Quelle example/app                                                 ▕
-  »  │      2.0.0  Big release                                                 ▕
+─────│                                                                         ▐
+  ⚙  │  Changelog                                                              ▕
+     │    APP_VERSION  1.5.0 -> 2.0.0                                          ▕
+  »  │      Quelle example/app                                                 ▕
+     │      2.0.0  Big release                                                 ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

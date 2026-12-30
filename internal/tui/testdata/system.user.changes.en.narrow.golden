@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  menu  ⇄ reload  ✕ quit  back                   ↯ actions  ⍰ help 
+  ◉  │ Choose  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back               ↯ Actions  ? Help 
  [◎] │  Change cleo                                                             
   ▣  │                                                                          
   ◈  │  CHANGE                                                                  
@@ -15,10 +15,10 @@
      │  Lock                                                                    
      │  Unlock                                                                  
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -1,16 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Benachrichtigungen 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + hinzufügen  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Diese Instanz sendet über ihre eigenen Kanäle   
-  ▣  │  unten, nicht über die des Hosts.                
-  ◈  │  NAME      TYP      ZIEL                         
-  ◷  │  ─────────────────────────────────────────────── 
-  ▦  │> ops-hook  webhook  -                            
-  ◌  │  ops-mail  smtp     mail.example.test:587 -> op… 
- [▤] │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
+  ◉  │ + Hinzufügen  ✎ Ändern       ↯ Aktionen  ? Hilfe 
+  ◎  │ ⨀ Test senden  ⌫ Entfernen  Host folgen  ≣ Menü  
+  ▣  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
+  ◈  │  Diese Instanz sendet über ihre eigenen Kanäle   
+  ◷  │  unten, nicht über die des Hosts.                
+  ▦  │  NAME      TYP      ZIEL                         
+  ◌  │  ─────────────────────────────────────────────── 
+ [▤] │> ops-hook  webhook  -                            
+     │  ops-mail  smtp     mail.example.test:587 -> op… 
      │                                                  
      │                                                  
      │                                                  
@@ -19,6 +17,8 @@
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

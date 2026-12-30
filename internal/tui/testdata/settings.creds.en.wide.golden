@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ + add  remove  menu  ⇄ reload  ✕ quit  back                               ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│ + Add  ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                         ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  NAME                STORED                                                                 
   ▸ ▣ Security           ▐│  ────────────────────────────────────                                                       
   ▸ ◈ Backups            ▐│> registry.docker.io  2026-10-30 09:00                                                       

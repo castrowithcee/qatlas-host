@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten       
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Instanz  Zurück              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Es gibt mehrere Deploy-Dienste, und keiner ist  
-  ▣  │  der Standard. I wählt die Instanz, deren        
-  ◈  │  Einstellungen diese Seite zeigt.                
-  ◷  │                                                  
-  ▦  │                                                  
+  ◉  │ ⊜ Instanz  + Hinzufügen      ↯ Aktionen  ? Hilfe 
+  ◎  │ ⌫ Entfernen  ≣ Menü  ↻ Neu laden  ✕ Beenden      
+  ▣  │ ⇤ Zurück                                         
+  ◈  │  Es gibt mehrere Deploy-Dienste, und keiner ist  
+  ◷  │  der Standard. I wählt die Instanz, deren        
+  ▦  │  Einstellungen diese Seite zeigt.                
   ◌  │                                                  
  [▤] │                                                  
      │                                                  
@@ -19,6 +19,6 @@
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
-─────┴──────────────────────────────────────────────────
-                                                        
+     │                                                  

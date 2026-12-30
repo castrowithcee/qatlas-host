@@ -285,7 +285,7 @@ func newModel(c config) (*Model, error) {
 	if err != nil {
 		return nil, err
 	}
-	themes, err := kittui.NewThemeSet(nil)
+	themes, err := tuiparts.NewThemeSet()
 	if err != nil {
 		return nil, err
 	}
@@ -1015,7 +1015,7 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 		Width: m.width, Height: m.height, Product: tuiparts.ProductName, Icon: icons.logo, Status: m.marks(),
 		Areas: m.frameAreas(icons), Nav: kittui.NavSidebar, Sidebar: m.sidebar, ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.focus(), Input: m.input(),
 		Version: m.headerVersion(), Bar: tuiparts.Bar(m.pageButtons()), Footer: append(m.footerHints(), m.helpHint()),
-		Usage: m.usage.values, UsageAction: m.usageBarAction(), FooterRows: m.prefs.FooterRows, StatusBar: m.prefs.StatusBar,
+		Usage: m.usage.values, UsageAction: m.usageBarAction(), FooterRows: m.prefs.FooterRows, StatusTop: m.prefs.StatusTop,
 	}
 	if m.doctorConfirming() {
 		spec.Footer = nil // the question shows its own keys
@@ -1036,7 +1036,7 @@ func (m *Model) render() string {
 	var room kittui.Rect
 	spec := onPage(m, func() kittui.FrameSpec {
 		spec := m.frameSpec()
-		room = m.frame().Workspace(spec)
+		room = m.frame().Workspace(m.styles, spec)
 		spec.Workspace = m.workspace(room.Width, room.Height)
 		return spec
 	})

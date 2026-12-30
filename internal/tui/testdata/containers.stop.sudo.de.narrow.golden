@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                                                      ↯ Aktionen  ? Hilfe 
   ◎  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
   ▣  │  ╔═ stop ═══════════════════════════════════════════════════ × ═╗─────── 
   ◈  │  ║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║        
@@ -15,10 +15,10 @@
      │  ║ Zustand: ok (running)                                        ║        
      │  ║ $ sudo qhost container stop --yes --output json --           ║        
      │  ║   0123456789ab                                               ║        
-     │  ║                                                              ║        
-     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
-─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+─────│  ║                                                              ║        
+  ⚙  │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

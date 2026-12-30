@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  ⚠ Soll es mit dem Stack demo-stack weitergehen, im Ordner /srv/demo-stack, nachdem du      
   ▸ ▣ Sicherheit          │    gelesen hast, was er auf diesem Host darf?                                               
   ▸ ◈ Backups             │                                                                                             
@@ -53,8 +53,8 @@
                           │    Port 9090 von web: bleibt geschlossen                                                    
                           │      Die Firewall des alten Hosts hatte ihn nicht offen.                                    
                           │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

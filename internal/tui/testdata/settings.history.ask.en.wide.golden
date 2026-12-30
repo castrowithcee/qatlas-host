@@ -1,36 +1,36 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
        [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Search…                                                                                       ║          
-        Fo║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Pr║   Appearance       │ Changes here take effect once you save them.                                ║          
-        Ch║   General          │                                                                             ║          
-        Lo║ > Host          ●  │  Display name                                     empty                     ║          
-        Up║   Schedule         │  a short name for people, such as Shop production, shown next to the host   ║          
-        Co║   Host channels    │  name in messages. Changing it needs sudo                                   ║          
-        Se║   Storage          │                                                                             ║          
-        Pr║   Areas         ╔═ Usage history ══════════════════════════════════════════ × ═╗              ▾  ║          
-  ▸ ▣ Secu║                 ║ ⚠ Change the settings of the usage history?                  ║k and cannot     ║          
-  ▸ ◈ Back║                 ║                                                              ║                 ║          
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Fo║ │ ⌕ Search…                                                                                    │ ║          
+        Pr║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Ch║   Appearance       │ Changes here take effect once you save them.                                ║          
+        Lo║   General          │                                                                             ║          
+        Up║ > Host          ●  │  Display name                                     empty                     ║          
+        Co║   Schedule         │  a short name for people, such as Shop production, shown next to the host   ║          
+        Se║   Host channels    │  name in messages. Changing it needs sudo                                   ║          
+        Pr║   Storage       ╔═ Usage history ══════════════════════════════════════════ × ═╗                 ║          
+  ▸ ▣ Secu║   Areas         ║ ⚠ Change the settings of the usage history?                  ║              ▾  ║          
+  ▸ ◈ Back║                 ║                                                              ║k and cannot     ║          
   ▸ ◷ Moni║                 ║ The host service follows at once. Turned off, it stops       ║                 ║          
-  ▸ ▦ Soft║                 ║ measuring and writing, and existing data is deleted as it    ║     ▾  was: on  ║          
-  ▸ ◌ Netw║                 ║ ages past its retention. A shorter retention deletes the     ║d existing data  ║          
-  ▸ ▤ Depl║                 ║ surplus within the hour. Runs with sudo.                     ║                 ║          
+  ▸ ▦ Soft║                 ║ measuring and writing, and existing data is deleted as it    ║                 ║          
+  ▸ ◌ Netw║                 ║ ages past its retention. A shorter retention deletes the     ║     ▾  was: on  ║          
+  ▸ ▤ Depl║                 ║ surplus within the hour. Runs with sudo.                     ║d existing data  ║          
           ║                 ║ Usage history: on -> off                                     ║                 ║          
           ║                 ║ Keep hours: 365d -> 730d                                     ║                 ║          
           ║                 ║ $ sudo qhost host usage-history-settings set --enabled=false ║                 ║          
           ║                 ║   --hours 730d --output json                                 ║                 ║          
           ║                 ║                                                              ║                 ║          
-          ║                 ║                               > cancel <  [ yes, with sudo ] ║es               ║          
-          ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+          ║                 ║                               > Cancel <  [ Yes, with sudo ] ║                 ║          
+          ║                 ╚══════════════════════════════════════════════════════════════╝es               ║          
+          ║                    │                                                                             ║          
           ║                    │ ●Keep hours                                     > 730d_          was: 365d  ║          
           ║                    │  values per hour, 7d to 1825d, at least as long as minutes                  ║          
-          ║                    │                                                                             ║          
           ║                    │                                                                             ║─────────╮
           ║                                                                                                  ║         │
-          ║ ● 2 unsaved changes                                                        [ discard ]  [ save ] ║         │
+          ║ ● 2 unsaved changes                                                        [ Discard ]  [ Save ] ║         │
           ║                                                                                                  ║         │
           ║ esc close                                                                                        ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │

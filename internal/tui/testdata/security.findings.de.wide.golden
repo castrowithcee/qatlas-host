@@ -1,20 +1,21 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Verdacht klären  Programme vergleichen  Zurück                          ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▾ ▣ Sicherheit          ││     ⚠ Der letzte Vergleich der Programmdateien ist unvollständig.                         │
-        Bewertung         ││     Lauf vom 2026-10-27 03:10: einige Programme ließen sich nicht lesen.                  │
-        SSH               ││     [ Programme vergleichen (G) ]                                                         │
-        Firewall          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-          Regeln und Por… │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-          Gesperrte Adre… ││     ⚠ Der Vergleich der Programmdateien ist alt.                                          │
-       [Auffälligkeiten]  ││     Das ist 84 Stunden her, der tägliche Vergleich scheint zu fehlen.                     │
-        Ersteinrichtung   ││     [ Programme vergleichen (G) ]                                                         │
-  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Überwachung         │  ZEIT              WAS GESCHAH                     BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
-  ▸ ▦ Software            │  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Netzwerk            │> 2026-10-30 09:30  EINBRUCHSVERDACHT               deploy    203.0.113.9 (v…                
-  ▸ ▤ Deployment          │  2026-10-30 09:40  neuer Dienst oder Timer         root      /etc/systemd/s…                
+  ▸ ◉ Übersicht           │ ✓ Verdacht klären  ✠ Programme vergleichen  ✎ Automatische Reaktion     ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                          
+  ▾ ▣ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Bewertung         ││     ⚠ Der letzte Vergleich der Programmdateien ist unvollständig.                         │
+        SSH               ││     Lauf vom 2026-10-27 03:10: einige Programme ließen sich nicht lesen.                  │
+        Firewall          ││     [ Programme vergleichen (G) ]                                                         │
+          Regeln und Por… │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+          Gesperrte Adre… │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+       [Auffälligkeiten]  ││     ⚠ Der Vergleich der Programmdateien ist alt.                                          │
+        Ersteinrichtung   ││     Das ist 84 Stunden her, der tägliche Vergleich scheint zu fehlen.                     │
+  ▸ ◈ Backups             ││     [ Programme vergleichen (G) ]                                                         │
+  ▸ ◷ Überwachung         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software            │  ZEIT              WAS GESCHAH                     BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
+  ▸ ◌ Netzwerk            │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▤ Deployment          │> 2026-10-30 09:30  EINBRUCHSVERDACHT               deploy    203.0.113.9 (v…                
+                          │  2026-10-30 09:40  neuer Dienst oder Timer         root      /etc/systemd/s…                
                           │  2026-10-30 03:00  Programm verändert                        /usr/bin/demo …                
                           │  2026-10-29 11:00  neuer Cronjob                   ben       /etc/cron.d/de…                
                           │  2026-10-29 10:00  neues Konto mit Root-Rechten    demo0     /etc/passwd                    
@@ -23,7 +24,6 @@
                           │  2026-10-30 08:40  Anmeldung von einem neuen Ort   ben       198.51.100.7     nein          
                           │  2026-10-29 17:02  neuer offener Port                        tcp/8443                       
                           │  2026-10-28 07:30  Anmeldung von einem neuen Ort   alice     192.0.2.44       ja            
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

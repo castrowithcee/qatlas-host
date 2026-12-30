@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ abbrechen  ja, ausführen                           ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊗ Abbrechen  ✓ Ja, ausführen                         ↯ Aktionen  ? Hilfe 
   ◎  │  ⚠ Begründung: „The new major version fixes the export we need.“        ▐
   ▣  │    Vorschlag p-0030 freigeben und den Stack demo-stack auf diese Version▐
   ◈  │    aktualisieren?                                                       ▐
@@ -15,10 +15,10 @@
      │    Wechsel: 1.4.0 -> 2.1.0                                              ▐
      │    !! Diese Version liegt über der Obergrenze des Stacks. Die Update-   ▐
      │    Regeln würden sie von allein nicht nehmen.                           ▐
-     │    !! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut ▕
-     │    oder konfiguriert ist, etwa neue Einstellungen, umbenannte Volumes   ▕
-─────│    oder eine geänderte Datenbank. Lies die Release Notes, bevor du      ▕
-  ⚙  │    freigibst.                                                           ▕
-  »  │    Schritte: Die neue Version wird geholt, der Stack wird gestoppt und  ▕
+─────│    !! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut ▕
+  ⚙  │    oder konfiguriert ist, etwa neue Einstellungen, umbenannte Volumes   ▕
+     │    oder eine geänderte Datenbank. Lies die Release Notes, bevor du      ▕
+  »  │    freigibst.                                                           ▕
+     │    Schritte: Die neue Version wird geholt, der Stack wird gestoppt und  ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
   ╔═ start ══════════════════════════════════════ × ═╗─ 
   ║ ⚠ mail-relay starten (start)?                    ║… 
@@ -11,10 +11,10 @@
   ║ Rollout angelegt, ohne Update und ohne Backup.   ║… 
   ║ Ein nie ausgerollter Stack braucht ein deploy.   ║  
   ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
+──║                 > Abbrechen <  [ Ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-─────│                                                  
-  ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

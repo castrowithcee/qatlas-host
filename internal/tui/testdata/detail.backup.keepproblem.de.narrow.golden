@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
   ◎  │  Backup eines Stacks                                                     
   ▣  │                                                                          
   ◈  │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien
@@ -15,10 +15,10 @@
      │ so viele neueste Backups bleiben, mindestens 1. Leer behält 7, wenn kein▐
      │ Alter gesetzt ist                                                       ▐
      │ [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. Korrigiere das Feld. ▐
-     │ Höchstalter (Tage)                                                      ▐
-     │ 30                                                                      ▐
-─────│─────────────────────────────────────────────────────────────────────────▐
-  ⚙  │                                                                          
-  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────│ Höchstalter (Tage)                                                      ▐
+  ⚙  │ 30                                                                      ▐
+     │─────────────────────────────────────────────────────────────────────────▐
+  »  │                                                                          
+     │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

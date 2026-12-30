@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ freigeben  ⊘ ablehnen  Inhalt zeigen  Menü  ⇄ Neu laden  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Wartungsfenster                                                                     p-0012 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Begründung: Quiet hours for the demo team.                                                 
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  von          ana (1001)                                                                    
-  ▸ ◌ Netzwerk            │  eingereicht  10-30 18:00                                                                   
-  ▾ ▤ Deployment          │  läuft ab     11-13 18:00                                                                   
-        Stacks            │  Zustand      offen                                                                         
-        Änderungen        │                                                                                             
-        Läufe             │  Wirkung bei Anwendung jetzt                                                                
-        Container         │    Das Wartungsfenster des Hosts würde sich ändern:                                         
-       [Vorschläge]       │       days                                                                                  
-        Zugangsdaten      │       - vorher:  "sun"                                                                      
-        Wartungsfenster   │       + nachher: "mon,thu"                                                                  
-        Benachrichtigung… │       start                                                                                 
-        Webhooks          │       - vorher:  "03:00"                                                                    
-        Backups           │       + nachher: "02:30"                                                                    
-        Limits            │                                                                                             
-                          │  ▸ Vorgeschlagen, vollständiger Inhalt (3 Werte)                                            
+  ▸ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  Inhalt zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⇤ Zurück                                                                                    
+  ▸ ▣ Sicherheit          │  Wartungsfenster                                                                     p-0012 
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  Begründung: Quiet hours for the demo team.                                                 
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │  von          ana (1001)                                                                    
+  ▾ ▤ Deployment          │  eingereicht  10-30 18:00                                                                   
+        Stacks            │  läuft ab     11-13 18:00                                                                   
+        Änderungen        │  Zustand      offen                                                                         
+        Läufe             │                                                                                             
+        Container         │  Wirkung bei Anwendung jetzt                                                                
+       [Vorschläge]       │    Das Wartungsfenster des Hosts würde sich ändern:                                         
+        Zugangsdaten      │       days                                                                                  
+        Wartungsfenster   │       - vorher:  "sun"                                                                      
+        Benachrichtigung… │       + nachher: "mon,thu"                                                                  
+        Webhooks          │       start                                                                                 
+        Backups           │       - vorher:  "03:00"                                                                    
+        Limits            │       + nachher: "02:30"                                                                    
                           │                                                                                             
+                          │  ▸ Vorgeschlagen, vollständiger Inhalt (3 Werte)                                            
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

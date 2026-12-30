@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✐ settings  remove  menu  ⇄ reload  ✕ quit  back                          ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ✎ Settings  ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                    ↯ Actions  ? Help 
   ▸ ◎ Host                │╭─ Test stack ─────────────────────────────────────────────────────────────────────────────╮ 
   ▸ ▣ Security            ││ Runs one test container as a stack. Only for tests.                                      │ 
   ▸ ◈ Backups             ││                                                                                          │ 

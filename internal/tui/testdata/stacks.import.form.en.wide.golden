@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ discard                                                                   ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  Import a stack                                                                             
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│A stack is set up here from the archive that 'export' wrote on another host. Qatlas Host     
-  ▸ ◷ Monitoring         ▐│reads the whole archive first and shows you what the import would do. Nothing is changed     
-  ▸ ▦ Software           ▐│before you confirm.                                                                          
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│File                                                                                         
-       [Stacks]          ▐│ _                                                                                           
-        Changes          ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        Runs             ▐│Absolute path of the archive, a file that ends in .tar.age.                                  
-        Containers       ▐│Passphrase                                                                                   
-        Proposals        ▐│ empty                                                                                       
-        Credentials      ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
-        Maintenance wind…▐│Folder                                                                                       
-        Notifications    ▕│ empty                                                                                       
-        Webhooks         ▕│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◉ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ◎ Host                │  Import a stack                                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │A stack is set up here from the archive that 'export' wrote on another host. Qatlas Host     
+  ▸ ◷ Monitoring          │reads the whole archive first and shows you what the import would do. Nothing is changed     
+  ▸ ▦ Software            │before you confirm.                                                                          
+  ▸ ◌ Network             │                                                                                             
+  ▾ ▤ Deployment          │File                                                                                         
+       [Stacks]           │ _                                                                                           
+        Changes           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Runs              │Absolute path of the archive, a file that ends in .tar.age.                                  
+        Containers        │Passphrase                                                                                   
+        Proposals         │ empty                                                                                       
+        Credentials       │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Maintenance wind… │Folder                                                                                       
+        Notifications     │ empty                                                                                       
+        Webhooks          │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Backups           │                                                                                             
+        Limits            │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]

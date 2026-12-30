@@ -1,29 +1,29 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + new user  ✐ change  delete  ⌕ search  menu  ⇄ reload  ✕ quit  back      ↯ actions  ⍰ help 
-  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+  ▸ ◉ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▾ ◎ Host                │ ⇤ Back                                                                                      
        [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Search…                                                                                       ║          
-        Fo║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Pr║ > Appearance       │ Each change applies at once, without saving.                                ║          
-        Ch║   General          │                                                                             ║          
-        Lo║   Schedule         │  theme                                          > terminal               ▾  ║          
-        Up║   Host channels    │  Interface colors. The value terminal uses those of your terminal.          ║          
-        Co║   Storage          │                                                                             ║          
-        Se║   Areas            │  icons                                            Unicode                ▾  ║          
-        Pr║                    │  Nerd Font needs a patched font. A terminal without UTF-8 shows no icons.   ║          
-  ▸ ▣ Secu║                    │                                                                             ║          
-  ▸ ◈ Back║                    │  usage line                                       off                    ▾  ║          
-  ▸ ◷ Moni║                    │  The load of this machine.                                                  ║          
-  ▸ ▦ Soft║                    │                                                                             ║          
-  ▸ ◌ Netw║                    │  status                                           at the bottom          ▾  ║          
-  ▸ ▤ Depl║                    │  Where states, messages, usage and the note on a release stand. At the      ║          
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Fo║ │ ⌕ Search…                                                                                    │ ║          
+        Pr║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Ch║ > Appearance       │ Each change applies at once, without saving.                                ║          
+        Lo║   General          │                                                                             ║          
+        Up║   Schedule         │  theme                                          > terminal               ▾  ║          
+        Co║   Host channels    │  Interface colors. The value terminal uses those of your terminal.          ║          
+        Se║   Storage          │                                                                             ║          
+        Pr║   Areas            │  icons                                            Unicode                ▾  ║          
+  ▸ ▣ Secu║                    │  Nerd Font needs a patched font. A terminal without UTF-8 shows no icons.   ║          
+  ▸ ◈ Back║                    │                                                                             ║          
+  ▸ ◷ Moni║                    │  usage line                                       off                    ▾  ║          
+  ▸ ▦ Soft║                    │  The load of this machine.                                                  ║          
+  ▸ ◌ Netw║                    │                                                                             ║          
+  ▸ ▤ Depl║                    │  status                                           at the bottom          ▾  ║          
+          ║                    │  Where states, messages, usage and the note on a release stand. At the      ║          
           ║                    │  bottom they form a status bar.                                             ║          
           ║                    │                                                                             ║          
           ║                    │  footer                                           up to two lines        ▾  ║          
           ║                    │  How many lines the text at the bottom may take. No effect with the status  ║          
           ║                    │  at the bottom.                                                             ║          
-          ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          

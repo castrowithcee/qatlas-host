@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Limits             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                        ↯ actions  ⍰ help 
+  ◉  │ ⇤ Discard                      ↯ Actions  ? Help 
   ◎  │  Limits for new stacks                           
   ▣  │                                                  
   ◈  │300 new stacks are held back. Before anything     
@@ -15,10 +15,10 @@
      │ 10                                               
      │───────────────────────────────────────────────── 
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

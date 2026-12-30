@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten       
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + hinzufügen  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Keine Zugangsdaten gespeichert, darum werden    
-  ▣  │  Registries und GitHub ohne Anmeldung abgefragt. 
-  ◈  │  n legt eine an.                                 
-  ◷  │                                                  
+  ◉  │ + Hinzufügen  ⌫ Entfernen    ↯ Aktionen  ? Hilfe 
+  ◎  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück         
+  ▣  │  Keine Zugangsdaten gespeichert, darum werden    
+  ◈  │  Registries und GitHub ohne Anmeldung abgefragt. 
+  ◷  │  n legt eine an.                                 
   ▦  │                                                  
   ◌  │                                                  
  [▤] │                                                  
@@ -15,10 +15,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

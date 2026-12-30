@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit         ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
@@ -13,7 +13,7 @@
           Update-Regeln  ▐│╰║ Lauf 20261031T100000Z-demo-stack bei Commit 222222222222     ║──────────────────────────╯▕
           Backup         ▐│ ║ gestartet                                                    ║                           ▕
           Compose        ▕│ ║                                                              ║                           ▕
-          Prüfung        ▕│ ║                                                > schließen < ║                           ▕
+          Prüfung        ▕│ ║                                                > Schließen < ║                           ▕
         Änderungen       ▕│ ╚══════════════════════════════════════════════════════════════╝                           ▕
         Läufe            ▕│╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▕
         Container        ▕││ APP_VERSION  example/app                                                                 │▕

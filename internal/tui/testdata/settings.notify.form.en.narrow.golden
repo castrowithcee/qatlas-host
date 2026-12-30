@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Notifications      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ toggle  discard                ↯ actions  ⍰ help 
+  ◉  │ Toggle  ⇤ Discard              ↯ Actions  ? Help 
   ◎  │  Add a notification channel                      
   ▣  │                                                  
   ◈  │Type                                             ▕
@@ -15,10 +15,10 @@
      │  [ ] not-ready  [ ] ready  [ ] check-failed     ▐
      │  [ ] resource-limit-near  [ ] recurring-failure ▐
      │  [ ] proposal-submitted                         ▐
-     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-     │space ticks. None ticked means all but proposal- ▐
-─────│submitted                                        ▐
-  ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+─────│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+  ⚙  │space ticks. None ticked means all but proposal- ▐
+     │submitted                                        ▐
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

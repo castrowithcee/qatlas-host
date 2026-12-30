@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ discard                                                                   ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│ ⇤ Discard                                                                 ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  Settings of the channel                                                                    
   ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│Webhook URL                                                                                  
@@ -19,6 +19,6 @@
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

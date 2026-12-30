@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Sich║   Aussehen         │ [ hinzufügen ]  [ ändern ]  [ Test senden ]  [ entfernen ]  [ Tresor ]      ║          
-  ▸ ◈ Back║   Allgemein        │                                                                             ║          
-  ▸ ◷ Über║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
-  ▸ ▦ Soft║ > Host-Kanäle      │ │   ▾ ✗ Der Tresor ist gesperrt.                                           │║          
-  ▸ ◌ Netz║   Speicher         │ │     nur ein Mensch öffnet ihn. Die Zugangsdaten des Hosts sind nicht     │║          
-  ▾ ▤ Depl║   Bereiche         │ │     nutzbar, seine Kanäle können nicht senden. $ öffnet ihn mit          │║          
-       [St║                    │ │     Passphrase oder Wiederherstellungsschlüssel.                         │║          
-        Än║                    │ │     [ Tresor ($) ]                                                       │║          
-        Lä║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
-        Co║                    │   NAME       TYP      EREIGNISSE  BERICHT  ZIEL                             ║          
-        Vo║                    │   ─────────────────────────────────────────────                             ║          
-        Zu║                    │ > host-hook  webhook  failed      täglich  -                                ║          
-        Wa║                    │                                                                             ║          
+  ▸ ◉ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ◎ Host║ │ ⌕ Suchen…                                                                                    │ ║en        
+  ▸ ▣ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◈ Back║   Aussehen         │ [ Hinzufügen ]  [ Ändern ]  [ Test senden ]  [ Entfernen ]  [ Tresor ]      ║          
+  ▸ ◷ Über║   Allgemein        │                                                                             ║          
+  ▸ ▦ Soft║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+  ▸ ◌ Netz║ > Host-Kanäle      │ │   ▾ ✗ Der Tresor ist gesperrt.                                           │║          
+  ▾ ▤ Depl║   Speicher         │ │     nur ein Mensch öffnet ihn. Die Zugangsdaten des Hosts sind nicht     │║          
+       [St║   Bereiche         │ │     nutzbar, seine Kanäle können nicht senden. $ öffnet ihn mit          │║          
+        Än║                    │ │     Passphrase oder Wiederherstellungsschlüssel.                         │║          
+        Lä║                    │ │     [ Tresor ($) ]                                                       │║          
+        Co║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
+        Vo║                    │   NAME       TYP      EREIGNISSE  BERICHT  ZIEL                             ║          
+        Zu║                    │   ─────────────────────────────────────────────                             ║          
+        Wa║                    │ > host-hook  webhook  failed      täglich  -                                ║          
         Be║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          

@@ -1,13 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Übersicht › Übersicht           
 ─────┬──────────────────────────────────────────────────
- [◉] │ öffnen  Menü  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Host ───────────────────────────────────────────
-  ▣  │> Host-Dienst       erreichbar                    
-  ◈  │  Vorschläge        -                             
-  ◷  │  Sicherheit ─────────────────────────────────────
-  ▦  │╭─ Kritische Befunde ───╮ ╭─ Wichtige Befunde ───╮
-  ◌  ││           1           │ │          2           │
-  ▤  │╰───────────────────────╯ ╰──────────────────────╯
+ [◉] │ Öffnen  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
+  ◎  │ ✕ Beenden  ⇤ Zurück                              
+  ▣  │  Host ───────────────────────────────────────────
+  ◈  │> Host-Dienst       erreichbar                    
+  ◷  │  Vorschläge        -                             
+  ▦  │  Sicherheit ─────────────────────────────────────
+  ◌  │╭─ Kritische Befunde ───╮ ╭─ Wichtige Befunde ───╮
+  ▤  ││           1           │ │          2           │
+     │╰───────────────────────╯ ╰──────────────────────╯
      │╭─ Hinweise ─────────────────────────────────────╮
      ││                       0                        │
      │╰────────────────────────────────────────────────╯
@@ -30,11 +31,10 @@
      │  Deployment ─────────────────────────────────────
      │  Hinweise                                        
      │  photo-album       Rollback                      
-     │  demo-stack        ⚠ Warnungen                   
-     │  wiki              ⚠ Warnungen                   
+─────│  demo-stack        ⚠ Warnungen                   
+  ⚙  │  wiki              ⚠ Warnungen                   
      │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

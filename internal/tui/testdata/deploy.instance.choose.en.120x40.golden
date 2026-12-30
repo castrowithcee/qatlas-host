@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
   ▸ ▣ Security            │      ───────────────────────────────────────────────────────────────────────────            
   ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
@@ -20,7 +20,7 @@
         Backups           │ ║ rootless engine gets a service that runs as the user who     ║                            
         Limits            │ ║ owns that engine.                                            ║                            
                           │ ║                                                              ║                            
-                          │ ║           [ rootless engine ]  > cancel <  [ system engine ] ║                            
+                          │ ║           [ Rootless engine ]  > Cancel <  [ System engine ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

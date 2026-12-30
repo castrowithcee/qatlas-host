@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ schließen                                          ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
   ◎  │  Das Projekt legacy-blog kann nicht in /srv/stacks-example verschoben    
   ▣  │  werden.                                                                 
   ◈  │                                                                          
@@ -31,10 +31,10 @@
      │    Lösung: Move in a quiet period.                                       
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

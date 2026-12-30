@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log speichern  Dienst  ⌕ Suchen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück   ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  Dienst: Deploy, Engine system                                                              
-        Benutzer          │                                                                                             
-        Gruppen           │  ZEIT                 BENUTZER  FUNKTION       STACK  ERGEBNIS      HERKUNFT                
-        Ordner            │  ───────────────────────────────────────────────────────────────────────────                
-        Vorschläge        │> 2026-11-02 09:05:00  ada       stacks.deploy  web    Erfolg        tui                     
-        Änderungen        │  2026-11-02 09:04:00  4242      stacks.update  db     Fehler: busy  mcp                     
-       [Protokoll]        │  2026-11-02 09:03:00  root      log.list       -      Erfolg        cli                     
-        Updates           │                                                                                             
+  ▸ ◉ Übersicht           │ ⬕ Log speichern  ⊜ Dienst  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
+  ▾ ◎ Host                │ ⇤ Zurück                                                                                    
+        Benutzer          │  Dienst: Deploy, Engine system                                                              
+        Gruppen           │                                                                                             
+        Ordner            │  ZEIT                 BENUTZER  FUNKTION       STACK  ERGEBNIS      HERKUNFT                
+        Vorschläge        │  ───────────────────────────────────────────────────────────────────────────                
+        Änderungen        │> 2026-11-02 09:05:00  ada       stacks.deploy  web    Erfolg        tui                     
+       [Protokoll]        │  2026-11-02 09:04:00  4242      stacks.update  db     Fehler: busy  mcp                     
+        Updates           │  2026-11-02 09:03:00  root      log.list       -      Erfolg        cli                     
         Leitstellen       │                                                                                             
         Dienste           │                                                                                             
         Profile           │                                                                                             

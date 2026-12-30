@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten                               
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                                                      ↯ Aktionen  ? Hilfe 
   ◎  │  Zugangsdaten setzen                                                     
   ▣  │                                                                          
   ◈  │Zugangsdaten                                                              
@@ -13,12 +13,12 @@
      │ a║ $ sudo qhost credential set --output json --                 ║        
      │──║   registry.registry.example.test-5000                        ║─────── 
      │To║                                                              ║        
-     │ •║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │ •║                              > Abbrechen <  [ Ja, mit sudo ] ║        
      │━━╚══════════════════════════════════════════════════════════════╝━━━━━━━ 
-     │verborgen: das Registry-Token oder das GitHub-Token                       
-     │                                                                          
-─────│                                                                          
+─────│verborgen: das Registry-Token oder das GitHub-Token                       
   ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+     │                                                                          
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

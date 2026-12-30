@@ -1,13 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ abbrechen  ja, ausführen   ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ⚠ Vorschlag p-0011 freigeben und diese         ▐
-  ▣  │    Einstellungen auf den Stack demo anwenden?   ▐
-  ◈  │                                                 ▐
-  ◷  │  Ja führt den gezeigten Befehl aus. Er markiert ▐
-  ▦  │  den Vorschlag als freigegeben und speichert    ▐
-  ◌  │  dann die gezeigten Einstellungen, so wie qhost ▐
- [▤] │  stack settings set sie speichert. Er lehnt ab  ▐
+  ◉  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
+  ◎  │ ✓ Ja, ausführen                                  
+  ▣  │  ⚠ Vorschlag p-0011 freigeben und diese         ▐
+  ◈  │    Einstellungen auf den Stack demo anwenden?   ▐
+  ◷  │                                                 ▐
+  ▦  │  Ja führt den gezeigten Befehl aus. Er markiert ▐
+  ◌  │  den Vorschlag als freigegeben und speichert    ▐
+ [▤] │  dann die gezeigten Einstellungen, so wie qhost ▐
+     │  stack settings set sie speichert. Er lehnt ab  ▐
      │  und wendet nichts an, wenn der Vorschlag nicht ▐
      │  der gezeigte ist. Das Ergebnis bleibt am       ▐
      │  Vorschlag.                                     ▐
@@ -30,11 +31,10 @@
      │       update.mode                               ▐
      │       - vorher:  "manual"                       ▐
      │       + nachher: "automatic"                    ▐
-     │                                                 ▐
-     │    !! Der Backup-Befehl läuft später auf dem    ▐
-     │    Host, vor jedem Update. Lies jedes Wort      ▐
-─────│    davon.                                       ▐
-  ⚙  │                                                 ▕
-  »  │    $ sudo qhost proposal approve p-0011         ▕
+─────│                                                 ▐
+  ⚙  │    !! Der Backup-Befehl läuft später auf dem    ▐
+     │    Host, vor jedem Update. Lies jedes Wort      ▕
+  »  │    davon.                                       ▕
+     │                                                 ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

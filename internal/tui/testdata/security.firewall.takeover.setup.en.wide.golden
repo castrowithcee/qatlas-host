@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Security            ││   ▾ ⓘ Qatlas Host can take over the firewall of nftables.                                │ 
         Assessment        ││     It takes two steps, each with its own question. Step 1 turns ufw on with the rules   │ 
         SSH               ││     below while nftables stays on. Step 2 turns nftables off. If you do not log in anew  │ 
         Firewall          ││     and confirm within 10m, Qatlas Host takes the step back. Each step can also be       │ 
 >        [Rules and por…] ││     undone on Host > Changes.                                                            │ 
-          Blocked addres… ││     [ take over firewall (n) ]                                                           │ 
+          Blocked addres… ││     [ Take over firewall (n) ]                                                           │ 
         Unusual activity  │╰╔═ Change the host ════════════════════════════════════════ × ═╗──────────────────────────╯ 
         First setup       │╭║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║──────────────────────────╮ 
   ▸ ◈ Backups             ││║   ufw on with the rules shown?                               ║                          │ 
@@ -26,7 +26,7 @@
                           │ ║ $ ufw --force enable                                         ║ close ports. You can still 
                           │ ║ $ systemctl enable --now ufw.service                         ║file.                       
                           │╭║                                                              ║────────────────────── 1 ─╮ 
-                          ││║                               > cancel <  [ yes, with sudo ] ║                          │ 
+                          ││║                               > Cancel <  [ Yes, with sudo ] ║                          │ 
                           │╰╚══════════════════════════════════════════════════════════════╝──────────────────────────╯ 
                           │                                                                                             
                           │                                                                                             

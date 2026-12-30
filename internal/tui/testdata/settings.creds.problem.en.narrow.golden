@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials        
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                        ↯ actions  ⍰ help 
+  ◉  │ ⇤ Discard                      ↯ Actions  ? Help 
   ◎  │  Set a credential                                
   ▣  │                                                  
   ◈  │Credential                                        
@@ -21,10 +21,10 @@
      │ empty                                            
      │───────────────────────────────────────────────── 
      │[!] A value of 4 to 8192 characters without       
-     │control characters is required. Correct the       
-     │field.                                            
-─────│                                                  
-  ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+─────│control characters is required. Correct the       
+  ⚙  │field.                                            
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

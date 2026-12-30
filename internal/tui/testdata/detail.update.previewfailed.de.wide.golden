@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Tag-Filter                                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Variable                                                                                     
@@ -33,7 +33,7 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-──────────────────────────│                                                               [ Verwerfen ]  [ übernehmen ] 
+──────────────────────────│                                                               [ Verwerfen ]  [ Übernehmen ] 
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │  Keine Vorschau: the registry did not answer                                                
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

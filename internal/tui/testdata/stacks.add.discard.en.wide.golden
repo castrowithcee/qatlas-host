@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  Add a stack folder                                                                         
   ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│Folder                                                                                       
@@ -11,7 +11,7 @@
        [Stacks]          ▐│ ║                                                              ║                         ▾  
         Changes          ▐│─║ The changes you made here are lost.                          ║─────────────────────────── 
         Runs             ▐│ ║                                                              ║                            
-        Containers       ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Containers       ▐│ ║                                   > Cancel <  [!Yes, do it ] ║                            
         Proposals        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Credentials      ▐│                                                                                             
         Maintenance wind…▐│                                                                                             
@@ -19,6 +19,6 @@
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

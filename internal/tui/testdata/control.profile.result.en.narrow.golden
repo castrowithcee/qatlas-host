@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
+  ◉  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
   ◎  │  Result for web-host-traefik                                             
   ▣  │                                                                          
   ◈  │  Hosts that have the proposal: 1 of 3.                                   
@@ -15,10 +15,10 @@
      │      Next step: Correct what the message names, or ask an administrator  
      │      of that host.                                                       
      │                                                                          
-     │  Nothing changes on a host until an administrator there applies it. The  
-     │  view of each host shows how its proposal stands.                        
-─────│  Nothing is sent again by itself. When you try again, tick only the      
-  ⚙  │  hosts that are missing, because each ticked host gets a new proposal.   
-  »  │                                                                          
+─────│  Nothing changes on a host until an administrator there applies it. The  
+  ⚙  │  view of each host shows how its proposal stands.                        
+     │  Nothing is sent again by itself. When you try again, tick only the      
+  »  │  hosts that are missing, because each ticked host gets a new proposal.   
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

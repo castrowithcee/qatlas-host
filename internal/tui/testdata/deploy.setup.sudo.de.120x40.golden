@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Der Deploy-Dienst ist noch nicht eingerichtet. O richtet ihn ein.                          
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │                                                                                             
@@ -24,8 +24,10 @@
                           │ ║ $ sudo qhost deploy-service setup --confirm --yes --output   ║                            
                           │ ║   json                                                       ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -36,5 +38,3 @@
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

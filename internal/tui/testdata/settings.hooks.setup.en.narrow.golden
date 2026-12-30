@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │╭─ Webhooks ─────────────────────────────────────╮
   ▣  ││ The webhook receiver is not set up. It lets a  │
   ◈  ││ call of a secret address make Qatlas Host      │
@@ -13,12 +13,12 @@
   ║ and starts it. It changes nothing for the        ║  
   ║ stacks.                                          ║─ 
   ║                                                  ║  
-  ║                       > cancel <  [ yes, do it ] ║  
+  ║                       > Cancel <  [ Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │                            [ discard ]  [ save ] 
+     │                                                  
+  »  │                                                  
+     │                            [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

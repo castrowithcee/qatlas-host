@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ turn on firewall  skip  setup file  shipped profile  menu  back           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Security            ││ Administrator with SSH key: demo-admin                                                   │ 
-        Assessment        ││ Login with the key tested: done                                                          │ 
-        SSH               ││ SSH: keys only, no login as root: done                                                   │ 
-        Firewall          ││ Password of root locked: done                                                            │ 
-          Rules and ports ││ SSH port (optional): 24680                                                               │ 
-          Blocked addres… ││ Firewall: open                                                                           │ 
-        Unusual activity  ││ Automatic security updates: open                                                         │ 
-       [First setup]      ││ Blocking of failed logins: open                                                          │ 
-  ▸ ◈ Backups             ││ Parts of Qatlas Host: open                                                               │ 
-  ▸ ◷ Monitoring          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │  Next step                                                                                  
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ◉ Overview            │ Turn on firewall  ⇥ Skip  ▯ Setup file  ▯ Shipped profile  ≣ Menu         ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
+  ▾ ▣ Security            │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
+        Assessment        ││ Administrator with SSH key: demo-admin                                                   │ 
+        SSH               ││ Login with the key tested: done                                                          │ 
+        Firewall          ││ SSH: keys only, no login as root: done                                                   │ 
+          Rules and ports ││ Password of root locked: done                                                            │ 
+          Blocked addres… ││ SSH port (optional): 24680                                                               │ 
+        Unusual activity  ││ Firewall: open                                                                           │ 
+       [First setup]      ││ Automatic security updates: open                                                         │ 
+  ▸ ◈ Backups             ││ Blocking of failed logins: open                                                          │ 
+  ▸ ◷ Monitoring          ││ Parts of Qatlas Host: open                                                               │ 
+  ▸ ▦ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │  Next step                                                                                  
+                          │                                                                                             
                           │  Turn on the firewall ufw. It blocks every incoming connection except the ports you open.   
                           │  Qatlas Host opens SSH on port 24680 first, so your login keeps working.                    
                           │                                                                                             
                           │  Then confirm it from a new SSH login: without that, Qatlas Host turns the firewall off     
                           │  again after 10m.                                                                           
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

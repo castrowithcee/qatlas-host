@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ filter  details  ⌕ search  tick  menu  ⇄ reload  ✕ quit  back             ↯ actions  ⍰ help 
+  ▾ ◉ Overview            │ ▿ Filter  Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
         Overview          │      AREA                         KIND            FROM  REASON        EXPIRES      STATE    
        [Proposals (4)]    │      ────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◎ Host                │> [ ] Deployment (rootless:alice)  maintenance w…  ana   -             11-12 12:00  open     
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

@@ -1,6 +1,6 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  ╔═ Deploy service ═════════════════════════════════════════ × ═╗        
   ▣  │  ║ ⚠ Set up the deploy service for the rootless engine of       ║─       
   ◈  │> ║   demo_ops now?                                              ║        
@@ -15,10 +15,10 @@
      │  ║ $ write /etc/tmpfiles.d/qhost-deploy-demo_ops.conf (mode     ║        
      │  ║   0644)                                                      ║        
      │  ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║        
-     │  ║                                                              ║        
-     │  ║                                   > cancel <  [ yes, do it ] ║        
-─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+─────│  ║                                                              ║        
+  ⚙  │  ║                                   > Cancel <  [ Yes, do it ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

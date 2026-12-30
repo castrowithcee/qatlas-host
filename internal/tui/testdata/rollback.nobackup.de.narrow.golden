@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ╔═ Zurück auf den Stand davor ═════════════════ × ═╗ ▐
   ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf   ║ ▐
   ║   20261030T140200Z-0000000c zurücksetzen?        ║ ▐
@@ -15,10 +15,10 @@
   ║ Nur Version: Die Daten bleiben, die alte Version ║│▕
   ║ versteht migrierte Daten womöglich nicht.        ║│▕
   ║ Dieser Lauf hat kein Backup gemacht, daher kann  ║╯▕
-  ║ nur die Version zurück.                          ║╮▕
+──║ nur die Version zurück.                          ║╮▕
   ║                                                  ║│▕
-──║                   > abbrechen <  [ nur Version ] ║│▕
+  ║                   > Abbrechen <  [ Nur Version ] ║│▕
   ╚══════════════════════════════════════════════════╝│▕
-  »  ││     Adds a dark theme.                        │▕
+     ││     Adds a dark theme.                        │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -1,23 +1,23 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Suchen…                                                               ║e 
-  ║ ──────────────────────────────────────────────────────────────────────── ║  
-  ║   Aussehen         │ [ hinzufügen ]  [ ändern ]  [ Test senden ]         ║  
-  ║   Allgemein        │ [ entfernen ]  [ Tresor ]                           ║  
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║e 
+  ║ │ ⌕ Suchen…                                                            │ ║  
+  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║  
+  ║   Aussehen         │ [ Hinzufügen ]  [ Ändern ]  [ Test senden ]         ║  
+  ║   Allgemein        │ [ Entfernen ]  [ Tresor ]                           ║  
   ║   Zeitplan         │                                                     ║  
   ║ > Host-Kanäle      │ ╭──────────────────────────────────────────────────╮║  
-  ║   Speicher         │ │   ▾ ✗ Der Tresor ist gesperrt.                   │║  
- [║   Bereiche         │ │     nur ein Mensch öffnet ihn. Die Zugangsdaten  │║  
-  ║                    │ │     des Hosts sind nicht nutzbar, seine Kanäle   │║  
-  ║                    │ │     können nicht senden. $ öffnet ihn mit        │║  
-  ║                    │ │     Passphrase oder Wiederherstellungsschlüssel. │║  
-  ║                    │ │     [ Tresor ($) ]                               │║  
-  ║                    │ ╰──────────────────────────────────────────────────╯║  
+ [║   Speicher         │ │   ▸ ✗ Der Tresor ist gesperrt.                   │║  
+  ║   Bereiche         │ ╰──────────────────────────────────────────────────╯║  
   ║                    │   NAME       TYP      EREIGNISSE  BERICHT  ZIEL     ║  
   ║                    │   ─────────────────────────────────────────────     ║  
   ║                    │ > host-hook  webhook  failed      täglich  -        ║  
   ║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
 ──║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
   ║                                                                          ║  
   ║ n hinzufügen  e ändern  t Test senden  delete/d entfernen  esc Schließen ║  
 ──╚══════════════════════════════════════════════════════════════════════════╝──

@@ -1,17 +1,17 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + adopt  details  ⌕ search  log  ► start  stop  ⇄ restart  back           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
-  ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │> ▸ ■ foreign project legacy-blog (2)                                                        
-  ▸ ◷ Monitoring          │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
-  ▸ ▦ Software            │      wiki-app-1         restarting  example.invalid…  -       14        -                   
-  ▸ ◌ Network             │  ▾ ■ own stack demo-stack (2)                                                               
-  ▾ ▤ Deployment          │      demo-stack-app-1   ok          example.invalid…  3h2m    0         0                   
-        Stacks            │      demo-stack-db-1    unhealthy   example.invalid…  1m      2         2                   
-        Changes           │  ▾ ■ single containers (1)                                                                  
-        Runs              │      example-cache      ok          example.invalid…  45s     0         -                   
-       [Containers]       │                                                                                             
+  ▸ ◉ Overview            │ + Adopt  Details  ⌕ Search  ▯ Log  ► Start  ▮ Stop  ⇄ Restart             ↯ Actions  ? Help 
+  ▸ ◎ Host                │ Adopt several  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
+  ▸ ▣ Security            │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
+  ▸ ◈ Backups             │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◷ Monitoring          │> ▸ ■ foreign project legacy-blog (2)                                                        
+  ▸ ▦ Software            │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
+  ▸ ◌ Network             │      wiki-app-1         restarting  example.invalid…  -       14        -                   
+  ▾ ▤ Deployment          │  ▾ ■ own stack demo-stack (2)                                                               
+        Stacks            │      demo-stack-app-1   ok          example.invalid…  3h2m    0         0                   
+        Changes           │      demo-stack-db-1    unhealthy   example.invalid…  1m      2         2                   
+        Runs              │  ▾ ■ single containers (1)                                                                  
+       [Containers]       │      example-cache      ok          example.invalid…  45s     0         -                   
         Proposals         │                                                                                             
         Credentials       │                                                                                             
         Maintenance wind… │                                                                                             

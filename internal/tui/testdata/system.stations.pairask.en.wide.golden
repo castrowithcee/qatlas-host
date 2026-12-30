@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▾ ◎ Host                │  STATION  ROLE     KEY FINGERPRINT                           KEYS KEPT  LAST ACCESS         
         Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789…  no         2026-10-28 09:30:00 
@@ -25,7 +25,7 @@
                           │ ║ The token ends at 2026-10-30 16:00:42 UTC.                   ║                            
                           │ ║ $ sudo qhost control redeem --stdin --output json            ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

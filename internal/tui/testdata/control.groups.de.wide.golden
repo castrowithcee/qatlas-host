@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe  ✎ Gruppe umbenennen  Weg  ➤ Profil senden  Zurück               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │      HOST                 ZUSTAND                              SCHLÜSSELTAUSCH              
-  ▸ ▣ Sicherheit          │      ─────────────────────────────────────────────────────────────────────────              
-  ▸ ◈ Backups             │  ▾ ■ Customers (1)                                                                          
-  ▸ ◷ Überwachung         │>     web.example.org      erreichbar                           -                            
-  ▸ ▦ Software            │  ▾ ■ Family (1)                                                                             
-  ▸ ◌ Netzwerk            │      db.example.org:2222  nicht erreichbar: Host-Key geändert  -                            
-  ▸ ▤ Deployment          │  ▾ ■ Ohne Gruppe (1)                                                                        
-    ⌖[Leitstelle]         │      new.example.org      noch nicht abgefragt                 -                            
-                          │                                                                                             
+  ▸ ◉ Übersicht           │ ⟫ Gruppe  ✐ Gruppe umbenennen  ⊤ Weg  ➤ Profil senden                   ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ❘ Gerät hinzufügen  Details  ⌕ Suchen  ⇰ Umzüge  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück   
+  ▸ ▣ Sicherheit          │      HOST                 ZUSTAND                              SCHLÜSSELTAUSCH              
+  ▸ ◈ Backups             │      ─────────────────────────────────────────────────────────────────────────              
+  ▸ ◷ Überwachung         │  ▾ ■ Customers (1)                                                                          
+  ▸ ▦ Software            │>     web.example.org      erreichbar                           -                            
+  ▸ ◌ Netzwerk            │  ▾ ■ Family (1)                                                                             
+  ▸ ▤ Deployment          │      db.example.org:2222  nicht erreichbar: Host-Key geändert  -                            
+    ⌖[Leitstelle]         │  ▾ ■ Ohne Gruppe (1)                                                                        
+                          │      new.example.org      noch nicht abgefragt                 -                            
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

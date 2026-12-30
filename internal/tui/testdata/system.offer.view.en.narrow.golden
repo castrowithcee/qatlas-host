@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ close  approve                                       ↯ actions  ⍰ help 
+  ◉  │ ⊗ Close  ✓ Approve                                     ↯ Actions  ? Help 
  [◎] │  ⚠ Why proposed: “The new web hosts.” Proposal h-0010 from control      ▐
   ▣  │    station office                                                       ▐
   ◈  │                                                                         ▐
@@ -15,10 +15,10 @@
      │  state      open                                                        ▐
      │                                                                         ▐
      │  Proposed profile for the layer Role, word for word                     ▐
-     │    > format: 1                                                          ▐
-     │    > # web hosts                                                        ▐
-─────│    > ssh:                                                               ▕
-  ⚙  │    >   harden: true                                                     ▕
-  »  │    >   port: 40222                                                      ▕
+─────│    > format: 1                                                          ▐
+  ⚙  │    > # web hosts                                                        ▐
+     │    > ssh:                                                               ▕
+  »  │    >   harden: true                                                     ▕
+     │    >   port: 40222                                                      ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

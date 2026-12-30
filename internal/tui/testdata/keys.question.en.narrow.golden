@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ cancel                       ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel                       ↯ Actions  ? Help 
   ◎  │  ⚠ Update demo-stack?                            
   ▣  │                                                  
   ◈  │  Each stack is backed up, committed and deployed 
@@ -9,39 +9,39 @@
   ◌  │  from the last check, the service asks the       
  [▤] │  registries again.                               
   ╔═ Actions ════════════════════════════════════ × ═╗  
-  ║  ⌕ _Search…                                      ║  
-  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║  
+  ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║  
+  ║ ┃ ⌕ _Search…                                   ┃ ║  
+  ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║  
   ║                                                  ║  
   ║ This screen                                      ║  
-  ║ > ⊗ cancel                                 n/esc ║  
+  ║ > ⊗ Cancel                                 n/esc ║  
   ║ >   Declines the question.                       ║  
-  ║     open or confirm                        enter ║  
+  ║     Open or confirm                        enter ║  
   ║     Gives the preselected answer of the          ║  
   ║     question.                                    ║  
-  ║     yes, do it                                 y ║  
+  ║   ✓ Yes, do it                                 y ║  
   ║     Confirms the question.                       ║  
   ║                                                  ║  
   ║ Everywhere                                       ║  
-  ║   ⍰ help                                    ?/F9 ║  
+  ║   ? Help                                    ?/F9 ║  
   ║     Opens the help with topics and the keys of   ║  
   ║     this screen.                                 ║  
-  ║   ✕ quit                                  ctrl+c ║  
+  ║   ✕ Quit                                  ctrl+c ║  
   ║     Ends the program at once, without asking.    ║  
-  ║   ↯ actions                      k/F4/ctrl+space ║  
+  ║   ↯ Actions                      ctrl+space/k/F4 ║  
   ║     Lists the actions of this screen and those   ║  
   ║     that work everywhere, each with its key and  ║  
   ║     a sentence.                                  ║  
   ║                                                  ║  
-  ║ enter run  esc/F4 close                          ║  
+  ║ enter run  esc/ctrl+space close                  ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
-     │                                                  
      │                                                  
      │                                                  
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

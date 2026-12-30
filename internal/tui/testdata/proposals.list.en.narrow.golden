@@ -1,16 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ details  ⌕ search  tick  menu  ⇄ reload  ✕ quit  back  ↯ actions  ⍰ help 
-  ◎  │      KIND          FROM  REASON                    SUBMITTED    STATE    
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │> [ ] stack folder  ana   The demo stacks live in…  10-30 16:00  open     
-  ◷  │  [ ] stack folder  ben   Clone the shared demo s…  10-30 09:00  open     
-  ▦  │  [ ] network-rule  ana   -                         10-29 12:00  open     
-  ◌  │  [ ] stack folder  ben   -                         10-28 08:00  rejected 
- [▤] │  [ ] stack folder  ana   -                         10-27 15:00  failed   
-     │                                                                          
-     │                                                                          
-     │                                                                          
+  ◉  │ Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+  ◎  │ ⇤ Back                                                                   
+  ▣  │      KIND          FROM  REASON                    SUBMITTED    STATE    
+  ◈  │      ─────────────────────────────────────────────────────────────────── 
+  ◷  │> [ ] stack folder  ana   The demo stacks live in…  10-30 16:00  open     
+  ▦  │  [ ] stack folder  ben   Clone the shared demo s…  10-30 09:00  open     
+  ◌  │  [ ] network-rule  ana   -                         10-29 12:00  open     
+ [▤] │  [ ] stack folder  ben   -                         10-28 08:00  rejected 
+     │  [ ] stack folder  ana   -                         10-27 15:00  failed   
      │                                                                          
      │                                                                          
      │                                                                          
@@ -19,6 +17,8 @@
      │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

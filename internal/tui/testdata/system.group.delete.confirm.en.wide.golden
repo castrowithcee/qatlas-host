@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▾ ◎ Host                │      NAME        GID    MEMBERS                                                             
         Users             │      ──────────────────────────                                                             
        [Groups]           │  ▾ ■ Groups (5)                                                                             
@@ -20,7 +20,7 @@
   ▸ ▤ Deployment          │ ║ Runs with sudo, goes into the journal and can be undone.     ║                            
                           │ ║ $ groupdel backup-ops                                        ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

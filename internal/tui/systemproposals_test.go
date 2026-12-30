@@ -399,7 +399,7 @@ func noticeModel(t *testing.T, deploy *fakeBackend, host HostProposals, hostFirs
 	m, err := newModel(config{ctx: context.Background(), backend: deploy, deploy: newFakeDeploy(), lang: lang, theme: kittui.ThemeTerminal,
 		profile: kittui.ProfileNone, charset: kittui.CharsetUnicode, start: areaDeployment, loc: time.UTC, hostProps: host,
 		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaDeployment), Icons: uiprefs.IconsUnicode,
-			Language: uiprefs.LanguageEnglish, StatusBar: true, MouseEnabled: true}, accounts: testAccounts(false)})
+			Language: uiprefs.LanguageEnglish, MouseEnabled: true}, accounts: testAccounts(false)})
 	if err != nil {
 		t.Fatal(err)
 	}

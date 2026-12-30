@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │╭───────────────────────────────────────────────╮▐
@@ -13,12 +13,12 @@
   ║ Lauf 20261031T100000Z-demo-stack bei Commit      ║│▕
   ║ 222222222222 gestartet                           ║│▕
   ║                                                  ║╯▕
-  ║                                    > schließen < ║ ▕
+  ║                                    > Schließen < ║ ▕
   ╚══════════════════════════════════════════════════╝ ▕
-     │  Befunde  1 Warnung                             ▕
-     │                                                 ▕
-─────│╭─ Image-Versionen ─────────────────────────────╮▕
-  ⚙  ││ APP_VERSION  example/app                      │▕
-  »  ││   1.4.2 -> 1.5.0  Update verfügbar            │▕
+─────│  Befunde  1 Warnung                             ▕
+  ⚙  │                                                 ▕
+     │╭─ Image-Versionen ─────────────────────────────╮▕
+  »  ││ APP_VERSION  example/app                      │▕
+     ││   1.4.2 -> 1.5.0  Update verfügbar            │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

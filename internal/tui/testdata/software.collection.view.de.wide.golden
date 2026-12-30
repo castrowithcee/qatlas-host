@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ installieren  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                      ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⬘ Installieren  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │╭─ Web-Host ───────────────────────────────────────────────────────── teilweise vorhanden ─╮ 
   ▸ ▣ Sicherheit          ││ Docker, ein Reverse-Proxy nach Wahl (Traefik oder Caddy) und fail2ban in einem Zug, in   │ 
   ▸ ◈ Backups             ││ dieser Reihenfolge. Vorhandene Werkzeuge werden übernommen, nicht ausgetauscht.          │ 

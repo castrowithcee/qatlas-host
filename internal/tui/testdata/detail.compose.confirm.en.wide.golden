@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │  Compose files of a stack                                                                   
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Compose files of the stack demo-stack. Update rules, backup and check stay as they are.    
@@ -21,7 +21,7 @@
         Credentials       │ ║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║                            
         Maintenance wind… │ ║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║                            
         Notifications     │ ║                                                              ║                            
-        Webhooks          │ ║                                   > cancel <  [ yes, do it ] ║                            
+        Webhooks          │ ║                                   > Cancel <  [ Yes, do it ] ║                            
         Backups           │ ╚══════════════════════════════════════════════════════════════╝                            
         Limits            │                                                                                             
                           │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

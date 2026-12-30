@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│ details  ⌕ search  tick  + add  menu  ⇄ reload  ✕ quit                    ↯ actions  ⍰ help 
+  ▸ ▣ Security           ▕│ Details  ⌕ Search  Tick  + Add  ≣ Menu  ↻ Reload  ✕ Quit                  ↯ Actions  ? Help 
   ▸ ◈ Backups            ▐│ ╔═ Messages ═══════════════════════════════════════════════ × ═╗E     FINDINGS              
   ▸ ◷ Monitoring         ▐│ ║ > ✗ error: cannot reach git.example.test        error  15:00 ║────────────────            
   ▸ ▦ Software           ▐│>║     dial tcp 192.0.2.10:443: connection refused              ║oyed  1 warning             
   ▸ ◌ Network            ▕│ ║   ⚠ warning: the folder was not fetched       warning  15:00 ║ing   none                  
   ▾ ▤ Deployment         ▕│ ║     The last successful fetch is 2 hours old.                ║ved   none                  
        [Stacks]          ▕│ ║                                                              ║back  1 error               
-──────────────────────────│ ║ [ remove ]  [ remove all ]  [ close ]                        ║ing   none                  
+──────────────────────────│ ║ [ Remove ]  [ Remove all ]  [ Close ]                        ║ing   none                  
     ⚙ Settings            │ ╚══════════════════════════════════════════════════════════════╝ed    2 warnings            
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

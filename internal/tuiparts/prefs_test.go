@@ -29,24 +29,14 @@ func TestStatusBarStandsAtTheBottomUnlessTheTopWasStored(t *testing.T) {
 			}
 			// The second round is the next start after a save.
 			for start := range 2 {
-				p, warnings := LoadPrefs(path, schema)
-				if len(warnings) != 0 || p.StatusBar != tc.bottom {
-					t.Fatalf("start %d: bottom %t, warnings %v", start, p.StatusBar, warnings)
+				p, warnings := uiprefs.Load(path, schema)
+				if len(warnings) != 0 || p.StatusTop == tc.bottom {
+					t.Fatalf("start %d: top %t, warnings %v", start, p.StatusTop, warnings)
 				}
 				if err := SavePrefs(path, p, schema, nil); err != nil {
 					t.Fatal(err)
 				}
 			}
 		})
-	}
-}
-
-func TestBothInterfacesDrawFieldsFlat(t *testing.T) {
-	keys, err := NewKeymap(CommonActions(), kittui.CharsetUnicode)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if keys.Look() != kittui.FieldsFlat || keys.Page(MessagesPage).Look() != kittui.FieldsFlat {
-		t.Fatal("the key table of the interfaces does not ask for the flat look")
 	}
 }

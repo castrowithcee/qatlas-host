@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│  Stack-Ordner hinzufügen                                                                    
   ▸ ▣ Sicherheit         ▐│                                                                                             
   ▸ ◈ Backups            ▐│Ordner                                                                                       
@@ -11,7 +11,7 @@
        [Stacks]          ▐│ ║                                                              ║                         ▾  
         Änderungen       ▐│─║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║─────────────────────────── 
         Läufe            ▐│ ║                                                              ║                            
-        Container        ▐│ ║                             > abbrechen <  [!ja, ausführen ] ║                            
+        Container        ▐│ ║                             > Abbrechen <  [!Ja, ausführen ] ║                            
         Vorschläge       ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Zugangsdaten     ▐│                                                                                             
         Wartungsfenster  ▐│                                                                                             
@@ -19,6 +19,6 @@
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

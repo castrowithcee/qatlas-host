@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▕│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ▣ Sicherheit         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
   ▸ ◈ Backups            ▐││ Backups auf diesem Host sind für alle Stacks aus, ein Rollback stellt darum nur den       │
   ▸ ◷ Überwachung        ▐││ Commit wieder her.                                                                        │
@@ -13,7 +13,7 @@
         Container        ▐│ ║ vorher, außer der Stack hat seine Backups selbst             ║                            
         Vorschläge       ▐│ ║ ausgeschaltet.                                               ║                            
         Zugangsdaten     ▐│ ║                                                              ║                            
-        Wartungsfenster  ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Wartungsfenster  ▐│ ║                             > Abbrechen <  [ Ja, ausführen ] ║                            
         Benachrichtigung…▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Webhooks         ▐│                                                                                             
        [Backups]         ▕│                                                                                             

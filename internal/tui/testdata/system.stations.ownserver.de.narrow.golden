@@ -1,6 +1,6 @@
 ◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║────────
-  ◉  │  ║   gültig für 1h)?                                            ║⍰ Hilfe 
+  ◉  │  ║   gültig für 1h)?                                            ║? Hilfe 
  [◎] │  ║                                                              ║IFF     
   ▣  │  ║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║─────── 
   ◈  │> ║ auf diesem Host tun. Dieser Host erzeugt einen Einmal-       ║9:30:00 
@@ -15,10 +15,10 @@
      │  ║ jeden so verschlüsselt, dass nur sie ihn liest. Koppelt sie  ║        
      │  ║ ohne dies, bleibt sie ohne die Schlüssel.                    ║        
      │  ║ profiles: Ein Profil zuweisen und Updates, Rezepte und      ▐║        
-     │  ║ Bereiche mit root-Rechten ohne Freigabe daran angleichen,   ▕║        
-     │  ║ auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.   ▕║        
-─────│  ║ recipes: Software aus einer festen Liste mit root-Rechten   ▕║        
-  ⚙  │  ║ installieren und einstellen. Nie mit einem Geheimnis, kein  ▕║        
-  »  │  ║                                                              ║        
-─────┴──║                              > abbrechen <  [!ja, mit sudo ] ║────────
+─────│  ║ Bereiche mit root-Rechten ohne Freigabe daran angleichen,   ▕║        
+  ⚙  │  ║ auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.   ▕║        
+     │  ║ recipes: Software aus einer festen Liste mit root-Rechten   ▕║        
+  »  │  ║ installieren und einstellen. Nie mit einem Geheimnis, kein  ▕║        
+     │  ║                                                              ║        
+─────┴──║                              > Abbrechen <  [!Ja, mit sudo ] ║────────
         ╚══════════════════════════════════════════════════════════════╝hop 0:42

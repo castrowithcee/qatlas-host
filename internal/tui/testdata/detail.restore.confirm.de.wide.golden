@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit         ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│  Modus    automatisch                                                                      ▐
@@ -14,7 +14,7 @@
           Backup         ▐│╭║ 10-23 03:10                                                  ║──────────────────────────╮▕
           Compose        ▕││║ 11.0 MiB                                                     ║                          │▕
           Prüfung        ▕│╰║                                                              ║──────────────────────────╯▕
-        Änderungen       ▕│╭║                             > abbrechen <  [!ja, ausführen ] ║──────────────────────────╮▕
+        Änderungen       ▕│╭║                             > Abbrechen <  [!Ja, ausführen ] ║──────────────────────────╮▕
         Läufe            ▕││╚══════════════════════════════════════════════════════════════╝                          │▕
         Container        ▕││   Quelle example/app                                                                     │▕
 ──────────────────────────││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕

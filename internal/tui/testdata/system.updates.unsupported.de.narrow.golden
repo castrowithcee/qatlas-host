@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Menü  ⇄ Neu laden  ✕ Beenden  Zurück                 ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             ↯ Aktionen  ? Hilfe 
  [◎] │  Updates werden auf diesem System noch nicht unterstützt. Bisher werden  
   ▣  │  nur Systeme mit der Paketverwaltung apt gezeigt, etwa Ubuntu und Debian,
   ◈  │  oder dnf, etwa Rocky Linux und AlmaLinux.                               
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

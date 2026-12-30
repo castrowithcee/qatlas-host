@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Overview › Overview             
 ─────┬──────────────────────────────────────────────────
- [◉]▐│ open  menu  ⇄ reload  back     ↯ actions  ⍰ help 
-  ◎ ▐│  Host ───────────────────────────────────────────
-  ▣ ▐│  Waiting for your confirmation                   
-  ◈ ▐│> Change 10-30      8 min left  enter: confirm    
-  ◷ ▐│  14:50                                           
-  ▦ ▐│  Monitoring ─────────────────────────────────────
-  ◌ ▕│  The load of the host cannot be read.            
-─────│                                                  
+ [◉]▐│ Open  ≣ Menu  ↻ Reload         ↯ Actions  ? Help 
+  ◎ ▐│ ✕ Quit  ⇤ Back                                   
+  ▣ ▐│  Host ───────────────────────────────────────────
+  ◈ ▐│  Waiting for your confirmation                   
+  ◷ ▐│> Change 10-30      8 min left  enter: confirm    
+  ▦ ▐│  14:50                                           
+  ◌ ▕│  Monitoring ─────────────────────────────────────
+─────│  The load of the host cannot be read.            
   ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────

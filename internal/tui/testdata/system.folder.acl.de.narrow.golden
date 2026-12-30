@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Ordner                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✐ ändern  Zugriffsliste  Menü  ⇄ Neu laden  Zurück   ↯ Aktionen  ⍰ Hilfe 
- [◎] │╭─ /srv/media ───────────────────────────────────────────────────────────╮
-  ▣  ││ Art: Ordner                                                            │
-  ◈  ││ Besitzer cleo darf: lesen und schreiben                                │
-  ◷  ││ Gruppe media darf: lesen                                               │
-  ▦  ││ Alle anderen dürfen: nichts                                            │
-  ◌  ││ Modus: 0750                                                            │
-  ▤  ││ Zusätzliche Rechte (ACL) für einzelne Benutzer und Gruppen:            │
+  ◉  │ ✎ Ändern  ☻ Zugriffsliste  ≣ Menü  ↻ Neu laden       ↯ Aktionen  ? Hilfe 
+ [◎] │ ✕ Beenden  ⇤ Zurück                                                      
+  ▣  │╭─ /srv/media ───────────────────────────────────────────────────────────╮
+  ◈  ││ Art: Ordner                                                            │
+  ◷  ││ Besitzer cleo darf: lesen und schreiben                                │
+  ▦  ││ Gruppe media darf: lesen                                               │
+  ◌  ││ Alle anderen dürfen: nichts                                            │
+  ▤  ││ Modus: 0750                                                            │
+     ││ Zusätzliche Rechte (ACL) für einzelne Benutzer und Gruppen:            │
      ││ Benutzer ben erhält lesen, schreiben, ausführen (rwx), die Stufe der   │
      ││ Gruppe begrenzt das aber auf: lesen, ausführen (r-x)                   │
      ││ Gruppe dev darf: lesen, ausführen (r-x)                                │
      ││ Neue Dateien und Ordner darin erhalten diese zusätzlichen Rechte:      │
      ││ Benutzer ada darf: lesen, ausführen (r-x)                              │
      ││ Mit einer ACL ist die Stufe der Gruppe oben die Obergrenze: Kein       │
-     ││ Eintrag hier kann mehr erlauben als die Stufe der Gruppe, und die      │
-     ││ Gruppe selbst ist ebenfalls daran gebunden.                            │
+─────││ Eintrag hier kann mehr erlauben als die Stufe der Gruppe, und die      │
+  ⚙  ││ Gruppe selbst ist ebenfalls daran gebunden.                            │
      │╰────────────────────────────────────────────────────────────────────────╯
-─────│                                                                          
-  ⚙  │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

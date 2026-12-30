@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
+  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
   ◎  │  stack folder                                                     p-0005 
   ▣  │                                                                          
   ◈  │  why proposed: The demo stacks live in this folder and should be         
@@ -15,10 +15,10 @@
      │    path: /srv/files-example                                              
      │    address: none proposed                                                
      │                                                                          
-     │  Effect if applied now                                                   
-     │    The effect of this proposal is worked out when you approve it. It     
-─────│    asks for your sudo password and changes nothing until you confirm.    
-  ⚙  │                                                                          
+─────│  Effect if applied now                                                   
+  ⚙  │    The effect of this proposal is worked out when you approve it. It     
+     │    asks for your sudo password and changes nothing until you confirm.    
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

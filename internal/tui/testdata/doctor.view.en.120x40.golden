@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ repair  ⇄ check again  ⌕ search  menu  ✕ quit  back                       ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ✛ Repair  ↻ Check again  ⌕ Search  ≣ Menu  ✕ Quit  ⇤ Back                 ↯ Actions  ? Help 
   ▸ ◎ Host                │  ✗ error 1 · ⚠ warning 0 · ? unchecked 0 · i info 0 · ✓ ok 1                                
   ▸ ▣ Security            │  SEVERITY  SUBJECT                     AREA            REPAIR                               
   ▸ ◈ Backups             │  ────────────────────────────────────────────────────────────────                           

@@ -63,7 +63,7 @@ func newStation(t *testing.T) person {
 	u.p.Press("enter")
 	paste(u.p, passphrase, passphrase)
 	u.p.Press("ctrl+s", "y")
-	u.sees("No host is coupled", "add device")
+	u.sees("No host is coupled", "Add device")
 	return u
 }
 
@@ -195,5 +195,5 @@ func (u person) takesList(host *pairclienttest.Invited, list string) {
 	u.reads("waiting for admission: open", "Its view shows the next step")
 	u.p.Press("enter")
 	u.reads("has not let this one in yet", "Overview > Proposals")
-	u.misses("Reading the proposals", "install updates")
+	u.misses("Reading the proposals", "Install updates")
 }

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Notifications                              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  Settings of the channel                                                 
   ▣  │                                                                          
   ◈  │Webhook URL                                                               
@@ -13,12 +13,12 @@
      │Se║ $ sudo qhost notify add --type webhook --events succeeded    ║        
      │ o║   --output json -- deploy-hook                               ║     ▾  
      │──║                                                              ║─────── 
-     │  ║                               > cancel <  [ yes, with sudo ] ║        
+     │  ║                               > Cancel <  [ Yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+     │                                                                          
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

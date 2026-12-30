@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  ► start  + adopt  details  ⌕ search  stop  ⇄ restart  back           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
-  ▸ ▣ Security            │║       NAME               STATE       IMAGE         UPTIME  RESTARTS  BY QATLAS HOST, 7 D  ║
-  ▸ ◈ Backups             │║       ──────────────────────────────────────────────────────────────────────────────────  ║
-  ▸ ◷ Monitoring          │║   ▾ ■ foreign project legacy-blog (2)                                                     ║
-  ▸ ▦ Software            │║ >     legacy-blog-db-1   stopped     example.inv…  -       0         -                    ║
-  ▸ ◌ Network             │║       legacy-blog-web-1  ok          example.inv…  5d1h    0         -                    ║
-  ▾ ▤ Deployment          │║   ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                  ║
-        Stacks            │║       wiki-app-1         restarting  example.inv…  -       14        -                    ║
-        Changes           │║   ▾ ■ own stack demo-stack (2)                                                            ║
-        Runs              │║       demo-stack-app-1   ok          example.inv…  3h2m    0         0                    ║
-       [Containers]       │║       demo-stack-db-1    unhealthy   example.inv…  1m      2         2                    ║
-        Proposals         │║   ▾ ■ single containers (1)                                                               ║
-        Credentials       │║       example-cache      ok          example.inv…  45s     0         -                    ║
-        Maintenance wind… │╚═══════════════════════════════════════════════════════════════════════════════════════════╝
-        Notifications     │╭─ Engine rootless:alice ───────────────────────────────────────────────────────────────────╮
-        Webhooks          ││       NAME               STATE  IMAGE              UPTIME  RESTARTS  BY QATLAS HOST, 7 D  │
-        Backups           ││       ──────────────────────────────────────────────────────────────────────────────────  │
-        Limits            ││   ▾ ■ own stack photo-album (1)                                                           │
+  ▸ ◉ Overview            │ ▯ Log  ► Start  + Adopt  Details  ⌕ Search  ▮ Stop  ⇄ Restart             ↯ Actions  ? Help 
+  ▸ ◎ Host                │ Adopt several  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
+  ▸ ▣ Security            │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
+  ▸ ◈ Backups             │║       NAME               STATE       IMAGE         UPTIME  RESTARTS  BY QATLAS HOST, 7 D  ║
+  ▸ ◷ Monitoring          │║       ──────────────────────────────────────────────────────────────────────────────────  ║
+  ▸ ▦ Software            │║   ▾ ■ foreign project legacy-blog (2)                                                     ║
+  ▸ ◌ Network             │║ >     legacy-blog-db-1   stopped     example.inv…  -       0         -                    ║
+  ▾ ▤ Deployment          │║       legacy-blog-web-1  ok          example.inv…  5d1h    0         -                    ║
+        Stacks            │║   ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                  ║
+        Changes           │║       wiki-app-1         restarting  example.inv…  -       14        -                    ║
+        Runs              │║   ▾ ■ own stack demo-stack (2)                                                            ║
+       [Containers]       │║       demo-stack-app-1   ok          example.inv…  3h2m    0         0                    ║
+        Proposals         │║       demo-stack-db-1    unhealthy   example.inv…  1m      2         2                    ║
+        Credentials       │║   ▾ ■ single containers (1)                                                               ║
+        Maintenance wind… │║       example-cache      ok          example.inv…  45s     0         -                    ║
+        Notifications     │╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+        Webhooks          │╭─ Engine rootless:alice ───────────────────────────────────────────────────────────────────╮
+        Backups           ││       NAME               STATE  IMAGE              UPTIME  RESTARTS  BY QATLAS HOST, 7 D  │
+        Limits            ││       ──────────────────────────────────────────────────────────────────────────────────  │
+                          ││   ▾ ■ own stack photo-album (1)                                                           │
                           ││       photo-album-web-1  ok     example.invalid/…  10m     0         -                    │
                           ││   ▾ ■ single containers (1)                                                               │
                           ││       example-cache      ok     example.invalid/…  30s     0         -                    │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │  Engines without a deploy service are shown only with sudo.                                 
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

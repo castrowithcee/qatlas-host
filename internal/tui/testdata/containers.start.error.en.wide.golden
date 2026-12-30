@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ close                                                                   ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⊗ Close                                                                   ↯ Actions  ? Help 
   ▸ ◎ Host                │  start finished: 0 ok, 1 failed                                                             
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  demo-stack-app-1  failed                                                                   

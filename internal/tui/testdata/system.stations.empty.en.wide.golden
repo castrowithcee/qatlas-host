@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + invite station  + pair with a host  replace key  menu  ⇄ reload  back   ↯ actions  ⍰ help 
-  ▾ ◎ Host                │  No control station is set up. n invites one, and p pairs this host with another one.       
-        Users             │                                                                                             
+  ▸ ◉ Overview            │ + Invite station  + Pair with a host  ⊸ Replace key  ≣ Menu  ↻ Reload     ↯ Actions  ? Help 
+  ▾ ◎ Host                │ ✕ Quit  ⇤ Back                                                                              
+        Users             │  No control station is set up. n invites one, and p pairs this host with another one.       
         Groups            │                                                                                             
         Folders           │                                                                                             
         Proposals         │                                                                                             

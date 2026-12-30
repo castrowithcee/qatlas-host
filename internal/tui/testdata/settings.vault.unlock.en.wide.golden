@@ -1,19 +1,19 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Secu║   Appearance       │ [ add ]  [ edit ]  [ send test ]  [ remove ]  [ vault ]                     ║          
-  ▸ ◈ Back║   General          │                                                                             ║          
-  ▸ ◷ Moni║   Schedule      ╔═ Open the vault ═════════════════════════════════════════ × ═╗────────────────╮║          
-  ▸ ▦ Soft║ > Host channels ║ Open with                                                    ║                │║          
-  ▸ ◌ Netw║   Storage       ║  recovery key                                             ▾  ║annot be used,  │║          
-  ▾ ▤ Depl║   Areas         ║ ──────────────────────────────────────────────────────────── ║phrase or the   │║          
-       [St║                 ║ Passphrase or recovery key                                   ║                │║          
+  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◈ Back║   Appearance       │ [ Add ]  [ Edit ]  [ Send test ]  [ Remove ]  [ Vault ]                     ║          
+  ▸ ◷ Moni║   General       ╔═ Open the vault ═════════════════════════════════════════ × ═╗                 ║          
+  ▸ ▦ Soft║   Schedule      ║ Open with                                                    ║────────────────╮║          
+  ▸ ◌ Netw║ > Host channels ║  recovery key                                             ▾  ║                │║          
+  ▾ ▤ Depl║   Storage       ║ ──────────────────────────────────────────────────────────── ║annot be used,  │║          
+       [St║   Areas         ║ Passphrase or recovery key                                   ║phrase or the   │║          
         Ch║                 ║  ••••••••••••••••••••••••_                                   ║                │║          
-        Ru║                 ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║────────────────╯║          
-        Co║                 ║ hidden, pasted here and never stored on the server           ║                 ║          
+        Ru║                 ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                │║          
+        Co║                 ║ hidden, pasted here and never stored on the server           ║────────────────╯║          
         Pr║                 ║                                                              ║                 ║          
-        Cr║                 ║                                        [ discard ]  [ save ] ║                 ║          
+        Cr║                 ║                                        [ Discard ]  [ Save ] ║                 ║          
         Ma║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
         No║                    │                                                                             ║          
         We║                    │                                                                             ║          

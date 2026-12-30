@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Notifications      
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │  This instance sends through its own channels    
   ▣  │  below, not through those of the host.           
   ◈  │  NAME      TYPE     TARGET                       
@@ -12,13 +12,13 @@
   ║ One short message is sent to the channel,        ║  
   ║ without retries.                                 ║  
   ║                                                  ║  
-  ║                       > cancel <  [ yes, do it ] ║  
+  ║                       > Cancel <  [ Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

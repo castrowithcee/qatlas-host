@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose  discard                ↯ actions  ⍰ help 
+  ◉  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
   ◎  │  Role of the new device                          
   ▣  │                                                  
   ◈  │Compare the name and the key with what the new    
@@ -41,10 +41,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

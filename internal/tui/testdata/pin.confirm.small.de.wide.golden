@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Sicherheit         ▕│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ▣ Sicherheit         ▕│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◈ Backups            ▐│ ╔═ pin ════════════════════════════════════════════════════ × ═╗AND   BEFUNDE               
   ▸ ◷ Überwachung        ▐│ ║ ⚠ demo-stack pinnen?                                         ║─────────────────           
   ▸ ▦ Software           ▐│>║                                                              ║oyt   1 Warnung             
   ▸ ◌ Netzwerk           ▕│ ║ Wartungsfenster und update lassen die Image-Versionen des    ║n     keine                 
   ▾ ▤ Deployment         ▕│ ║ Stacks unverändert, bis du den Pin aufhebst.                 ║ernt  keine                 
        [Stacks]          ▕│ ║                                                              ║back  1 Fehler              
-──────────────────────────│ ║                             > abbrechen <  [ ja, ausführen ] ║t     keine                 
+──────────────────────────│ ║                             > Abbrechen <  [ Ja, ausführen ] ║t     keine                 
     ⚙ Einstellungen       │ ╚══════════════════════════════════════════════════════════════╝nnt   2 Warnungen           
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

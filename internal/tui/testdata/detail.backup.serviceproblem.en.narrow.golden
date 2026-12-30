@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ toggle  discard                                        ↯ actions  ⍰ help 
+  ◉  │ Toggle  ⇤ Discard                                      ↯ Actions  ? Help 
   ◎  │  Backup of a stack                                                       
   ▣  │                                                                          
   ◈  │  Backup of the stack demo-stack. Update rules, check and compose files   
@@ -15,10 +15,10 @@
      │ (!) is saved but not in the compose files. Space ticks                  ▐
      │ [!] the service refused the request: stack settings: backup.volumes[1]: ▐
      │ "old volume" is not a volume name: Correct the field.                   ▕
-     │ Command                                                                 ▕
-     │ pg_dump, --clean                                                        ▕
-─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                          
-  »  │● 1 unsaved change                                   [ discard ]  [ save ]
+─────│ Command                                                                 ▕
+  ⚙  │ pg_dump, --clean                                                        ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+  »  │                                                                          
+     │● 1 unsaved change                                   [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

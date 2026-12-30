@@ -9,8 +9,8 @@ import (
 )
 
 const (
-	saveButton    = "[ save ]"
-	discardButton = "[ discard ]"
+	saveButton    = "[ Save ]"
+	discardButton = "[ Discard ]"
 )
 
 func newFormMouseModel(t *testing.T, to ...string) *Model {
@@ -102,15 +102,15 @@ func TestAClickOnAChoiceValueSelectsIt(t *testing.T) {
 	}
 }
 
-func TestTheWheelMovesTheFocusOfTheForm(t *testing.T) {
+func TestTheWheelLeavesTheFocusOfTheForm(t *testing.T) {
 	m := newFormMouseModel(t, seq(toCreds, keys("n"))...)
 	form := m.set.form.form
 	before := form.Focused()
 	x, y := cellOf(t, m, "Registry host")
 	_, cmd := m.Update(tea.MouseWheelMsg{X: x, Y: y, Button: tea.MouseWheelDown})
 	drain(m, cmd)
-	if form.Focused() == before {
-		t.Fatal("the wheel did not move the focus")
+	if form.Focused() != before {
+		t.Fatal("the wheel moved the focus")
 	}
 }
 
@@ -129,7 +129,7 @@ func TestNoClickActsWhileAKeyIsCaptured(t *testing.T) {
 		t.Fatalf("input = %v", key.Input())
 	}
 	m.render()
-	clickOn(t, m, "discard")
+	clickOn(t, m, "Discard")
 	if !formOpen(m) {
 		t.Fatal("a click acted while a key was captured")
 	}

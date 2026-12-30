@@ -1,17 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⌕ search  ► follow  period  ≣ wrap lines  back         ↯ actions  ⍰ help 
-  ◎  │  demo-stack-app-1                                                        
-  ▣  │╭────────────────────────────────────────────────────────────────────────╮
-  ◈  ││   ▾ ✗ The log cannot be read.                                          │
-  ◷  ││     error: the container engine is not reachable. Start it, then press │
-  ▦  ││     R                                                                  │
-  ◌  ││     [ reload (R) ]                                                     │
- [▤] │╰────────────────────────────────────────────────────────────────────────╯
+  ◉  │ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines             ↯ Actions  ? Help 
+  ◎  │ ◷ Timestamps  ⬕ Save log  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back               
+  ▣  │  demo-stack-app-1                                                        
+  ◈  │╭────────────────────────────────────────────────────────────────────────╮
+  ◷  ││   ▾ ✗ The log cannot be read.                                          │
+  ▦  ││     error: the container engine is not reachable. Start it, then press │
+  ◌  ││     R                                                                  │
+ [▤] ││     [ Reload (R) ]                                                     │
+     │╰────────────────────────────────────────────────────────────────────────╯
      │No lines yet.                                                             
-     │                                                                          
-     │                                                                          
-     │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -19,6 +17,8 @@
      │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]            
+     │                                                                          
+  »  │                                                                          
+     │[ Following ]  [ Search ]  [ Period: all ]  [ Wrap lines off ]            
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

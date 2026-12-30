@@ -1,13 +1,16 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ➤ deploy  ⇩ update  pause      ↯ actions  ⍰ help 
-  ◎  │╔═ Engine system ════════════════════════════════╗
-  ▣  │║           STACK                    CURRENT  AV ║
-  ◈  │║           ───────────────────────────────────  ║
-  ◷  │║   ▾ [ ] ■ /srv/stacks-example (2)  clone    …  ║
-  ▦  │║ >     [ ] mail-relay               -        …  ║
-  ◌  │║       [ ] wiki                     -        …  ║
- [▤] │╚════════════════════════════════════════════════╝
+  ◉  │ ➤ Deploy  ⇩ Update  ❚ Pause    ↯ Actions  ? Help 
+  ◎  │ ⌕ Check registries  ⌕ Check all  Details         
+  ▣  │ ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu          
+  ◈  │ ↻ Reload  ✕ Quit                                 
+  ◷  │╔═ Engine system ════════════════════════════════╗
+  ▦  │║           STACK                    CURRENT  AV ║
+  ◌  │║           ───────────────────────────────────  ║
+ [▤] │║   ▾ [ ] ■ /srv/stacks-example (2)  clone    …  ║
+     │║ >     [ ] mail-relay               -        …  ║
+     │║       [ ] wiki                     -        …  ║
+     │╚════════════════════════════════════════════════╝
      │╭─ Engine rootless:alice ────────────────────────╮
      ││           STACK                           CURR │
      ││           ───────────────────────────────────  │
@@ -16,11 +19,8 @@
      ││       [ ] wiki                            - …  │
      │╰────────────────────────────────────────────────╯
      │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
-─────┴──────────────────────────────────────────────────
-                                                        
+     │                                                  

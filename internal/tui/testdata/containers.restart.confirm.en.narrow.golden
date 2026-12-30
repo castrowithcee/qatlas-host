@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │      NAME               STATE       IMAGE               UPTIME  RESTARTS 
   ▣  │      ─────────────────────────────────────────────────────────────────── 
   ◈  │  ▾ ■ foreign project legacy-blog (2)                                     
@@ -13,12 +13,12 @@
      │  ║ is healthy. Whatever it serves is unavailable meanwhile.     ║        
      │  ║ State: ok (running)                                          ║        
      │> ║                                                              ║        
-     │  ║                                   > cancel <  [ yes, do it ] ║        
+     │  ║                                   > Cancel <  [ Yes, do it ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -97,7 +97,7 @@ func TestWithoutANewerReleaseNothingOffersTheUpdate(t *testing.T) {
 			u := person{t, start(t, english, c)}
 			u.p.Press("esc", "U")
 			u.sees("v1.2.3")
-			u.misses("v1.3.0", "update Qatlas Host", "Update Qatlas Host from")
+			u.misses("v1.3.0", "Update Qatlas Host")
 		})
 	}
 }

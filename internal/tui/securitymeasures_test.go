@@ -54,7 +54,7 @@ func measuresModel(t *testing.T, lang i18n.Lang, result map[string]string) (*Mod
 func TestSuspicionRunsItsProposalsTogetherAndARefusalDoesNotKeepTheSessionOpen(t *testing.T) {
 	m, root := measuresModel(t, i18n.English, map[string]string{"h-0100": hostchange.ResultRefused})
 	send(m, "home")
-	contains(t, m, "run all proposals", "Lock the account deploy", "End the session of deploy", "install fail2ban", "Not proposed: block the address")
+	contains(t, m, "Run all proposals", "Lock the account deploy", "End the session of deploy", "Install fail2ban", "Not proposed: block the address")
 	send(m, "y")
 	if m.modal == nil || len(commandsRun(root)) != 0 {
 		t.Fatalf("nothing may run before the confirmation:\n%s", m.render())
@@ -70,7 +70,7 @@ func TestSuspicionRunsItsProposalsTogetherAndARefusalDoesNotKeepTheSessionOpen(t
 func TestSuspicionRunsOneProposalAndSaysWhenNothingWasLeftToChange(t *testing.T) {
 	m, _ := measuresModel(t, i18n.English, map[string]string{"h-0101": hostchange.ResultUnchanged})
 	send(m, "tab", "home", "down", "down")
-	contains(t, m, "run this one")
+	contains(t, m, "Run this one")
 	send(m, "y")
 	if m.modal == nil {
 		t.Fatalf("no question:\n%s", m.render())

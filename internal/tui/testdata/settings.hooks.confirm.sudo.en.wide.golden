@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────── running ─╮
   ▸ ▣ Security           ▐││ Hooks: 2                                                                                  │
   ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -14,11 +14,11 @@
         Containers       ▐│ ║ $ sudo qhost hook-service setup --listen 0.0.0.0:8480        ║                            
         Proposals        ▐│ ║   --confirm --yes --output json                              ║                            
         Credentials      ▐│ ║                                                              ║                            
-        Maintenance wind…▐│ ║                               > cancel <  [ yes, with sudo ] ║                            
+        Maintenance wind…▐│ ║                               > Cancel <  [ Yes, with sudo ] ║                            
         Notifications    ▕│ ╚══════════════════════════════════════════════════════════════╝                            
        [Webhooks]        ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

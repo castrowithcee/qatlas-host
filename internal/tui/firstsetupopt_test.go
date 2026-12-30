@@ -32,11 +32,11 @@ func TestFirstSetupOffersTheOptionalStepsInOrderAndLetsEachBeSkipped(t *testing.
 	h := &fakeSetup{st: openBasics(securedHost(22))}
 	m, f := setupModel(t, i18n.English, wideWidth, 40, 1001, h)
 	for _, step := range []struct{ shown, key string }{
-		{"Optional: move SSH from port 22", "change port"}, {"Turn on the firewall ufw.", "turn on firewall"},
-		{"Install security updates automatically", "set up updates"}, {"Install fail2ban.", "install fail2ban"},
-		{"Choose the parts of Qatlas Host", "choose parts"},
+		{"Optional: move SSH from port 22", "Change port"}, {"Turn on the firewall ufw.", "Turn on firewall"},
+		{"Install security updates automatically", "Set up updates"}, {"Install fail2ban.", "Install fail2ban"},
+		{"Choose the parts of Qatlas Host", "Choose parts"},
 	} {
-		lacks(t, "step", flat(m.render()), step.shown, step.key, "skip")
+		lacks(t, "step", flat(m.render()), step.shown, step.key, "Skip")
 		send(m, "s")
 	}
 	screen := flat(m.render())
@@ -85,7 +85,7 @@ func TestFirstSetupTurnsTheFirewallOnAndConfirmsItFromANewLogin(t *testing.T) {
 	}
 	lacks(t, "result", flat(m.render()), "within 10m")
 	send(m, "esc")
-	lacks(t, "page", flat(m.render()), "The firewall is on and SSH stays open on port 24680", "confirm firewall")
+	lacks(t, "page", flat(m.render()), "The firewall is on and SSH stays open on port 24680", "Confirm firewall")
 	send(m, "enter")
 	lacks(t, "question", flat(m.render()), "Confirm the firewall?", "qhost host confirm demo-fw")
 	h.st.FirewallTrial = ""

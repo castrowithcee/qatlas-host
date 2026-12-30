@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Gruppen                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
  [◎] │  media umbenennen                                                        
   ▣  │                                                                          
   ◈  │Konfigurationen wie sudoers sprechen eine Gruppe über ihren Namen an. Sie 
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │                                             [ Verwerfen ]  [ speichern ] 
+     │                                                                          
+  »  │                                                                          
+     │                                             [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

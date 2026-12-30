@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
+  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
  [◎] │  Change /srv/media                                                       
   ▣  │                                                                          
   ◈  │Owner, group and what each may do. Read lets them open and list it, read  
@@ -15,10 +15,10 @@
      │ nothing, read, or read and write.                                       ▐
      │ Group may                                                               ▐
      │ read                                                                  ▾ ▕
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ⚙  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● 1 unsaved change                                   [ discard ]  [ save ]
+  »  │                                                                          
+     │● 1 unsaved change                                   [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

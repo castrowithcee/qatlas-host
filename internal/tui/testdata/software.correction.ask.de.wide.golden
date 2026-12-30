@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  REZEPT           STAND             VERSION  BESCHREIBUNG                                   
   ▸ ▣ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◈ Backups             │  Demo-Betrachter  installiert       2.0-1    Ein erfundenes Werkzeug für die Tests.         
@@ -25,7 +25,7 @@
                           │ ║ $ [builtin] recipe-state configure test-tool < <recorded     ║                            
                           │ ║   state>                                                     ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

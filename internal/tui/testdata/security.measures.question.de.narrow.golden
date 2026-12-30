@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Auffälligkeiten                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-> ◉  │ ⊗ abbrechen  ja, ausführen                           ↯ Aktionen  ⍰ Hilfe 
+> ◉  │ ⊗ Abbrechen  ✓ Ja, ausführen                         ↯ Aktionen  ? Hilfe 
   ◎  │  ⚠ 2 Vorschläge nacheinander freigeben?                                 ▐
  [▣] │                                                                         ▐
   ◈  │  Jeder wird als root in der gezeigten Reihenfolge angewendet. Lehnt eine▐
@@ -15,10 +15,10 @@
      │  Host · Host-Änderung · h-0101                                          ▐
      │    Von Qatlas Host selbst                                               ▐
      │    Begründung des Absenders: Suspicion of a break-in: deploy logged in  ▐
-     │    from 203.0.113.9.                                                    ▐
-     │    End the login session 42 of deploy that began at 2030-01-02 03:04:05 ▐
-─────│    (UTC): the login is cut off and every program it started ends, also  ▕
-  ⚙  │    one left running in the background such as tmux. Every other session ▕
-  »  │    of deploy stays. Services of deploy stay too, unless this was the    ▕
+─────│    from 203.0.113.9.                                                    ▐
+  ⚙  │    End the login session 42 of deploy that began at 2030-01-02 03:04:05 ▐
+     │    (UTC): the login is cut off and every program it started ends, also  ▕
+  »  │    one left running in the background such as tmux. Every other session ▕
+     │    of deploy stays. Services of deploy stay too, unless this was the    ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

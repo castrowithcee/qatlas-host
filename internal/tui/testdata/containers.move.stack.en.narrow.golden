@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  yes, do it                                   ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel  ✓ Yes, do it                                 ↯ Actions  ? Help 
   ◎  │  ⚠ Move the project legacy-blog into the source /srv/stacks-example as   
   ▣  │    the folder /srv/stacks-example/demo-foreign?                          
   ◈  │                                                                          
@@ -31,10 +31,10 @@
      │                                                                          
      │  Warning                                                                 
      │    downtime: the containers of the project are recreated from the new    
-     │    folder                                                                
-     │    what to do: Move in a quiet period.                                   
-─────│                                                                          
-  ⚙  │    $ sudo qhost source move --into /srv/stacks-example --yes --output    
-  »  │      json -- /srv/demo-foreign                                           
+─────│    folder                                                                
+  ⚙  │    what to do: Move in a quiet period.                                   
+     │                                                                          
+  »  │    $ sudo qhost source move --into /srv/stacks-example --yes --output    
+     │      json -- /srv/demo-foreign                                           
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

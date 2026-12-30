@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │  HOST                 STATE                       KEY SWAP        FAILING  VERSION   CPU    
   ▸ ▣ Security            │  ───────────────────────────────────────────────────────────────────────────────────────    
   ▸ ◈ Backups             │> web.example.org      reachable                   -         not available  v1.4.0   12 %    
@@ -25,7 +25,7 @@
                           │ ║ $ sudo qhost control route clear --output json               ║                            
                           │ ║   --host=web.example.org                                     ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

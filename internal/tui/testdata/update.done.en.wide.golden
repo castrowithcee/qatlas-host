@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
   ▸ ▣ Security            │      ───────────────────────────────────────────────────────────────────────────            
   ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  running   1 warning             
@@ -13,7 +13,7 @@
         Runs              │ ║ demo-stack: ok                                               ║                            
         Containers        │ ║ mail-relay: ok                                               ║                            
         Proposals         │ ║                                                              ║                            
-        Credentials       │ ║                                      > close <  [ show log ] ║                            
+        Credentials       │ ║                                      > Close <  [ Show log ] ║                            
         Maintenance wind… │ ╚══════════════════════════════════════════════════════════════╝                            
         Notifications     │                                                                                             
         Webhooks          │                                                                                             

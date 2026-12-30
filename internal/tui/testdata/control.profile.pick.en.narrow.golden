@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  ⌕ search  menu  ⇄ reload  ✕ quit  back         ↯ actions  ⍰ help 
+  ◉  │ Choose  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     ↯ Actions  ? Help 
   ◎  │  Choose the profile. Ticked hosts: 1                                     
   ▣  │                                                                          
   ◈  │  You see its text before anything is sent.                               
@@ -15,10 +15,10 @@
      │  roles/draft.yaml  Git repository  -      Cannot be sent: it holds a pa… 
      │  Another file      file            -      A file you name by its path    
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

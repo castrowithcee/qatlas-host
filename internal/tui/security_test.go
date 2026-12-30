@@ -36,7 +36,7 @@ func TestSecurityReadsOnReloadAndShowsTheEffectiveValues(t *testing.T) {
 	}
 	send(m, "R")
 	screen := flat(m.render())
-	for _, want := range []string{"Login with a password: yes", "Login as root: prohibit-password", "harden SSH"} {
+	for _, want := range []string{"Login with a password: yes", "Login as root: prohibit-password", "Harden SSH"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the page lacks %q:\n%s", want, screen)
 		}

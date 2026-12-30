@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  Compose files of a stack                                                
   ▣  │                                                                          
   ◈  │  Compose files of the stack demo-stack. Update rules, backup and check   
@@ -13,12 +13,12 @@
      │ C║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║        
      │  ║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║        
      │  ║                                                              ║        
-     │  ║                                   > cancel <  [ yes, do it ] ║        
+     │  ║                                   > Cancel <  [ Yes, do it ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │                                                    [ discard ]  [ save ] 
+     │                                                                          
+  »  │                                                                          
+     │                                                    [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

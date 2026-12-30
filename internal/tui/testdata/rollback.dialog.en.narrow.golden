@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │  STACK        STARTED      RESULT                
   ╔═ Back to the state before ═══════════════════ × ═╗  
   ║ ⚠ Set demo-stack back to the state before the    ║  
@@ -15,10 +15,10 @@
   ║ is lost.                                         ║  
   ║ Version only: The data stays, the old version    ║  
   ║ may not understand migrated data.                ║  
-  ║                                                  ║  
-  ║      [ version only ]  > cancel <  [!with data ] ║  
-──╚══════════════════════════════════════════════════╝  
-  ⚙  │                                                  
+──║                                                  ║  
+  ║      [ Version only ]  > Cancel <  [!With data ] ║  
+  ╚══════════════════════════════════════════════════╝  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

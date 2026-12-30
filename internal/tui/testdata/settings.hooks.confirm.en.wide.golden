@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────── running ─╮
   ▸ ▣ Security           ▐││ Hooks: 2                                                                                  │
   ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -13,12 +13,12 @@
         Runs             ▐│ ║ plain HTTP: a reverse proxy should provide HTTPS.            ║                            
         Containers       ▐│ ║ Address: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
         Proposals        ▐│ ║                                                              ║                            
-        Credentials      ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Credentials      ▐│ ║                                   > Cancel <  [ Yes, do it ] ║                            
         Maintenance wind…▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Notifications    ▕│                                                                                             
        [Webhooks]        ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

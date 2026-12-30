@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
   ◎  │  Update-Regeln eines Stacks                                              
   ▣  │                                                                          
   ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
@@ -15,10 +15,10 @@
      │ 0 ist aus, höchstens 1440                                               ▐
      │ [!] Die Beobachtungszeit ist eine ganze Zahl von Minuten von 0 bis 1440.▕
      │ Korrigiere das Feld.                                                    ▕
-     │ Höchstdauer eines Laufs                                                 ▕
-     │ 30m                                                                     ▕
-─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                          
-  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────│ Höchstdauer eines Laufs                                                 ▕
+  ⚙  │ 30m                                                                     ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+  »  │                                                                          
+     │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

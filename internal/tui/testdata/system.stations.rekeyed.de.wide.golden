@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▾ ◎ Host                │  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS    SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF     
         Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Gruppen           │>╔═ Host ═══════════════════════════════════════════════════ × ═╗        2026-10-28 09:30:00 
@@ -30,7 +30,7 @@
                           │ ║ Leitstelle auf jedem gekoppelten Host und koppele jeden mit  ║                            
                           │ ║ einem neuen Token neu.                                       ║                            
                           │ ║                                                              ║                            
-                          │ ║                                                > schließen < ║                            
+                          │ ║                                                > Schließen < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
 ──────────────────────────│                                                                                             

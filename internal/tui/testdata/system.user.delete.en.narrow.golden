@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
+  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
  [◎] │  Delete user                                                             
   ▣  │                                                                          
   ◈  │Locking is the usual way when someone leaves. Keeping the home keeps the  
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │                                                    [ discard ]  [ save ] 
+     │                                                                          
+  »  │                                                                          
+     │                                                    [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

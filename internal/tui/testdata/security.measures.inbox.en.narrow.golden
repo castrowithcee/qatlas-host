@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Overview › Proposals (2)                                
 ─────┬──────────────────────────────────────────────────────────────────────────
- [◉] │ approve  ⊘ reject  filter  details  ⌕ search  back     ↯ actions  ⍰ help 
-  ◎  │      AREA  KIND         FROM            REASON        EXPIRES      STATE 
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │> [ ] Host  host change  Qatlas Host i…  Suspicion o…  10-30 00:00  open  
-  ◷  │  [ ] Host  host change  Qatlas Host i…  Suspicion o…  10-30 01:00  open  
-  ▦  │                                                                          
+ [◉] │ ✓ Approve  ⊘ Reject  ▿ Filter  Details  ⌕ Search       ↯ Actions  ? Help 
+  ◎  │ Tick  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                   
+  ▣  │      AREA  KIND         FROM            REASON        EXPIRES      STATE 
+  ◈  │      ─────────────────────────────────────────────────────────────────── 
+  ◷  │> [ ] Host  host change  Qatlas Host i…  Suspicion o…  10-30 00:00  open  
+  ▦  │  [ ] Host  host change  Qatlas Host i…  Suspicion o…  10-30 01:00  open  
   ◌  │                                                                          
   ▤  │                                                                          
      │                                                                          
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

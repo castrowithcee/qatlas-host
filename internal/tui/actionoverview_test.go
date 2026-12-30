@@ -49,10 +49,10 @@ func TestCtrlSpaceOpensTheActionOverviewFromATextField(t *testing.T) {
 func TestAClickOnTheActionsHintOpensTheActionOverview(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	m.mouseOn = true
-	if !strings.HasSuffix(strings.TrimSpace(barText(m)), "actions  ⍰ help") {
+	if !strings.HasSuffix(strings.TrimSpace(strings.Split(barText(m), "\n")[0]), "Actions  ? Help") {
 		t.Fatalf("the bar does not end with the action overview and the help: %q", barText(m))
 	}
-	x, y := cellOf(t, m, "actions")
+	x, y := cellOf(t, m, "Actions")
 	clickAt(m, x, y)
 	if m.actionOv == nil {
 		t.Fatal("the click did not open the action overview")
@@ -63,7 +63,7 @@ func TestTheActionBarKeepsTheActionOverviewInATextField(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	m.mouseOn = true
 	send(m, "/")
-	clickOn(t, m, "actions  ")
+	clickOn(t, m, "Actions  ")
 	if m.actionOv == nil {
 		t.Fatalf("the click did not open the action overview from a text field: %q", barText(m))
 	}
@@ -79,7 +79,7 @@ func TestARowOfTheActionOverviewRunsItsAction(t *testing.T) {
 }
 
 func TestTheHelpEndsWithTheKeyOfTheActionOverview(t *testing.T) {
-	for lang, want := range map[i18n.Lang]string{i18n.English: "All keys: k/F4", i18n.German: "Alle Tasten: k/F4"} {
+	for lang, want := range map[i18n.Lang]string{i18n.English: "All keys: ctrl+space/k/F4", i18n.German: "Alle Tasten: ctrl+space/k/F4"} {
 		m := newTestModel(t, lang, demoBackend(), wideWidth, 60)
 		send(m, "?", "end")
 		contains(t, m, want)

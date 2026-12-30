@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
   ▣  │      ─────────────────────────────────────────── 
   ╔═ restart ════════════════════════════════════ × ═╗… 
@@ -10,11 +10,11 @@
  [║ den Stack. Ein über Qatlas Host gestoppter Stack ║… 
   ║ wird abgelehnt. Starte ihn stattdessen.          ║… 
   ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
-  ╚══════════════════════════════════════════════════╝  
-     │                                                  
-─────│                                                  
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║  
+──╚══════════════════════════════════════════════════╝  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

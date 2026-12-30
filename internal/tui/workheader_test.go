@@ -185,7 +185,7 @@ func TestOwnActionShowsInTheHeaderAndItsEnd(t *testing.T) {
 		t.Fatalf("status bar %q", h)
 	}
 	send(m, "esc", "go:runs", "f3")
-	contains(t, m, "Update demo-stack 0:00", "Run web-shop", "show progress")
+	contains(t, m, "Update demo-stack 0:00", "Run web-shop", "Show progress")
 	send(m, "l")
 	if m.shownProgress() == nil {
 		t.Fatalf("the list did not lead into the progress view:\n%s", m.render())

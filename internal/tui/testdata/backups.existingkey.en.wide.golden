@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
   ▸ ◎ Host                │  Key of the repository of old                                                               
   ▸ ▣ Security            │                                                                                             
   ▾ ◈ Backups             │Type the key of the backups you saved when the repository was made. Qatlas Host opens the    
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

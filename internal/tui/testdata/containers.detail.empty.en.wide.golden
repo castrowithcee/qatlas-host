@@ -1,24 +1,25 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  ► start  + adopt  stop  ⇄ restart  menu  ⇄ reload  ✕ quit  back      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  legacy-blog-db-1                                                                           
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  group                             foreign project legacy-blog                              
-  ▸ ◷ Monitoring          │  state                             stopped (exited)                                         
-  ▸ ▦ Software            │  image                             example.invalid/db:15                                    
-  ▸ ◌ Network             │  uptime                            -                                                        
-  ▾ ▤ Deployment          │  restarts                          0                                                        
-        Stacks            │  restarts by Qatlas Host (7 days)  -                                                        
-        Changes           │                                                                                             
-        Runs              │╭─ Health check ───────────────────────────────────────────────────────────────────────────╮ 
-       [Containers]       ││ no health check                                                                          │ 
-        Proposals         │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Credentials       │╭─ Ports ──────────────────────────────────────────────────────────────────────────────────╮ 
-        Maintenance wind… ││ none                                                                                     │ 
-        Notifications     │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Webhooks          │╭─ Mounts ─────────────────────────────────────────────────────────────────────────────────╮ 
-        Backups           ││ none                                                                                     │ 
-        Limits            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◉ Overview            │ ▯ Log  ► Start  + Adopt  ▮ Stop  ⇄ Restart  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ⇤ Back                                                                                      
+  ▸ ▣ Security            │  legacy-blog-db-1                                                                           
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │  group                             foreign project legacy-blog                              
+  ▸ ▦ Software            │  state                             stopped (exited)                                         
+  ▸ ◌ Network             │  image                             example.invalid/db:15                                    
+  ▾ ▤ Deployment          │  uptime                            -                                                        
+        Stacks            │  restarts                          0                                                        
+        Changes           │  restarts by Qatlas Host (7 days)  -                                                        
+        Runs              │                                                                                             
+       [Containers]       │╭─ Health check ───────────────────────────────────────────────────────────────────────────╮ 
+        Proposals         ││ no health check                                                                          │ 
+        Credentials       │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+        Maintenance wind… │╭─ Ports ──────────────────────────────────────────────────────────────────────────────────╮ 
+        Notifications     ││ none                                                                                     │ 
+        Webhooks          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+        Backups           │╭─ Mounts ─────────────────────────────────────────────────────────────────────────────────╮ 
+        Limits            ││ none                                                                                     │ 
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │╭─ Networks ───────────────────────────────────────────────────────────────────────────────╮ 
                           ││ none                                                                                     │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
@@ -28,7 +29,6 @@
                           │╭─ Environment variables (names only) ─────────────────────────────────────────────────────╮ 
                           ││ none                                                                                     │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

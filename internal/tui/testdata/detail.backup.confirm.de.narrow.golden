@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                                                      ↯ Aktionen  ? Hilfe 
   ◎  │  Backup eines Stacks                                                     
   ▣  │                                                                          
   ◈  │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien
@@ -13,12 +13,12 @@
      │ 4║ Datenbank beim nächsten regelmäßigen Backup.                 ║her: 3 ▕
      │━━║ backup.retention.keep: 3 -> 4                                ║━━━━━━━▕
      │ s║                                                              ║nn kein▐
-     │ A║                             > abbrechen <  [ ja, ausführen ] ║       ▐
+     │ A║                             > Abbrechen <  [ Ja, ausführen ] ║       ▐
      │ H╚══════════════════════════════════════════════════════════════╝       ▐
-     │ 30                                                                      ▐
-     │─────────────────────────────────────────────────────────────────────────▐
-─────│                                                                         ▐
-  ⚙  │                                                                          
-  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────│ 30                                                                      ▐
+  ⚙  │─────────────────────────────────────────────────────────────────────────▐
+     │                                                                         ▐
+  »  │                                                                          
+     │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

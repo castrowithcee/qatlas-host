@@ -106,7 +106,7 @@ func TestRemoteOfADifferentRepositoryListsThePathsAndAsksForTheCommit(t *testing
 	m := newSettingsModel(t, b)
 	send(m, remoteKeys()...)
 	contains(t, m, "Put the state of the host in "+localDir+" as one commit on branch main of",
-		"Paths that differ (12)", "demo/compose.yaml", "... and 2 more", "put and push")
+		"Paths that differ (12)", "demo/compose.yaml", "... and 2 more", "Put and push")
 	for _, k := range []string{"n", "enter", "esc"} {
 		send(m, k)
 		if len(b.remotes) != 0 {
@@ -204,13 +204,13 @@ func TestAClickOnRemoteActsLikeTheKeyAndTheAnswerLikeItsKey(t *testing.T) {
 	m := folderModel(t, b)
 	x, y := cellOf(t, m, localDir)
 	clickAt(m, x, y)
-	x, y = cellOf(t, m, "add remote")
+	x, y = cellOf(t, m, "Add remote")
 	clickAt(m, x, y)
 	if m.set.form == nil || m.set.form.kind != formFolderURL || m.set.add == nil || m.set.add.res.Path != localDir {
 		t.Fatal("a click on the key did not open the form for the marked folder")
 	}
 	send(m, seq(typed(remoteURL), keys("ctrl+s", "y"))...)
-	x, y = cellOf(t, m, "put and push")
+	x, y = cellOf(t, m, "Put and push")
 	clickAt(m, x, y)
 	if len(b.remotes) != 1 || b.remotes[0].Path != localDir {
 		t.Fatalf("remotes %v", b.remotes)

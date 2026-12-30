@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ restore ticked  leave out  tick  menu  ⇄ reload  ✕ quit  back             ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ Restore ticked  ⇥ Leave out  Tick  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
   ▸ ◎ Host                │  Step 12 of 18: Stacks with their data                                                      
   ▸ ▣ Security            │  Brings folders, volumes and databases of the stacks back and starts them.                  
   ▾ ◈ Backups             │                                                                                             

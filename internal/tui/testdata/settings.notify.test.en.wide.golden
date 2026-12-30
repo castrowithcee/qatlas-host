@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  This instance sends through its own channels below, not through those of the host.         
   ▸ ▣ Security           ▐│  NAME      TYPE     EVENTS              REPORT  TARGET                                      
   ▸ ◈ Backups            ▐│  ────────────────────────────────────────────────────────────────────────────────────────   
@@ -11,7 +11,7 @@
         Stacks           ▐│ ║                                                              ║                            
         Changes          ▐│ ║ One short message is sent to the channel, without retries.   ║                            
         Runs             ▐│ ║                                                              ║                            
-        Containers       ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Containers       ▐│ ║                                   > Cancel <  [ Yes, do it ] ║                            
         Proposals        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Credentials      ▐│                                                                                             
         Maintenance wind…▐│                                                                                             

@@ -1,19 +1,19 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Secu║   Appearance       │ [ add ]  [ edit ]  [ send test ]  [ remove ]  [ vault ]                     ║          
-  ▸ ◈ Back║   General          │                                                                             ║          
-  ▸ ◷ Moni║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
-  ▸ ▦ Soft║ > Host channels    │ │   ▾ ⚠ Credentials of the host lie unencrypted.                           │║          
-  ▸ ◌ Netw║   Storage          │ │     Credentials without a vault: 2. $ sets up a vault that encrypts      │║          
-  ▾ ▤ Depl║   Areas            │ │     them.                                                                │║          
-       [St║                    │ │     [ vault ($) ]                                                        │║          
-        Ch║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
-        Ru║                    │   NAME       TYPE     EVENTS  REPORT  TARGET                                ║          
-        Co║                    │   ──────────────────────────────────────────                                ║          
-        Pr║                    │ > host-hook  webhook  failed  daily   -                                     ║          
-        Cr║                    │                                                                             ║          
+  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◈ Back║   Appearance       │ [ Add ]  [ Edit ]  [ Send test ]  [ Remove ]  [ Vault ]                     ║          
+  ▸ ◷ Moni║   General          │                                                                             ║          
+  ▸ ▦ Soft║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+  ▸ ◌ Netw║ > Host channels    │ │   ▾ ⚠ Credentials of the host lie unencrypted.                           │║          
+  ▾ ▤ Depl║   Storage          │ │     Credentials without a vault: 2. $ sets up a vault that encrypts      │║          
+       [St║   Areas            │ │     them.                                                                │║          
+        Ch║                    │ │     [ Vault ($) ]                                                        │║          
+        Ru║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
+        Co║                    │   NAME       TYPE     EVENTS  REPORT  TARGET                                ║          
+        Pr║                    │   ──────────────────────────────────────────                                ║          
+        Cr║                    │ > host-hook  webhook  failed  daily   -                                     ║          
         Ma║                    │                                                                             ║          
         No║                    │                                                                             ║          
         We║                    │                                                                             ║          

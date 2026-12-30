@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│ ✐ switch on  menu  ⇄ reload  ✕ quit  back                                 ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▕│ ✎ Switch on  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                             ↯ Actions  ? Help 
   ▸ ▣ Security           ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
   ▸ ◈ Backups            ▐││ Backups on this host are off for all stacks, so a rollback restores only the commit.      │
   ▸ ◷ Monitoring         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Überwachung        ▕│ Log speichern  ⌕ Suchen  ► mitlaufen  Zeitraum  Zurück                  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ▦ Software           ▐│  demo-stack                                           erfolgreich  20261030T140200Z-0000000c
-  ▸ ◌ Netzwerk           ▐│  info middle line                                                                           
-  ▾ ▤ Deployment         ▐│  info late line                                                                             
-        Stacks           ▕│                                                                                             
+  ▸ ◷ Überwachung        ▕│ ⬕ Log speichern  ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ↯ Aktionen  ? Hilfe 
+  ▸ ▦ Software           ▐│ ◷ Zeitstempel  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                     
+  ▸ ◌ Netzwerk           ▐│  demo-stack                                           erfolgreich  20261030T140200Z-0000000c
+  ▾ ▤ Deployment         ▐│  info middle line                                                                           
+        Stacks           ▕│  info late line                                                                             
         Änderungen       ▕│                                                                                             
        [Läufe]           ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: letzte 2 Std. ]                      Zeilen 1-2 von 2
+  « Einklappen            │[ Mitlaufend ]  [ Suchen ]  [ Zeitraum: letzte 2 Std. ]                      Zeilen 1-2 von 2
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                  ⠋ Lauf web-shop 3:00:00

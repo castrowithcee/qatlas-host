@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│  ⚠ 4 Änderungen nacheinander committen und jede ausrollen?                                 ▐
   ▸ ▣ Sicherheit         ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│  Jeder Eintrag bekommt einen eigenen Commit, der bei einem Ordner mit Remote gepusht wird. ▐

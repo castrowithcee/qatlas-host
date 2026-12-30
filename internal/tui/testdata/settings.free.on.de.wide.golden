@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+  ▸ ◉ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▾ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Suchen…                                                                                       ║          
-        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Vo║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
-        Än║   Allgemein        │                                                                             ║          
-        Pr║ > Host             │  Anzeigename                                      leer                      ║          
-        Up║   Zeitplan         │  ein kurzer Name für Menschen, etwa Shop production, der in Nachrichten     ║          
-        Le║   Host-Kanäle      │  neben dem Hostnamen steht. Ändern braucht sudo                             ║          
-        Di║   Speicher         │                                                                             ║          
-        Pr║   Bereiche         │  Freie Vorschläge                               > an                     ▾  ║          
-  ▸ ▣ Sich║                    │  Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und nicht  ║          
-  ▸ ◈ Back║                    │  rückgängig machen kann                                                     ║          
-  ▸ ◷ Über║                    │                                                                             ║          
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Or║ │ ⌕ Suchen…                                                                                    │ ║          
+        Vo║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Än║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+        Pr║   Allgemein        │                                                                             ║          
+        Up║ > Host             │  Anzeigename                                      leer                      ║          
+        Le║   Zeitplan         │  ein kurzer Name für Menschen, etwa Shop production, der in Nachrichten     ║          
+        Di║   Host-Kanäle      │  neben dem Hostnamen steht. Ändern braucht sudo                             ║          
+        Pr║   Speicher         │                                                                             ║          
+  ▸ ▣ Sich║   Bereiche         │  Freie Vorschläge                               > an                     ▾  ║          
+  ▸ ◈ Back║                    │  Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und nicht  ║          
+  ▸ ◷ Über║                    │  rückgängig machen kann                                                     ║          
   ▸ ▦ Soft║                    │                                                                             ║          
   ▸ ◌ Netz║                    │                                                                             ║          
   ▸ ▤ Depl║                    │                                                                             ║          

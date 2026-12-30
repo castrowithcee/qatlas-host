@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
@@ -22,7 +22,7 @@
         Wartungsfenster   │ ║ $ sudo qhost stack settings set --file - --output json --    ║                           ▐
         Benachrichtigung… │─║   demo-stack                                                 ║───────────────────────────▐
         Webhooks          │ ║                                                              ║                           ▐
-        Backups           │ ║                              > abbrechen <  [ ja, mit sudo ] ║                         ▾ ▐
+        Backups           │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                         ▾ ▐
         Limits            │─╚══════════════════════════════════════════════════════════════╝───────────────────────────▐
                           │ Abstand (Sekunden)                                                                         ▐
                           │ 60                                                                                         ▐
@@ -35,6 +35,6 @@
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
 ──────────────────────────│                                                                                            ▕
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

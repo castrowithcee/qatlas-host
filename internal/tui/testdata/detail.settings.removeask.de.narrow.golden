@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                                                      ↯ Aktionen  ? Hilfe 
   ◎  │  demo-stack                                                             ▐
   ▣  │                                                                         ▐
   ◈  │  Modus    automatisch                                                   ▐
@@ -13,12 +13,12 @@
      │╰─║ zum Remote gepusht. Danach wird der Stack nur noch deployt   ║──────╯▕
      │╭─║ und nie aktualisiert.                                        ║──────╮▕
      ││ ║                                                              ║      │▕
-     │╰─║                             > abbrechen <  [!ja, ausführen ] ║──────╯▕
+     │╰─║                             > Abbrechen <  [!Ja, ausführen ] ║──────╯▕
      │╭─╚══════════════════════════════════════════════════════════════╝──────╮▕
-     ││ APP_VERSION  1.4.2 -> 1.5.0                                           │▕
-     ││   Quelle example/app                                                  │▕
-─────││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
-  ⚙  ││     Adds a dark theme.                                                │▕
-  »  ││                                                                       │▕
+─────││ APP_VERSION  1.4.2 -> 1.5.0                                           │▕
+  ⚙  ││   Quelle example/app                                                  │▕
+     ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
+  »  ││     Adds a dark theme.                                                │▕
+     ││                                                                       │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

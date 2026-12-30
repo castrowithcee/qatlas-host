@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                    ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
   ◎  │  Datenordner anlegen                             
   ▣  │                                                  
   ◈  │  Fehlend unter /srv/stacks/demo-stack:           
@@ -15,10 +15,10 @@
      │Modus                                             
      │ 0750                                             
      │───────────────────────────────────────────────── 
-     │                                                  
-     │                                                  
 ─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+  ⚙  │                                                  
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

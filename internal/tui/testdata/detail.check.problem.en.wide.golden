@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
   ▸ ◎ Host                │  Check of a stack                                                                           
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Check of the stack demo-stack. Update rules, backup and compose files stay as they are.    
@@ -35,6 +35,6 @@
                           │ off                                                                                      ▾ ▐
 ──────────────────────────│────────────────────────────────────────────────────────────────────────────────────────────▐
     ⚙ Settings            │                                                                                             
-  « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
+  « Collapse              │● 1 unsaved change                                                      [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

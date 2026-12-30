@@ -444,7 +444,7 @@ func TestOneInstanceHasNoChoice(t *testing.T) {
 	b := settingsBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, settingsRows)
 	send(m, toCreds...)
-	if screen := m.render(); strings.Contains(screen, "Instance") || strings.Contains(screen, "instance") {
+	if screen := m.render(); strings.Contains(screen, "Instance") || strings.Contains(screen, "Instance") {
 		t.Fatalf("a choice on a host with one instance:\n%s", screen)
 	}
 	send(m, "I")

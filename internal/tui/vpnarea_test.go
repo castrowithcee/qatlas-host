@@ -29,7 +29,7 @@ func vpnModel(t *testing.T, lang i18n.Lang, r vpnRead) (*Model, *fakeRoot) {
 func TestVPNTabOffersTheSetupAndSaysWhatHappens(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, vpnRead{})
 	s := flat(m.render())
-	for _, w := range []string{"not set up", "set up hub", "n makes this host the hub"} {
+	for _, w := range []string{"not set up", "Set up hub", "n makes this host the hub"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the tab lacks %q:\n%s", w, s)
 		}
@@ -94,12 +94,12 @@ func TestVPNSetupFormRefusesBadInputAtTheField(t *testing.T) {
 func TestVPNTabShowsTheHubWithItsStateAndOffersRemoval(t *testing.T) {
 	m, f := vpnModel(t, i18n.English, vpnRead{hub: &demoHub, unitActive: true, ifaceUp: true, wireGuardOn: true})
 	s := flat(m.render())
-	for _, w := range []string{"running", "vpn.example.org", "10.99.0.0/24", "10.99.0.1", "51820", "qhost0 (up)", "remove hub"} {
+	for _, w := range []string{"running", "vpn.example.org", "10.99.0.0/24", "10.99.0.1", "51820", "qhost0 (up)", "Remove hub"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the tab lacks %q:\n%s", w, s)
 		}
 	}
-	if strings.Contains(s, "set up hub") {
+	if strings.Contains(s, "Set up hub") {
 		t.Error("the setup is offered for a hub that exists")
 	}
 	// The real action reads /etc/qhost/vpn.json of the machine, so a stand-in describes it here.

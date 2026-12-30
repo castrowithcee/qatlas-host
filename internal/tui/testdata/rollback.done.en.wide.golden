@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
   ▸ ▣ Security           ▐│  ───────────────────────────────────────────────────────────────────────────────────────    
   ▸ ◈ Backups            ▐│  web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b    
@@ -13,7 +13,7 @@
        [Runs]            ▐│ ║ window, the update check and webhooks leave it alone.        ║                            
         Containers       ▐│ ║ Release it with unpin in Stacks.                             ║                            
         Proposals        ▐│ ║                                                              ║                            
-        Credentials      ▐│ ║                                                    > close < ║                            
+        Credentials      ▐│ ║                                                    > Close < ║                            
         Maintenance wind…▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             

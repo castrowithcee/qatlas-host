@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück             ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Stack-Ordner                                                                        p-0004 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Begründung: Clone the shared demo stacks \x1b[31mso the team can deploy them.              

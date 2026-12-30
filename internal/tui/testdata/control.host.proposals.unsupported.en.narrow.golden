@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇩ install updates  back        ↯ actions  ⍰ help 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ✗ The proposals of the host cannot be      │
-  ◈  ││       read.                                    │
-  ◷  ││     The version of Qatlas Host on that host    │
-  ▦  ││     does not know proposals from a control     │
-  ◌  ││     station.                                   │
-  ▤  ││     Next step: Update Qatlas Host on that      │
- [⌖] ││     host, then press R.                        │
-     ││     [ reload (R) ]                             │
+  ◉  │ ⇩ Install updates  ⬘ Recipe    ↯ Actions  ? Help 
+  ◎  │ ⇄ Restart a service  ⇄ Restart stack             
+  ▣  │ ⇩ Update stack  ➤ Deploy stack  ⟫ Group  ⊤ Way   
+  ◈  │ ➤ Send a profile  ◉ Show keys  ⇰ Move stacks     
+  ◷  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+  ▦  │╭────────────────────────────────────────────────╮
+  ◌  ││   ▾ ✗ The proposals of the host cannot be      │
+  ▤  ││       read.                                    │
+ [⌖] ││     The version of Qatlas Host on that host    │
+     ││     does not know proposals from a control     │
+     ││     station.                                   │
+     ││     Next step: Update Qatlas Host on that      │
+     ││     host, then press R.                        │
+     ││     [ Reload (R) ]                             │
      │╰────────────────────────────────────────────────╯
-     ││   03:05                                       │▕
-     ││ blog  rootless:alice  paused                  │▕
-     ││ mail  rootless:alice  blocked                 │▕
-     ││   4.1                                         │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Pairing ─────────────────────────────────────╮▕
      ││ Address                         web.example.… │▕
@@ -26,19 +26,19 @@
      ││ Role                            propose       │▕
      ││ Paired since                    2026-10-20 0… │▕
      ││ Group                           -             │▕
-     ││ Host key fingerprint                          │▐
-     ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf │▐
-     ││ 01234                                         │▐
-     │╰───────────────────────────────────────────────╯▐
+     ││ Host key fingerprint                          │▕
+     ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf │▕
+     ││ 01234                                         │▕
+     │╰───────────────────────────────────────────────╯▕
      │╭─ Backup keys ─────────────────────────────────╮▐
      ││ This host is of an older version and does not │▐
      ││ offer to keep its backup keys. After its      │▐
      ││ update, remove this station on that host and  │▐
      ││ invite it again.                              │▐
+─────│╰───────────────────────────────────────────────╯▐
+  ⚙  │╭─ Proposals ───────────────────────────────────╮▐
+     ││ Nothing changes on the host until an          │▐
+  »  ││ administrator there applies a proposal.       │▐
      │╰───────────────────────────────────────────────╯▐
-     │╭─ Proposals ───────────────────────────────────╮▐
-─────││ Nothing changes on the host until an          │▐
-  ⚙  ││ administrator there applies a proposal.       │▐
-  »  │╰───────────────────────────────────────────────╯▐
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

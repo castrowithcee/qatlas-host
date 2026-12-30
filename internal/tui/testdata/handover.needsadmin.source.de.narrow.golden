@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Menü  ⇄ Neu laden  ✕ Beenden  Zurück                 ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             ↯ Aktionen  ? Hilfe 
   ◎  │  Stack-Übergabe: ab                   m-00000000000000000000000000000004 
   ▣  │                                                                          
   ◈  │  Stack         blog                                                      
@@ -15,10 +15,10 @@
      │    hier mit: sudo qhost stack start blog. Wenn ja, entferne ihn hier     
      │    mit: sudo qhost stack remove blog. Die Übergabe endet dann von        
      │    selbst.                                                               
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ schließen                                          ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
   ◎  │  restart beendet: 0 ok, 1 fehlgeschlagen                                 
   ▣  │                                                                          
   ◈  │  demo-stack-app-1  fehlgeschlagen                                        
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                    ⠋ Lauf web-shop 0:42  ● Restart demo-stack-app-1: gescheitert

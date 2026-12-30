@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
   ▸ ▣ Security            │          ────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◈ Backups             │  ▾ [ ] ■ /srv/local-example (0)   local                                 poll failed: the w… 
@@ -20,7 +20,7 @@
         Backups           │ ║                                                              ║                            
         Limits            │ ║ Add the folder again to see its current state.               ║                            
                           │ ║                                                              ║                            
-                          │ ║                                                    > close < ║                            
+                          │ ║                                                    > Close < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

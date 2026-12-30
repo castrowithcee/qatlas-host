@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✐ change  access list  menu  ⇄ reload  ✕ quit  back    ↯ actions  ⍰ help 
- [◎] │╭─ /srv/media ───────────────────────────────────────────────────────────╮
-  ▣  ││ Type: folder                                                           │
-  ◈  ││ Owner cleo may: read and write                                         │
-  ◷  ││ Group media may: read                                                  │
-  ▦  ││ Everyone else may: nothing                                             │
-  ◌  ││ Mode: 0750                                                             │
-  ▤  ││ Extra rights (ACL) for single users and groups:                        │
+  ◉  │ ✎ Change  ☻ Access list  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+ [◎] │ ⇤ Back                                                                   
+  ▣  │╭─ /srv/media ───────────────────────────────────────────────────────────╮
+  ◈  ││ Type: folder                                                           │
+  ◷  ││ Owner cleo may: read and write                                         │
+  ▦  ││ Group media may: read                                                  │
+  ◌  ││ Everyone else may: nothing                                             │
+  ▤  ││ Mode: 0750                                                             │
+     ││ Extra rights (ACL) for single users and groups:                        │
      ││ User ben is given read, write, execute (rwx), but the group level      │
      ││ limits this to: read, execute (r-x)                                    │
      ││ Group dev may: read, execute (r-x)                                     │
      ││ New files and folders inside get these extra rights:                   │
      ││ User ada may: read, execute (r-x)                                      │
      ││ With an ACL, the group level above is the upper limit: no entry here   │
-     ││ can grant more than the group level, and the group itself is held to   │
-     ││ it too.                                                                │
+─────││ can grant more than the group level, and the group itself is held to   │
+  ⚙  ││ it too.                                                                │
      │╰────────────────────────────────────────────────────────────────────────╯
-─────│                                                                          
-  ⚙  │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

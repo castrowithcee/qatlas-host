@@ -1,13 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Ersteinrichtung    
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Port ändern  Zurück          ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭─ Ersteinrichtung ─────────────────────────────╮▐
- [▣] ││ Administrator mit SSH-Schlüssel: demo-admin   │▐
-  ◈  ││ Anmeldung mit dem Schlüssel getestet: erledig │▐
-  ◷  ││ SSH: nur Schlüssel, keine Anmeldung als root: │▐
-  ▦  ││ Passwort von root gesperrt: erledigt          │▐
-  ◌  ││ SSH-Port (optional): 22                       │▐
-  ▤  ││ Firewall: auf diesem System nicht angeboten   │▐
+  ◉  │ Port ändern  ⇥ Überspringen  ↯ Aktionen  ? Hilfe 
+  ◎  │ ▯ Einrichtungsdatei  ▯ Profil von Qatlas Host    
+ [▣] │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück         
+  ◈  │╭─ Ersteinrichtung ─────────────────────────────╮▐
+  ◷  ││ Administrator mit SSH-Schlüssel: demo-admin   │▐
+  ▦  ││ Anmeldung mit dem Schlüssel getestet: erledig │▐
+  ◌  ││ SSH: nur Schlüssel, keine Anmeldung als root: │▐
+  ▤  ││ Passwort von root gesperrt: erledigt          │▐
+     ││ SSH-Port (optional): 22                       │▐
+     ││ Firewall: auf diesem System nicht angeboten   │▐
      ││ Automatische Sicherheitsupdates: auf diesem S │▐
      ││ Sperre bei Fehlanmeldungen: auf diesem System │▐
      ││ Bereiche von Qatlas Host: gewählt             │▐
@@ -21,12 +23,10 @@
      │                                                 ▐
      │  Optional: SSH von Port 22 auf einen anderen    ▐
      │  Port legen. Das hält Bots fern, die nur Port 22▐
-     │  probieren.                                     ▐
-     │                                                 ▐
-     │  Eine Firewall deines Anbieters, etwa in seinem ▐
-     │  Webpanel, liegt außerhalb dieses Hosts, und    ▐
-─────│  Qatlas Host kann sie weder sehen noch ändern:  ▐
-  ⚙  │  Gib den neuen Port auch dort frei, bevor du    ▕
-  »  │  dich darüber anmeldest, sonst scheitert die    ▕
+─────│  probieren.                                     ▐
+  ⚙  │                                                 ▐
+     │  Eine Firewall deines Anbieters, etwa in seinem ▕
+  »  │  Webpanel, liegt außerhalb dieses Hosts, und    ▕
+     │  Qatlas Host kann sie weder sehen noch ändern:  ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

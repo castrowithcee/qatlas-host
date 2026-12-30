@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ commit  discard  diff  ⌕ search  menu  ⇄ reload  ✕ quit  back             ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│ ✓ Commit  ⌫ Discard  Diff  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  Uncommitted changes of /srv/stacks-example                                                 
   ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│  FILE                     KIND      STACK                                                   

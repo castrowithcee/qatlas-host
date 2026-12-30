@@ -49,8 +49,8 @@ func TestWebhooksPageStatesWithoutAndWithTheReceiver(t *testing.T) {
 		want []string
 		not  []string
 	}{
-		{"none", HookServiceInfo{}, []string{"not set up", "127.0.0.1:8480", "set up receiver"}, []string{"Hooks:"}},
-		{"stopped", hookStopped, []string{"not running", "Hooks: 0"}, []string{"set up receiver"}},
+		{"none", HookServiceInfo{}, []string{"not set up", "127.0.0.1:8480", "Set up receiver"}, []string{"Hooks:"}},
+		{"stopped", hookStopped, []string{"not running", "Hooks: 0"}, []string{"Set up receiver"}},
 		{"not local", hookOpen, []string{"0.0.0.0:8480", "reverse proxy"}, nil},
 		{"unreadable", hookBadFile, []string{"cannot be read", "invalid character"}, []string{"Hooks:"}},
 	} {
@@ -236,7 +236,7 @@ func TestWebhooksPageWithoutReceiverShowsTheEmptyFormAndSetsUpFromTheFooter(t *t
 	if got := m.set.form.form.Values()["listen"].Text; got != "" {
 		t.Fatalf("the form is not empty: %q", got)
 	}
-	clickOn(t, m, " set up receiver ")
+	clickOn(t, m, " Set up receiver ")
 	contains(t, m, "Set up the webhook receiver on 127.0.0.1:8480?")
 	send(m, "y")
 	if got := b.actions(); !slices.Equal(got, []string{"hooksetup:"}) {

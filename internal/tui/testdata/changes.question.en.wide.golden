@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  ⚠ Commit 4 changes one after the other and roll each out?                                 ▐
   ▸ ▣ Security           ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│  Each entry gets a commit of its own, which is pushed where the folder has a remote. The   ▐

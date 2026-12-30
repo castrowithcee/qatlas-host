@@ -41,7 +41,7 @@ func TestTheFirstSetupOffersTheRestoreAndLeadsToItsPage(t *testing.T) {
 	st := securedBasics()
 	st.RestoreOffer, st.AreasOpen = true, false
 	m, f := setupModel(t, i18n.English, wideWidth, 40, 1001, &fakeSetup{st: st})
-	has(t, m, "Does this server replace another one? Then restore its backup first", "Restore from a backup: open", "restore from a backup", "skip")
+	has(t, m, "Does this server replace another one? Then restore its backup first", "Restore from a backup: open", "Restore from a backup", "Skip")
 	send(m, "enter")
 	if m.area != areaBackups || m.bk.page != bkWhole || len(f.reqs) == 0 {
 		t.Errorf("area %s, page %s, %d commands", m.area, m.bk.page, len(f.reqs))

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
+  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
   ◎  │  channel test                                                     p-0031 
   ▣  │                                                                          
   ◈  │  from       ana (1001)                                                   
@@ -15,10 +15,10 @@
      │    One short test message is sent through the channel ops (smtp), once   
      │    and without retries. Target: mail to ops@example.test through         
      │    mail.example.test. The message leaves this host. Nothing else         
-     │    changes.                                                              
-     │                                                                          
-─────│                                                                          
+─────│    changes.                                                              
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

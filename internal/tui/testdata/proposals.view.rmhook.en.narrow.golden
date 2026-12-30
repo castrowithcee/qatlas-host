@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
+  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
   ◎  │  webhook removal                                                  h-0060 
   ▣  │                                                                          
   ◈  │  from       ana (1001)                                                   
@@ -15,10 +15,10 @@
      │    The webhook h-0a1b2c3d of the stack demo is removed from the webhook  
      │    receiver. Its secret address then gets 404 within ten seconds and     
      │    cannot be brought back. A person can add a new webhook.               
-     │    WARNING: The secret address of this webhook stops working for the     
-     │    stack demo. Other webhooks of the stack that stay: 1.                 
-─────│                                                                          
-  ⚙  │                                                                          
+─────│    WARNING: The secret address of this webhook stops working for the     
+  ⚙  │    stack demo. Other webhooks of the stack that stay: 1.                 
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

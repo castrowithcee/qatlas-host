@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
-  ▸ ◷ Überwachung         │  Zustand  deployt                                                                          ▐
-  ▸ ▦ Software            │  Befunde  1 Warnung                                                                        ▐
+  ▸ ◉ Übersicht           │ ▯ Log  ⇩ Update  Zurück auf Stand davor  ⌫ Einstellungen entfernen      ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⌕ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ▣ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien           
+  ▸ ◈ Backups             │ ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen  Alle ausklappen  ≣ Menü            
+  ▸ ◷ Überwachung         │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ▦ Software            │  demo-stack                                                                                ▐
   ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
-        Stacks            ││ APP_VERSION  example/app                                                                 │▐
-         [Übersicht]      ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
-          Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-          Backup          │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
-          Compose         ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
-          Prüfung         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Änderungen        │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-        Läufe             ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
-        Container         ││   Quelle example/app                                                                     │▐
-        Vorschläge        ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
-        Zugangsdaten      ││     Adds a dark theme.                                                                   │▐
-        Wartungsfenster   ││                                                                                          │▕
-        Benachrichtigung… ││     - faster start                                                                       │▕
-        Webhooks          ││     - fixes the upload limit                                                             │▕
-        Backups           ││   ▸ 1.4.3  2026-10-20                                                                    │▕
-        Limits            ││   mehr unter https://example.invalid/app/releases                                        │▕
+  ▾ ▤ Deployment          │  Modus    automatisch                                                                      ▐
+        Stacks            │  Zustand  deployt                                                                          ▐
+         [Übersicht]      │  Befunde  1 Warnung                                                                        ▐
+          Update-Regeln   │                                                                                            ▐
+          Backup          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+          Compose         ││ APP_VERSION  example/app                                                                 │▐
+          Prüfung         ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
+        Änderungen        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Läufe             │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
+        Container         ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
+        Vorschläge        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Zugangsdaten      │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Wartungsfenster   ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
+        Benachrichtigung… ││   Quelle example/app                                                                     │▕
+        Webhooks          ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
+        Backups           ││     Adds a dark theme.                                                                   │▕
+        Limits            ││                                                                                          │▕
+                          ││     - faster start                                                                       │▕
+                          ││     - fixes the upload limit                                                             │▕
+                          ││   ▸ 1.4.3  2026-10-20                                                                    │▕
+                          ││   mehr unter https://example.invalid/app/releases                                        │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ API_SIGNING_KEY                                                                          │▕
-                          ││ DB_PASSWORD                                                                              │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unt╭─────────────────────────────────────╮▕
-                          │╰────────────────────────────────────────────────────│ ● Der Stack demo-stack hat keine    │▕
-                          │╭─ Freigaben ────────────────────────────────────────│   Einstellungen. Er ist schon nur   │▕
-──────────────────────────││ Eine Freigabe gilt für den Benutzer und für jeden A│   Deploy. Es wurde nichts entfernt. │▕
-    ⚙ Einstellungen       ││ arbeitet.                                          │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-  « Einklappen            ││ Keine Freigaben für diesen Stack. z gibt eine Aktio╰─────────────────────────────────────╯▕
+                          ││ API_SIGNING_KEY                                    ╭─────────────────────────────────────╮▕
+                          ││ DB_PASSWORD                                        │ ● Der Stack demo-stack hat keine    │▕
+                          │╰────────────────────────────────────────────────────│   Einstellungen. Er ist schon nur   │▕
+──────────────────────────│╭─ Webhooks ─────────────────────────────────────────│   Deploy. Es wurde nichts entfernt. │▕
+    ⚙ Einstellungen       ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unt│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+  « Einklappen            │╰────────────────────────────────────────────────────╰─────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

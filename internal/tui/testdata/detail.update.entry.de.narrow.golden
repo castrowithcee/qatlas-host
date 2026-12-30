@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
   ◎  │  Tag-Filter                                                              
   ▣  │                                                                          
   ◈  │ Variable                                                                 
@@ -15,10 +15,10 @@
      │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
-─────│                                            [ Verwerfen ]  [ übernehmen ] 
+─────│                                                                          
   ⚙  │                                                                          
-  »  │  Die Tags werden abgefragt…                                              
+     │                                            [ Verwerfen ]  [ Übernehmen ] 
+  »  │                                                                          
+     │  Die Tags werden abgefragt…                                              
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

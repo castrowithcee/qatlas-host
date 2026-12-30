@@ -15,13 +15,13 @@ import (
 func TestAClickOnAnAnswerActsLikeItsKey(t *testing.T) {
 	m, b := newMouseModel(t)
 	send(m, "a")
-	x, y := cellOf(t, m, "cancel")
+	x, y := cellOf(t, m, "Cancel")
 	clickAt(m, x, y)
 	if m.modal != nil || len(b.actions()) != 0 {
 		t.Fatalf("cancel by click: modal=%v calls=%v", m.modal != nil, b.actions())
 	}
 	send(m, "a")
-	x, y = cellOf(t, m, "yes, do it ]")
+	x, y = cellOf(t, m, "Yes, do it ]")
 	clickAt(m, x, y)
 	if got := b.actions(); !slices.Equal(got, []string{"deploy:demo-stack"}) {
 		t.Fatalf("calls = %v", got)
@@ -36,13 +36,13 @@ func TestAClickOnADestructiveAnswerTakesTheFollowUpQuestion(t *testing.T) {
 		return nil
 	})
 	m.render()
-	x, y := cellOf(t, m, "yes, do it ]")
+	x, y := cellOf(t, m, "Yes, do it ]")
 	clickAt(m, x, y)
 	if m.modal == nil || !strings.Contains(shown(m), "Really remove it?") || followed != 0 {
 		t.Fatalf("the follow-up question did not come:\n%s", m.render())
 	}
 	m.clicks = kittui.Clicks{} // else the second click is a double click
-	x, y = cellOf(t, m, "yes, do it ]")
+	x, y = cellOf(t, m, "Yes, do it ]")
 	clickAt(m, x, y)
 	if followed != 1 || m.modal != nil {
 		t.Fatalf("followed = %d", followed)
@@ -74,7 +74,7 @@ func TestAClickAnswersADialogWithTextInput(t *testing.T) {
 		t.Fatal(err)
 	}
 	m.modal = &modal{kind: modalAsk, dialog: d}
-	clickOn(t, m, "cancel ]")
+	clickOn(t, m, "Cancel ]")
 	if m.modal != nil {
 		t.Fatalf("a click did not answer a dialog whose field has the focus:\n%s", m.render())
 	}
@@ -87,7 +87,11 @@ func TestAFooterAnswerInTheNarrowFallbackIsClickable(t *testing.T) {
 		m.mouseOn = true
 		send(m, "a")
 		m.render()
-		x, y := cellOf(t, m, "yes")
+		needle := "Yes"
+		if !strings.Contains(m.render(), needle) {
+			needle = "✓" // where space is short the button keeps its icon alone
+		}
+		x, y := cellOf(t, m, needle)
 		clickAt(m, x, y)
 		if got := b.actions(); !slices.Equal(got, []string{"deploy:demo-stack"}) {
 			t.Fatalf("width %d: calls = %v", width, got)
@@ -100,7 +104,7 @@ func TestASheetFooterAnswerCanBeClicked(t *testing.T) {
 	cmd := press(m, "u")
 	drain(m, cmd)
 	m.render()
-	x, y := cellOf(t, m, "yes, do it")
+	x, y := cellOf(t, m, "Yes, do it")
 	clickAt(m, x, y)
 	if got := b.actions(); !slices.Equal(got, []string{"update:demo-stack"}) {
 		t.Fatalf("calls = %v", got)
@@ -162,7 +166,7 @@ func TestTheWheelUnderAQuestionScrollsNoBackground(t *testing.T) {
 func TestATargetOfAnEarlierFrameDoesNotAnswer(t *testing.T) {
 	m, b := newMouseModel(t)
 	send(m, "a")
-	x, y := cellOf(t, m, "yes, do it")
+	x, y := cellOf(t, m, "Yes, do it")
 	send(m, "esc")
 	clickAt(m, x, y)
 	if len(b.actions()) != 0 {

@@ -1,16 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⌕ Suchen  ► mitlaufen  Zeitraum  Zurück              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  demo-stack                                                alle Container
-  ▣  │  demo-stack-app-1 app started on port 8080                               
-  ◈  │  demo-stack-db-1  database system is ready                               
-  ◷  │  demo-stack-app-1 GET /health 200                                        
-  ▦  │  demo-stack-db-1  checkpoint complete                                    
-  ◌  │  demo-stack-app-1 token is ***                                           
- [▤] │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
+  ◉  │ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum                    ↯ Aktionen  ? Hilfe 
+  ◎  │ ‣ Zeilen umbrechen  ◷ Zeitstempel  ⬕ Log speichern  ≣ Menü  ↻ Neu laden  
+  ▣  │ ✕ Beenden  ⇤ Zurück                                                      
+  ◈  │  demo-stack                                                alle Container
+  ◷  │  demo-stack-app-1 app started on port 8080                               
+  ▦  │  demo-stack-db-1  database system is ready                               
+  ◌  │  demo-stack-app-1 GET /health 200                                        
+ [▤] │  demo-stack-db-1  checkpoint complete                                    
+     │  demo-stack-app-1 token is ***                                           
      │                                                                          
      │                                                                          
      │                                                                          
@@ -19,6 +17,8 @@
      │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]            Zeilen 1-5 von 5
+     │                                                                          
+  »  │                                                                          
+     │[ Mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]            Zeilen 1-5 von 5
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

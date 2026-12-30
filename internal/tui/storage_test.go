@@ -161,7 +161,7 @@ func TestStorageCleanFailureIsShown(t *testing.T) {
 }
 
 func TestStorageCleanIsInTheActionOverviewOfThePage(t *testing.T) {
-	for lang, want := range map[i18n.Lang]string{i18n.English: "clean up", i18n.German: "aufräumen"} {
+	for lang, want := range map[i18n.Lang]string{i18n.English: "Clean up", i18n.German: "Aufräumen"} {
 		m := newTestModel(t, lang, storageBackend(), 160, 30)
 		send(m, toStorage...)
 		send(m, "k")

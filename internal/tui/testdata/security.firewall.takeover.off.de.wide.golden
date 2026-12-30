@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Sicherheit          ││ Firewall: nftables                                                                       │ 
         Bewertung         ││ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur              │ 
@@ -28,7 +28,7 @@
                           │ ║   <family> <table> <chain>'                                  ║                            
                           │ ║ $ systemctl disable nftables.service                         ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

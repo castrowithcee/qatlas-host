@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen                                                             ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⊗ Abbrechen                                                             ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  ⚠ Update von demo-stack ausführen?                                                         
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Jeder Stack wird gesichert, per Commit geändert und Schritt für Schritt ausgerollt, ein    
@@ -11,28 +11,28 @@
        [Stacks]           │    APP_VERSION  example/app                                                                 
         Änderungen        │      1.4.2 -> 1.5.0  Update verfügbar                                                       
         Läufe       ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗                    
-        Container   ║  ⌕ _Suchen…                                                                  ║                    
-        Vorschläge  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                    
-        Zugangsdaten║                                                                              ║                    
-        Wartungsfens║ Dieser Bildschirm                                                            ║                    
-        Benachrichti║ > ⊗ abbrechen           Lehnt die Frage ab.                            n/esc ║                    
-        Webhooks    ║     Öffnen oder bestä…  Gibt die vorgewählte Antwort auf               enter ║                    
-        Backups     ║                         die Frage.                                           ║                    
-        Limits      ║     ja, ausführen       Bestätigt die Frage.                               y ║                    
+        Container   ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║                    
+        Vorschläge  ║ ┃ ⌕ _Suchen…                                                               ┃ ║                    
+        Zugangsdaten║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║                    
+        Wartungsfens║                                                                              ║                    
+        Benachrichti║ Dieser Bildschirm                                                            ║                    
+        Webhooks    ║ > ⊗ Abbrechen           Lehnt die Frage ab.                            n/esc ║                    
+        Backups     ║     Öffnen oder bestä…  Gibt die vorgewählte Antwort auf               enter ║                    
+        Limits      ║                         die Frage.                                           ║                    
+                    ║   ✓ Ja, ausführen       Bestätigt die Frage.                               y ║                    
                     ║                                                                              ║                    
                     ║ Überall                                                                      ║                    
-                    ║   ⍰ Hilfe               Öffnet die Hilfe mit Themen und den             ?/F9 ║                    
+                    ║   ? Hilfe               Öffnet die Hilfe mit Themen und den             ?/F9 ║                    
                     ║                         Tasten dieses Bildschirms.                           ║                    
                     ║   ✕ Beenden             Beendet das Programm sofort, ohne             ctrl+c ║                    
                     ║                         Rückfrage.                                           ║                    
-                    ║   ↯ Aktionen            Listet die Aktionen dieses           k/F4/ctrl+space ║                    
+                    ║   ↯ Aktionen            Listet die Aktionen dieses           ctrl+space/k/F4 ║                    
                     ║                         Bildschirms und die überall                          ║                    
                     ║                         gültigen auf, jede mit Taste und                     ║                    
                     ║                         einem Satz.                                          ║                    
                     ║                                                                              ║                    
-                    ║ enter ausführen  esc/F4 Schließen                                            ║                    
+                    ║ enter ausführen  esc/ctrl+space Schließen                                    ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

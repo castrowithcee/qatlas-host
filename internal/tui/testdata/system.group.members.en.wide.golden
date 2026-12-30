@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ toggle  discard                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ Toggle  ⇤ Discard                                                         ↯ Actions  ? Help 
   ▾ ◎ Host                │  Members of media                                                                           
         Users             │                                                                                             
        [Groups]           │One confirmation covers all changes. A user whose primary group this is cannot be added or   
@@ -35,6 +35,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │● 2 unsaved changes                                                     [ discard ]  [ save ]
+  « Collapse              │● 2 unsaved changes                                                     [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

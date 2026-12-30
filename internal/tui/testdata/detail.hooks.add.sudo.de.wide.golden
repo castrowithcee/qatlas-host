@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Modus    automatisch, Webhook                                                             ▐
@@ -32,7 +32,7 @@
                           │╭║ gezeigt und ist nicht wieder lesbar.                         ║──────────────────────────╮▐
                           ││║ $ sudo qhost hook add --output json -- demo-stack            ║                          │▐
                           │╰║                                                              ║──────────────────────────╯▐
-                          │╭║                              > abbrechen <  [ ja, mit sudo ] ║──────────────────────────╮▐
+                          │╭║                              > Abbrechen <  [ Ja, mit sudo ] ║──────────────────────────╮▐
                           ││╚══════════════════════════════════════════════════════════════╝unter seinem Konto        │▐
                           ││ arbeitet.                                                                                │▐
                           ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▐

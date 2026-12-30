@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ► start  ⇄ restart  öffnen  ⌕ Suchen  Menü  ⇄ Neu laden  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                          
-        Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
-        Gruppen           │> demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job                
-        Ordner            │  demo-web.service    läuft           ja               Demo web server                       
-        Vorschläge        │  qhost-hook.service  läuft           ja               von Qatlas Host verwaltet, Webhook r… 
-        Änderungen        │  ssh.service         läuft           ja               OpenBSD Secure Shell server           
-        Protokoll         │  demo-idle.service   gestoppt        nein             Demo idle service                     
-        Updates           │                                                                                             
+  ▸ ◉ Übersicht           │ ► Start  ⇄ Restart  Öffnen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden    ↯ Aktionen  ? Hilfe 
+  ▾ ◎ Host                │ ⇤ Zurück                                                                                    
+        Benutzer          │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                          
+        Gruppen           │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Ordner            │> demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job                
+        Vorschläge        │  demo-web.service    läuft           ja               Demo web server                       
+        Änderungen        │  qhost-hook.service  läuft           ja               von Qatlas Host verwaltet, Webhook r… 
+        Protokoll         │  ssh.service         läuft           ja               OpenBSD Secure Shell server           
+        Updates           │  demo-idle.service   gestoppt        nein             Demo idle service                     
         Leitstellen       │                                                                                             
        [Dienste]          │                                                                                             
         Profile           │                                                                                             

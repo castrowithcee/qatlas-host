@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  Grant an action                                                         
   ▣  │                                                                          
   ◈  │Who                                                                       
@@ -13,12 +13,12 @@
      │──║ $ sudo qhost grant add --confirm --output json -- ada        ║─────── 
      │La║   stack.restart demo-stack                                   ║        
      │ e║                                                              ║        
-     │──║                               > cancel <  [ yes, with sudo ] ║─────── 
+     │──║                               > Cancel <  [ Yes, with sudo ] ║─────── 
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+     │                                                                          
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

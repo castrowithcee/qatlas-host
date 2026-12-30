@@ -1,25 +1,25 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ restore from a backup  skip  setup file  shipped profile  menu  back      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Security            ││ Administrator with SSH key: demo-admin                                                   │ 
-        Assessment        ││ Login with the key tested: done                                                          │ 
-        SSH               ││ SSH: keys only, no login as root: done                                                   │ 
-        Firewall          ││ Password of root locked: done                                                            │ 
-          Rules and ports ││ SSH port (optional): 24680                                                               │ 
-          Blocked addres… ││ Firewall: on (ufw)                                                                       │ 
-        Unusual activity  ││ Restore from a backup: open                                                              │ 
-       [First setup]      ││ Automatic security updates: switched on                                                  │ 
-  ▸ ◈ Backups             ││ Blocking of failed logins: fail2ban                                                      │ 
-  ▸ ◷ Monitoring          ││ Parts of Qatlas Host: chosen                                                             │ 
-  ▸ ▦ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │  Next step                                                                                  
+  ▸ ◉ Overview            │ Restore from a backup  ⇥ Skip  ▯ Setup file  ▯ Shipped profile  ≣ Menu    ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
+  ▾ ▣ Security            │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
+        Assessment        ││ Administrator with SSH key: demo-admin                                                   │ 
+        SSH               ││ Login with the key tested: done                                                          │ 
+        Firewall          ││ SSH: keys only, no login as root: done                                                   │ 
+          Rules and ports ││ Password of root locked: done                                                            │ 
+          Blocked addres… ││ SSH port (optional): 24680                                                               │ 
+        Unusual activity  ││ Firewall: on (ufw)                                                                       │ 
+       [First setup]      ││ Restore from a backup: open                                                              │ 
+  ▸ ◈ Backups             ││ Automatic security updates: switched on                                                  │ 
+  ▸ ◷ Monitoring          ││ Blocking of failed logins: fail2ban                                                      │ 
+  ▸ ▦ Software            ││ Parts of Qatlas Host: chosen                                                             │ 
+  ▸ ◌ Network             │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▤ Deployment          │                                                                                             
+                          │  Next step                                                                                  
                           │                                                                                             
                           │  Does this server replace another one? Then restore its backup first, else skip this.       
                           │                                                                                             
                           │  The backup brings back accounts, data, stacks and settings.                                
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

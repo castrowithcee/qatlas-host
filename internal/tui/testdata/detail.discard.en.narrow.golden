@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │  Set a secret                                    
   ▣  │                                                  
   ◈  │Name                                              
@@ -23,10 +23,8 @@
   ║                                                  ║  
   ║ The changes you made here are lost.              ║  
   ║                                                  ║  
-  ║                       > cancel <  [!yes, do it ] ║  
+  ║                       > Cancel <  [!Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -42,6 +40,8 @@
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

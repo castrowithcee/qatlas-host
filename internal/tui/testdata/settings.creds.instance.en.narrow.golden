@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials        
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + add  remove  instance  back  ↯ actions  ⍰ help 
-  ◎  │  Instance: system                                
-  ▣  │  NAME                STORED                      
-  ◈  │  ────────────────────────────────────            
-  ◷  │> registry.docker.io  2026-10-30 09:00            
-  ▦  │                                                  
+  ◉  │ + Add  ⌫ Remove  ⊜ Instance    ↯ Actions  ? Help 
+  ◎  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+  ▣  │  Instance: system                                
+  ◈  │  NAME                STORED                      
+  ◷  │  ────────────────────────────────────            
+  ▦  │> registry.docker.io  2026-10-30 09:00            
   ◌  │                                                  
  [▤] │                                                  
      │                                                  
@@ -19,6 +19,6 @@
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
-─────┴──────────────────────────────────────────────────
-                                                        
+     │                                                  

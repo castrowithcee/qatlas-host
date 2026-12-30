@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ show findings  menu  ⇄ reload  ✕ quit                                     ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ✧ Show findings  ≣ Menu  ↻ Reload  ✕ Quit                                 ↯ Actions  ? Help 
   ▸ ◎ Host                │  The deploy service refused this connection: the owner or mode of its channel folder, or the
   ▸ ▣ Security            │  user the service runs as, is not what the host expects.                                    
   ▸ ◈ Backups             │  O opens the findings of the doctor with the cause and a repair.                            

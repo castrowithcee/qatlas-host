@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ angehaltene Stacks  ➤ deploy  ⇩ update  pause  ⌕ Registries prüfen      ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  ⚠ 1 neuer Stack in /srv/stacks-example (system) ist angehalten und wartet auf deine        
-  ▸ ▣ Sicherheit          │  Entscheidung. Über der Grenze: 256 Stacks insgesamt.                                       
-  ▸ ◈ Backups             │  ⚠ 12 neue Stacks in /home/alice/stacks-example (rootless:alice) sind angehalten und warten 
-  ▸ ◷ Überwachung         │  auf deine Entscheidung. Über der Grenze: 256 Stacks insgesamt, 10 neue Stacks auf einmal.  
-  ▸ ▦ Software            │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
-  ▸ ◌ Netzwerk            │║           STACK                    VERSION  VERFÜGBAR  MODUS    ZUSTAND  BEFUNDE          ║
-  ▾ ▤ Deployment          │║           ──────────────────────────────────────────────────────────────────────────────  ║
-       [Stacks]           │║   ▾ [ ] ■ /srv/stacks-example (2)  Klon                                  abgerufen 2026…  ║
-        Änderungen        │║ >     [ ] mail-relay               -        -          manuell  deployt  keine            ║
-        Läufe             │║       [ ] wiki                     -        -          keiner   deployt  keine            ║
-        Container         │╚═══════════════════════════════════════════════════════════════════════════════════════════╝
-        Vorschläge        │╭─ Engine rootless:alice ───────────────────────────────────────────────────────────────────╮
-        Zugangsdaten      ││           STACK                           VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE            │
-        Wartungsfenster   ││           ──────────────────────────────────────────────────────────────────────────────  │
-        Benachrichtigung… ││   ▾ [ ] ■ /home/alice/stacks-example (2)  lokal                        abgerufen 2026-1…  │
-        Webhooks          ││       [ ] photo-album                     -        -          offen    keine              │
-        Backups           ││       [ ] wiki                            -        -          deployt  keine              │
-        Limits            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◉ Übersicht           │ ❚ Angehaltene Stacks  ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Registries prüfen  ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⌕ Alle prüfen  Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden    
+  ▸ ▣ Sicherheit          │ ✕ Beenden                                                                                   
+  ▸ ◈ Backups             │  ⚠ 1 neuer Stack in /srv/stacks-example (system) ist angehalten und wartet auf deine        
+  ▸ ◷ Überwachung         │  Entscheidung. Über der Grenze: 256 Stacks insgesamt.                                       
+  ▸ ▦ Software            │  ⚠ 12 neue Stacks in /home/alice/stacks-example (rootless:alice) sind angehalten und warten 
+  ▸ ◌ Netzwerk            │  auf deine Entscheidung. Über der Grenze: 256 Stacks insgesamt, 10 neue Stacks auf einmal.  
+  ▾ ▤ Deployment          │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
+       [Stacks]           │║           STACK                    VERSION  VERFÜGBAR  MODUS    ZUSTAND  BEFUNDE          ║
+        Änderungen        │║           ──────────────────────────────────────────────────────────────────────────────  ║
+        Läufe             │║   ▾ [ ] ■ /srv/stacks-example (2)  Klon                                  abgerufen 2026…  ║
+        Container         │║ >     [ ] mail-relay               -        -          manuell  deployt  keine            ║
+        Vorschläge        │║       [ ] wiki                     -        -          keiner   deployt  keine            ║
+        Zugangsdaten      │╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+        Wartungsfenster   │╭─ Engine rootless:alice ───────────────────────────────────────────────────────────────────╮
+        Benachrichtigung… ││           STACK                           VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE            │
+        Webhooks          ││           ──────────────────────────────────────────────────────────────────────────────  │
+        Backups           ││   ▾ [ ] ■ /home/alice/stacks-example (2)  lokal                        abgerufen 2026-1…  │
+        Limits            ││       [ ] photo-album                     -        -          offen    keine              │
+                          ││       [ ] wiki                            -        -          deployt  keine              │
+                          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

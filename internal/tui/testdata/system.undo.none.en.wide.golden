@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▾ ◎ Host                │  TIME              BY    CHANGE                                            RESULT  UNDO     
         Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │  2026-11-02 09:00  ada   Change /srv/media: owner cleo, group media; the…  done    possible 
@@ -20,7 +20,7 @@
   ▸ ▤ Deployment          │ ║ This change cannot be undone, as a deleted home or an undo   ║                            
                           │ ║ itself.                                                      ║                            
                           │ ║                                                              ║                            
-                          │ ║                                                    > close < ║                            
+                          │ ║                                                    > Close < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

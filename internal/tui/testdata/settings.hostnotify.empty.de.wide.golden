@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Sich║   Aussehen         │ [ hinzufügen ]  [ Tresor ]                                                  ║          
-  ▸ ◈ Back║   Allgemein        │                                                                             ║          
-  ▸ ◷ Über║   Zeitplan         │   Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich║          
-  ▸ ▦ Soft║ > Host-Kanäle      │   nach einem Neustart selbst.                                               ║          
-  ▸ ◌ Netz║   Speicher         │   Keine Benachrichtigungskanäle. n legt einen an.                           ║          
-  ▾ ▤ Depl║   Bereiche         │                                                                             ║          
-       [St║                    │                                                                             ║          
+  ▸ ◉ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ◎ Host║ │ ⌕ Suchen…                                                                                    │ ║en        
+  ▸ ▣ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◈ Back║   Aussehen         │ [ Hinzufügen ]  [ Tresor ]                                                  ║          
+  ▸ ◷ Über║   Allgemein        │                                                                             ║          
+  ▸ ▦ Soft║   Zeitplan         │   Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich║          
+  ▸ ◌ Netz║ > Host-Kanäle      │   nach einem Neustart selbst.                                               ║          
+  ▾ ▤ Depl║   Speicher         │   Keine Benachrichtigungskanäle. n legt einen an.                           ║          
+       [St║   Bereiche         │                                                                             ║          
         Än║                    │                                                                             ║          
         Lä║                    │                                                                             ║          
         Co║                    │                                                                             ║          

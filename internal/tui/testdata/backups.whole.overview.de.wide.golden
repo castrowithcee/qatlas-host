@@ -1,16 +1,17 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Schritt öffnen  Fortschritt verwerfen  Menü  ⇄ Neu laden  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Aus dem Stand 89abcdef des Ziels disk.                                                     
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▾ ◈ Backups             │  SCHRITT                                     ZUSTAND        ERGEBNIS                        
-        Ziele             │  ─────────────────────────────────────────────────────────────────────────────────────────  
-        Regelmäßiges Bac… │   1  Backup-Ziel mit Schlüssel anbinden      ✓ erledigt                                     
-       [Host wiederhers…] │   2  Stand wählen                            ✓ erledigt                                     
-  ▸ ◷ Überwachung         │   3  Alten Server mit diesem vergleichen     ✓ erledigt                                     
-  ▸ ▦ Software            │   4  Alter Server ist aus                    ✓ erledigt                                     
-  ▸ ◌ Netzwerk            │   5  Paketquellen und Pakete                 ✓ erledigt     1 ansehen                       
-  ▸ ▤ Deployment          │   6  Software-Rezepte und Docker             ✗ gescheitert  the package lists did not load  
+  ▸ ◉ Übersicht           │ Schritt öffnen  ⌫ Fortschritt verwerfen  ≣ Menü  ↻ Neu laden            ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ▣ Sicherheit          │  Aus dem Stand 89abcdef des Ziels disk.                                                     
+  ▾ ◈ Backups             │                                                                                             
+        Ziele             │  SCHRITT                                     ZUSTAND        ERGEBNIS                        
+        Regelmäßiges Bac… │  ─────────────────────────────────────────────────────────────────────────────────────────  
+       [Host wiederhers…] │   1  Backup-Ziel mit Schlüssel anbinden      ✓ erledigt                                     
+  ▸ ◷ Überwachung         │   2  Stand wählen                            ✓ erledigt                                     
+  ▸ ▦ Software            │   3  Alten Server mit diesem vergleichen     ✓ erledigt                                     
+  ▸ ◌ Netzwerk            │   4  Alter Server ist aus                    ✓ erledigt                                     
+  ▸ ▤ Deployment          │   5  Paketquellen und Pakete                 ✓ erledigt     1 ansehen                       
+                          │   6  Software-Rezepte und Docker             ✗ gescheitert  the package lists did not load  
                           │   7  Konten und Gruppen                        ausgelassen                                  
                           │   8  Dateien der Konten und Dienste            offen                                        
                           │   9  Aufträge, eigene Units und Systemwerte    offen                                        
@@ -23,7 +24,6 @@
                           │  16  Regelmäßiges Backup einschalten           offen                                        
                           │  17  Host mit dem Doctor prüfen                offen                                        
                           │  18  Server zur Probe neu starten              offen                                        
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

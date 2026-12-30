@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Vorschläge                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ schließen                                          ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
  [◎] │  Vorschlag h-0005 von ben                                               ▐
   ▣  │                                                                         ▐
   ◈  │  Das Ausführen ist aus: Schalte Freie Vorschläge unter Einstellungen >  ▐
@@ -15,10 +15,10 @@
      │  Begründung des Einreichers, wie geschrieben                            ▐
      │    > Restart the demo app after the config change.                      ▐
      │                                                                         ▐
-     │  Befehle des Einreichers, wie geschrieben                               ▐
-     │     1. systemctl restart demo-app.service                               ▐
-─────│     2. echo cleanup done                                                ▐
-  ⚙  │     3. rm -f /var/tmp/demo-cache.tmp                                    ▐
-  »  │                                                                         ▕
+─────│  Befehle des Einreichers, wie geschrieben                               ▐
+  ⚙  │     1. systemctl restart demo-app.service                               ▐
+     │     2. echo cleanup done                                                ▐
+  »  │     3. rm -f /var/tmp/demo-cache.tmp                                    ▐
+     │                                                                         ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

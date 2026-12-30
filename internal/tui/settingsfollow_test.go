@@ -14,7 +14,7 @@ func TestNotificationsPageShowsWhetherTheInstanceFollowsTheHost(t *testing.T) {
 	b := settingsBackend()
 	m := newSettingsModel(t, b)
 	send(m, toNotify...)
-	contains(t, m, "sends through its own channels", "follow host")
+	contains(t, m, "sends through its own channels", "Follow host")
 	b.followBy = map[string]bool{"": true}
 	send(m, "R")
 	contains(t, m, "follows the channels of the host", "own channels")
@@ -26,7 +26,7 @@ func TestNotificationsPageHidesTheSettingWhenTheServiceCannotAnswer(t *testing.T
 	m := newSettingsModel(t, b)
 	send(m, toNotify...)
 	contains(t, m, "ops-hook")
-	if s := flat(m.render()); strings.Contains(s, "This instance") || strings.Contains(s, "follow host") {
+	if s := flat(m.render()); strings.Contains(s, "This instance") || strings.Contains(s, "Follow host") {
 		t.Fatalf("the setting is shown without an answer:\n%s", m.render())
 	}
 }

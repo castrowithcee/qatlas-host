@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Changes            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ commit  all ready  back        ↯ actions  ⍰ help 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ✗ Not every folder gives its changes.      │
-  ◈  ││     The changes of /srv/local-example could    │
-  ◷  ││     not be read: cannot open the repository    │
-  ▦  ││     [ reload (R) ]                             │
-  ◌  │╰────────────────────────────────────────────────╯
- [▤] │      STACK                        FILES  STATE   
+  ◉  │ ✓ Commit  ⬚ All ready          ↯ Actions  ? Help 
+  ◎  │ ∓ Folder  Files  ⌕ Search  Tick  ≣ Menu          
+  ▣  │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ◈  │╭────────────────────────────────────────────────╮
+  ◷  ││   ▾ ✗ Not every folder gives its changes.      │
+  ▦  ││     The changes of /srv/local-example could    │
+  ◌  ││     not be read: cannot open the repository    │
+ [▤] ││     [ Reload (R) ]                             │
+     │╰────────────────────────────────────────────────╯
+     │      STACK                        FILES  STATE   
      │      ─────────────────────────────────────────── 
      │> [x] ▾ demo-stack                 2      ready  ▐
      │  [x]     demo-stack/.env                 modifi…▐
-     │  [x]     demo-stack/compose.yaml         modifi…▐
-     │  [ ] ▸ mail-relay                 1      ready  ▐
-     │  [ ] ▸ shop, shop-worker          1      ready  ▕
-     │╭─ demo-stack ─────────────────────────── ready ─╮
-     ││ /srv/stacks-example                            │
+     │  [x]     demo-stack/compose.yaml         modifi…▕
+     │  [ ] ▸ mail-relay                 1      ready  ▕
+─────│╭─ demo-stack ─────────────────────────── ready ─╮
+  ⚙  ││ /srv/stacks-example                            │
      ││ + commits these files as one commit, pushes it │
-─────││ where the folder has a remote, and rolls the   │
-  ⚙  ││ stack out.                                     │
-  »  │╰────────────────────────────────────────────────╯
+  »  ││ where the folder has a remote, and rolls the   │
+     │╰────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────
                   ⠋ Run web-shop 19:00:30  ● uncommitted

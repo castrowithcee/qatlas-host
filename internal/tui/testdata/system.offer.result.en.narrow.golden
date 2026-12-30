@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ close  open Profiles                                 ↯ actions  ⍰ help 
+  ◉  │ ⊗ Close  Open Profiles                                 ↯ Actions  ? Help 
  [◎] │  The profile is assigned to the layer Role. Matched: 3, failed: 0, open:▐
   ▣  │  3.                                                                     ▐
   ◈  │                                                                         ▐
@@ -15,10 +15,10 @@
      │    Create the user demo-user.                                           ▐
      │                                                                         ▕
      │  Change 3 of 5: firewall, firewall.close  matched                       ▕
-     │    Close port 8080/tcp.                                                 ▕
-     │    Journal entry 20261102T090003-0002. Host > Changes takes it back.    ▕
-─────│                                                                         ▕
-  ⚙  │  Change 4 of 5: ssh, ssh.port  matched, confirm it from a new login     ▕
-  »  │    Move SSH to port 40222.                                              ▕
+─────│    Close port 8080/tcp.                                                 ▕
+  ⚙  │    Journal entry 20261102T090003-0002. Host > Changes takes it back.    ▕
+     │                                                                         ▕
+  »  │  Change 4 of 5: ssh, ssh.port  matched, confirm it from a new login     ▕
+     │    Move SSH to port 40222.                                              ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

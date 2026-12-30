@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ schließen                                          ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
   ◎  │  Das Projekt legacy-blog kann nicht übernommen werden.                   
   ▣  │                                                                          
   ◈  │  Es wurde nichts geändert.                                               
@@ -15,10 +15,10 @@
      │    Arbeitsverzeichnisses /srv/demo-foreign. Ein Stack-Ordner enthält     
      │    alle Dateien seines Stacks                                            
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

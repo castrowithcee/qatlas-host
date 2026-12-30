@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose  discard                ↯ actions  ⍰ help 
+  ◉  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
   ◎  │  Way to the host                                 
   ▣  │                                                  
   ◈  │How this control station reaches the host:        
@@ -25,10 +25,10 @@
      │Service in qrelay                                ▐
      │ ssh                                             ▐
      │─────────────────────────────────────────────────▐
-     │Only over qrelay                                 ▕
-     │ no                                            ▾ ▕
-─────│─────────────────────────────────────────────────▕
-  ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+─────│Only over qrelay                                 ▕
+  ⚙  │ no                                            ▾ ▕
+     │─────────────────────────────────────────────────▕
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -126,7 +126,7 @@ func TestStackActionWithoutRootRunsTheCommandThroughSudo(t *testing.T) {
 			}
 			send(m, tt.key)
 			command := "sudo qhost " + strings.Join(tt.args, " ")
-			if screen := m.render(); !shows(screen, command) || !strings.Contains(flat(screen), "yes, with sudo") {
+			if screen := m.render(); !shows(screen, command) || !strings.Contains(flat(screen), "Yes, with sudo") {
 				t.Fatalf("the question lacks %q:\n%s", command, m.render())
 			}
 			if len(f.reqs) != 0 {

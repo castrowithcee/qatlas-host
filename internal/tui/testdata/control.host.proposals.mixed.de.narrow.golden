@@ -1,14 +1,20 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Zurück                       ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  web.example.org                                 
-  ▣  │                                                  
-  ◈  │╭─ Zustand ─────────────────────────────────────╮ 
-  ◷  ││ Zustand            erreichbar                 │ 
-  ▦  ││ Zuletzt abgefragt  2026-10-28 09:30:00        │ 
-  ◌  │╰───────────────────────────────────────────────╯ 
-  ▤  │╭─ Messwerte ───────────────────────────────────╮ 
- [⌖] ││ Version                  v1.4.0               │ 
+  ◉  │ ⇩ Updates einspielen         ↯ Aktionen  ? Hilfe 
+  ◎  │ ⬘ Rezept  ⇄ Einen Dienst neu starten             
+  ▣  │ ⇄ Stack neu starten  ⇩ Stack aktualisieren       
+  ◈  │ ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe      
+  ◷  │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen       
+  ▦  │ ⇰ Stacks umziehen  ≣ Menü  ↻ Neu laden           
+  ◌  │ ✕ Beenden  ⇤ Zurück                              
+  ▤  │  web.example.org                                 
+ [⌖] │                                                  
+     │╭─ Zustand ─────────────────────────────────────╮ 
+     ││ Zustand            erreichbar                 │ 
+     ││ Zuletzt abgefragt  2026-10-28 09:30:00        │ 
+     │╰───────────────────────────────────────────────╯ 
+     │╭─ Messwerte ───────────────────────────────────╮ 
+     ││ Version                  v1.4.0               │ 
      ││ CPU                      12 %                 │ 
      ││ Kerne                    4                    │ 
      ││ Last 1/5/15 min          0.50 / 0.40 / 0.30   │ 
@@ -75,16 +81,10 @@
      ││ Die Liste der Vorschläge zu Stacks ist        │ 
      ││ unvollständig: Ein Deploy-Dienst des Hosts    │ 
      ││ hat nicht geantwortet.                        │ 
-     ││ Warum eine Änderung fehlschlug, zeigt nur der │ 
-     ││ Host selbst.                                  │ 
+─────││ Warum eine Änderung fehlschlug, zeigt nur der │ 
+  ⚙  ││ Host selbst.                                  │ 
      │╰───────────────────────────────────────────────╯ 
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

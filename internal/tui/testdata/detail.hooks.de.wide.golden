@@ -1,29 +1,33 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │  Modus    automatisch, Webhook                                                             ▐
-  ▸ ◷ Überwachung         │  Zustand  deployt                                                                          ▐
-  ▸ ▦ Software            │  Befunde  1 Warnung                                                                        ▐
+  ▸ ◉ Übersicht           │ ▯ Log  ⇩ Update  Zurück auf Stand davor  ⌫ Einstellungen entfernen      ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⌕ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ▣ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien           
+  ▸ ◈ Backups             │ + Hook anlegen  ⌫ Hook entfernen  ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen   
+  ▸ ◷ Überwachung         │ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                   
+  ▸ ▦ Software            │  demo-stack                                                                                ▐
   ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
-        Stacks            ││ APP_VERSION  example/app                                                                 │▐
-         [Übersicht]      ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
-          Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-          Backup          │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
-          Compose         ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
-          Prüfung         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Änderungen        │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-        Läufe             ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
-        Container         ││   Quelle example/app                                                                     │▐
-        Vorschläge        ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
-        Zugangsdaten      ││     Adds a dark theme.                                                                   │▐
-        Wartungsfenster   ││                                                                                          │▐
-        Benachrichtigung… ││     - faster start                                                                       │▐
-        Webhooks          ││     - fixes the upload limit                                                             │▐
-        Backups           ││   ▸ 1.4.3  2026-10-20                                                                    │▐
-        Limits            ││   mehr unter https://example.invalid/app/releases                                        │▐
+  ▾ ▤ Deployment          │  Modus    automatisch, Webhook                                                             ▐
+        Stacks            │  Zustand  deployt                                                                          ▐
+         [Übersicht]      │  Befunde  1 Warnung                                                                        ▐
+          Update-Regeln   │                                                                                            ▐
+          Backup          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+          Compose         ││ APP_VERSION  example/app                                                                 │▐
+          Prüfung         ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
+        Änderungen        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Läufe             │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
+        Container         ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
+        Vorschläge        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Zugangsdaten      │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Wartungsfenster   ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
+        Benachrichtigung… ││   Quelle example/app                                                                     │▐
+        Webhooks          ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
+        Backups           ││     Adds a dark theme.                                                                   │▐
+        Limits            ││                                                                                          │▐
+                          ││     - faster start                                                                       │▐
+                          ││     - fixes the upload limit                                                             │▐
+                          ││   ▸ 1.4.3  2026-10-20                                                                    │▐
+                          ││   mehr unter https://example.invalid/app/releases                                        │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▐
                           ││ API_SIGNING_KEY                                                                          │▐
@@ -45,20 +49,16 @@
                           ││   10-23 03:10  11.0 MiB                                                                  │▐
                           ││ 20261016T031000Z-89abcdef                                                                │▐
                           ││   0 B  unvollständig                                                                     │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▐
-                          ││ erfolgreich  10-30 14:02  update  48s                                                    │▐
-                          ││   20261030T140200Z-0000000c                                                              │▐
-                          ││ fehlgeschlagen  10-29 02:00  poll  850ms                                                 │▐
-                          ││   20261029T020000Z-00000010                                                              │▐
-                          ││   compose pull failed: registry unreachable                                              │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ Deploy  geht                                                                             │▕
-                          ││   Compose starts the stack from compose.yaml                                             │▕
-                          ││ Update  geht, automatisch                                                                │▕
-──────────────────────────││   the maintenance window updates APP_VERSION by itself                                   │▕
-    ⚙ Einstellungen       ││ Rollback mit Daten  geht                                                                 │▕
-  « Einklappen            ││   a failed run goes back to the previous commit and restores the backup it made before   │▕
+                          │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▕
+                          ││ erfolgreich  10-30 14:02  update  48s                                                    │▕
+                          ││   20261030T140200Z-0000000c                                                              │▕
+                          ││ fehlgeschlagen  10-29 02:00  poll  850ms                                                 │▕
+                          ││   20261029T020000Z-00000010                                                              │▕
+                          ││   compose pull failed: registry unreachable                                              │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────│╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────╮▕
+    ⚙ Einstellungen       ││ Deploy  geht                                                                             │▕
+  « Einklappen            ││   Compose starts the stack from compose.yaml                                             │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

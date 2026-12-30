@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║═════════╗
-  ▸ ▣ Secu║   Appearance       │ [ clean up ]                                                                ║         ║
-  ▸ ◈ Back║   General          │                                                                             ║         ║
-  ▸ ◷ Moni║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║═════════╝
-  ▸ ▦ Soft║   Host channels    │ │   ▾ ⚠ A service could not be read.                                       │║─────────╮
-  ▸ ◌ Netw║ > Storage          │ │     Deploy rootless:alice: cannot talk to the service: not running. Its  │║         │
-  ▾ ▤ Depl║   Areas            │ │     stores are not shown.                                                │║         │
-       [St║                    │ │     [ reload (R) ]                                                       │║─────────╯
-        Ch║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
-        Ru║                    │       NAME              SIZE  OLDEST ENTRY  RETENTION                       ║          
-        Co║                    │       ───────────────────────────────────────────────                       ║          
-        Pr║                    │   ▾ Host                                                                    ║          
-        Cr║                    │ >     Usage history  1.0 KiB  -             none                            ║          
-        Ma║                    │                                                                             ║          
+  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║═════════╗
+  ▸ ◈ Back║   Appearance       │ [ Clean up ]                                                                ║         ║
+  ▸ ◷ Moni║   General          │                                                                             ║         ║
+  ▸ ▦ Soft║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║═════════╝
+  ▸ ◌ Netw║   Host channels    │ │   ▾ ⚠ A service could not be read.                                       │║─────────╮
+  ▾ ▤ Depl║ > Storage          │ │     Deploy rootless:alice: cannot talk to the service: not running. Its  │║         │
+       [St║   Areas            │ │     stores are not shown.                                                │║         │
+        Ch║                    │ │     [ Reload (R) ]                                                       │║─────────╯
+        Ru║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
+        Co║                    │       NAME              SIZE  OLDEST ENTRY  RETENTION                       ║          
+        Pr║                    │       ───────────────────────────────────────────────                       ║          
+        Cr║                    │   ▾ Host                                                                    ║          
+        Ma║                    │ >     Usage history  1.0 KiB  -             none                            ║          
         No║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          

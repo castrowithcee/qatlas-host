@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ➤ deploy  ⇩ update  pause      ↯ actions  ⍰ help 
-  ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
-  ▣  │      ─────────────────────────────────────────── 
-  ◈  │> [ ] demo-stack   1.4.2    1.5.0      pinn…  1 … 
-  ◷  │  [ ] mail-relay   3.1      up to da…  pend…  no… 
-  ▦  │  [ ] old-tool     -        unchecked  remo…  no… 
-  ◌  │  [ ] photo-album  2.0.1    error      roll…  1 … 
- [▤] │  [ ] web-shop     5.2.0,…  6.0.0 (n…  runn…  no… 
+  ◉  │ ➤ Deploy  ⇩ Update  ❚ Pause    ↯ Actions  ? Help 
+  ◎  │ ⌕ Check registries  ⌕ Check all  Details         
+  ▣  │ ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu          
+  ◈  │ ↻ Reload  ✕ Quit                                 
+  ◷  │      STACK        CURRENT  AVAILABLE  STATE  FIND
+  ▦  │      ─────────────────────────────────────────── 
+  ◌  │> [ ] demo-stack   1.4.2    1.5.0      pinn…  1 … 
+ [▤] │  [ ] mail-relay   3.1      up to da…  pend…  no… 
+     │  [ ] old-tool     -        unchecked  remo…  no… 
+     │  [ ] photo-album  2.0.1    error      roll…  1 … 
+     │  [ ] web-shop     5.2.0,…  6.0.0 (n…  runn…  no… 
      │  [ ] wiki         1.41.0   unchecked  pinn…  2 … 
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
      │                                                  
      │                                                  
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

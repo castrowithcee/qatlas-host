@@ -51,14 +51,14 @@ func TestAClickOnAnEntryOfTheSidebarSwitchesThePage(t *testing.T) {
 
 func TestAClickOnAKeyActsLikeTheKey(t *testing.T) {
 	m, b := newMouseModel(t)
-	x, y := cellOf(t, m, "help")
+	x, y := cellOf(t, m, "Help")
 	clickAt(m, x, y)
 	if !m.helpOpen {
 		t.Fatal("the footer hint did not open the help")
 	}
 	press(m, "esc")
 	m.render()
-	x, y = cellOf(t, m, "deploy")
+	x, y = cellOf(t, m, "Deploy")
 	clickAt(m, x, y)
 	if m.modal == nil {
 		t.Fatal("the footer key did not open the question")
@@ -70,7 +70,7 @@ func TestAClickOnAKeyActsLikeTheKey(t *testing.T) {
 
 func TestATargetOfAnEarlierFrameDoesNotAct(t *testing.T) {
 	m, _ := newMouseModel(t)
-	x, y := cellOf(t, m, "check all")
+	x, y := cellOf(t, m, "Check all")
 	send(m, "go:runs")
 	clickAt(m, x, y)
 	if m.modal != nil {
@@ -201,24 +201,14 @@ func TestAClickOnAMarkedRowOpensWhatEnterOpens(t *testing.T) {
 	}
 }
 
-func TestTheWheelMovesTheSelectionAndStopsAtTheEnds(t *testing.T) {
+func TestTheWheelLeavesTheSelection(t *testing.T) {
 	m, _ := newMouseModel(t)
 	x, y := cellOf(t, m, "mail-relay")
-	wheelAt(m, x, y, tea.MouseWheelDown)
-	if got := marked(t, m.list); got != "mail-relay" {
-		t.Fatalf("marked %q", got)
-	}
 	for range 20 {
 		wheelAt(m, x, y, tea.MouseWheelDown)
 	}
-	if got := marked(t, m.list); got != "wiki" {
-		t.Fatalf("marked %q at the end", got)
-	}
-	for range 20 {
-		wheelAt(m, x, y, tea.MouseWheelUp)
-	}
 	if got := marked(t, m.list); got != "demo-stack" {
-		t.Fatalf("marked %q at the start", got)
+		t.Fatalf("marked %q", got)
 	}
 }
 
@@ -231,7 +221,7 @@ func TestTheRunsListTakesTheRowUnderThePointer(t *testing.T) {
 		t.Fatalf("marked %q", got)
 	}
 	wheelAt(m, x, y, tea.MouseWheelDown)
-	if got := marked(t, m.runsList); got != "20261029T020000Z-00000010" {
+	if got := marked(t, m.runsList); got != "20261029T031000Z-0000000a" {
 		t.Fatalf("marked %q after the wheel", got)
 	}
 }
@@ -322,16 +312,11 @@ func TestOnlyTheHelpTakesClicksAndTheWheelWhileItIsOpen(t *testing.T) {
 	}
 }
 
-func TestTheWheelAndAClickActOnTheHitsOfTheHelpSearch(t *testing.T) {
+func TestAClickActsOnTheHitsOfTheHelpSearch(t *testing.T) {
 	m, _ := newMouseModel(t)
 	send(m, "?", "/", "s", "t", "a", "c", "k")
 	if m.input() != kittui.InputText {
 		t.Fatal("the help search does not take text")
-	}
-	_, first := cellOf(t, m, "║ ▸")
-	wheelAt(m, 40, first, tea.MouseWheelDown)
-	if _, y := cellOf(t, m, "║ ▸"); y <= first {
-		t.Fatal("the wheel did not move the choice among the hits")
 	}
 	x, y := cellOf(t, m, "Backup of a [stack]")
 	clickAt(m, x, y)

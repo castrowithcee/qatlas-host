@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS            
   ▸ ▣ Sicherheit          │      ───────────────────────────────────────────────────────────────────────────            
   ▸ ◈ Backups             │  ▾ ■ eigener Stack demo-stack (2)                                                           
@@ -22,7 +22,7 @@
                           │ ║ nicht erreichbar.                                            ║                            
                           │ ║ Zustand: ok (running)                                        ║                            
                           │ ║                                                              ║                            
-                          │ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+                          │ ║                             > Abbrechen <  [ Ja, ausführen ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

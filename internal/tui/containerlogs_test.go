@@ -217,11 +217,11 @@ func TestStackLogShowsTheSourceOfEveryLine(t *testing.T) {
 func TestContainerLogKeyIsListedInTheFooter(t *testing.T) {
 	m := newTestModel(t, i18n.English, clogBackend(), ctWide, ctWideRows)
 	send(m, "go:containers")
-	contains(t, m, "log")
+	contains(t, m, "Log")
 	send(m, "enter")
-	contains(t, m, "log")
+	contains(t, m, "Log")
 	send(m, "esc", "go:stacks", "enter")
-	contains(t, m, "log")
+	contains(t, m, "Log")
 }
 
 func TestContainerLogDoesNotOpenOnAGroupRow(t *testing.T) {

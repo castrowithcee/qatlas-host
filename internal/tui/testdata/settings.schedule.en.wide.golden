@@ -1,34 +1,34 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + new user  ✐ change  delete  ⌕ search  menu  ⇄ reload  ✕ quit  back      ↯ actions  ⍰ help 
-  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+  ▸ ◉ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▾ ◎ Host                │ ⇤ Back                                                                                      
        [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Search…                                                                                       ║          
-        Fo║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Pr║   Appearance       │ Changes here take effect once you save them.                                ║          
-        Ch║   General          │                                                                             ║          
-        Lo║ > Schedule         │  Anchor                                         > 01:00_                    ║          
-        Up║   Host channels    │  HH:MM, the start of the backup. Deployment and updates follow              ║          
-        Co║   Storage          │                                                                             ║          
-        Se║   Areas            │  Gap                                              2h                        ║          
-        Pr║                    │  between two places, 15m to 8h, such as 2h                                  ║          
-  ▸ ▣ Secu║                    │                                                                             ║          
-  ▸ ◈ Back║                    │  Days                                             sun                       ║          
-  ▸ ◷ Moni║                    │  daily, or weekdays such as mon,thu. Applies to every place                 ║          
-  ▸ ▦ Soft║                    │                                                                             ║          
-  ▸ ◌ Netw║                    │  Duration                                         2h                        ║          
-  ▸ ▤ Depl║                    │  how long the deployment place stays open, 1m to 12h, such as 2h            ║          
-          ║                    │                                                                             ║          
-          ║                    │  Time zone                                        UTC                       ║          
-          ║                    │  local, or an IANA name such as Europe/Berlin                               ║          
-          ║                    │                                                                             ║          
-          ║                    │  Backup                                           01:00, sun, not set up    ║          
-          ║                    │                                                   yet                       ║          
-          ║                    │                                                                             ║          
-          ║                    │  Deployment                                       03:00, sun, duration: 2h  ║          
-          ║                    │                                                                             ║          
-          ║                    │  Updates of the host                              05:00, sun, not set up    ║          
-          ║                    │                                                   yet                       ║─────────╮
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Fo║ │ ⌕ Search…                                                                                    │ ║          
+        Pr║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Ch║   Appearance       │ Changes here take effect once you save them.                                ║          
+        Lo║   General          │                                                                             ║          
+        Up║ > Schedule         │  Anchor                                         > 01:00_                   ▐║          
+        Co║   Host channels    │  HH:MM, the start of the backup. Deployment and updates follow             ▐║          
+        Se║   Storage          │                                                                            ▐║          
+        Pr║   Areas            │  Gap                                              2h                       ▐║          
+  ▸ ▣ Secu║                    │  between two places, 15m to 8h, such as 2h                                 ▐║          
+  ▸ ◈ Back║                    │                                                                            ▐║          
+  ▸ ◷ Moni║                    │  Days                                             sun                      ▐║          
+  ▸ ▦ Soft║                    │  daily, or weekdays such as mon,thu. Applies to every place                ▐║          
+  ▸ ◌ Netw║                    │                                                                            ▐║          
+  ▸ ▤ Depl║                    │  Duration                                         2h                       ▐║          
+          ║                    │  how long the deployment place stays open, 1m to 12h, such as 2h           ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  Time zone                                        UTC                      ▐║          
+          ║                    │  local, or an IANA name such as Europe/Berlin                              ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  Backup                                           01:00, sun, not set up   ▐║          
+          ║                    │                                                   yet                      ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  Deployment                                       03:00, sun, duration: 2h ▕║          
+          ║                    │                                                                            ▕║          
+          ║                    │                                                                            ▕║─────────╮
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │

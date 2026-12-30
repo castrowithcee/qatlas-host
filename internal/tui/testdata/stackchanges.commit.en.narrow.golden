@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ╔═ Commit ═════════════════════════════════════ × ═╗  
   ║ ⚠ Commit 2 files of /srv/stacks-example?         ║  
   ║                                                  ║  
@@ -15,10 +15,10 @@
   ║   1111111111111111111111111111111111111111       ║  
   ║   --output json -- /srv/stacks-example           ║  
   ║   demo-stack/.env demo-stack/compose.yaml        ║  
-  ║                                                  ║a 
-  ║                   > cancel <  [ yes, with sudo ] ║  
-──╚══════════════════════════════════════════════════╝  
-  ⚙  │  only mounted configuration folder are part of   
-  »  │  it.                                             
+──║                                                  ║a 
+  ║                   > Cancel <  [ Yes, with sudo ] ║  
+  ╚══════════════════════════════════════════════════╝  
+  »  │  only mounted configuration folder are part of   
+     │  it.                                             
 ─────┴──────────────────────────────────────────────────
                       ⠋ Run web-shop 0:42  ● uncommitted

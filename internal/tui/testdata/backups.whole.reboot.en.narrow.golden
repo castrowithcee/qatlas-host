@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  Step 18 of 18: Restart the server as a test                             
   ▣  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ your   
  [◈] │  ║ ⚠ Restart the host? Every service and every stack stops for  ║ goes on
@@ -15,10 +15,10 @@
      │  ║ there.                                                       ║        
      │  ║ $ shutdown -r +1 'qhost: the host restarts to finish         ║        
      │  ║   updates'                                                   ║        
-     │  ║                                                              ║        
-     │  ║                               > cancel <  [!yes, with sudo ] ║        
-─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+─────│  ║                                                              ║        
+  ⚙  │  ║                               > Cancel <  [!Yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:00

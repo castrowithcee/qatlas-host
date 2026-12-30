@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Overview › Overview                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
- [◉] │ menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
+ [◉] │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
   ◎  │  Host ───────────────────────────────────────────────────────────────────
   ▣  │> A restore of this host    continue                                      
   ◈  │  is not finished                                                         
@@ -15,10 +15,10 @@
      ││          2           │ │          -           │ │          0           │
      │╰──────────────────────╯ ╰──────────────────────╯ ╰──────────────────────╯
      │  Services                                                                
-     │  Deploy service            reachable                                     
-     │  Attention                                                               
-─────│  photo-album               rollback                                      
-  ⚙  │  Recent runs                                                             
-  »  │  web-shop                  10-30 15:00  running                          
+─────│  Deploy service            reachable                                     
+  ⚙  │  Attention                                                               
+     │  photo-album               rollback                                      
+  »  │  Recent runs                                                             
+     │  web-shop                  10-30 15:00  running                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

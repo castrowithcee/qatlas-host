@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Tag-Filter                                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Variable                                                                                     
@@ -32,7 +32,7 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                               [ Verwerfen ]  [ übernehmen ] 
+                          │                                                               [ Verwerfen ]  [ Übernehmen ] 
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │  Passende Tags, neueste zuerst: 1.5.0, 1.4.3, 1.4.2 und 7 weitere                           
   « Einklappen            │  Qatlas Host würde wählen: 1.5.0                                                            

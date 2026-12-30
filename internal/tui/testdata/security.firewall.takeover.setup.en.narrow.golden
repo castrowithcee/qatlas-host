@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ⍰ help 
+  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ? Help 
   ◎  │╭─║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║──────╮▐
 >[▣] ││ ║   ufw on with the rules shown?                               ║      │▐
   ◈  ││ ║                                                              ║ ufw  │▐
@@ -15,10 +15,10 @@
      ││ ║ Qatlas Host takes this step back. The deadline is 10m.       ║t     │▐
      ││ ║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║      │▕
      ││ ║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║      │▕
-     │╰─║ $ ufw --force enable                                         ║──────╯▕
-     │╭─║ $ systemctl enable --now ufw.service                         ║over ─╮▕
-─────││ ║                                                              ║      │▕
-  ⚙  ││ ║                               > cancel <  [ yes, with sudo ] ║      │▕
-  »  ││ ╚══════════════════════════════════════════════════════════════╝      │▕
+─────│╰─║ $ ufw --force enable                                         ║──────╯▕
+  ⚙  │╭─║ $ systemctl enable --now ufw.service                         ║over ─╮▕
+     ││ ║                                                              ║      │▕
+  »  ││ ║                               > Cancel <  [ Yes, with sudo ] ║      │▕
+     ││ ╚══════════════════════════════════════════════════════════════╝      │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

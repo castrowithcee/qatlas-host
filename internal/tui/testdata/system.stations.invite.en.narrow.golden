@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                ↯ actions  ⍰ help 
+  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
  [◎] │  Invite a control station                                                
   ▣  │                                                                          
   ◈  │A token lets one other machine become a control station of this host: it  
@@ -15,10 +15,10 @@
      │Role                                                                     ▐
      │ read                                                                  ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
-     │Approval                                                                 ▕
-     │ Approve every change                                                  ▾ ▕
-─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+─────│Approval                                                                 ▕
+  ⚙  │ Approve every change                                                  ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, mit sudo  markieren  nächste Änderung                  ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Ja, mit sudo  Markieren  Nächste Änderung                ↯ Aktionen  ? Hilfe 
   ▾ ◎ Host                │    [x] Änderung 1 von 5: updates, updates.auto-setup                                       ▕
         Benutzer          │      Set up automatic updates.                                                             ▕
         Gruppen           │      Diese Änderung lässt sich nicht rückgängig machen.                                    ▕

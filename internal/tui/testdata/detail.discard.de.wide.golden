@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Geheimnis setzen                                                                           
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Name                                                                                         
@@ -23,7 +23,7 @@
         Benachrichtigung… │ ║                                                              ║                            
         Webhooks          │ ║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║                            
         Backups           │ ║                                                              ║                            
-        Limits            │ ║                             > abbrechen <  [!ja, ausführen ] ║                            
+        Limits            │ ║                             > Abbrechen <  [!Ja, ausführen ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -42,6 +42,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

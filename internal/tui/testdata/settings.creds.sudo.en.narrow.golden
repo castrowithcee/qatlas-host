@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  Set a credential                                                        
   ▣  │                                                                          
   ◈  │Credential                                                                
@@ -13,12 +13,12 @@
      │ a║ $ sudo qhost credential set --output json --                 ║        
      │──║   registry.registry.example.test-5000                        ║─────── 
      │To║                                                              ║        
-     │ •║                               > cancel <  [ yes, with sudo ] ║        
+     │ •║                               > Cancel <  [ Yes, with sudo ] ║        
      │━━╚══════════════════════════════════════════════════════════════╝━━━━━━━ 
-     │hidden: the registry token, or the GitHub token                           
-     │                                                                          
-─────│                                                                          
+─────│hidden: the registry token, or the GitHub token                           
   ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+     │                                                                          
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

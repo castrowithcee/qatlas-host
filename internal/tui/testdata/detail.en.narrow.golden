@@ -1,13 +1,19 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log  ⇩ update  back            ↯ actions  ⍰ help 
-  ◎  │  demo-stack                                     ▐
-  ▣  │                                                 ▐
-  ◈  │  mode      automatic                            ▐
-  ◷  │  state     deployed                             ▐
-  ▦  │  findings  1 warning                            ▐
-  ◌  │                                                 ▐
- [▤] │╭─ Image versions ──────────────────────────────╮▐
+  ◉  │ ▯ Log  ⇩ Update                ↯ Actions  ? Help 
+  ◎  │ Back to before update  ⌫ Clear settings          
+  ▣  │ ⌕ Check registries  ✎ Update rules  ▬ Backup     
+  ◈  │ ▯ Compose  + Set secret  ⌫ Delete secret         
+  ◷  │ Restore backup  Open or close  ⬚ Checks  ◿ Files 
+  ▦  │ ◙ Grant  ⬚ Move check  ⇪ Export  Collapse all    
+  ◌  │ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     
+ [▤] │  demo-stack                                     ▐
+     │                                                 ▐
+     │  mode      automatic                            ▐
+     │  state     deployed                             ▐
+     │  findings  1 warning                            ▐
+     │                                                 ▐
+     │╭─ Image versions ──────────────────────────────╮▐
      ││ APP_VERSION  example/app                      │▐
      ││   1.4.2 -> 1.5.0  update available            │▐
      │╰───────────────────────────────────────────────╯▐
@@ -18,13 +24,13 @@
      │╭─ Changelog ───────────────────────────────────╮▐
      ││ APP_VERSION  1.4.2 -> 1.5.0                   │▐
      ││   source example/app                          │▐
-     ││   ▾ 1.5.0  Spring release  2026-10-29         │▐
-     ││     Adds a dark theme.                        │▐
-     ││                                               │▐
-     ││     - faster start                            │▐
-     ││     - fixes the upload limit                  │▐
-     ││   ▸ 1.4.3  2026-10-20                         │▐
-     ││   more at                                     │▐
+     ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
+     ││     Adds a dark theme.                        │▕
+     ││                                               │▕
+     ││     - faster start                            │▕
+     ││     - fixes the upload limit                  │▕
+     ││   ▸ 1.4.3  2026-10-20                         │▕
+     ││   more at                                     │▕
      ││   https://example.invalid/app/releases        │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Secrets ─────────────────────────────────────╮▕
@@ -32,16 +38,10 @@
      ││ DB_PASSWORD                                   │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Webhooks ────────────────────────────────────╮▕
-     ││ No webhook receiver is set up. Set it up      │▕
-     ││ under Deployment > Webhooks.                  │▕
+─────││ No webhook receiver is set up. Set it up      │▕
+  ⚙  ││ under Deployment > Webhooks.                  │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Grants ──────────────────────────────────────╮▕
+  »  │╭─ Grants ──────────────────────────────────────╮▕
      ││ A grant applies to the user and to every      │▕
-     ││ agent working under the account of the user.  │▕
-     ││ No grants for this stack. z grants an action  │▕
-     ││ on it.                                        │▕
-─────│╰───────────────────────────────────────────────╯▕
-  ⚙  │╭─ Backups ─────────────────────────────────────╮▕
-  »  ││ 20261030T140100Z-0123abcd                     │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

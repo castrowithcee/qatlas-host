@@ -1,13 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals          
 ─────┬──────────────────────────────────────────────────
-  ◉  │ with a remote  cancel  yes, do it  actions  help 
-  ◎  │  ⚠ Why proposed: “The demo stacks live in this  ▐
-  ▣  │    folder and should be deployed from it.”      ▐
-  ◈  │    Approve proposal p-0005 and apply these      ▐
-  ◷  │    changes to /srv/files-example?               ▐
-  ▦  │                                                 ▐
-  ◌  │  Yes marks the proposal as approved and then    ▐
- [▤] │  makes the changes shown, the way adding the    ▐
+  ◉  │ ⟜ With a remote  ⊗ Cancel      ↯ Actions  ? Help 
+  ◎  │ ✓ Yes, do it                                     
+  ▣  │  ⚠ Why proposed: “The demo stacks live in this  ▐
+  ◈  │    folder and should be deployed from it.”      ▐
+  ◷  │    Approve proposal p-0005 and apply these      ▐
+  ▦  │    changes to /srv/files-example?               ▐
+  ◌  │                                                 ▐
+ [▤] │  Yes marks the proposal as approved and then    ▐
+     │  makes the changes shown, the way adding the    ▐
      │  folder by hand makes them. Right before that   ▐
      │  the proposal and its effect are read again, and▐
      │  nothing is applied if either differs from what ▐
@@ -20,7 +21,7 @@
      │    case: files (files without a repository: a   ▐
      │    first commit takes the listed files)         ▐
      │    owner: root, group: root, mode: 0755         ▐
-     │    the service can write it: no                 ▐
+     │    the service can write it: no                 ▕
      │    permissions are set: no                      ▕
      │                                                 ▕
      │  Files of the first commit (2)                  ▕
@@ -30,11 +31,10 @@
      │  Left out (2), not needed by the stacks, kept o…▕
      │    demo/data: bind-mount (stack demo)           ▕
      │    demo/notes.txt: not-referenced               ▕
-     │                                                 ▕
-     │  Stacks (1)                                     ▕
+─────│                                                 ▕
+  ⚙  │  Stacks (1)                                     ▕
      │    demo (folder demo)                           ▕
-─────│      works: deploy                              ▕
-  ⚙  │      does not work: backup                      ▕
-  »  │      warning secrets-env-not-ignored:           ▕
+  »  │      works: deploy                              ▕
+     │      does not work: backup                      ▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

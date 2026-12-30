@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Änderungen         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ committen  Zurück            ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ✗ Nicht jeder Ordner liefert seine         │
-  ◈  ││       Änderungen.                              │
-  ◷  ││     Die Änderungen von /srv/local-example      │
-  ▦  ││     waren nicht lesbar: cannot open the        │
-  ◌  ││     repository                                 │
- [▤] ││     [ Neu laden (R) ]                          │
+  ◉  │ ✓ Committen                  ↯ Aktionen  ? Hilfe 
+  ◎  │ ⬚ Alle bereiten  ∓ Ordner  Dateien  ⌕ Suchen     
+  ▣  │ Markieren  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ◈  │ ⇤ Zurück                                         
+  ◷  │╭────────────────────────────────────────────────╮
+  ▦  ││   ▾ ✗ Nicht jeder Ordner liefert seine         │
+  ◌  ││       Änderungen.                              │
+ [▤] ││     Die Änderungen von /srv/local-example      │
+     ││     waren nicht lesbar: cannot open the        │
+     ││     repository                                 │
+     ││     [ Neu laden (R) ]                          │
      │╰────────────────────────────────────────────────╯
      │      STACK                        DATEIEN  ZUSTAN
      │      ─────────────────────────────────────────── 
      │> [x] ▾ demo-stack                 2        bere…▐
-     │  [x]     demo-stack/.env                   geän…▐
-     │  [x]     demo-stack/compose.yaml           geän…▕
-     │  [ ] ▸ mail-relay                 1        bere…▕
-     │╭─ demo-stack ────────────────────────── bereit ─╮
-     ││ /srv/stacks-example                            │
-─────││ + committet diese Dateien als einen Commit,    │
-  ⚙  ││ pusht ihn bei einem Ordner mit Remote und      │
-  »  │╰────────────────────────────────────────────────╯
+─────│  [x]     demo-stack/.env                   geän…▐
+  ⚙  │  [x]     demo-stack/compose.yaml           geän…▐
+     │  [ ] ▸ mail-relay                 1        bere…▐
+  »  │  [ ] ▸ shop, shop-worker          1        bere…▐
+     │  [ ] ▸ wiki                       1        Lauf…▕
 ─────┴──────────────────────────────────────────────────
              ⠋ Lauf web-shop 19:00:30  ● nicht committet

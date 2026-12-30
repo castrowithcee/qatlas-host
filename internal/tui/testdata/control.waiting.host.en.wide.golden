@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group  way  menu  ⇄ reload  ✕ quit  back                                  ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⟫ Group  ⊤ Way  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                          ↯ Actions  ? Help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││   ▾ ⚠ This control station waits for the admission.                                       │
   ▸ ◈ Backups             ││     This host came with the list of another control station and has not let this one in   │
@@ -8,7 +8,7 @@
   ▸ ▦ Software            ││     Next step: An administrator of the host compares the key of this control station and  │
   ▸ ◌ Network             ││     applies the proposal there under Overview > Proposals. The next query then gets in, R │
   ▸ ▤ Deployment          ││     asks now.                                                                             │
-    ⌖[Control]            ││     [ reload (R) ]                                                                        │
+    ⌖[Control]            ││     [ Reload (R) ]                                                                        │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │  db.example.org:2222                                                                        
                           │                                                                                             

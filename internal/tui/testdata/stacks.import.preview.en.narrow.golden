@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
   ◎  │  ⚠ Does the stack demo-stack go on, into the    ▐
   ▣  │    folder /srv/demo-stack, once you have read   ▐
   ◈  │    what it may do on this host?                 ▐
@@ -19,8 +19,8 @@
      │    The stack stood still while it was exported. ▐
      │    SHA-256 of the file:                         ▐
      │    ababababababababababababababababababababababa▐
-     │    bababababababababab                          ▕
-     │                                                 ▕
+     │    bababababababababab                          ▐
+     │                                                 ▐
      │  WARNING: What the stack may do on this host    ▕
      │    Anyone can make an archive. Read every line  ▕
      │    before you confirm.                          ▕
@@ -35,6 +35,6 @@
      │    command: "sh" "-c" "echo hi"                 ▕
 ─────│    ! web: cap_add NET_ADMIN                     ▕
   ⚙  │                                                 ▕
-  »  │  Images (2)                                     ▕
-─────┴──────────────────────────────────────────────────
-                                                        
+     │  Images (2)                                     ▕
+  »  │    demo/web:1.2: here already                   ▕
+     │    demo/db:9: NOT for this architecture         ▕

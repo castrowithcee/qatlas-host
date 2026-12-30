@@ -73,12 +73,12 @@ func TestSystemActionsShowKeysClicksRunThem(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	m.mouseOn = true
 	screen := m.render()
-	for _, want := range []string{" new user ", " change ", " delete "} {
+	for _, want := range []string{" New user ", " Change ", " Delete "} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the footer lacks %q\n%s", want, screen)
 		}
 	}
-	clickOn(t, m, " new user ")
+	clickOn(t, m, " New user ")
 	if !formOpen(m) {
 		t.Fatalf("a click on New did not open the form the key opens\n%s", m.render())
 	}
@@ -87,13 +87,13 @@ func TestSystemActionsShowKeysClicksRunThem(t *testing.T) {
 	m.mouseOn = true
 	toChangesPage(t, m)
 	readChanges(t, m, f)
-	clickOn(t, m, " undo ")
+	clickOn(t, m, " Undo ")
 	if m.modal == nil {
 		t.Fatalf("a click on Undo did not ask the question enter asks\n%s", m.render())
 	}
 }
 
-func TestSystemFooterGivesWayAtNarrowWidth(t *testing.T) {
+func TestSystemBarWrapsAtNarrowWidth(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, 46, 40)
 	m.setZone(kittui.ZoneSidebar)
 	send(m, "next", "tab")
@@ -101,10 +101,10 @@ func TestSystemFooterGivesWayAtNarrowWidth(t *testing.T) {
 		t.Fatal("the group has no four actions")
 	}
 	screen := m.render()
-	if !strings.Contains(screen, " new group ") {
+	if !strings.Contains(screen, " New group ") {
 		t.Fatalf("the first action does not stay\n%s", screen)
 	}
-	if strings.Contains(screen, " delete ") {
-		t.Fatalf("the last action did not give way\n%s", screen)
+	if !strings.Contains(screen, "Delete") {
+		t.Fatalf("the last action is gone\n%s", screen)
 	}
 }

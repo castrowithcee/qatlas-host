@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ close  run                                           ↯ actions  ⍰ help 
+  ◉  │ ⊗ Close  ✓ Run                                         ↯ Actions  ? Help 
  [◎] │  ⚠ Proposal h-0005 from ben                                              
   ▣  │                                                                          
   ◈  │  Yes goes on to the question that names the number of commands. Nothing  
@@ -15,10 +15,10 @@
      │  Reason of the submitter, as written                                     
      │    > Restart the demo app after the config change.                       
      │                                                                          
-     │  Commands of the submitter, as written                                   
-     │     1. systemctl restart demo-app.service                                
-─────│     2. echo cleanup done                                                 
-  ⚙  │     3. rm -f /var/tmp/demo-cache.tmp                                     
-  »  │                                                                          
+─────│  Commands of the submitter, as written                                   
+  ⚙  │     1. systemctl restart demo-app.service                                
+     │     2. echo cleanup done                                                 
+  »  │     3. rm -f /var/tmp/demo-cache.tmp                                     
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

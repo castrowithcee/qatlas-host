@@ -1,7 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Suchen…                                                               ║e 
- [║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║e 
+ [║ │ ⌕ Suchen…                                                            │ ║  
+  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║  
   ║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.     ║  
   ║   Allgemein        │                                                     ║  
   ║ > Zeitplan         │  Anker                  > 01:00_                   ▐║  
@@ -11,13 +12,12 @@
   ║                    │  Abstand                  2h                       ▐║  
   ║                    │  zwischen zwei Plätzen, 15m bis 8h, etwa 2h        ▕║  
   ║                    │                                                    ▕║  
-  ║                    │  Tage                     sun                      ▕║  
-  ║                    │  daily oder Wochentage wie mon,thu. Gilt für jeden ▕║─╮
+  ║                    │  Tage                     sun                      ▕║─╮
+  ║                    │  daily oder Wochentage wie mon,thu. Gilt für jeden ▕║ │
   ║                    │  Platz                                             ▕║ │
-  ║                    │                                                    ▕║ │
-  ║                    │                                                    ▕║ │
+──║                    │                                                    ▕║ │
   ║                                                                          ║ │
-──║                                                                          ║ │
+  ║                                                                          ║ │
   ║                                                                          ║ │
   ║ esc Schließen                                                            ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ✐ address  zone  menu          ↯ actions  ⍰ help 
-  ◎  │╭─ Webhooks ─────────────────────────── running ─╮
-  ▣  ││ Hooks: 1                                       │
-  ◈  ││ The address is not local and the receiver      │
-  ◷  ││ speaks plain HTTP: a reverse proxy should      │
-  ▦  ││ provide HTTPS.                                 │
-  ◌  │╰────────────────────────────────────────────────╯
->[▤] │                                                  
+  ◉  │ ✎ Address  Zone  ≣ Menu        ↯ Actions  ? Help 
+  ◎  │ ↻ Reload  ✕ Quit                                 
+  ▣  │╭─ Webhooks ─────────────────────────── running ─╮
+  ◈  ││ Hooks: 1                                       │
+  ◷  ││ The address is not local and the receiver      │
+  ▦  ││ speaks plain HTTP: a reverse proxy should      │
+  ◌  ││ provide HTTPS.                                 │
+>[▤] │╰────────────────────────────────────────────────╯
+     │                                                  
      │ Address                                          
      │ 0.0.0.0:8480                                     
      │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
-  »  │                            [ discard ]  [ save ] 
+     │                                                  
+  »  │                                                  
+     │                            [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

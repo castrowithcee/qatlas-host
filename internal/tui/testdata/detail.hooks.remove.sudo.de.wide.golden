@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Modus    automatisch, Webhook                                                             ▐
@@ -32,7 +32,7 @@
                           │╭║ mehr. Das lässt sich nicht rückgängig machen.                ║──────────────────────────╮▐
                           ││║ $ sudo qhost hook remove --yes --output json -- h-a1b2c3d0   ║                          │▐
                           ││║                                                              ║                          │▐
-                          │╰║                              > abbrechen <  [!ja, mit sudo ] ║──────────────────────────╯▐
+                          │╰║                              > Abbrechen <  [!Ja, mit sudo ] ║──────────────────────────╯▐
                           │╭╚══════════════════════════════════════════════════════════════╝──────────────────────────╮▐
                           ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▐
                           ││ arbeitet.                                                                                │▐

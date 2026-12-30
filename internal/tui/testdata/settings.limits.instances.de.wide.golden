@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Instanz  Zone  Menü  ⇄ Neu laden  ✕ Beenden                             ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⊜ Instanz  Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Sicherheit          ││     ⚠ Neue Stacks warten auf deine Entscheidung.                                          │
   ▸ ◈ Backups             ││     12 neue Stacks sind angehalten. Entscheide darüber in Deployment > Stacks.            │
@@ -23,8 +23,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

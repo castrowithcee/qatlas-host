@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
+  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
   ◎  │  Set up Web host                                                         
   ▣  │                                                                          
   ◈  │Choose the reverse proxy and set it up. Saving shows every step and the   
@@ -15,10 +15,10 @@
      │E-mail for Let's Encrypt                                                  
      │ empty                                                                    
      │───────────────────────────────────────────────────────────────────────── 
-     │Read stack labels                                                         
-     │ on                                                                       
-─────│───────────────────────────────────────────────────────────────────────── 
-  ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+─────│Read stack labels                                                         
+  ⚙  │ on                                                                       
+     │───────────────────────────────────────────────────────────────────────── 
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

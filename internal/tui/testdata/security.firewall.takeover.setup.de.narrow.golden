@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──╔═ Host ändern ════════════════════════════════════════════ × ═╗────────
-  ◉  │  ║ ⚠ Firewall von nftables übernehmen, Schritt 1 von 2: ufw mit ║⍰ Hilfe 
+  ◉  │  ║ ⚠ Firewall von nftables übernehmen, Schritt 1 von 2: ufw mit ║? Hilfe 
   ◎  │╭─║   den gezeigten Regeln einschalten?                          ║──────╮▐
 >[▣] ││ ║                                                              ║      │▐
   ◈  ││ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║ritt  │▐
@@ -15,10 +15,10 @@
      ││ ║ Übersicht nennt sie), sonst nimmt Qatlas Host diesen Schritt ║      │▐
      ││ ║ zurück. Die Frist beträgt 10m.                               ║tet s │▕
      ││ ║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║      │▕
-     ││ ║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║      │▕
-     │╰─║ $ ufw --force enable                                         ║──────╯▕
-─────│╭─║ $ systemctl enable --now ufw.service                         ║hmen ─╮▕
-  ⚙  ││ ║                                                              ║      │▕
-  »  ││ ║                              > abbrechen <  [ ja, mit sudo ] ║      │▕
+─────││ ║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║      │▕
+  ⚙  │╰─║ $ ufw --force enable                                         ║──────╯▕
+     │╭─║ $ systemctl enable --now ufw.service                         ║hmen ─╮▕
+  »  ││ ║                                                              ║      │▕
+     ││ ║                              > Abbrechen <  [ Ja, mit sudo ] ║      │▕
 ─────┴──╚══════════════════════════════════════════════════════════════╝────────
                                                             ⠋ Lauf web-shop 0:42

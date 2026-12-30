@@ -15,10 +15,10 @@
   ║ letzter Lauf erfolgreich, gesund.                ║│▕
   ║ Die Fingerabdrücke der Images werden nicht       ║│▕
   ║ verglichen (Einstellung promote.compare_images   ║╯▕
-  ║ ist aus).                                        ║╮▕
+──║ ist aus).                                        ║╮▕
   ║ APP_VERSION: 1.4.2 -> 1.5.0                      ║│▕
-──║                                                  ║│▕
-  ║                 > abbrechen <  [ ja, ausführen ] ║│▕
+  ║                                                  ║│▕
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║│▕
   ╚══════════════════════════════════════════════════╝│▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

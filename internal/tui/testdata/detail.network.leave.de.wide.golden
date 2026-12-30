@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit         ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│  Modus    automatisch                                                                      ▐
@@ -13,7 +13,7 @@
           Update-Regeln  ▐│╰║ getrennt, und das Netz wird entfernt. Der Dienst behält      ║──────────────────────────╯▕
           Backup         ▐│╭║ seine anderen Netze.                                         ║──────────────────────────╮▕
           Compose        ▕││║                                                              ║                          │▕
-          Prüfung        ▕│╰║                             > abbrechen <  [!ja, ausführen ] ║──────────────────────────╯▕
+          Prüfung        ▕│╰║                             > Abbrechen <  [!Ja, ausführen ] ║──────────────────────────╯▕
         Änderungen       ▕│╭╚══════════════════════════════════════════════════════════════╝──────────────────────────╮▕
         Läufe            ▕││ qhost-proxy-demo-stack  Datei von Qatlas Host                                            │▕
         Container        ▕││ Dienste: app                                                                             │▕

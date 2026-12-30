@@ -1,13 +1,13 @@
 [90m◆ Qatlas Host  v1.2.3                                                                                                   [m
 [90m──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────[m
-[90m  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe [m
+[90m  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe [m
 [90m  ▾ ◎ Host                │  Wurzel / srv / media                                                                       [m
-[90m        Benutzer          │ ⌕ motd.txt                                                                                  [m
-[90m        Gruppen           │─────────────────────────────────────────────────────────────────────────────────────────────[m
-[90m        Ordner            │  NAME      GRÖßE  GEÄNDERT          RECHTE     BESITZER                                     [m
-[90m        Vorschläge        │  ──────────────────────────────────────────────────────                                     [m
-[90m        Änderungen        │> motd.txt    9 B  2026-11-02 09:00  rw-r--r--  ada                                          [m
-[90m        Protokoll         │                                                                                             [m
+[90m        Benutzer          │╭───────────────────────────────────────────────────────────────────────────────────────────╮[m
+[90m        Gruppen           ││ ⌕ motd.txt                                                                                │[m
+[90m        Ordner            │╰───────────────────────────────────────────────────────────────────────────────────────────╯[m
+[90m        Vorschläge        │    NAME      GRÖßE  GEÄNDERT          RECHTE     BESITZER                                   [m
+[90m        Änderungen        │    ──────────────────────────────────────────────────────                                   [m
+[90m        Protokoll         │> ▯ motd.txt    9 B  2026-11-02 09:00  rw-r--r--  ada                                        [m
 [90m        Updates           │                                                                                             [m
 [90m        Leitstellen       │                                                                                             [m
 [90m        Dienste           │                                                                                             [m
@@ -21,7 +21,7 @@
 [90m                          │ [m[34m│[m [90mmachen.[m                                                      [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m [90m$ [m[90m[builtin] file-write /srv/media/motd.txt < <content>[m       [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m                                                              [34m│[m[90m                            [m
-[90m                          │ [m[34m│[m                              [1;44m  [m[1;44mabbrechen  [m  [7m  [m[7mja, mit sudo  [m [34m│[m[90m                            [m
+[90m                          │ [m[34m│[m                              [1;44m  [m[1;44mAbbrechen  [m  [7m  [m[7mJa, mit sudo  [m [34m│[m[90m                            [m
 [90m                          │ [m[34m╰──────────────────────────────────────────────────────────────╯[m[90m                            [m
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m

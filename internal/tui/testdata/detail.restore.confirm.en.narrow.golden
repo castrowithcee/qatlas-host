@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │  mode      automatic                            ▐
@@ -14,11 +14,11 @@
   ║ 10-23 03:10                                      ║╮▕
   ║ 11.0 MiB                                         ║│▕
   ║                                                  ║│▕
-  ║                       > cancel <  [!yes, do it ] ║╯▕
-  ╚══════════════════════════════════════════════════╝╮▕
-     ││ APP_VERSION  1.4.2 -> 1.5.0                   │▕
-─────││   source example/app                          │▕
-  ⚙  ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
-  »  ││     Adds a dark theme.                        │▕
+  ║                       > Cancel <  [!Yes, do it ] ║╯▕
+──╚══════════════════════════════════════════════════╝╮▕
+  ⚙  ││ APP_VERSION  1.4.2 -> 1.5.0                   │▕
+     ││   source example/app                          │▕
+  »  ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
+     ││     Adds a dark theme.                        │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

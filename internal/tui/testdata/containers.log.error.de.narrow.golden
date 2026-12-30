@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⌕ Suchen  ► mitlaufen  Zeitraum  Zurück              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  legacy-blog-db-1                                                        
-  ▣  │Noch keine Zeilen.                                                        
-  ◈  │                                                                          
-  ◷  │                                                                          
+  ◉  │ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum                    ↯ Aktionen  ? Hilfe 
+  ◎  │ ‣ Zeilen umbrechen  ◷ Zeitstempel  ⬕ Log speichern  ≣ Menü  ↻ Neu laden  
+  ▣  │ ✕ Beenden  ⇤ Zurück                                                      
+  ◈  │  legacy-blog-db-1                                                        
+  ◷  │Noch keine Zeilen.                                                        
   ▦  │                                                                          
   ◌  │                                                                          
  [▤] │                                                                          
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]  
+     │                                                                          
+  »  │                                                                          
+     │[ Mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]  
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

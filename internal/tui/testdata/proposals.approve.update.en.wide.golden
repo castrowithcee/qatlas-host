@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
   ▸ ◎ Host                │  ⚠ Why proposed: “The new major version fixes the export we need.” Approve proposal p-0030  
   ▸ ▣ Security            │    and update the stack demo-stack to this version?                                         
   ▸ ◈ Backups             │                                                                                             

@@ -60,7 +60,7 @@ func TestHoverHighlightsAndTheTooltipNamesEffectAndKey(t *testing.T) {
 		t.Fatal("no time for a tooltip")
 	}
 	m.Update(cmd())
-	if shown := ansi.Strip(m.View().Content); shown == ansi.Strip(before) || !strings.Contains(shown, "[?]") {
+	if shown := ansi.Strip(m.View().Content); shown == ansi.Strip(before) || !strings.Contains(shown, "│ ? ") {
 		t.Fatalf("the tooltip names no key:\n%s", shown)
 	}
 }

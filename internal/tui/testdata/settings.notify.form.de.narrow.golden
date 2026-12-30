@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Benachrichtigungen 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Umschalten  verwerfen        ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ Umschalten  ⇤ Verwerfen      ↯ Aktionen  ? Hilfe 
   ◎  │  Benachrichtigungskanal anlegen                  
   ▣  │                                                  
   ◈  │Ereignisse                                       ▕
@@ -15,10 +15,10 @@
      │  [ ] recurring-failure (wiederkehrend)          ▐
      │  [ ] proposal-submitted (Vorschlag)             ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-     │Leertaste hakt an. Nichts angehakt heißt alle    ▐
-     │außer proposal-submitted                         ▐
-─────│                                                  
-  ⚙  │● noch nicht gespeichert                          
-  »  │                      [ Verwerfen ]  [ speichern ]
+─────│Leertaste hakt an. Nichts angehakt heißt alle    ▐
+  ⚙  │außer proposal-submitted                         ▐
+     │                                                  
+  »  │● noch nicht gespeichert                          
+     │                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

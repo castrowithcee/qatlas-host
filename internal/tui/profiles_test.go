@@ -89,7 +89,7 @@ func TestProfilesPageWithoutAssignmentOffersOnlyToAssign(t *testing.T) {
 
 func TestProfilesPageShowsAProfileThatDoesNotFitAndStillAllowsRemoving(t *testing.T) {
 	m, _, _ := profileModel(t, i18n.English, map[profile.Layer]string{profile.LayerRole: "format: 1\nunknown: 1\n"})
-	contains(t, m, "cannot be merged", "role profile does not fit", "Role: profile assigned", "remove")
+	contains(t, m, "cannot be merged", "role profile does not fit", "Role: profile assigned", "Remove")
 }
 
 func TestProfilesAssignAsksWithTheCommandAndSendsTheFile(t *testing.T) {

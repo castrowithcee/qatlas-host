@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Host › Ordner                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✐ bearbeiten  + Neu  ✎ Umbenennen  Zurück            ↯ Aktionen  ⍰ Hilfe 
- [◎] │  Wurzel / etc                                                            
-  ▣  │  NAME                         GRÖßE  GEÄNDERT          RECHTE            
-  ◈  │  ───────────────────────────────────────────────────────────────         
-  ◷  │> demo-app/                           2026-11-02 09:00  rwxr-xr-x         
-  ▦  │  hosts                         20 B  2026-11-02 09:00  rw-r--r--         
-  ◌  │  motd -> /srv/media/motd.txt         2026-11-02 09:00  rwxrwxrwx         
-  ▤  │  secret-demo                   21 B  2026-11-02 09:00  rw-------         
-     │  vault-demo/                         2026-11-02 09:00  rwx------         
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
+  ◉  │ ✎ Bearbeiten  + Neu  ✐ Umbenennen  ❐ Kopieren        ↯ Aktionen  ? Hilfe 
+ [◎] │ ⌫ Löschen  i Rechte  Öffnen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden    
+  ▣  │ ⇤ Zurück                                                                 
+  ◈  │  Wurzel / etc                                                            
+  ◷  │    NAME                         GRÖßE  GEÄNDERT          RECHTE          
+  ▦  │    ───────────────────────────────────────────────────────────────       
+  ◌  │> ▱ demo-app/                           2026-11-02 09:00  rwxr-xr-x       
+  ▤  │  ▯ hosts                         20 B  2026-11-02 09:00  rw-r--r--       
+     │  ▯ motd -> /srv/media/motd.txt         2026-11-02 09:00  rwxrwxrwx       
+     │  ▯ secret-demo                   21 B  2026-11-02 09:00  rw-------       
+     │  ▱ vault-demo/                         2026-11-02 09:00  rwx------       
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

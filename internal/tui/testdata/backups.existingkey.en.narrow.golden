@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Backups › Targets                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                ↯ actions  ⍰ help 
+  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
   ◎  │  Key of the repository of old                                            
   ▣  │                                                                          
  [◈] │Type the key of the backups you saved when the repository was made.       
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │                                                    [ discard ]  [ save ] 
+     │                                                                          
+  »  │                                                                          
+     │                                                    [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:00

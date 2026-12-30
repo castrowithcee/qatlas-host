@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
   ▣  │      ─────────────────────────────────────────── 
   ◈  │  [ ] demo-stack   1.4.2    1.5.0      depl…  1 … 
@@ -12,13 +12,13 @@
   ║ back if the run already changed it, and its data ║  
   ║ is restored from the backup of the run.          ║  
   ║                                                  ║  
-  ║                       > cancel <  [!yes, do it ] ║  
+  ║                       > Cancel <  [!Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
      │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

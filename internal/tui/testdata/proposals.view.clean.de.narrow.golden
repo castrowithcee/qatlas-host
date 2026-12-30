@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Speicher aufräumen                                               p-0040▐
-  ▣  │                                                                         ▐
-  ◈  │  Begründung: disk is filling up                                         ▐
-  ◷  │                                                                         ▐
-  ▦  │  von          ana (1001)                                                ▐
-  ◌  │  eingereicht  10-30 15:00                                               ▐
- [▤] │  läuft ab     11-13 15:00                                               ▐
+  ◉  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ◎  │ ✕ Beenden  ⇤ Zurück                                                      
+  ▣  │  Speicher aufräumen                                               p-0040▐
+  ◈  │                                                                         ▐
+  ◷  │  Begründung: disk is filling up                                         ▐
+  ▦  │                                                                         ▐
+  ◌  │  von          ana (1001)                                                ▐
+ [▤] │  eingereicht  10-30 15:00                                               ▐
+     │  läuft ab     11-13 15:00                                               ▐
      │  Zustand      offen                                                     ▐
      │                                                                         ▐
      │  Vorgeschlagen                                                          ▐
      │    Kein weiterer Inhalt: Der Vorschlag bittet darum, die abgelaufenen   ▐
      │    Daten des Deploy-Dienstes dieser Engine zu löschen.                  ▐
      │                                                                         ▐
-     │  Wirkung bei Anwendung jetzt                                            ▐
-     │    Abgelaufene Protokolle und Verlaufseinträge des Deploy-Dienstes      ▐
-     │    dieser Engine (Aktionsprotokoll, Dienstprotokoll, Zwischenspeicher   ▐
-─────│    der Release-Notes) werden endgültig gelöscht, so wie jeder Speicher  ▐
-  ⚙  │    sie bei seinem nächsten Schreiben selbst löschen würde. Einträge     ▕
-  »  │    innerhalb ihrer Aufbewahrung bleiben. Ein gelöschter Eintrag lässt   ▕
+─────│  Wirkung bei Anwendung jetzt                                            ▐
+  ⚙  │    Abgelaufene Protokolle und Verlaufseinträge des Deploy-Dienstes      ▐
+     │    dieser Engine (Aktionsprotokoll, Dienstprotokoll, Zwischenspeicher   ▕
+  »  │    der Release-Notes) werden endgültig gelöscht, so wie jeder Speicher  ▕
+     │    sie bei seinem nächsten Schreiben selbst löschen würde. Einträge     ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

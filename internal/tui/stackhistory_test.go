@@ -60,7 +60,7 @@ func TestHistoryOpensFromTheBrowser(t *testing.T) {
 	m.euid, m.mouseOn = func() int { return 1000 }, true
 	fakeStackFiles(m)
 	send(m, "up", "I")
-	contains(t, m, "history")
+	contains(t, m, "History")
 	send(m, "h")
 	if m.shownHistory() == nil {
 		t.Fatalf("@ in the browser did not open the history:\n%s", m.render())

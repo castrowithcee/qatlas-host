@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard  back                                  ↯ actions  ⍰ help 
+  ◉  │ Choose  ⇤ Discard  ⇤ Back                              ↯ Actions  ? Help 
   ◎  │  Adopt a foreign project                                                 
   ▣  │                                                                          
   ◈  │Take over as                                                              
@@ -31,10 +31,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │                                                    [ discard ]  [ save ] 
+     │                                                                          
+  »  │                                                                          
+     │                                                    [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

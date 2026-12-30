@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + add  ⇄ reload  close         ↯ actions  ⍰ help 
-  ◎  │Settings                                        × 
-  ▣  │ ⌕ Search…                                        
-  ◈  │───────────────────────────────────────────────── 
-  ◷  │  ‹+1 General Schedule(Host channels)Storage Areas
-  ▦  │                                                  
-  ◌  │[ add ]  [ vault ]                                
+  ◉  │ + Add  ↻ Reload  ⌕ Search      ↯ Actions  ? Help 
+  ◎  │ ⎈ Vault  ⇤ Close                                 
+  ▣  │Settings                                        × 
+  ◈  │╭───────────────────────────────────────────────╮ 
+  ◷  ││ ⌕ Search…                                     │ 
+  ▦  │╰───────────────────────────────────────────────╯ 
+  ◌  │  ‹+1 General Schedule(Host channels)Storage Areas
  [▤] │                                                  
+     │[ Add ]  [ Vault ]                                
+     │                                                  
      │  Vault: open. It encrypts the credentials of the 
      │  host and opens by itself after a restart.       
      │  No notification channels. n adds one.           
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

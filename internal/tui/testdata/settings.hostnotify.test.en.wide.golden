@@ -1,17 +1,17 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
-  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▣ Secu║   Appearance       │ [ add ]  [ edit ]  [ send test ]  [ remove ]  [ vault ]                     ║          
-  ▸ ◈ Back║   General          │                                                                             ║          
-  ▸ ◷ Moni║   Schedule         │   Vault: open. It encrypts the credentials of the host and opens by itself  ║          
-  ▸ ▦ Soft║ > Host channels    │   after a restart.                                                          ║          
-  ▸ ◌ Netw║   Storage       ╔═ Notifications ══════════════════════════════════════════ × ═╗                 ║          
-  ▾ ▤ Depl║   Areas         ║ ⚠ Send a test message through host-hook?                     ║                 ║          
-       [St║                 ║                                                              ║                 ║          
+  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◈ Back║   Appearance       │ [ Add ]  [ Edit ]  [ Send test ]  [ Remove ]  [ Vault ]                     ║          
+  ▸ ◷ Moni║   General          │                                                                             ║          
+  ▸ ▦ Soft║   Schedule         │   Vault: open. It encrypts the credentials of the host and opens by itself  ║          
+  ▸ ◌ Netw║ > Host channels ╔═ Notifications ══════════════════════════════════════════ × ═╗                 ║          
+  ▾ ▤ Depl║   Storage       ║ ⚠ Send a test message through host-hook?                     ║                 ║          
+       [St║   Areas         ║                                                              ║                 ║          
         Ch║                 ║ One short message is sent to the channel, without retries.   ║                 ║          
         Ru║                 ║                                                              ║                 ║          
-        Co║                 ║                                   > cancel <  [ yes, do it ] ║                 ║          
+        Co║                 ║                                   > Cancel <  [ Yes, do it ] ║                 ║          
         Pr║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
         Cr║                    │                                                                             ║          
         Ma║                    │                                                                             ║          

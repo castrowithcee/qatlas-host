@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⇩ install updates  recipe  ⇄ restart a service  ⇄ restart stack  back     ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭─ Permissions ────────────────────────────────────────────────────────────────────────────╮▕
-  ▸ ▣ Security            ││ These run directly, without an approval on the host. Everything else becomes a proposal. │▕
+  ▸ ◉ Overview            │ ⇩ Install updates  ⬘ Recipe  ⇄ Restart a service  ⇄ Restart stack         ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ⇩ Update stack  ➤ Deploy stack  ⊗ Withdraw  ⟫ Group  ⊤ Way  ➤ Send a profile  ◉ Show keys   
+  ▸ ▣ Security            │ ⇰ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
   ▸ ◈ Backups             ││ services  restart services                                                               │▕
   ▸ ◷ Monitoring          ││ updates   refresh the package list                                                       │▕
   ▸ ▦ Software            ││           install all updates                                                            │▕
@@ -23,8 +23,8 @@
                           ││   restarts it.                                                                           │▕
                           ││ 10-28 09:03  done: Install the security updates                                          │▕
                           ││   There was nothing to do.                                                               │▕
-                          ││ 10-28 09:02  done: Install the recipe caddy (acme-email=)                                │▐
-                          ││   It needs 80/tcp, 443/tcp open on the host. No port was opened, an administrator there  │▐
+                          ││ 10-28 09:02  done: Install the recipe caddy (acme-email=)                                │▕
+                          ││   It needs 80/tcp, 443/tcp open on the host. No port was opened, an administrator there  │▕
                           ││   does that.                                                                             │▐
                           ││ 10-28 09:01  failed: Set up the recipe caddy (acme-email=)                               │▐
                           ││   A file it would write was changed by hand on the host, so nothing was changed. An      │▐

@@ -1,22 +1,23 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ switch on  browse  restore files  restore stack  compare  back            ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││   ▾ ✗ The last backup failed.                                                             │
-  ▾ ◈ Backups             ││     Last run: failed at 2026-03-04 10:00 after 31s in the step backup                     │
-        Targets           ││     Error: repository is locked, the target /mnt/backup/restic is not reachable           │
-       [Regular backup]   ││     [ run now (B) ]                                                                       │
-        Restore a host    │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Monitoring          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▦ Software            ││   ▸ ✗ The weekly check of the backup failed.                                              │
-  ▸ ◌ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▤ Deployment          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◉ Overview            │ ✚ Switch on  ◿ Browse  Restore files  Restore stack  ∓ Compare            ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ► Run now  ⊖ Switch off  ⇪ Export  ⇓ Import file  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back          
+  ▸ ▣ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▾ ◈ Backups             ││   ▾ ✗ The last backup failed.                                                             │
+        Targets           ││     Last run: failed at 2026-03-04 10:00 after 31s in the step backup                     │
+       [Regular backup]   ││     Error: repository is locked, the target /mnt/backup/restic is not reachable           │
+        Restore a host    ││     [ Run now (B) ]                                                                       │
+  ▸ ◷ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◌ Network             ││   ▸ ✗ The weekly check of the backup failed.                                              │
+  ▸ ▤ Deployment          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
                           ││   ▸ ⚠ The regular backup needs your attention.                                            │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │╭───────────────────────────────────────────────────────────────────────────────────────────╮
                           ││     ⚠ The list of snapshots is old.                                                       │
                           ││     The list was not refreshed by the last run: the repository cannot be opened           │
-                          ││     [ run now (B) ]                                                                       │
+                          ││     [ Run now (B) ]                                                                       │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │╭─ Regular backup ──────────────────────────────────────────────────────────── switched on ─╮
                           ││ Target: disk (restic)                                                                     │
@@ -30,7 +31,6 @@
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │                                                                                             
                           │  Snapshots as the last run saw them, at 2026-03-04 01:00                                    
-                          │  Scope, exceptions and retention (7 daily, 4 weekly and 12 monthly snapshots at first)      
                           │  SNAPSHOT  TIME              SIZE      NEW DATA                                             
                           │  ───────────────────────────────────────────────                                            
 ──────────────────────────│> a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                                            

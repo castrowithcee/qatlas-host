@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + hinzufügen  ✐ ändern  entfernen  fertig            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ⇤ Fertig        ↯ Aktionen  ? Hilfe 
   ◎  │  Tag-Filter                                                              
   ▣  │  Nur Tags, die zum Muster passen, werden als Update der Variable         
   ◈  │  angeboten.                                                              
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

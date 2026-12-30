@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │╭─ Regular backup ──────────────────────────────────────────────────────────── switched on ─╮
   ▸ ▣ Security            ││ Target: disk (restic)                                                                     │
   ▾ ◈ Backups             ││ Time: sun 01:00 UTC (the backup place of the schedule)                                    │
@@ -22,7 +22,7 @@
                           │ ║ page once it has ended. Reload the page to read it again.    ║                            
                           │ ║ $ systemctl start --no-block -- qhost-backup.service         ║                            
                           │>║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

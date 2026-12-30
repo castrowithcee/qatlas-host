@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ mark known  ✐ automatic reaction  ⌕ search  menu  ⇄ reload  ✕ quit  back  ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  TIME              WHAT HAPPENED           USER   FROM OR DETAIL           KNOWN PLACE      
-  ▾ ▣ Security            │  ─────────────────────────────────────────────────────────────────────────────────────      
-        Assessment        │> 2026-10-30 09:05  many failed logins             203.0.113.9 12 attempts  no               
-        SSH               │  2026-10-30 08:40  login from a new place  ben    198.51.100.7             no               
-        Firewall          │  2026-10-29 17:02  new open port                  tcp/8443                                  
-          Rules and ports │  2026-10-28 07:30  login from a new place  alice  192.0.2.44               yes              
-          Blocked addres… │                                                                                             
+  ▸ ◉ Overview            │ ✓ Mark known  ✎ Automatic reaction  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit    ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ⇤ Back                                                                                      
+  ▾ ▣ Security            │  TIME              WHAT HAPPENED           USER   FROM OR DETAIL           KNOWN PLACE      
+        Assessment        │  ─────────────────────────────────────────────────────────────────────────────────────      
+        SSH               │> 2026-10-30 09:05  many failed logins             203.0.113.9 12 attempts  no               
+        Firewall          │  2026-10-30 08:40  login from a new place  ben    198.51.100.7             no               
+          Rules and ports │  2026-10-29 17:02  new open port                  tcp/8443                                  
+          Blocked addres… │  2026-10-28 07:30  login from a new place  alice  192.0.2.44               yes              
        [Unusual activity] │                                                                                             
         First setup       │                                                                                             
   ▸ ◈ Backups             │                                                                                             

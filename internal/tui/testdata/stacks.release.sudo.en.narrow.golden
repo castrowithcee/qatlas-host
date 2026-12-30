@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │          STACK                    CURRENT  AVAILA
   ▣  │          ─────────────────────────────────────── 
   ◈  │> ▾ [ ] ■ /srv/stacks-example (6)  clone        … 
@@ -14,11 +14,11 @@
   ║ $ sudo qhost source remove --yes --output json   ║  
   ║   -- /srv/stacks-example                         ║  
   ║                                                  ║  
-  ║                   > cancel <  [ yes, with sudo ] ║  
-  ╚══════════════════════════════════════════════════╝  
-     │╭─ /srv/stacks-example ──────────────────────────╮
-─────││ address: ssh://git.example.test/ops/stacks.git │
-  ⚙  ││ last poll: Fri 2026-10-30 14:30                │
-  »  │╰────────────────────────────────────────────────╯
+  ║                   > Cancel <  [ Yes, with sudo ] ║  
+──╚══════════════════════════════════════════════════╝  
+  ⚙  │╭─ /srv/stacks-example ──────────────────────────╮
+     ││ address: ssh://git.example.test/ops/stacks.git │
+  »  ││ last poll: Fri 2026-10-30 14:30                │
+     │╰────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

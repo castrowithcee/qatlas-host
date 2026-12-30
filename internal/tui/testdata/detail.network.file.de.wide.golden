@@ -1,29 +1,33 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
-  ▸ ◷ Überwachung         │  Zustand  deployt                                                                          ▐
-  ▸ ▦ Software            │  Befunde  1 Warnung                                                                        ▐
+  ▸ ◉ Übersicht           │ ▯ Log  ⇩ Update  Zurück auf Stand davor  ⌫ Einstellungen entfernen      ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⌕ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ▣ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien           
+  ▸ ◈ Backups             │ ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ◛ Netz beitreten  ⊖ Beitritt beenden                
+  ▸ ◷ Überwachung         │ Alle einklappen  Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                  
+  ▸ ▦ Software            │  demo-stack                                                                                ▐
   ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
-        Stacks            ││ APP_VERSION  example/app                                                                 │▐
-         [Übersicht]      ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
-          Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-          Backup          │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
-          Compose         ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
-          Prüfung         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Änderungen        │╭─ Netz ───────────────────────────────────────────────────────────────────────────────────╮▐
-        Läufe             ││ qhost-proxy-demo-stack  Datei von Qatlas Host                                            │▐
-        Container         ││ Dienste: app                                                                             │▐
-        Vorschläge        ││ Datei: /var/lib/qhost/join/demo-stack.yaml                                               │▐
-        Zugangsdaten      ││ Um den Beitritt stattdessen in der Compose-Datei zu halten, diese Zeilen dort einfügen:  │▐
-        Wartungsfenster   ││   services:                                                                              │▐
-        Benachrichtigung… ││     app:                                                                                 │▐
-        Webhooks          ││       networks:                                                                          │▐
-        Backups           ││         - qhost-proxy-demo-stack                                                         │▐
-        Limits            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+  ▾ ▤ Deployment          │  Modus    automatisch                                                                      ▐
+        Stacks            │  Zustand  deployt                                                                          ▐
+         [Übersicht]      │  Befunde  1 Warnung                                                                        ▐
+          Update-Regeln   │                                                                                            ▐
+          Backup          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+          Compose         ││ APP_VERSION  example/app                                                                 │▐
+          Prüfung         ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
+        Änderungen        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Läufe             │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
+        Container         ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
+        Vorschläge        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Zugangsdaten      │╭─ Netz ───────────────────────────────────────────────────────────────────────────────────╮▐
+        Wartungsfenster   ││ qhost-proxy-demo-stack  Datei von Qatlas Host                                            │▐
+        Benachrichtigung… ││ Dienste: app                                                                             │▐
+        Webhooks          ││ Datei: /var/lib/qhost/join/demo-stack.yaml                                               │▐
+        Backups           ││ Um den Beitritt stattdessen in der Compose-Datei zu halten, diese Zeilen dort einfügen:  │▐
+        Limits            ││   services:                                                                              │▐
+                          ││     app:                                                                                 │▕
+                          ││       networks:                                                                          │▕
+                          ││         - qhost-proxy-demo-stack                                                         │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
                           ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
                           ││   Quelle example/app                                                                     │▕
@@ -36,12 +40,8 @@
                           ││   mehr unter https://example.invalid/app/releases                                        │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ API_SIGNING_KEY                                                                          │▕
-                          ││ DB_PASSWORD                                                                              │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
-──────────────────────────││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
-    ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  « Einklappen            │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────││ API_SIGNING_KEY                                                                          │▕
+    ⚙ Einstellungen       ││ DB_PASSWORD                                                                              │▕
+  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

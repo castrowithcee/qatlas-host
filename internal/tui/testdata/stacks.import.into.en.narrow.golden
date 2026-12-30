@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
   ◎  │  ⚠ Does the stack demo-stack go on, into the    ▐
   ▣  │    folder /srv/stacks-example/demo-stack, once  ▐
   ◈  │    you have read what it may do on this host?   ▐
@@ -31,10 +31,10 @@
      │    !! web mounts /var/run/docker.sock, which    ▕
      │    reaches the socket of the container engine   ▕
      │    (full control over this host)                ▕
-     │    ! db mounts the folder /etc/hosts of this    ▕
-     │    host (read-only)                             ▕
-─────│    ! The setting backup.command runs this       ▕
-  ⚙  │    command: "sh" "-c" "echo hi"                 ▕
-  »  │    ! web: cap_add NET_ADMIN                     ▕
+─────│    ! db mounts the folder /etc/hosts of this    ▕
+  ⚙  │    host (read-only)                             ▕
+     │    ! The setting backup.command runs this       ▕
+  »  │    command: "sh" "-c" "echo hi"                 ▕
+     │    ! web: cap_add NET_ADMIN                     ▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

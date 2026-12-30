@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Details  ⌕ Suchen  markieren  ⇩ update  ➤ deploy  ⌕ Registries prüfen   ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
-  ▸ ▣ Sich╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗         ║
-  ▸ ◈ Back║  ⌕ Suchen…                                                                                       ║         ║
-  ▸ ◷ Über║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║═════════╝
-  ▸ ▦ Soft║   Aussehen         │ [ aufräumen ]                                                               ║─────────╮
-  ▸ ◌ Netz║   Allgemein        │                                                                             ║         │
-  ▾ ▤ Depl║   Zeitplan         │       NAME                             GRÖßE  AUFBEWAHRUNG                  ║         │
-       [St║   Host-Kanäle      │       ─────────────────────────────────────────────────────                 ║─────────╯
-        Än║ > Speicher         │   ▾ Host                                                                    ║          
-        Lä║   Bereiche         │ >     Usage history                  3.0 MiB  365d                          ║          
-        Co║                    │   ▾ Deploy rootless:alice                                                   ║          
-        Vo║                    │       Orders of control stations  1023.0 KiB  1000 Einträge                 ║          
-        Zu║                    │       Stack handovers                   10 B  eigene Regel                  ║          
-        Wa║                    │                                                                             ║          
+  ▸ ◉ Übersicht           │ Details  ⌕ Suchen  Markieren  ⇩ Update  ➤ Deploy  ⌕ Registries prüfen   ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⌕ Alle prüfen  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden                       
+  ▸ ▣ Sich╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗═════════╗
+  ▸ ◈ Back║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║         ║
+  ▸ ◷ Über║ │ ⌕ Suchen…                                                                                    │ ║         ║
+  ▸ ▦ Soft║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║═════════╝
+  ▸ ◌ Netz║   Aussehen         │ [ Aufräumen ]                                                               ║─────────╮
+  ▾ ▤ Depl║   Allgemein        │                                                                             ║         │
+       [St║   Zeitplan         │       NAME                             GRÖßE  AUFBEWAHRUNG                  ║         │
+        Än║   Host-Kanäle      │       ─────────────────────────────────────────────────────                 ║─────────╯
+        Lä║ > Speicher         │   ▾ Host                                                                    ║          
+        Co║   Bereiche         │ >     Usage history                  3.0 MiB  365d                          ║          
+        Vo║                    │   ▾ Deploy rootless:alice                                                   ║          
+        Zu║                    │       Orders of control stations  1023.0 KiB  1000 Einträge                 ║          
+        Wa║                    │       Stack handovers                   10 B  eigene Regel                  ║          
         Be║                    │                                                                             ║          
         We║                    │                                                                             ║          
         Ba║                    │                                                                             ║          

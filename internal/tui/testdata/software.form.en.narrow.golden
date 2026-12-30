@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                ↯ actions  ⍰ help 
+  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
   ◎  │  Settings of Test tool                                                   
   ▣  │                                                                          
   ◈  │Test tool is set up with these settings. Saving shows what changes and    
@@ -15,10 +15,10 @@
      │ quiet                                                                 ▾  
      │───────────────────────────────────────────────────────────────────────── 
      │Token                                                                     
-     │ empty                                                                    
-     │───────────────────────────────────────────────────────────────────────── 
-─────│                                                                          
-  ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+─────│ empty                                                                    
+  ⚙  │───────────────────────────────────────────────────────────────────────── 
+     │                                                                          
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

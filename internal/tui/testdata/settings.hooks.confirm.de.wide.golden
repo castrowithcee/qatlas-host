@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│╭─ Webhooks ──────────────────────────────────────────────────────────────────────── läuft ─╮
   ▸ ▣ Sicherheit         ▐││ Hooks: 2                                                                                  │
   ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -13,12 +13,12 @@
         Läufe            ▐│ ║ sollte HTTPS bieten.                                         ║                            
         Container        ▐│ ║ Adresse: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
         Vorschläge       ▐│ ║                                                              ║                            
-        Zugangsdaten     ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Zugangsdaten     ▐│ ║                             > Abbrechen <  [ Ja, ausführen ] ║                            
         Wartungsfenster  ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Benachrichtigung…▕│                                                                                             
        [Webhooks]        ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+  « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

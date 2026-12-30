@@ -1,13 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Übersicht › Übersicht           
 ─────┬──────────────────────────────────────────────────
- [◉] │ öffnen  Menü  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Host ───────────────────────────────────────────
-  ▣  │> Host-Dienst       erreichbar                    
-  ◈  │  Sicherheit ─────────────────────────────────────
-  ◷  │  Einbruchsverdach  ⚠ deploy von 203.0.113.9      
-  ▦  │  t                                               
-  ◌  │  Überwachung ────────────────────────────────────
-  ▤  │╭─ CPU ─────────────────╮ ╭─ Last ───────────────╮
+ [◉] │ Öffnen  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
+  ◎  │ ✕ Beenden  ⇤ Zurück                              
+  ▣  │  Host ───────────────────────────────────────────
+  ◈  │> Host-Dienst       erreichbar                    
+  ◷  │  Sicherheit ─────────────────────────────────────
+  ▦  │  Einbruchsverdach  ⚠ deploy von 203.0.113.9      
+  ◌  │  t                                               
+  ▤  │  Offene Funde      ⚠ 5                           
+     │  Überwachung ────────────────────────────────────
+     │╭─ CPU ─────────────────╮ ╭─ Last ───────────────╮
      ││         42 %          │ │         1.00         │
      ││                       │ │       4 Kerne        │
      │╰───────────────────────╯ ╰──────────────────────╯
@@ -29,12 +31,10 @@
      │╭─ Updates ─────────────╮ ╭─ Nicht gesund ───────╮
      ││           2           │ │          0           │
      │╰───────────────────────╯ ╰──────────────────────╯
-     │╭─ Vorschläge ───────────────────────────────────╮
-     ││                       0                        │
+─────│╭─ Vorschläge ───────────────────────────────────╮
+  ⚙  ││                       0                        │
      │╰────────────────────────────────────────────────╯
-     │  Dienste                                         
-─────│  Deploy-Dienst     erreichbar                    
-  ⚙  │  Hinweise                                        
-  »  │  photo-album       Rollback                      
+  »  │  Hinweise                                        
+     │  photo-album       Rollback                      
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -64,7 +64,7 @@ func TestChannelViewShowsEveryFieldInFullAndNoSecret(t *testing.T) {
 			t.Fatalf("the view lacks %q:\n%s", want, all.String())
 		}
 	}
-	contains(t, m, "approve", "reject")
+	contains(t, m, "Approve", "Reject")
 	if len(b.proposalActs) != 0 || b.called("notifications") < 1 {
 		t.Fatalf("calls %v, notification reads %d", b.proposalActs, b.called("notifications"))
 	}
@@ -73,7 +73,7 @@ func TestChannelViewShowsEveryFieldInFullAndNoSecret(t *testing.T) {
 func TestChannelViewWithoutRootReadsAndOffersTheKeys(t *testing.T) {
 	b := channelBackend()
 	m := proposalOpen(t, b, false, channelHookRow)
-	contains(t, m, "notification channel", "deploy-hook", "No channel of this name exists now", "approve", "reject")
+	contains(t, m, "notification channel", "deploy-hook", "No channel of this name exists now", "Approve", "Reject")
 }
 
 func TestChannelApproveAsksForTheSecretsThenAddsAndKeepsTheResult(t *testing.T) {
@@ -139,7 +139,7 @@ func TestChannelOfAnExistingNameCannotBeApproved(t *testing.T) {
 	b := channelBackend()
 	b.notify = append(b.notify, control.NotifyChannelInfo{Name: "deploy-hook", Type: control.NotifySlack})
 	m := proposalOpen(t, b, true, channelHookRow)
-	contains(t, m, "A channel named deploy-hook exists now", "reject")
+	contains(t, m, "A channel named deploy-hook exists now", "Reject")
 	if strings.Contains(m.render(), "y approve") {
 		t.Fatal("approve offered")
 	}

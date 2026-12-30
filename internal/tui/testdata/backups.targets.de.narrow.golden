@@ -1,15 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Ziele                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Ziel hinzufügen  ⌖ prüfen  Stände  Zurück          ↯ Aktionen  ⍰ Hilfe 
-  ◎  │                                                                          
-  ▣  │  NAME     ART     WERKZEUG  REPOSITORY           ANMELDUNG  VERWAHRT VON 
- [◈] │  ─────────────────────────────────────────────────────────────────────── 
-  ◷  │> disk     Ordner  restic    /mnt/backup/restic   keine      -            
-  ▦  │  offsite  SFTP    restic    sftp:u100@192.0.2.…  Passwort   -            
-  ◌  │                                                                          
-  ▤  │                                                                          
-     │                                                                          
-     │                                                                          
+  ◉  │ + Ziel hinzufügen  ⨀ Prüfen  ⇈ Stände                ↯ Aktionen  ? Hilfe 
+  ◎  │ ◉ Schlüssel zeigen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden  ✕ Beenden          
+  ▣  │ ⇤ Zurück                                                                 
+ [◈] │                                                                          
+  ◷  │  NAME     ART     WERKZEUG  REPOSITORY           ANMELDUNG  VERWAHRT VON 
+  ▦  │  ─────────────────────────────────────────────────────────────────────── 
+  ◌  │> disk     Ordner  restic    /mnt/backup/restic   keine      -            
+  ▤  │  offsite  SFTP    restic    sftp:u100@192.0.2.…  Passwort   -            
      │                                                                          
      │                                                                          
      │                                                                          
@@ -19,6 +17,8 @@
      │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

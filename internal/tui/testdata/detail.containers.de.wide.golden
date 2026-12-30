@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
-  ▸ ◷ Überwachung         │  Zustand  deployt                                                                          ▐
-  ▸ ▦ Software            │  Befunde  1 Warnung                                                                        ▐
+  ▸ ◉ Übersicht           │ ▯ Log  ⇩ Update  Zurück auf Stand davor  ⌫ Einstellungen entfernen      ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⌕ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ▣ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien           
+  ▸ ◈ Backups             │ ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen  Alle ausklappen  ≣ Menü            
+  ▸ ◷ Überwachung         │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ▦ Software            │  demo-stack                                                                                ▐
   ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
-        Stacks            ││ APP_VERSION  example/app                                                                 │▐
-         [Übersicht]      ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
-          Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-          Backup          │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
-          Compose         ││ demo-stack-app-1  ok                                                                     │▐
-          Prüfung         ││   example.invalid/app:1.4.2  3h2m                                                        │▐
-        Änderungen        ││   kein Healthcheck                                                                       │▐
-        Läufe             ││ demo-stack-db-1  ungesund                                                                │▐
-        Container         ││   example.invalid/db:16  1m                                                              │▐
-        Vorschläge        ││   Kommando: pg_isready -h localhost                                                      │▐
-        Zugangsdaten      ││   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: localhost:5432 - no response        │▕
-        Wartungsfenster   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-        Benachrichtigung… │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
-        Webhooks          ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
-        Backups           ││   Quelle example/app                                                                     │▕
-        Limits            ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
+  ▾ ▤ Deployment          │  Modus    automatisch                                                                      ▐
+        Stacks            │  Zustand  deployt                                                                          ▐
+         [Übersicht]      │  Befunde  1 Warnung                                                                        ▐
+          Update-Regeln   │                                                                                            ▐
+          Backup          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+          Compose         ││ APP_VERSION  example/app                                                                 │▐
+          Prüfung         ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
+        Änderungen        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Läufe             │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
+        Container         ││ demo-stack-app-1  ok                                                                     │▐
+        Vorschläge        ││   example.invalid/app:1.4.2  3h2m                                                        │▐
+        Zugangsdaten      ││   kein Healthcheck                                                                       │▕
+        Wartungsfenster   ││ demo-stack-db-1  ungesund                                                                │▕
+        Benachrichtigung… ││   example.invalid/db:16  1m                                                              │▕
+        Webhooks          ││   Kommando: pg_isready -h localhost                                                      │▕
+        Backups           ││   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: localhost:5432 - no response        │▕
+        Limits            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
+                          ││   Quelle example/app                                                                     │▕
+                          ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
                           ││     Adds a dark theme.                                                                   │▕
                           ││                                                                                          │▕
                           ││     - faster start                                                                       │▕
                           ││     - fixes the upload limit                                                             │▕
                           ││   ▸ 1.4.3  2026-10-20                                                                    │▕
-                          ││   mehr unter https://example.invalid/app/releases                                        │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ API_SIGNING_KEY                                                                          │▕
-──────────────────────────││ DB_PASSWORD                                                                              │▕
+──────────────────────────││   mehr unter https://example.invalid/app/releases                                        │▕
     ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  « Einklappen            │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
+  « Einklappen            │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

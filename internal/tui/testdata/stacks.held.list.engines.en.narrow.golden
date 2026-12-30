@@ -1,13 +1,16 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ held back stacks  ➤ deploy     ↯ actions  ⍰ help 
-  ◎  │  ⚠ 1 new stack in /srv/stacks-example (system) is
-  ▣  │  held back and waits for your decision. Over the 
-  ◈  │  limit: 256 stacks in total.                     
-  ◷  │╔═ Engine system ════════════════════════════════╗
-  ▦  │║           STACK                    CURRENT  AV ║
-  ◌  │║           ───────────────────────────────────  ║
- [▤] │║   ▾ [ ] ■ /srv/stacks-example (2)  clone    …  ║
+  ◉  │ ❚ Held back stacks  ➤ Deploy   ↯ Actions  ? Help 
+  ◎  │ ⇩ Update  ❚ Pause  ⌕ Check registries            
+  ▣  │ ⌕ Check all  Details  ⌕ Search  Tick  + Add      
+  ◈  │ ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit               
+  ◷  │  ⚠ 1 new stack in /srv/stacks-example (system) is
+  ▦  │  held back and waits for your decision. Over the 
+  ◌  │  limit: 256 stacks in total.                     
+ [▤] │╔═ Engine system ════════════════════════════════╗
+     │║           STACK                    CURRENT  AV ║
+     │║           ───────────────────────────────────  ║
+     │║   ▾ [ ] ■ /srv/stacks-example (2)  clone    …  ║
      │║ >     [ ] mail-relay               -        …  ║
      │║       [ ] wiki                     -        …  ║
      │╚════════════════════════════════════════════════╝
@@ -16,11 +19,8 @@
      ││           ───────────────────────────────────  │
      ││   ▾ [ ] ■ /home/alice/stacks-example (2)  lo…  │
      ││       [ ] photo-album                     - …  │
-     ││       [ ] wiki                            - …  │
-     │╰────────────────────────────────────────────────╯
+─────││       [ ] wiki                            - …  │
+  ⚙  │╰────────────────────────────────────────────────╯
      │                                                  
-─────│                                                  
-  ⚙  │                                                  
   »  │                                                  
-─────┴──────────────────────────────────────────────────
-                                                        
+     │                                                  

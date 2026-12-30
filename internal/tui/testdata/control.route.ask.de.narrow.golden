@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │  HOST                 ZUSTAND    SCHLÜSSELTAUSCH 
   ▣  │  ─────────────────────────────────────────────── 
   ◈  │> web.example.org      erreichb…  -               
@@ -26,7 +26,7 @@
   ║ $ sudo qhost control route clear --output json   ║  
   ║   --host=web.example.org                         ║  
   ║                                                  ║  
-  ║                  > abbrechen <  [ ja, mit sudo ] ║  
+  ║                  > Abbrechen <  [ Ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
@@ -35,10 +35,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
-─────│  Dieser Host stellt jedem Host der Liste alle 5  
-  ⚙  │  Minuten per SSH nur feste Lesefragen und ändert 
-  »  │  von sich aus nichts.                            
+─────│                                                  
+  ⚙  │                                                  
+     │  Dieser Host stellt jedem Host der Liste alle 5  
+  »  │  Minuten per SSH nur feste Lesefragen und ändert 
+     │  von sich aus nichts.                            
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

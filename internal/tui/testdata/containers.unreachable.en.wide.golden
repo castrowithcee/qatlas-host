@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ menu  ⇄ reload  ✕ quit  back                                              ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                          ↯ Actions  ? Help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││     ✗ The containers cannot be read.                                                      │
   ▸ ◈ Backups             ││     error: the container engine is not reachable. Start it, then press R                  │
-  ▸ ◷ Monitoring          ││     [ reload (R) ]                                                                        │
+  ▸ ◷ Monitoring          ││     [ Reload (R) ]                                                                        │
   ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
   ▸ ◌ Network             │                                                                                             
   ▾ ▤ Deployment          │                                                                                             

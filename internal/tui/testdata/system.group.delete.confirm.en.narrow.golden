@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Groups                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
  [◎] │      NAME        GID    MEMBERS                                          
   ▣  │      ──────────────────────────                                          
   ◈  │  ▾ ■ Groups (5)                                                          
@@ -12,13 +12,13 @@
      │  ║ Runs with sudo, goes into the journal and can be undone.     ║        
      │  ║ $ groupdel backup-ops                                        ║        
      │  ║                                                              ║        
-     │  ║                               > cancel <  [!yes, with sudo ] ║        
+     │  ║                               > Cancel <  [!Yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │      users       100                                                     
-     │      qhost       998    ada                                              
-     │      docker      999    ada                                              
-─────│      nogroup     65534  nobody                                           
-  ⚙  │                                                                          
+─────│      qhost       998    ada                                              
+  ⚙  │      docker      999    ada                                              
+     │      nogroup     65534  nobody                                           
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

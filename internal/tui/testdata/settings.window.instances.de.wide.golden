@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + eigenes Fenster  Instanz  Host folgen  Zone  Menü  ⇄ Neu laden        ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││     ⚠ Das Wartungsfenster hat eine Warnung.                                               │
-  ▸ ◈ Backups             ││     Warnung: the host window file is damaged; the default window applies                  │
-  ▸ ◷ Überwachung         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │  Instanz: system                                                                            
-  ▸ ◌ Netzwerk            │╭─ system ─────────────────────────────────────────────────────────────────── Host-Fenster ─╮
-  ▾ ▤ Deployment          ││ Tage: so                                                                                  │
-        Stacks            ││ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC                                                   │
-        Änderungen        ││ Wartungsfenster zu                                                                        │
-        Läufe             ││ nächste Öffnung: Sa 2026-10-31 03:00                                                      │
-        Container         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-        Vorschläge        │╭─ rootless:alice ──────────────────────────────────────────────────────── eigenes Fenster ─╮
-        Zugangsdaten      ││ Tage: mo,do                                                                               │
->      [Wartungsfenster]  ││ Beginn: 04:30, Dauer: 1h, Zeitzone: UTC                                                   │
-        Benachrichtigung… ││ Wartungsfenster zu                                                                        │
-        Webhooks          ││ nächste Öffnung: Fr 2026-10-30 04:30                                                      │
-        Backups           ││ letzte Arbeit begann: Di 2026-10-27 04:30                                                 │
-        Limits            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◉ Übersicht           │ + Eigenes Fenster  ⊜ Instanz  ⌫ Host folgen  Zone  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ✕ Beenden                                                                                   
+  ▸ ▣ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◈ Backups             ││     ⚠ Das Wartungsfenster hat eine Warnung.                                               │
+  ▸ ◷ Überwachung         ││     Warnung: the host window file is damaged; the default window applies                  │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Netzwerk            │  Instanz: system                                                                            
+  ▾ ▤ Deployment          │╭─ system ─────────────────────────────────────────────────────────────────── Host-Fenster ─╮
+        Stacks            ││ Tage: so                                                                                  │
+        Änderungen        ││ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC                                                   │
+        Läufe             ││ Wartungsfenster zu                                                                        │
+        Container         ││ nächste Öffnung: Sa 2026-10-31 03:00                                                      │
+        Vorschläge        │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Zugangsdaten      │╭─ rootless:alice ──────────────────────────────────────────────────────── eigenes Fenster ─╮
+>      [Wartungsfenster]  ││ Tage: mo,do                                                                               │
+        Benachrichtigung… ││ Beginn: 04:30, Dauer: 1h, Zeitzone: UTC                                                   │
+        Webhooks          ││ Wartungsfenster zu                                                                        │
+        Backups           ││ nächste Öffnung: Fr 2026-10-30 04:30                                                      │
+        Limits            ││ letzte Arbeit begann: Di 2026-10-27 04:30                                                 │
+                          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │    Das Fenster des Hosts folgt dem Platz Deployment des Zeitplans. Ändere es unter          
                           │    Einstellungen > Zeitplan.                                                                
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        

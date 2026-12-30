@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials        
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │  Set a credential                                
   ▣  │                                                  
   ◈  │Credential                                        
@@ -12,13 +12,13 @@
   ║ The service stores the value and never shows it  ║  
   ║ again. A credential of that name is replaced.    ║  
   ║                                                  ║─ 
-  ║                       > cancel <  [ yes, do it ] ║  
+  ║                       > Cancel <  [ Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-     │hidden: the registry token, or the GitHub token   
-     │                                                  
-─────│                                                  
+─────│hidden: the registry token, or the GitHub token   
   ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+     │                                                  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

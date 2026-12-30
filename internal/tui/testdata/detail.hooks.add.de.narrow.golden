@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │  Modus    automatisch, Webhook                  ▐
@@ -32,7 +32,7 @@
   ║ danach einmal gezeigt und ist nicht wieder       ║│▐
   ║ lesbar.                                          ║╯▐
   ║                                                  ║╮▐
-  ║                 > abbrechen <  [ ja, ausführen ] ║│▐
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║│▐
   ╚══════════════════════════════════════════════════╝│▐
      │╰───────────────────────────────────────────────╯▐
      │╭─ Freigaben ───────────────────────────────────╮▐
@@ -55,10 +55,10 @@
      ││   20261030T140200Z-0000000c                   │▕
      ││ fehlgeschlagen  10-29 02:00  poll  850ms      │▕
      ││   20261029T020000Z-00000010                   │▕
-     ││   compose pull failed: registry unreachable   │▕
-     │╰───────────────────────────────────────────────╯▕
-─────│╭─ Funktionen ──────────────────────────────────╮▕
-  ⚙  ││ Deploy  geht                                  │▕
-  »  ││   Compose starts the stack from compose.yaml  │▕
+─────││   compose pull failed: registry unreachable   │▕
+  ⚙  │╰───────────────────────────────────────────────╯▕
+     │╭─ Funktionen ──────────────────────────────────╮▕
+  »  ││ Deploy  geht                                  │▕
+     ││   Compose starts the stack from compose.yaml  │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

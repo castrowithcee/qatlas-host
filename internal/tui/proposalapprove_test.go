@@ -41,7 +41,7 @@ func TestProposalApproveFilesShowsApprovesAppliesAndKeepsTheResult(t *testing.T)
 	b := approveBackend()
 	b.proposals[0].Reason = "" // the reason has its own test; a long one wraps the question
 	m := proposalOpen(t, b, true, 0)
-	contains(t, m, "approve", "reject")
+	contains(t, m, "Approve", "Reject")
 	send(m, "y")
 	contains(t, m, "Approve proposal p-0005 and apply these changes to "+filesDir+"?", "demo/compose.yaml")
 	noProposalChange(t, b)
@@ -281,7 +281,7 @@ func TestProposalRejectDiscardLeavesNothing(t *testing.T) {
 func TestProposalDecidedProposalOffersNoKeys(t *testing.T) {
 	b := approveBackend()
 	m := proposalOpen(t, b, true, 3)
-	if screen := m.render(); strings.Contains(screen, "approve") {
+	if screen := m.render(); strings.Contains(screen, "Approve") {
 		t.Fatalf("approve offered on a rejected proposal:\n%s", screen)
 	}
 	send(m, "y", "x")

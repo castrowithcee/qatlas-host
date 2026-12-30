@@ -47,7 +47,7 @@ func TestProfilesPageNamesWhereTheHostDiffersAndWhatIsOnlyShown(t *testing.T) {
 		lang i18n.Lang
 		want []string
 	}{
-		{i18n.English, []string{"The host differs: automatic updates are off.", "Not compared: demo", "match host"}},
+		{i18n.English, []string{"The host differs: automatic updates are off.", "Not compared: demo", "Match host"}},
 		{i18n.German, []string{"Der Host weicht ab: automatische Updates sind aus.", "Nicht verglichen: demo", "Host angleichen"}},
 	} {
 		src := &fakeCompare{res: control.ProfileCompareResult{Blocks: []control.ProfileDrift{
@@ -61,7 +61,7 @@ func TestProfilesPageNamesWhereTheHostDiffersAndWhatIsOnlyShown(t *testing.T) {
 	m, _ := driftModel(t, i18n.English, &fakeCompare{res: control.ProfileCompareResult{Blocks: []control.ProfileDrift{
 		drift("updates", profile.StatusDiffers, profile.UpdatesOn), drift("recipes", profile.StatusFits, "fits")}}})
 	contains(t, m, "only shows this", "The host matches.")
-	if strings.Contains(shown(m), "match host") {
+	if strings.Contains(shown(m), "Match host") {
 		t.Errorf("a change is offered for a difference without one:\n%s", m.render())
 	}
 	m, _ = driftModel(t, i18n.English, &fakeCompare{err: errors.New("demo failure")})

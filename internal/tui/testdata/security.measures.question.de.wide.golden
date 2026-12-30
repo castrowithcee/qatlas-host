@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-> ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
+> ▸ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  ⚠ 2 Vorschläge nacheinander freigeben?                                                     
   ▾ ▣ Sicherheit          │                                                                                             
         Bewertung         │  Jeder wird als root in der gezeigten Reihenfolge angewendet. Lehnt eine Schutzregel einen  

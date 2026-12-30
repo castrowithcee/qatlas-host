@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  ⚠ Soll es mit dem Stack demo-stack weitergehen, im Ordner /srv/demo-stack, nachdem du     ▐
   ▸ ▣ Sicherheit          │    gelesen hast, was er auf diesem Host darf?                                              ▐
   ▸ ◈ Backups             │                                                                                            ▐
@@ -26,15 +26,15 @@
                           │                                                                                            ▐
                           │  Images (2)                                                                                ▐
                           │    demo/web:1.2: schon hier                                                                ▐
-                          │    demo/db:9: NICHT für diese Architektur                                                  ▕
-                          │                                                                                            ▕
+                          │    demo/db:9: NICHT für diese Architektur                                                  ▐
+                          │                                                                                            ▐
                           │  Daten                                                                                     ▕
                           │    12.0 MiB insgesamt                                                                      ▕
                           │    Ordner data                                                                             ▕
                           │    Volume demo-stack_db                                                                    ▕
                           │    Volume demo-stack_cache, das noch keine Daten hatte                                     ▕
-──────────────────────────│                                                                                            ▕
-    ⚙ Einstellungen       │  Dumps (2)                                                                                 ▕
-  « Einklappen            │    postgres db: wird in die Datenbank geladen                                              ▕
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                        
+                          │                                                                                            ▕
+                          │  Dumps (2)                                                                                 ▕
+──────────────────────────│    postgres db: wird in die Datenbank geladen                                              ▕
+    ⚙ Einstellungen       │    mysql: wird nicht geladen, qhost cannot load it into a database                         ▕
+  « Einklappen            │                                                                                            ▕

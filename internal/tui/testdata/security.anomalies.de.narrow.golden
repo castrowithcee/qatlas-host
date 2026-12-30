@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Auffälligkeiten                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ als bekannt markieren  Zurück                        ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  ZEIT              WAS GESCHAH  BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
- [▣] │  ─────────────────────────────────────────────────────────────────────── 
-  ◈  │> 2026-10-30 09:05  viele fehl…            203.0.113.9 12…  nein          
-  ◷  │  2026-10-30 08:40  Anmeldung …  ben       198.51.100.7     nein          
-  ▦  │  2026-10-29 17:02  neuer offe…            tcp/8443                       
-  ◌  │  2026-10-28 07:30  Anmeldung …  alice     192.0.2.44       ja            
-  ▤  │                                                                          
+  ◉  │ ✓ Als bekannt markieren  ✎ Automatische Reaktion     ↯ Aktionen  ? Hilfe 
+  ◎  │ ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                       
+ [▣] │  ZEIT              WAS GESCHAH  BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
+  ◈  │  ─────────────────────────────────────────────────────────────────────── 
+  ◷  │> 2026-10-30 09:05  viele fehl…            203.0.113.9 12…  nein          
+  ▦  │  2026-10-30 08:40  Anmeldung …  ben       198.51.100.7     nein          
+  ◌  │  2026-10-29 17:02  neuer offe…            tcp/8443                       
+  ▤  │  2026-10-28 07:30  Anmeldung …  alice     192.0.2.44       ja            
      │                                                                          
      │                                                                          
      │                                                                          
@@ -15,10 +15,10 @@
      │                                                                          
      │  Automatische Reaktion: aus.                                             
      │                                                                          
-     │  viele fehlgeschlagene Anmeldungen: 203.0.113.9 12 Versuche              
-     │                                                                          
-─────│  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen 
-  ⚙  │  Administratoren, SSH-Schlüsseln, Ports, Diensten und Cronjobs und       
-  »  │  vergleicht die Programmdateien einmal am Tag.                           
+─────│  viele fehlgeschlagene Anmeldungen: 203.0.113.9 12 Versuche              
+  ⚙  │                                                                          
+     │  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen 
+  »  │  Administratoren, SSH-Schlüsseln, Ports, Diensten und Cronjobs und       
+     │  vergleicht die Programmdateien einmal am Tag.                           
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

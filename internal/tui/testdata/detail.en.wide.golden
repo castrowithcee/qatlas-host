@@ -1,33 +1,36 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  ⇩ update  back to before update  clear settings  back                ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │  mode      automatic                                                                       ▐
-  ▸ ◷ Monitoring          │  state     deployed                                                                        ▐
-  ▸ ▦ Software            │  findings  1 warning                                                                       ▐
-  ▸ ◌ Network             │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
-        Stacks            ││ APP_VERSION  example/app                                                                 │▐
-         [Overview]       ││   1.4.2 -> 1.5.0  update available                                                       │▐
-          Update rules    │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-          Backup          │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
-          Compose         ││ No containers of this stack. Deploying it creates them.                                  │▐
+  ▸ ◉ Overview            │ ▯ Log  ⇩ Update  Back to before update  ⌫ Clear settings                  ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ⌕ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
+  ▸ ▣ Security            │ Restore backup  Open or close  ⬚ Checks  ◿ Files  ◙ Grant  ⬚ Move check  ⇪ Export           
+  ▸ ◈ Backups             │ Collapse all  Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                  
+  ▸ ◷ Monitoring          │  demo-stack                                                                                ▐
+  ▸ ▦ Software            │                                                                                            ▐
+  ▸ ◌ Network             │  mode      automatic                                                                       ▐
+  ▾ ▤ Deployment          │  state     deployed                                                                        ▐
+        Stacks            │  findings  1 warning                                                                       ▐
+         [Overview]       │                                                                                            ▐
+          Update rules    │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+          Backup          ││ APP_VERSION  example/app                                                                 │▐
+          Compose         ││   1.4.2 -> 1.5.0  update available                                                       │▐
           Check           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Changes           │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-        Runs              ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
-        Containers        ││   source example/app                                                                     │▐
-        Proposals         ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
-        Credentials       ││     Adds a dark theme.                                                                   │▐
-        Maintenance wind… ││                                                                                          │▐
-        Notifications     ││     - faster start                                                                       │▐
-        Webhooks          ││     - fixes the upload limit                                                             │▐
-        Backups           ││   ▸ 1.4.3  2026-10-20                                                                    │▐
-        Limits            ││   more at https://example.invalid/app/releases                                           │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ API_SIGNING_KEY                                                                          │▐
-                          ││ DB_PASSWORD                                                                              │▐
+        Changes           │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
+        Runs              ││ No containers of this stack. Deploying it creates them.                                  │▐
+        Containers        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Proposals         │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Credentials       ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
+        Maintenance wind… ││   source example/app                                                                     │▐
+        Notifications     ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
+        Webhooks          ││     Adds a dark theme.                                                                   │▐
+        Backups           ││                                                                                          │▐
+        Limits            ││     - faster start                                                                       │▐
+                          ││     - fixes the upload limit                                                             │▐
+                          ││   ▸ 1.4.3  2026-10-20                                                                    │▐
+                          ││   more at https://example.invalid/app/releases                                           │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ API_SIGNING_KEY                                                                          │▕
+                          ││ DB_PASSWORD                                                                              │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
                           ││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │▕
@@ -37,11 +40,8 @@
                           ││ No grants for this stack. z grants an action on it.                                      │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ 20261030T140100Z-0123abcd                                                                │▕
-                          ││   10-30 14:01  12.0 MiB                                                                  │▕
-                          ││ 20261023T031000Z-4567cdef                                                                │▕
-──────────────────────────││   10-23 03:10  11.0 MiB                                                                  │▕
-    ⚙ Settings            ││ 20261016T031000Z-89abcdef                                                                │▕
-  « Collapse              ││   0 B  incomplete                                                                        │▕
+──────────────────────────││ 20261030T140100Z-0123abcd                                                                │▕
+    ⚙ Settings            ││   10-30 14:01  12.0 MiB                                                                  │▕
+  « Collapse              ││ 20261023T031000Z-4567cdef                                                                │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

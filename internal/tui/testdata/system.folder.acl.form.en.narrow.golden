@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
+  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
  [◎] │  Access list of /srv/media                                               
   ▣  │                                                                          
   ◈  │Give one more user or group rights to this folder, change what they may   
@@ -15,10 +15,10 @@
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │One entry at a time. Run the form again for more.                        ▐
      │May                                                                      ▐
-     │ read                                                                  ▾ ▕
-     │─────────────────────────────────────────────────────────────────────────▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+─────│ read                                                                  ▾ ▕
+  ⚙  │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

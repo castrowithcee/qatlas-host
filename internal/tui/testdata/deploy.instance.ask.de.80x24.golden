@@ -1,6 +1,6 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                                                      ↯ Aktionen  ? Hilfe 
   ◎  │  ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗        
   ▣  │  ║ ⚠ Den Deploy-Dienst für die rootless Engine von demo_ops     ║──      
   ◈  │> ║   jetzt einrichten?                                          ║        
@@ -15,10 +15,10 @@
      │  ║ $ loginctl enable-linger demo_ops                            ║        
      │  ║ $ write /etc/tmpfiles.d/qhost-deploy-demo_ops.conf (mode     ║        
      │  ║   0644)                                                      ║        
-     │  ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║        
-     │  ║                                                              ║        
-─────│  ║                             > abbrechen <  [ ja, ausführen ] ║        
-  ⚙  │  ╚══════════════════════════════════════════════════════════════╝        
-  »  │                                                                          
+─────│  ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║        
+  ⚙  │  ║                                                              ║        
+     │  ║                             > Abbrechen <  [ Ja, ausführen ] ║        
+  »  │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

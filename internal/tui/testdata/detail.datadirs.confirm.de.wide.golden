@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│  Datenordner anlegen                                                                        
   ▸ ▣ Sicherheit         ▐│ ╔═ Datenordner anlegen ════════════════════════════════════ × ═╗                            
   ▸ ◈ Backups            ▐│ ║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║                            
@@ -15,10 +15,10 @@
           Compose        ▕│ ║   data/db                                                    ║                            
           Prüfung        ▕│─║   data/files                                                 ║─────────────────────────── 
         Änderungen       ▕│ ║                                                              ║                            
-        Läufe            ▕│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Läufe            ▕│ ║                             > Abbrechen <  [ Ja, ausführen ] ║                            
         Container        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

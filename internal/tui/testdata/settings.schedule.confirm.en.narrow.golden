@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ close                          ↯ actions  ⍰ help 
+  ◉  │ ⇤ Close                        ↯ Actions  ? Help 
   ◎  │Settings                                        × 
-  ▣  │ ⌕ Search…                                        
-  ◈  │───────────────────────────────────────────────── 
-  ◷  │  Appearance General(Schedule ●)Host channels +2› 
-  ╔═ Change the schedule ════════════════════════ × ═╗  
+  ▣  │╭───────────────────────────────────────────────╮ 
+  ◈  ││ ⌕ Search…                                     │ 
+  ◷  │╰───────────────────────────────────────────────╯ 
+  ╔═ Change the schedule ════════════════════════ × ═╗› 
   ║ ⚠ Change the schedule of the host?               ║  
- [║                                                  ║  
+ [║                                                  ║ ▐
   ║ The maintenance window follows the deployment    ║ ▐
   ║ place within seconds.                            ║ ▐
   ║ Anchor: 01:00 -> 02:30                           ║ ▐
   ║                                                  ║ ▐
-  ║                       > cancel <  [ yes, do it ] ║ ▕
+  ║                       > Cancel <  [ Yes, do it ] ║ ▕
   ╚══════════════════════════════════════════════════╝ ▕
-     │                                                 ▕
      │ Days                   sun                      ▕
-     │ daily, or weekdays such as mon,thu. Applies to  ▕
-─────│ every place                                     ▕
-  ⚙  │                                                  
-  »  │● 1 unsaved change          [ discard ]  [ save ] 
+─────│ daily, or weekdays such as mon,thu. Applies to  ▕
+  ⚙  │ every place                                     ▕
+     │                                                 ▕
+  »  │                                                  
+     │● 1 unsaved change          [ Discard ]  [ Save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  yes, with sudo  tick  next change            ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel  ✓ Yes, with sudo  Tick  Next change          ↯ Actions  ? Help 
  [◎] │  ⚠ Assign the profile of the control station office to the layer Role   ▐
   ▣  │    and run the ticked changes?                                          ▐
   ◈  │                                                                         ▐
@@ -15,10 +15,10 @@
      │    > format: 1                                                          ▕
      │    > # web hosts                                                        ▕
      │    > ssh:                                                               ▕
-     │    >   harden: true                                                     ▕
-     │    >   port: 40222                                                      ▕
-─────│    > firewall:                                                          ▕
-  ⚙  │    >   ports: []                                                        ▕
-  »  │    > updates:                                                           ▕
+─────│    >   harden: true                                                     ▕
+  ⚙  │    >   port: 40222                                                      ▕
+     │    > firewall:                                                          ▕
+  »  │    >   ports: []                                                        ▕
+     │    > updates:                                                           ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

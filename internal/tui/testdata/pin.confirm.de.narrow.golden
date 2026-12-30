@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
+  ◉  │                              ↯ Aktionen  ? Hilfe 
   ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
   ▣  │      ─────────────────────────────────────────── 
   ╔═ pin ════════════════════════════════════════ × ═╗… 
@@ -10,11 +10,11 @@
  [║ Versionen des Stacks unverändert, bis du den Pin ║… 
   ║ aufhebst.                                        ║… 
   ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
-  ╚══════════════════════════════════════════════════╝  
-     │                                                  
-─────│                                                  
+  ║                 > Abbrechen <  [ Ja, ausführen ] ║  
+──╚══════════════════════════════════════════════════╝  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

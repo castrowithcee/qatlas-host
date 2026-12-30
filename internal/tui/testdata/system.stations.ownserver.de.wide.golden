@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─╔═ Host ändern ════════════════════════════════════════════ × ═╗────────────────────────────
-  ▸ ◉ Übersicht           │ ║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║        ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │ ║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║        ↯ Aktionen  ? Hilfe 
   ▾ ◎ Host                │ ║   gültig für 1h)?                                            ║RWAHRT  LETZTER ZUGRIFF     
         Benutzer          │ ║                                                              ║─────────────────────────── 
         Gruppen           │>║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║        2026-10-28 09:30:00 
@@ -34,7 +34,7 @@
                           │ ║   --own-server=profiles,recipes,services,stacks,updates      ║                            
                           │ ║   --keep-backup-keys=true                                    ║                            
 ──────────────────────────│ ║                                                              ║                            
-    ⚙ Einstellungen       │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+    ⚙ Einstellungen       │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
   « Einklappen            │ ╚══════════════════════════════════════════════════════════════╝                            
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

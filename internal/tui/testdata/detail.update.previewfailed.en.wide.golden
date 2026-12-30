@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
   ▸ ◎ Host                │  Tag filters                                                                                
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Variable                                                                                     
@@ -33,7 +33,7 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-──────────────────────────│                                                                      [ discard ]  [ apply ] 
+──────────────────────────│                                                                      [ Discard ]  [ Apply ] 
     ⚙ Settings            │                                                                                             
   « Collapse              │  No preview: the registry did not answer                                                    
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

@@ -1,38 +1,38 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✐ update rules  backup  compose  checks  zone  menu  ⇄ reload  back       ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Update rules of a stack                                                                    
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │ Mode                                                                                       ▐
-  ▸ ◌ Network             │ automatic                                                                                ▾ ▐
-  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Stacks            │ Ceiling                                                                                    ▐
-          Overview        │ patch                                                                                    ▾ ▐
->        [Update rules]   │────────────────────────────────────────────────────────────────────────────────────────────▐
-          Backup          │ Major jump                                                                                 ▐
-          Compose         │ direct                                                                                   ▾ ▐
-          Check           │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Changes           │ Observation (minutes)                                                                      ▐
-        Runs              │ 15                                                                                         ▐
-        Containers        │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Proposals         │ Run time limit                                                                             ▐
-        Credentials       │ 30m                                                                                        ▐
-        Maintenance wind… │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Notifications     │ Trigger                                                                                    ▐
-        Webhooks          │ Maintenance window                                                                       ▾ ▐
-        Backups           │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Limits            │ Interval (seconds)                                                                         ▐
+  ▸ ◉ Overview            │ ✎ Update rules  ▬ Backup  ▯ Compose  ⬚ Checks  Zone  ≣ Menu  ↻ Reload     ↯ Actions  ? Help 
+  ▸ ◎ Host                │ ✕ Quit  ⇤ Back                                                                              
+  ▸ ▣ Security            │  Update rules of a stack                                                                    
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │ Mode                                                                                       ▐
+  ▾ ▤ Deployment          │ automatic                                                                                ▾ ▐
+        Stacks            │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Overview        │ Ceiling                                                                                    ▐
+>        [Update rules]   │ patch                                                                                    ▾ ▐
+          Backup          │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Compose         │ Major jump                                                                                 ▐
+          Check           │ direct                                                                                   ▾ ▐
+        Changes           │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Runs              │ Observation (minutes)                                                                      ▐
+        Containers        │ 15                                                                                         ▐
+        Proposals         │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Credentials       │ Run time limit                                                                             ▐
+        Maintenance wind… │ 30m                                                                                        ▐
+        Notifications     │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Webhooks          │ Trigger                                                                                    ▐
+        Backups           │ Maintenance window                                                                       ▾ ▐
+        Limits            │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Interval (seconds)                                                                         ▐
                           │ 60                                                                                         ▐
                           │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │ Tag filters                                                                                ▐
                           │ APP_VERSION → ^1\.[0-9.]+$                                                                 ▐
-                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │ Changelog repositories                                                                     ▕
                           │ APP_VERSION → example/app                                                                  ▕
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
-                          │                                                                                            ▕
 ──────────────────────────│                                                                                            ▕
     ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             

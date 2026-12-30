@@ -111,7 +111,7 @@ func TestFirstSetupCreatesTheAdministratorAndWaitsForItsLogin(t *testing.T) {
 	}
 	h := &fakeSetup{st: freshHost(), keys: []hostchange.Key{key}}
 	m, f := setupModel(t, i18n.English, pageWidth, 40, 0, h)
-	lacks(t, "page", shown(m), "Administrator with SSH key: open", "Password of root locked: open", "create administrator")
+	lacks(t, "page", shown(m), "Administrator with SSH key: open", "Password of root locked: open", "Create administrator")
 	send(m, "enter")
 	if m.set.form == nil || m.set.form.kind != formFsAdmin {
 		t.Fatalf("no form:\n%s", m.render())
@@ -183,12 +183,12 @@ func TestFirstSetupFormRefusesWhatTheActionsWouldRefuse(t *testing.T) {
 func TestFirstSetupInTheAdministratorsLoginHardensAndLocksRoot(t *testing.T) {
 	h := &fakeSetup{st: withAdmin(freshHost())}
 	m, f := setupModel(t, i18n.English, wideWidth, 40, 1001, h)
-	lacks(t, "page", flat(m.render()), "Allow SSH logins with a key only", "harden SSH")
+	lacks(t, "page", flat(m.render()), "Allow SSH logins with a key only", "Harden SSH")
 	send(m, "enter")
 	lacks(t, "question", flat(m.render()), "Harden SSH: keys only, no login as root?", "00-qhost-hardening.conf", "PermitRootLogin no")
 	h.st.Hardened = true
 	send(m, "y", "esc")
-	lacks(t, "page", flat(m.render()), "Lock the password of root.", "lock root password")
+	lacks(t, "page", flat(m.render()), "Lock the password of root.", "Lock root password")
 	send(m, "enter")
 	lacks(t, "question", flat(m.render()), "Lock the password of root?", "root is the account with all rights", "cron jobs of root")
 	h.st = securedHost(22)
@@ -199,7 +199,7 @@ func TestFirstSetupInTheAdministratorsLoginHardensAndLocksRoot(t *testing.T) {
 	if slices.ContainsFunc(f.reqs, func(r HostRequest) bool { return slices.Contains(r.Args, "--revert-after") }) {
 		t.Error("a step without a port change runs with a deadline")
 	}
-	lacks(t, "done", flat(m.render()), "The first setup is done", "Optional: move SSH", "change port", "firewall of your provider")
+	lacks(t, "Done", flat(m.render()), "The first setup is done", "Optional: move SSH", "Change port", "firewall of your provider")
 }
 
 func TestFirstSetupMovesThePortAndSendsThePersonToTheNewLogin(t *testing.T) {
@@ -239,7 +239,7 @@ func TestFirstSetupConfirmsAndFinishesThePortFromTheNewLogin(t *testing.T) {
 	if got := f.reqs[len(f.reqs)-1].Args; !slices.Equal(got, []string{"host", "confirm", "demo-trial"}) {
 		t.Fatalf("confirmed with %q", got)
 	}
-	lacks(t, "page", flat(m.render()), "Let SSH listen on the new port 24680 only", "finish port change")
+	lacks(t, "page", flat(m.render()), "Let SSH listen on the new port 24680 only", "Finish port change")
 	send(m, "enter")
 	lacks(t, "question", flat(m.render()), "Finish moving SSH to port 24680?", "Then: Close the old port 22 in the firewall?")
 	h.st = securedHost(24680)

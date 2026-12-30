@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ close  ❐ copy                ↯ actions  ⍰ help 
+  ◉  │ ⊗ Close  ❐ Copy                ↯ Actions  ? Help 
   ◎  │  This device is laptop                           
   ▣  │                                                  
   ◈  │  Key of the device: SHA256:demoDemoDemo          
@@ -41,10 +41,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
   ╔═ start ══════════════════════════════════════ × ═╗─ 
   ║ ⚠ Start mail-relay?                              ║… 
@@ -11,10 +11,10 @@
   ║ without an update or a backup. A stack that was  ║… 
   ║ never deployed needs a deploy.                   ║  
   ║                                                  ║  
-  ║                       > cancel <  [ yes, do it ] ║  
+──║                       > Cancel <  [ Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-─────│                                                  
-  ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

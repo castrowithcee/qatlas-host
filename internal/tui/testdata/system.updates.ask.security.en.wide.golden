@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Users             ││   ▾ ⚠ The host needs a restart.                                                           │
         Groups            ││     1 package takes effect only after a restart. Until then the old versions keep         │
         Folders           ││     running. Press p to see which packages these are.                                     │
-        Proposals         ││     [ restart host (B) ]                                                                  │
+        Proposals         ││     [ Restart host (B) ]                                                                  │
         Changes           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Log               │  Automatic updates run without Qatlas Host, through unattended-upgrades.                    
        [Updates]          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
@@ -25,7 +25,7 @@
                           │ ║   Dpkg::Options::=--force-confold install --only-upgrade     ║                            
                           │ ║   libdemo1                                                   ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

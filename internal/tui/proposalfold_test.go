@@ -50,9 +50,9 @@ func TestKindSettingsViewSaysWhenNothingChanges(t *testing.T) {
 
 func TestKindFoldKeyIsOfferedOnlyWhereThereIsAFold(t *testing.T) {
 	m := proposalOpen(t, kindsBackend(), true, kindSettingsRow)
-	contains(t, m, "show content")
+	contains(t, m, "Show content")
 	send(m, " ")
-	contains(t, m, "hide content")
+	contains(t, m, "Hide content")
 }
 
 func TestGoldenProposalsViewSettingsUnfolded(t *testing.T) {

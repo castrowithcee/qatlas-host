@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security           ▐││ The webhook receiver is not set up. It lets a call of a secret address make Qatlas Host   │
   ▸ ◈ Backups            ▐││ check a stack at once. A first setup listens only on this host, on 127.0.0.1:8480, unless │
@@ -13,12 +13,12 @@
         Runs             ▐│ ║ $ sudo qhost hook-service setup --confirm --yes --output     ║                            
         Containers       ▐│ ║   json                                                       ║                            
         Proposals        ▐│ ║                                                              ║                            
-        Credentials      ▐│ ║                               > cancel <  [ yes, with sudo ] ║                            
+        Credentials      ▐│ ║                               > Cancel <  [ Yes, with sudo ] ║                            
         Maintenance wind…▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Notifications    ▕│                                                                                             
 >      [Webhooks]        ▕│                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │                                                                       [ discard ]  [ save ] 
+  « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
   ▸ ▣ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────           
   ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
@@ -20,7 +20,7 @@
         Backups           │ ║ Systembenutzer. Eine rootless Engine bekommt einen Dienst,   ║                            
         Limits            │ ║ der als der Benutzer läuft, dem die Engine gehört.           ║                            
                           │ ║                                                              ║                            
-                          │ ║        [ rootless Engine ]  > abbrechen <  [ System-Engine ] ║                            
+                          │ ║        [ Rootless Engine ]  > Abbrechen <  [ System-Engine ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

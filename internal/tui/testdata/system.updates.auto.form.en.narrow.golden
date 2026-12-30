@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
+  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
  [◎] │  Automatic updates                                                       
   ▣  │                                                                          
   ◈  │Already running here without Qatlas Host, through unattended-upgrades.    
@@ -15,10 +15,10 @@
      │Security updates fix known holes and rarely change how software behaves.  
      │All updates also bring new versions.                                      
      │Restart the host by itself                                                
-     │ no                                                                    ▾  
-     │───────────────────────────────────────────────────────────────────────── 
-─────│                                                                          
-  ⚙  │                                                                          
-  »  │● not saved yet                                      [ discard ]  [ save ]
+─────│ no                                                                    ▾  
+  ⚙  │───────────────────────────────────────────────────────────────────────── 
+     │                                                                          
+  »  │                                                                          
+     │● not saved yet                                      [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

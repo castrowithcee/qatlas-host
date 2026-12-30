@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ cancel  yes, do it                                   ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel  ✓ Yes, do it                                 ↯ Actions  ? Help 
   ◎  │  ⚠ Approve proposal p-0020 and add this grant?                          ▐
   ▣  │                                                                         ▐
   ◈  │  Yes runs the command shown. It marks the proposal as approved and then ▐
@@ -15,10 +15,10 @@
      │    expiry of the grant: after the end of 2030-01-15 (UTC)               ▐
      │    You set this expiry. It is not the one asked for.                    ▐
      │    backup of the stack: set up                                          ▐
-     │    health check of the stack: not set up                                ▐
-     │    !! An update started with this grant commits and pushes to the source▐
-─────│    of the stack.                                                        ▐
-  ⚙  │                                                                         ▐
-  »  │    $ sudo qhost proposal approve p-0020 --fingerprint fp-p-0020         ▕
+─────│    health check of the stack: not set up                                ▐
+  ⚙  │    !! An update started with this grant commits and pushes to the source▐
+     │    of the stack.                                                        ▐
+  »  │                                                                         ▐
+     │    $ sudo qhost proposal approve p-0020 --fingerprint fp-p-0020         ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

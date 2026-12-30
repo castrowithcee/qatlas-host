@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  demo-stack                                                             ▐
   ▣  │                                                                         ▐
   ◈  │  mode      automatic                                                    ▐
@@ -13,12 +13,12 @@
      │╰─║ $ sudo qhost grant remove --confirm --output json --         ║──────╯▕
      │╭─║   g-0a1b2c3d                                                 ║──────╮▕
      ││ ║                                                              ║      │▕
-     │╰─║                               > cancel <  [!yes, with sudo ] ║──────╯▕
+     │╰─║                               > Cancel <  [!Yes, with sudo ] ║──────╯▕
      │╭─╚══════════════════════════════════════════════════════════════╝──────╮▕
-     ││ APP_VERSION  1.4.2 -> 1.5.0                                           │▕
-     ││   source example/app                                                  │▕
-─────││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
-  ⚙  ││     Adds a dark theme.                                                │▕
-  »  ││                                                                       │▕
+─────││ APP_VERSION  1.4.2 -> 1.5.0                                           │▕
+  ⚙  ││   source example/app                                                  │▕
+     ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
+  »  ││     Adds a dark theme.                                                │▕
+     ││                                                                       │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

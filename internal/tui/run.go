@@ -87,7 +87,7 @@ type Options struct {
 
 // PrefsSchema is what the preferences file of the interface may hold.
 func PrefsSchema() (uiprefs.Schema, error) {
-	themes, err := kittui.NewThemeSet(nil)
+	themes, err := tuiparts.NewThemeSet()
 	if err != nil {
 		return uiprefs.Schema{}, err
 	}

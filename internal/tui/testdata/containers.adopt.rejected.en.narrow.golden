@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ close                                                ↯ actions  ⍰ help 
+  ◉  │ ⊗ Close                                                ↯ Actions  ? Help 
   ◎  │  The project legacy-blog cannot be taken over.                           
   ▣  │                                                                          
   ◈  │  Nothing was changed.                                                    
@@ -15,10 +15,10 @@
      │    /srv/demo-foreign. A stack folder holds all files of its stack        
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

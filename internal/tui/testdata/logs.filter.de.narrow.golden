@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Überwachung › Logs                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
   ◎  │  Systemprotokoll filtern                                                 
   ▣  │                                                                          
   ◈  │Die Einträge werden mit sudo qhost logs --full und diesen Werten gelesen. 
@@ -15,10 +15,10 @@
      │─────────────────────────────────────────────────────────────────────────▐
      │Seit                                                                     ▐
      │ leer                                                                    ▕
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ⚙  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

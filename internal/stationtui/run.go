@@ -54,7 +54,7 @@ var hostAreas = []string{"overview", "host", "security", "backups", "monitoring"
 
 // PrefsSchema is what the file of the preferences may hold, the same as for the interface of a host.
 func PrefsSchema() (uiprefs.Schema, error) {
-	themes, err := kittui.NewThemeSet(nil)
+	themes, err := tuiparts.NewThemeSet()
 	if err != nil {
 		return uiprefs.Schema{}, err
 	}
@@ -78,7 +78,7 @@ func Open(in, out *os.File, version string) error {
 		SavePrefs: func(p uiprefs.Prefs) error {
 			return tuiparts.SavePrefs(file, p, schema, map[string]any{tuiparts.TooltipsKey: !off})
 		}}
-	o.Prefs, o.PrefsWarnings = tuiparts.LoadPrefs(file, schema)
+	o.Prefs, o.PrefsWarnings = uiprefs.Load(file, schema)
 	o.PrefsWarnings = append(o.PrefsWarnings, warns...)
 	_, err = Run(o)
 	return err

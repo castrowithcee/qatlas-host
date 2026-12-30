@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
  [◎] │  Berechtigung einschalten                                                
   ▣  │                                                                          
   ◈  │Die Leitstelle darf dann die Aktionen dieser Gruppe auf diesem Host ohne  
@@ -15,10 +15,10 @@
      │Letzter Tag                                                               
      │ leer                                                                     
      │───────────────────────────────────────────────────────────────────────── 
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
-  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+     │                                                                          
+  »  │                                                                          
+     │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

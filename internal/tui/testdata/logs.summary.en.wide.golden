@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ filter  entries  ⌕ search  menu  ⇄ reload  ✕ quit  back                   ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ▿ Filter  Entries  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
   ▸ ◎ Host                │  Errors: 2, warnings: 1, from 2026-03-01 10:00 to 2026-03-02 10:00, grouped by service.     
   ▸ ▣ Security            │  enter shows all entries of the marked service.                                             
   ▸ ◈ Backups             │  Read with: sudo qhost logs --output json                                                   

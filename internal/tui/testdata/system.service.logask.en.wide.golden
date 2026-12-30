@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▾ ◎ Host                │╭─ demo-web.service ────────────────────────────────────────────────────────────────────────╮
         Users             ││ Description: Demo web server                                                              │
         Groups            ││ State: running (systemd: active, running)                                                 │
@@ -21,7 +21,7 @@
                           │ ║ $ sudo qhost host service --output json --lines 20 --        ║                            
                           │ ║   demo-web.service                                           ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

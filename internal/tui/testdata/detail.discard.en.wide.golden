@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │  Set a secret                                                                               
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Name                                                                                         
@@ -23,7 +23,7 @@
         Notifications     │ ║                                                              ║                            
         Webhooks          │ ║ The changes you made here are lost.                          ║                            
         Backups           │ ║                                                              ║                            
-        Limits            │ ║                                   > cancel <  [!yes, do it ] ║                            
+        Limits            │ ║                                   > Cancel <  [!Yes, do it ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -42,6 +42,6 @@
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Settings            │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+  « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

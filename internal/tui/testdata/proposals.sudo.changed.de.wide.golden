@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Stack-Ordner                                                                        p-0005 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Begründung: The demo stacks live in this folder and should be deployed from it.            
@@ -21,7 +21,7 @@
         Limits            │ ║ Gib den Vorschlag erneut frei, um ihn im aktuellen Stand zu  ║                            
                           │ ║ prüfen.                                                      ║                            
                           │ ║                                                              ║                            
-                          │ ║                                                > schließen < ║                            
+                          │ ║                                                > Schließen < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

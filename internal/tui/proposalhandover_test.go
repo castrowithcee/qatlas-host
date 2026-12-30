@@ -194,7 +194,7 @@ func TestHandoversUnderWayStandInTheListAndTheEndedOnesDoNot(t *testing.T) {
 func TestANeedsAdminHandoverOfTheTargetIsEndedWithResolve(t *testing.T) {
 	b := handoverBackend()
 	m, f := handoverOpen(t, b, hovFirstRow+4)
-	contains(t, m, "Waits for an administrator", "the import broke off", hovKeyFP, hovSum, "resolve")
+	contains(t, m, "Waits for an administrator", "the import broke off", hovKeyFP, hovSum, "Resolve")
 	send(m, "y")
 	contains(t, m, "the stack runs rightly on this host")
 	send(m, "enter", "down", "enter")
@@ -211,7 +211,7 @@ func TestANeedsAdminHandoverOfTheTargetIsEndedWithResolve(t *testing.T) {
 func TestANeedsAdminHandoverOfTheSourceNamesTheWayAndOffersNoKey(t *testing.T) {
 	m, f := handoverOpen(t, handoverBackend(), hovFirstRow+5)
 	contains(t, m, "Waits for an administrator", "sudo qhost stack start blog")
-	if strings.Contains(m.render(), "resolve") {
+	if strings.Contains(m.render(), "Resolve") {
 		t.Fatal("the source offers a key to end it")
 	}
 	send(m, "y")

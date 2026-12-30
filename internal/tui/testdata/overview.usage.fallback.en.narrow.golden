@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Overview › Overview             
 ─────┬──────────────────────────────────────────────────
- [◉]▐│ open  menu  ⇄ reload  back     ↯ actions  ⍰ help 
-  ◎ ▐│  Monitoring ─────────────────────────────────────
-  ▣ ▐│> CPU             42 %                            
-  ◈ ▐│  Load            1.00                            
-  ◷ ▐│  Memory          25 %                            
-  ▦ ▐│  Swap            50 %                            
-  ◌ ▕│  /srv/example    95 %                            
-─────│  Read every 30 s: the host service has no live   
-  ⚙  │  stream.                                         
-  »  │                                                  
+ [◉]▐│ Open  ≣ Menu  ↻ Reload         ↯ Actions  ? Help 
+  ◎ ▐│ ✕ Quit  ⇤ Back                                   
+  ▣ ▐│  Monitoring ─────────────────────────────────────
+  ◈ ▐│> CPU             42 %                            
+  ◷ ▐│  Load            1.00                            
+  ▦ ▐│  Memory          25 %                            
+  ◌ ▕│  Swap            50 %                            
+─────│  /srv/example    95 %                            
+  ⚙  │  Read every 30 s: the host service has no live   
+  »  │  stream.                                         
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

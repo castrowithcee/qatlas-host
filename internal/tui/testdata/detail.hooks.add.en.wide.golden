@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Security            │                                                                                            ▐
   ▸ ◈ Backups             │  mode      automatic, webhook                                                              ▐
@@ -32,7 +32,7 @@
                           │╭║ A secret address is created. It is shown once after this and ║──────────────────────────╮▐
                           ││║ cannot be read again.                                        ║                          │▐
                           │╰║                                                              ║──────────────────────────╯▐
-                          │╭║                                   > cancel <  [ yes, do it ] ║──────────────────────────╮▐
+                          │╭║                                   > Cancel <  [ Yes, do it ] ║──────────────────────────╮▐
                           ││╚══════════════════════════════════════════════════════════════╝e account of the user.    │▐
                           ││ No grants for this stack. z grants an action on it.                                      │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐

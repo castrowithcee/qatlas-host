@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │      HOST                 ZUSTAND                              SCHLÜSSELTAUSCH              
   ▸ ▣ Sicherheit          │      ─────────────────────────────────────────────────────────────────────────              
   ▸ ◈ Backups             │  ▾ ■ Customers (1)                                                                          
@@ -23,7 +23,7 @@
                           │ ║ $ sudo qhost control group set --output json                 ║                            
                           │ ║   --host=new.example.org -- Customers                        ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

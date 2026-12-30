@@ -1,17 +1,17 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ + hinzufügen  ⇩ jetzt abrufen  ✐ Deploy-Schlüssel  lösen  Details       ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
-  ▸ ◷ Überwachung        ▐│> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
-  ▸ ▦ Software           ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
-  ▸ ◌ Netzwerk           ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
-  ▾ ▤ Deployment         ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
-       [Stacks]          ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
-        Änderungen       ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
-        Läufe            ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
-        Container        ▐│                                                                                             
+  ▸ ◉ Übersicht          ▐│ + Hinzufügen  ⇩ Jetzt abrufen  ✎ Deploy-Schlüssel  ⌫ Lösen  Details     ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host               ▐│ ⌕ Suchen  Markieren  ◷ Verlauf  ◿ Dateien  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden         
+  ▸ ▣ Sicherheit         ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ◈ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◷ Überwachung        ▐│  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
+  ▸ ▦ Software           ▐│> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
+  ▸ ◌ Netzwerk           ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+  ▾ ▤ Deployment         ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
+       [Stacks]          ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
+        Änderungen       ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
+        Läufe            ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
+        Container        ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
         Vorschläge       ▐│                                                                                             
         Zugangsdaten     ▐│                                                                                             
         Wartungsfenster  ▐│                                                                                             

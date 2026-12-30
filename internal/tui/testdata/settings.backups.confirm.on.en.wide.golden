@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│                                                                           ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▕│                                                                           ↯ Actions  ? Help 
   ▸ ▣ Security           ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
   ▸ ◈ Backups            ▐││ Backups on this host are off for all stacks, so a rollback restores only the commit.      │
   ▸ ◷ Monitoring         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -12,7 +12,7 @@
         Runs             ▐│ ║ A run that changes a stack saves its data first again,       ║                            
         Containers       ▐│ ║ unless the stack switched its own backups off.               ║                            
         Proposals        ▐│ ║                                                              ║                            
-        Credentials      ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Credentials      ▐│ ║                                   > Cancel <  [ Yes, do it ] ║                            
         Maintenance wind…▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Notifications    ▐│                                                                                             
         Webhooks         ▐│                                                                                             

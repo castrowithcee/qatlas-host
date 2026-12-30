@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│  STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                   
   ▸ ▣ Sicherheit         ▐│  ────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◈ Backups            ▐│  web-shop     10-30 15:00  läuft                    manual    -      20261030T150000Z-0000… 
@@ -13,7 +13,7 @@
        [Läufe]           ▐│ ║ Wartungsfenster, Update-Prüfung und Webhooks lassen ihn in   ║                            
         Container        ▐│ ║ Ruhe. Gib ihn mit unpin in Stacks wieder frei.               ║                            
         Vorschläge       ▐│ ║                                                              ║                            
-        Zugangsdaten     ▐│ ║                                                > schließen < ║                            
+        Zugangsdaten     ▐│ ║                                                > Schließen < ║                            
         Wartungsfenster  ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             

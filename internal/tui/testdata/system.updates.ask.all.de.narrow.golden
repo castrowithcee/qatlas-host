@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──╔═ Host ändern ════════════════════════════════════════════ × ═╗────────
-  ◉  │  ║ ⚠ Alle unten aufgeführten Updates einspielen?                ║⍰ Hilfe 
+  ◉  │  ║ ⚠ Alle unten aufgeführten Updates einspielen?                ║? Hilfe 
  [◎] │╭─║                                                              ║───────╮
   ▣  ││ ║ Die Updates werden jetzt eingespielt. Das kann mehrere       ║       │
   ◈  ││ ║ Minuten dauern, und die bisherigen Versionen bleiben nicht   ║ alten │
@@ -15,10 +15,10 @@
      │> ║ - demo-tools  2.0-1 -> 2.1-1                                 ║        
      │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
      │  ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║e vert… 
-     │  ║   Dpkg::Options::=--force-confdef -o                         ║        
-     │  ║   Dpkg::Options::=--force-confold upgrade                    ║        
-─────│  ║                                                              ║        
-  ⚙  │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-  »  │  ╚══════════════════════════════════════════════════════════════╝        
+─────│  ║   Dpkg::Options::=--force-confdef -o                         ║        
+  ⚙  │  ║   Dpkg::Options::=--force-confold upgrade                    ║        
+     │  ║                                                              ║        
+  »  │  ║                              > Abbrechen <  [!Ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

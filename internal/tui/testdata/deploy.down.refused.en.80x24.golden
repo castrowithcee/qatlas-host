@@ -1,6 +1,6 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ show findings  menu  ⇄ reload  ✕ quit                  ↯ actions  ⍰ help 
+  ◉  │ ✧ Show findings  ≣ Menu  ↻ Reload  ✕ Quit              ↯ Actions  ? Help 
   ◎  │  The deploy service refused this connection: the owner or mode of its    
   ▣  │  channel folder, or the user the service runs as, is not what the host   
   ◈  │  expects.                                                                
@@ -15,10 +15,10 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

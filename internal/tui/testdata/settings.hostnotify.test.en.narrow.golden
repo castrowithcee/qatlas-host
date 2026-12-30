@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + add  ✐ edit  close           ↯ actions  ⍰ help 
-  ◎  │Settings                                        × 
-  ▣  │ ⌕ Search…                                        
-  ◈  │───────────────────────────────────────────────── 
-  ◷  │  ‹+1 General Schedule(Host channels)Storage Areas
-  ▦  │                                                  
-  ╔═ Notifications ══════════════════════════════ × ═╗  
+  ◉  │ + Add  ✎ Edit  ⨀ Send test     ↯ Actions  ? Help 
+  ◎  │ ⌫ Remove  ↻ Reload  ⌕ Search  ⎈ Vault  ⇤ Close   
+  ▣  │Settings                                        × 
+  ◈  │╭───────────────────────────────────────────────╮ 
+  ◷  ││ ⌕ Search…                                     │ 
+  ▦  │╰───────────────────────────────────────────────╯ 
+  ╔═ Notifications ══════════════════════════════ × ═╗as
  [║ ⚠ Send a test message through host-hook?         ║  
   ║                                                  ║  
-  ║ One short message is sent to the channel,        ║e 
+  ║ One short message is sent to the channel,        ║  
   ║ without retries.                                 ║  
-  ║                                                  ║  
-  ║                       > cancel <  [ yes, do it ] ║  
+  ║                                                  ║e 
+  ║                       > Cancel <  [ Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
-     │                                                  
-─────│                                                  
+     │  ──────────────────────────────────────────      
+─────│> host-hook  webhook  failed  daily   -           
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

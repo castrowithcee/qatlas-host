@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Security            │                                                                                            ▐
   ▸ ◈ Backups             │  mode      automatic                                                                       ▐
@@ -20,7 +20,7 @@
         Proposals         ││║ rules, backup, compose files and check, and is pushed to its ║                          │▐
         Credentials       ││║ remote. Afterwards the stack is deployed but never updated.  ║                          │▐
         Maintenance wind… ││║                                                              ║                          │▐
-        Notifications     ││║                                   > cancel <  [!yes, do it ] ║                          │▕
+        Notifications     ││║                                   > Cancel <  [!Yes, do it ] ║                          │▕
         Webhooks          ││╚══════════════════════════════════════════════════════════════╝                          │▕
         Backups           ││   ▸ 1.4.3  2026-10-20                                                                    │▕
         Limits            ││   more at https://example.invalid/app/releases                                           │▕

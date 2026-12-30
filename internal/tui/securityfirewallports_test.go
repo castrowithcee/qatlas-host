@@ -36,7 +36,7 @@ func askedApply(f *fakeRoot, action string) bool {
 
 func TestFirewallPageShowsTheReasonOfAPort(t *testing.T) {
 	m, _ := fwOpenForm(t, i18n.English, fwReasonJSON)
-	if s := flat(m.render()); !strings.Contains(s, "open in the firewall, nothing listens") || !strings.Contains(s, "why: web server of the demo shop") || !strings.Contains(s, "open port") {
+	if s := flat(m.render()); !strings.Contains(s, "open in the firewall, nothing listens") || !strings.Contains(s, "why: web server of the demo shop") || !strings.Contains(s, "Open port") {
 		t.Fatalf("no reason or button:\n%s", s)
 	}
 }
@@ -99,7 +99,7 @@ func TestFirewallCloseFormOffersAPortNothingListensOn(t *testing.T) {
 func TestFirewallPageOffersNoButtonsWhenQhostDoesNotLeadAndSaysWhy(t *testing.T) {
 	m, _ := fwOpenForm(t, i18n.English, strings.Replace(fwForeignJSON, `"kind":"plesk","control":"foreign"`, `"kind":"none","control":"can-lead"`, 1))
 	s := flat(m.render())
-	if strings.Contains(s, "open port") || !strings.Contains(s, "only in ufw or firewalld, and only where it leads the firewall") {
+	if strings.Contains(s, "Open port") || !strings.Contains(s, "only in ufw or firewalld, and only where it leads the firewall") {
 		t.Fatalf("buttons or no reason:\n%s", s)
 	}
 	send(m, "n", "d", "e")
@@ -111,7 +111,7 @@ func TestFirewallPageOffersNoButtonsWhenQhostDoesNotLeadAndSaysWhy(t *testing.T)
 func TestFirewallPageOffersTheReasonFormWhereQhostDoesNotLead(t *testing.T) {
 	m, f := fwOpenForm(t, i18n.English, fwForeignJSON)
 	s := shown(m)
-	if !strings.Contains(s, "port reason") || !strings.Contains(s, "Qatlas Host does not lead this firewall") || strings.Contains(s, "open port") {
+	if !strings.Contains(s, "Port reason") || !strings.Contains(s, "Qatlas Host does not lead this firewall") || strings.Contains(s, "Open port") {
 		t.Fatalf("wrong buttons or text:\n%s", s)
 	}
 	send(m, "n", "d")

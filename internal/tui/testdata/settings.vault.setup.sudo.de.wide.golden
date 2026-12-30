@@ -1,19 +1,19 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
   ▸ ▣ Sich╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-  ▸ ◈ Back║  ⌕ Suchen…                                                                                       ║          
-  ▸ ◷ Über║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-  ▸ ▦ Soft║   Aussehen         │ [ hinzufügen ]  [ ändern ]  [ Test senden ]  [ entfernen ]  [ Tresor ]      ║          
-  ▸ ◌ Netz║   Allgemein        │                                                                             ║          
-  ▾ ▤ Depl║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
-       [St║ > Host-Kanäle      │ │   ▾ ⚠ Zugangsdaten des Hosts liegen unverschlüsselt.                     │║          
-        Än║   Speicher         │ │     Zugangsdaten ohne Tresor: 2. $ richtet einen Tresor ein, der sie     │║          
-        Lä║   Bereiche      ╔═ Tresor einrichten ══════════════════════════════════════ × ═╗                │║          
-        Co║                 ║ Passphrase                                                   ║                │║          
-        Vo║                 ╔═ Tresor ändern ══════════════════════════════════════════ × ═╗────────────────╯║          
-        Zu║                 ║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║                 ║          
+  ▸ ◈ Back║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+  ▸ ◷ Über║ │ ⌕ Suchen…                                                                                    │ ║          
+  ▸ ▦ Soft║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◌ Netz║   Aussehen         │ [ Hinzufügen ]  [ Ändern ]  [ Test senden ]  [ Entfernen ]  [ Tresor ]      ║          
+  ▾ ▤ Depl║   Allgemein        │                                                                             ║          
+       [St║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+        Än║ > Host-Kanäle      │ │   ▾ ⚠ Zugangsdaten des Hosts liegen unverschlüsselt.                     │║          
+        Lä║   Speicher      ╔═ Tresor einrichten ══════════════════════════════════════ × ═╗in, der sie     │║          
+        Co║   Bereiche      ║ Passphrase                                                   ║                │║          
+        Vo║                 ╔═ Tresor ändern ══════════════════════════════════════════ × ═╗                │║          
+        Zu║                 ║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║────────────────╯║          
         Wa║                 ║                                                              ║                 ║          
         Be║                 ║ Die Zugangsdaten des Hosts wandern in den Tresor und werden  ║                 ║          
         We║                 ║ unverschlüsselt entfernt. Der Wiederherstellungsschlüssel    ║                 ║          
@@ -21,9 +21,9 @@
         Li║                 ║ nicht hat.                                                   ║                 ║          
           ║                 ║ $ sudo qhost vault setup --stdin --output json               ║                 ║          
           ║                 ║                                                              ║                 ║          
-          ║                 ║                              > abbrechen <  [ ja, mit sudo ] ║                 ║          
+          ║                 ║                              > Abbrechen <  [ Ja, mit sudo ] ║                 ║          
           ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
-          ║                 ║                                 [ Verwerfen ]  [ speichern ] ║                 ║          
+          ║                 ║                                 [ Verwerfen ]  [ Speichern ] ║                 ║          
           ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          

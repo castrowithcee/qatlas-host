@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ commit  discard  diff  back    ↯ actions  ⍰ help 
-  ◎  │  Uncommitted changes of /srv/stacks-example      
-  ▣  │                                                  
-  ◈  │  FILE                     KIND      STACK        
-  ◷  │  ─────────────────────────────────────────────   
-  ▦  │> demo-stack/.env          modified  demo-stack   
-  ◌  │  demo-stack/compose.yaml  modified  demo-stack   
- [▤] │                                                  
+  ◉  │ ✓ Commit  ⌫ Discard  Diff      ↯ Actions  ? Help 
+  ◎  │ ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       
+  ▣  │  Uncommitted changes of /srv/stacks-example      
+  ◈  │                                                  
+  ◷  │  FILE                     KIND      STACK        
+  ▦  │  ─────────────────────────────────────────────   
+  ◌  │> demo-stack/.env          modified  demo-stack   
+ [▤] │  demo-stack/compose.yaml  modified  demo-stack   
      │                                                  
      │                                                  
      │                                                  
@@ -15,10 +15,10 @@
      │                                                  
      │                                                  
      │  A commit takes all files of the list.           
-     │  secrets.env, data folders and new files below a 
-     │  bind mount that holds data belong to the host   
-─────│  and are never part of it. New files in a read-  
-  ⚙  │  only mounted configuration folder are part of   
-  »  │  it.                                             
+─────│  secrets.env, data folders and new files below a 
+  ⚙  │  bind mount that holds data belong to the host   
+     │  and are never part of it. New files in a read-  
+  »  │  only mounted configuration folder are part of   
+     │  it.                                             
 ─────┴──────────────────────────────────────────────────
                       ⠋ Run web-shop 0:42  ● uncommitted

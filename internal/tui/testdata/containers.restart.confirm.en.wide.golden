@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
   ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◈ Backups             │  ▾ ■ foreign project legacy-blog (2)                                                        
@@ -21,7 +21,7 @@
         Limits            │ ║ is healthy. Whatever it serves is unavailable meanwhile.     ║                            
                           │ ║ State: ok (running)                                          ║                            
                           │ ║                                                              ║                            
-                          │ ║                                   > cancel <  [ yes, do it ] ║                            
+                          │ ║                                   > Cancel <  [ Yes, do it ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

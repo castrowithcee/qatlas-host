@@ -1,14 +1,17 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇩ Updates einspielen  Rezept  ⇄ Einen Dienst neu starten  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  web.example.org                                                                            
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         ││ Zustand            erreichbar                                                            │ 
-  ▸ ▦ Software            ││ Zuletzt abgefragt  2026-10-28 09:30:00                                                   │ 
-  ▸ ◌ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▤ Deployment          │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮ 
-    ⌖[Leitstelle]         ││ Version                  v1.4.0                                                          │ 
+  ▸ ◉ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ⇄ Stack neu starten  ⇩ Stack aktualisieren  ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe     
+  ▸ ▣ Sicherheit          │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen  ⇰ Stacks umziehen  ≣ Menü  ↻ Neu laden          
+  ▸ ◈ Backups             │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ◷ Überwachung         │  web.example.org                                                                            
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ▤ Deployment          ││ Zustand            erreichbar                                                            │ 
+    ⌖[Leitstelle]         ││ Zuletzt abgefragt  2026-10-28 09:30:00                                                   │ 
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+                          │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮ 
+                          ││ Version                  v1.4.0                                                          │ 
                           ││ CPU                      12 %                                                            │ 
                           ││ Kerne                    4                                                               │ 
                           ││ Last 1/5/15 min          0.50 / 0.40 / 0.30                                              │ 
@@ -69,9 +72,6 @@
                           ││ nicht geantwortet.                                                                       │ 
                           ││ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                               │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

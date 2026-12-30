@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ⍰ help 
+  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ? Help 
   ◎  │╭─║ ⚠ Let ufw decide for the ports of containers too? Every port ║──────╮ 
 >[▣] ││ ║   that Docker publishes now is opened in ufw with the reason ║      │ 
   ◈  ││ ║   "published by Docker", and Qatlas Host writes rules for    ║      │ 
@@ -15,10 +15,10 @@
      │  ║   < <content>                                                ║lows. A 
      │  ║ $ [builtin] ufw-container-block write /etc/ufw/after.rules   ║n it.   
      │  ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║        
-     │╭─║ $ ufw reload                                                 ║── 2 ─╮ 
-     ││ ║                                                              ║      │ 
-─────││ ║                               > cancel <  [ yes, with sudo ] ║      │ 
-  ⚙  │╰─╚══════════════════════════════════════════════════════════════╝──────╯ 
-  »  │                                                                          
+─────│╭─║ $ ufw reload                                                 ║── 2 ─╮ 
+  ⚙  ││ ║                                                              ║      │ 
+     ││ ║                               > Cancel <  [ Yes, with sudo ] ║      │ 
+  »  │╰─╚══════════════════════════════════════════════════════════════╝──────╯ 
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

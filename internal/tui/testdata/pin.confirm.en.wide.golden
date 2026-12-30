@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
   ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
   ▸ ◈ Backups            ▐│> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
@@ -10,7 +10,7 @@
   ▾ ▤ Deployment         ▐│ ║ The maintenance window and update leave the image versions   ║ing   none                  
        [Stacks]          ▐│ ║ of the stack as they are until you unpin it.                 ║ed    2 warnings            
         Changes          ▕│ ║                                                              ║                            
-        Runs             ▕│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Runs             ▕│ ║                                   > Cancel <  [ Yes, do it ] ║                            
         Containers       ▕│ ╚══════════════════════════════════════════════════════════════╝                            
         Proposals        ▕│                                                                                             
 ──────────────────────────│                                                                                             

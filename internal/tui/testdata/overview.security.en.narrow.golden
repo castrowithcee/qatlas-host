@@ -1,13 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Overview › Overview             
 ─────┬──────────────────────────────────────────────────
- [◉] │ open  menu  ⇄ reload  back     ↯ actions  ⍰ help 
-  ◎  │  Host ───────────────────────────────────────────
-  ▣  │> Host service      reachable                     
-  ◈  │  Proposals         -                             
-  ◷  │  Security ───────────────────────────────────────
-  ▦  │╭─ Critical findings ───╮ ╭─ Important findings ─╮
-  ◌  ││           1           │ │          2           │
-  ▤  │╰───────────────────────╯ ╰──────────────────────╯
+ [◉] │ Open  ≣ Menu  ↻ Reload         ↯ Actions  ? Help 
+  ◎  │ ✕ Quit  ⇤ Back                                   
+  ▣  │  Host ───────────────────────────────────────────
+  ◈  │> Host service      reachable                     
+  ◷  │  Proposals         -                             
+  ▦  │  Security ───────────────────────────────────────
+  ◌  │╭─ Critical findings ───╮ ╭─ Important findings ─╮
+  ▤  ││           1           │ │          2           │
+     │╰───────────────────────╯ ╰──────────────────────╯
      │╭─ Notes ────────────────────────────────────────╮
      ││                       0                        │
      │╰────────────────────────────────────────────────╯
@@ -30,11 +31,10 @@
      │  Attention                                       
      │  photo-album       rollback                      
      │  demo-stack        ⚠ warnings                    
-     │  wiki              ⚠ warnings                    
-     │                                                  
-     │                                                  
-─────│                                                  
+─────│  wiki              ⚠ warnings                    
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

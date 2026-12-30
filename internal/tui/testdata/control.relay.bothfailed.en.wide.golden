@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group  way  ⌾ show keys  menu  ⇄ reload  ✕ quit  back                     ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││   ▾ ✗ The host does not answer.                                                           │
   ▸ ◈ Backups             ││     Both ways failed: there is no direct connection, and qrelay does not let this control │
@@ -10,7 +10,7 @@
   ▸ ▤ Deployment          ││     Qatlas Host cannot grant that from here. An administrator of this server puts the     │
     ⌖[Control]            ││     user into the group of qrelay, assigns the right and restarts the host service. Then  │
                           ││     press R.                                                                              │
-                          ││     [ reload (R) ]                                                                        │
+                          ││     [ Reload (R) ]                                                                        │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │  db.example.org:2222                                                                       ▐
                           │                                                                                            ▐

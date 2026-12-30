@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
+  ◉  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
   ◎  │  stack handover: out                  m-00000000000000000000000000000004 
   ▣  │                                                                          
   ◈  │  stack       blog                                                        
@@ -15,10 +15,10 @@
      │    here with: sudo qhost stack start blog. If it does, remove it here    
      │    with: sudo qhost stack remove blog. The handover then ends by itself. 
      │                                                                          
-     │                                                                          
-     │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

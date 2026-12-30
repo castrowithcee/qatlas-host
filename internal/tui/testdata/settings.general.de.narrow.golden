@@ -1,7 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Suchen…                                                               ║e 
- [║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║e 
+ [║ │ ⌕ Suchen…                                                            │ ║  
+  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║  
   ║   Aussehen         │ Jede Änderung gilt sofort, ohne Speichern.          ║  
   ║ > Allgemein        │                                                     ║  
   ║   Zeitplan         │  Sprache                > English                ▾ ▐║  
@@ -11,13 +12,12 @@
   ║                    │  Startansicht             Deployment             ▾ ▐║  
   ║                    │  Die Ansicht, mit der das Programm öffnet. Sie gilt▕║  
   ║                    │  ab dem nächsten Start.                            ▕║  
-  ║                    │                                                    ▕║  
-  ║                    │  Maus                     an                     ▾ ▕║─╮
+  ║                    │                                                    ▕║─╮
+  ║                    │  Maus                     an                     ▾ ▕║ │
   ║                    │  Klicks und das Rad im Programm. Aus überlässt die ▕║ │
-  ║                    │  Maus dem Terminal. Die Tasten gehen immer.        ▕║ │
+──║                    │  Maus dem Terminal. Die Tasten gehen immer.        ▕║ │
   ║                    │                                                    ▕║ │
   ║                    │                                                    ▕║ │
-──║                    │                                                    ▕║ │
   ║                                                                          ║ │
   ║ enter Auswählen  / Suchen  esc Schließen                                 ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

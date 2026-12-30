@@ -1,23 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + new user  ✐ change  delete  ⌕ search  menu  ⇄ reload  ✕ quit  back      ↯ actions  ⍰ help 
-  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+  ▸ ◉ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▾ ◎ Host                │ ⇤ Back                                                                                      
        [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Search…                                                                                       ║          
-        Fo║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Pr║   Appearance       │ Changes here take effect once you save them.                                ║          
-        Ch║   General          │                                                                             ║          
-        Lo║ > Host             │  Usage history                                    on                     ▾ ▕║          
-        Up║   Schedule         │  records the load of the host. With off, recording stops and existing data ▕║          
-        Co║   Host channels    │  ages out                                                                  ▕║          
-        Se║   Storage          │                                                                            ▕║          
-        Pr║   Areas            │  Keep raw values                                  1d                       ▕║          
-  ▸ ▣ Secu║                    │  10-second values, 1h to 7d, such as 24h or 1d                             ▕║          
-  ▸ ◈ Back║                    │                                                                            ▐║          
-  ▸ ◷ Moni║                    │  Keep minutes                                     7d                       ▐║          
-  ▸ ▦ Soft║                    │  values per minute, 1d to 90d, at least as long as raw values              ▐║          
-  ▸ ◌ Netw║                    │                                                                            ▐║          
-  ▸ ▤ Depl║                    │  Keep hours                                       365d                     ▐║          
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Fo║ │ ⌕ Search…                                                                                    │ ║          
+        Pr║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Ch║   Appearance       │ Changes here take effect once you save them.                                ║          
+        Lo║   General          │                                                                             ║          
+        Up║ > Host             │  Usage history                                    on                     ▾ ▕║          
+        Co║   Schedule         │  records the load of the host. With off, recording stops and existing data ▕║          
+        Se║   Host channels    │  ages out                                                                  ▕║          
+        Pr║   Storage          │                                                                            ▕║          
+  ▸ ▣ Secu║   Areas            │  Keep raw values                                  1d                       ▕║          
+  ▸ ◈ Back║                    │  10-second values, 1h to 7d, such as 24h or 1d                             ▕║          
+  ▸ ◷ Moni║                    │                                                                            ▐║          
+  ▸ ▦ Soft║                    │  Keep minutes                                     7d                       ▐║          
+  ▸ ◌ Netw║                    │  values per minute, 1d to 90d, at least as long as raw values              ▐║          
+  ▸ ▤ Depl║                    │                                                                            ▐║          
+          ║                    │  Keep hours                                       365d                     ▐║          
           ║                    │  values per hour, 7d to 1825d, at least as long as minutes                 ▐║          
           ║                    │                                                                            ▐║          
           ║                    │  Keep container metrics (system)                > 90d_                     ▐║          
@@ -27,7 +28,6 @@
           ║                    │  Keep container metrics (rootless:alice)          30d                      ▐║          
           ║                    │  hourly values of CPU, memory and processes per container, 7d to 1825d,    ▐║          
           ║                    │  such as 90d. Minute values always stay 48 hours                           ▐║          
-          ║                    │                                                                            ▐║          
           ║                    │                                                                            ▐║─────────╮
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │

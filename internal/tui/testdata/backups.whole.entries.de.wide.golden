@@ -1,23 +1,23 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Angehaktes wiederherstellen  auslassen  markieren  Menü  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Schritt 5 von 18: Paketquellen und Pakete                                                  
-  ▸ ▣ Sicherheit          │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen     
-  ▾ ◈ Backups             │  Quellen.                                                                                   
-        Ziele             │                                                                                             
-        Regelmäßiges Bac… │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
-       [Host wiederhers…] │                                                                                             
-  ▸ ◷ Überwachung         │          EINTRAG                   GUT ZU WISSEN                                            
-  ▸ ▦ Software            │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Netzwerk            │  ▾ Paketquellen                                                                             
-  ▸ ▤ Deployment          │>     [x] demo.list                 repo.example.org                                         
+  ▸ ◉ Übersicht           │ Angehaktes wiederherstellen  ⇥ Auslassen  Markieren  ≣ Menü             ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ▣ Sicherheit          │  Schritt 5 von 18: Paketquellen und Pakete                                                  
+  ▾ ◈ Backups             │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen     
+        Ziele             │  Quellen.                                                                                   
+        Regelmäßiges Bac… │                                                                                             
+       [Host wiederhers…] │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │          EINTRAG                   GUT ZU WISSEN                                            
+  ▸ ◌ Netzwerk            │          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▤ Deployment          │  ▾ Paketquellen                                                                             
+                          │>     [x] demo.list                 repo.example.org                                         
                           │  ▾ Pakete                                                                                   
                           │      [x] htop                                                                               
                           │  ▾ Schon hier, bleibt unverändert                                                           
                           │      [ ] restic                    dieser Server hat es schon                               
                           │  ▾ Wird nicht übernommen                                                                    
                           │      [ ] linux-image-demo          Kernel, Treiber, Bootloader und Pakete des Anbieters ge… 
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

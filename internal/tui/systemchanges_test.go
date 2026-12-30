@@ -135,7 +135,7 @@ func TestChangeWithoutUndoSaysWhyInsteadOfAsking(t *testing.T) {
 		}
 		asked := len(f.reqs)
 		send(m, "enter")
-		if screen := flat(m.render()); !strings.Contains(screen, want) || strings.Contains(screen, "yes, with sudo") {
+		if screen := flat(m.render()); !strings.Contains(screen, want) || strings.Contains(screen, "Yes, with sudo") {
 			t.Errorf("%s: the notice lacks %q or asks:\n%s", id, want, screen)
 		}
 		if len(f.reqs) != asked {

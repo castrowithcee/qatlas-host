@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│                                                                           ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▕│                                                                           ↯ Actions  ? Help 
   ▸ ▣ Security           ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
   ▸ ◈ Backups            ▐││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
   ▸ ◷ Monitoring         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -12,7 +12,7 @@
         Runs             ▐│ ║ Then no run of any stack on this host is saved first, and a  ║                            
         Containers       ▐│ ║ rollback takes back only the commit, not the data.           ║                            
         Proposals        ▐│ ║                                                              ║                            
-        Credentials      ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Credentials      ▐│ ║                                   > Cancel <  [!Yes, do it ] ║                            
         Maintenance wind…▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Notifications    ▐│                                                                                             
         Webhooks         ▐│                                                                                             

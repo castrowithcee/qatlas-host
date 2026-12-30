@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                ↯ actions  ⍰ help 
+  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
   ◎  │  Update rules of a stack                                                 
   ▣  │                                                                          
   ◈  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
@@ -15,10 +15,10 @@
      │ 1440                                                                    ▐
      │ [!] The observation time is a whole number of minutes from 0 to 1440.   ▕
      │ Correct the field.                                                      ▕
-     │ Run time limit                                                          ▕
-     │ 30m                                                                     ▕
-─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                          
-  »  │● 1 unsaved change                                   [ discard ]  [ save ]
+─────│ Run time limit                                                          ▕
+  ⚙  │ 30m                                                                     ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+  »  │                                                                          
+     │● 1 unsaved change                                   [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──╔═ Vorschlag freigeben ════════════════════════════════════ × ═╗────────
-  ◉  │  ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║⍰ Hilfe 
+  ◉  │  ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║? Hilfe 
   ◎  │  ║   Vorschlag p-0030 freigeben und den Stack demo              ║ p-0030▐
   ▣  │  ║   zurücksetzen? Danach ist er festgehalten.                  ║       ▐
   ◈  │  ║                                                              ║       ▐
@@ -15,10 +15,10 @@
      │  ║ und das Backup dieses Updates wird eingespielt.              ║       ▐
      │  ║ !! Das Wiederherstellen verwirft alles, was seit diesem      ║       ▐
      │  ║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║       ▐
-     │  ║ rückgängig machen.                                           ║       ▐
-     │  ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║       ▐
-─────│  ║   --restore-data --confirm --output json                     ║       ▕
-  ⚙  │  ║                                                              ║       ▕
-  »  │  ║                              > abbrechen <  [!ja, mit sudo ] ║       ▕
+─────│  ║ rückgängig machen.                                           ║       ▐
+  ⚙  │  ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║       ▐
+     │  ║   --restore-data --confirm --output json                     ║       ▕
+  »  │  ║                                                              ║       ▕
+     │  ║                              > Abbrechen <  [!Ja, mit sudo ] ║       ▕
 ─────┴──╚══════════════════════════════════════════════════════════════╝────────
                                                             ⠋ Lauf web-shop 0:42

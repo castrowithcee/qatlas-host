@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │  Schritt 4 von 18: Alter Server ist aus                                                     
   ▸ ▣ Sicherheit          │  Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-Schlüsseln stören einander.       
   ▾ ◈ Backups             │  Schalte den alten aus, bevor du weitermachst.                                              
@@ -21,7 +21,7 @@
                           │ ║ $ sudo qhost backup restore-host done old-server-off         ║                            
                           │ ║   --output json                                              ║                            
                           │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ║                              > Abbrechen <  [ Ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

@@ -1,24 +1,25 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  ⇄ restart  stop  ► start  ⌾ Stack-Details  Menü  Zurück            ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  demo-stack-app-1                                                                           
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Gruppe                                eigener Stack demo-stack                             
-  ▸ ◷ Überwachung         │  Zustand                               ok (running)                                         
-  ▸ ▦ Software            │  Image                                 example.invalid/app:1.4.2                            
-  ▸ ◌ Netzwerk            │  Laufzeit                              3h2m                                                 
-  ▾ ▤ Deployment          │  Neustarts                             0                                                    
-        Stacks            │  Neustarts durch Qatlas Host (7 Tage)  0                                                    
-        Änderungen        │                                                                                             
-        Läufe             │╭─ Healthcheck ────────────────────────────────────────────────────────────────────────────╮ 
-       [Container]        ││ kein Healthcheck                                                                         │ 
-        Vorschläge        │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Zugangsdaten      │╭─ Ports ──────────────────────────────────────────────────────────────────────────────────╮ 
-        Wartungsfenster   ││ 127.0.0.1:8080->8080/tcp                                                                 │ 
-        Benachrichtigung… ││ 9000/tcp                                                                                 │ 
-        Webhooks          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Backups           │╭─ Mounts ─────────────────────────────────────────────────────────────────────────────────╮ 
-        Limits            ││ bind /srv/example/data:/data                                                             │ 
+  ▸ ◉ Übersicht           │ ▯ Log  ⇄ Restart  ▮ Stop  ► Start  ◉ Stack-Details  ≣ Menü              ↯ Aktionen  ? Hilfe 
+  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ▣ Sicherheit          │  demo-stack-app-1                                                                           
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  Gruppe                                eigener Stack demo-stack                             
+  ▸ ▦ Software            │  Zustand                               ok (running)                                         
+  ▸ ◌ Netzwerk            │  Image                                 example.invalid/app:1.4.2                            
+  ▾ ▤ Deployment          │  Laufzeit                              3h2m                                                 
+        Stacks            │  Neustarts                             0                                                    
+        Änderungen        │  Neustarts durch Qatlas Host (7 Tage)  0                                                    
+        Läufe             │                                                                                             
+       [Container]        │╭─ Healthcheck ────────────────────────────────────────────────────────────────────────────╮ 
+        Vorschläge        ││ kein Healthcheck                                                                         │ 
+        Zugangsdaten      │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+        Wartungsfenster   │╭─ Ports ──────────────────────────────────────────────────────────────────────────────────╮ 
+        Benachrichtigung… ││ 127.0.0.1:8080->8080/tcp                                                                 │ 
+        Webhooks          ││ 9000/tcp                                                                                 │ 
+        Backups           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+        Limits            │╭─ Mounts ─────────────────────────────────────────────────────────────────────────────────╮ 
+                          ││ bind /srv/example/data:/data                                                             │ 
                           ││ volume demo-config:/config (nur lesend)                                                  │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │╭─ Netze ──────────────────────────────────────────────────────────────────────────────────╮ 
@@ -32,7 +33,6 @@
                           ││ APP_MODE                                                                                 │ 
                           ││ DB_PASSWORD                                                                              │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
 ──────────────────────────│                                                                                             
     ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             

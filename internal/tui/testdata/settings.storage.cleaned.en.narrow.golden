@@ -1,23 +1,23 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Search…                                                               ║p 
-  ║ ──────────────────────────────────────────────────────────────────────── ║  
-  ║   Appearance       │ [ clean up ]                                        ║  
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║p 
+  ║ │ ⌕ Search…                                                            │ ║  
+  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║  
+  ║   Appearance       │ [ Clean up ]                                        ║  
   ║   General          │                                                     ║  
-  ║   Schedule         │       NAME                    SIZE  RETENTION       ║  
-  ║   Ho╔═ Done ═══════════════════════════════════════════════════ × ═╗     ║  
-  ║ > St║ Cleaned up. 1.0 KiB given back.                              ║     ║  
- [║   Ar║                                                              ║     ║  
-  ║     ║ Host, Usage history: freed 0 B, the file was not compacted   ║     ║  
+  ║   Sc╔═ Done ═══════════════════════════════════════════════════ × ═╗     ║  
+  ║   Ho║ Cleaned up. 1.0 KiB given back.                              ║     ║  
+ [║ > St║                                                              ║     ║  
+  ║   Ar║ Host, Usage history: freed 0 B, the file was not compacted   ║     ║  
   ║     ║ because there is too little free space (the folder has 1.0M  ║     ║  
   ║     ║ free, the file needs 3.0M)                                   ║     ║  
   ║     ║ Deploy system, Action log: freed 1.0 KiB                     ║     ║  
   ║     ║                                                              ║     ║  
-  ║     ║                                                    > close < ║     ║  
+  ║     ║                                                    > Close < ║     ║  
   ║     ╚══════════════════════════════════════════════════════════════╝     ║  
-  ║                    │                                                     ║  
-  ║                    │                                                     ║  
 ──║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
   ║                                                                          ║  
   ║ enter details  u clean up  R reload  / search  esc close                 ║  
 ──╚══════════════════════════════════════════════════════════════════════════╝──

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
+  ◉  │                                ↯ Actions  ? Help 
   ╔═ Create data directories ════════════════════ × ═╗  
   ║ ⚠ Create the missing data directories of the     ║  
   ║   stack demo-stack and deploy it?                ║  
@@ -15,10 +15,10 @@
   ║   data/files                                     ║  
   ║ $ sudo qhost stack datadir --owner 1000:1000     ║  
   ║   --mode 0750 --yes --output json -- demo-stack  ║─ 
-  ║                                                  ║  
-  ║                   > cancel <  [ yes, with sudo ] ║  
-──╚══════════════════════════════════════════════════╝  
-  ⚙  │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+──║                                                  ║  
+  ║                   > Cancel <  [ Yes, with sudo ] ║  
+  ╚══════════════════════════════════════════════════╝  
+  »  │                                                  
+     │● not saved yet              [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

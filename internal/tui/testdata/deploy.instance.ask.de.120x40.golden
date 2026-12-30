@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
   ▸ ▣ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────           
   ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
@@ -25,7 +25,7 @@
                           │ ║   0644)                                                      ║                            
                           │ ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║                            
                           │ ║                                                              ║                            
-                          │ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+                          │ ║                             > Abbrechen <  [ Ja, ausführen ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

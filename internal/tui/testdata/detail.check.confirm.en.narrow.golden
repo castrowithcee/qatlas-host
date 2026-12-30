@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Check                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
+  ◉  │                                                        ↯ Actions  ? Help 
   ◎  │  Check of a stack                                                        
   ▣  │                                                                          
   ◈  │  Check of the stack demo-stack. Update rules, backup and compose files   
@@ -13,12 +13,12 @@
      │ H║ next deployment, the comparison on the next promotion.       ║       ▕
      │ o║ check.containers: true -> false                              ║     ▾ ▕
      │──║                                                              ║───────▕
-     │ A║                                   > cancel <  [ yes, do it ] ║       ▕
+     │ A║                                   > Cancel <  [ Yes, do it ] ║       ▕
      │ h╚══════════════════════════════════════════════════════════════╝       ▕
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ⚙  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
-  »  │● 1 unsaved change                                   [ discard ]  [ save ]
+  »  │                                                                          
+     │● 1 unsaved change                                   [ Discard ]  [ Save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│ ✐ change limits  zone  menu  ⇄ reload  ✕ quit                             ↯ actions  ⍰ help 
+  ▸ ▣ Security           ▕│ ✎ Change limits  Zone  ≣ Menu  ↻ Reload  ✕ Quit                           ↯ Actions  ? Help 
   ▸ ◈ Backups            ▕│╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ◷ Monitoring         ▐││     ⚠ New stacks wait for your decision.                                                  │
   ▸ ▦ Software           ▐││     300 new stacks are held back. Decide about them in Deployment > Stacks.               │

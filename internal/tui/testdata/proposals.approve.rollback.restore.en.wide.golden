@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host                │  rollback                                                                            p-0030 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  why proposed: The update of the demo app broke the login.                                  
@@ -26,7 +26,7 @@
                           │ ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║                            
                           │ ║   --restore-data --confirm --output json                     ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ║                               > Cancel <  [!Yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

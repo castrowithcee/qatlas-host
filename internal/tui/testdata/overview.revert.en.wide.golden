@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview           ▐│ open  menu  ⇄ reload  ✕ quit  back                                        ↯ actions  ⍰ help 
+  ▾ ◉ Overview           ▐│ Open  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                    ↯ Actions  ? Help 
        [Overview]        ▐│  Host ──────────────────────────────────────────────────────────────────────────────────────
         Proposals        ▐│  Waiting for your confirmation                                                              
   ▸ ◎ Host               ▐│  If nobody confirms, the host takes the change back by itself at the deadline. Confirming   

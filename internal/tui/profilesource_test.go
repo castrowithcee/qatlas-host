@@ -65,8 +65,8 @@ func TestProfilesPageShowsTheSourceAndTheStateOfEachLayer(t *testing.T) {
 		want []string
 	}{
 		{i18n.English, []string{"Profile source", "Source: /srv/profiles (a folder on this host)", "commit " + short(sourceNewCommit), "Files that can be profiles: 2, of them 1 do not fit",
-			"File role.yaml from the source, commit " + short(sourceCommit) + ": a new state is available", "removed in the repository", "fetch now", "take", "end source"}},
-		{i18n.German, []string{"Profilquelle", "Quelle: /srv/profiles (ein Ordner auf diesem Host)", "ein neuer Stand ist verfügbar", "im Repository entfernt", "übernehmen"}},
+			"File role.yaml from the source, commit " + short(sourceCommit) + ": a new state is available", "removed in the repository", "Fetch now", "Take", "End source"}},
+		{i18n.German, []string{"Profilquelle", "Quelle: /srv/profiles (ein Ordner auf diesem Host)", "ein neuer Stand ist verfügbar", "im Repository entfernt", "Übernehmen"}},
 	} {
 		m, _, _ := profileModelWith(t, tt.lang, map[profile.Layer]string{profile.LayerRole: profileRoleText}, demoSourceState())
 		contains(t, m, tt.want...)
@@ -89,14 +89,14 @@ func TestProfilesPageShowsTheKeyAndTheErrorOfAServerAndEscapesForeignText(t *tes
 func TestProfilesPageWithoutASourceIsCalmAndOffersToSetOne(t *testing.T) {
 	m, _, _ := profileModelWith(t, i18n.English, nil, &fakeProfileSource{})
 	contains(t, m, "No profile source is set", "source")
-	if screen := m.render(); strings.Contains(screen, "end source") || strings.Contains(screen, "fetch now") {
+	if screen := m.render(); strings.Contains(screen, "End source") || strings.Contains(screen, "Fetch now") {
 		t.Fatalf("a key of a source that is not there:\n%s", screen)
 	}
 }
 
 func TestProfilesPageStaysUsableWhenTheHostServiceDoesNotAnswer(t *testing.T) {
 	m, _, _ := profileModelWith(t, i18n.English, map[profile.Layer]string{profile.LayerBase: profileBaseText}, &fakeProfileSource{err: errors.New("no answer")})
-	contains(t, m, "The host service does not answer", "Base: profile assigned", "assign", "remove")
+	contains(t, m, "The host service does not answer", "Base: profile assigned", "assign", "Remove")
 	if strings.Contains(m.render(), "end source") {
 		t.Fatalf("a key of the source without an answer:\n%s", m.render())
 	}

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Security           ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│  mode      automatic                                                                       ▐
@@ -12,7 +12,7 @@
          [Overview]      ▐││║ the network immediately, and the network is removed. The     ║                          │▕
           Update rules   ▐│╰║ service keeps its other networks.                            ║──────────────────────────╯▕
           Backup         ▐│╭║                                                              ║──────────────────────────╮▕
-          Compose        ▕││║                                   > cancel <  [!yes, do it ] ║                          │▕
+          Compose        ▕││║                                   > Cancel <  [!Yes, do it ] ║                          │▕
           Check          ▕│╰╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▕
         Changes          ▕│╭─ Network ────────────────────────────────────────────────────────────────────────────────╮▕
         Runs             ▕││ qhost-proxy-demo-stack  Qatlas Host file                                                 │▕

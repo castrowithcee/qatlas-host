@@ -1,23 +1,23 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
-  ║  ⌕ Suchen…                                                               ║e 
-  ║ ──────────────────────────────────────────────────────────────────────── ║═╗
-  ║   Aussehen         │ [ aufräumen ]                                       ║ ║
+  ║ ╭──────────────────────────────────────────────────────────────────────╮ ║e 
+  ║ │ ⌕ Suchen…                                                            │ ║  
+  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║  
+  ║   Aussehen         │ [ Aufräumen ]                                       ║═╗
   ║   Allgemein        │                                                     ║ ║
-  ║   Zeitplan         │       NAME                        GRÖßE  AUFBEWAHRUN║═╝
-  ║   Host-Kanäle      │       ───────────────────────────────────────────── ║─╮
-  ║ > Speicher         │   ▾ Host                                            ║ │
- [║   Bereiche         │ >     Usage history               3.0 …  365d       ║ │
-  ║                    │   ▾ Deploy rootless:alice                           ║─╯
-  ║                    │       Orders of control stations  1023…  1000 Eint… ║  
+  ║   Zeitplan         │       NAME                        GRÖßE  AUFBEWAHRUN║ ║
+  ║   Host-Kanäle      │       ───────────────────────────────────────────── ║═╝
+ [║ > Speicher         │   ▾ Host                                            ║─╮
+  ║   Bereiche         │ >     Usage history               3.0 …  365d       ║ │
+  ║                    │   ▾ Deploy rootless:alice                           ║ │
+  ║                    │       Orders of control stations  1023…  1000 Eint… ║─╯
   ║                    │       Stack handovers              10 B  eigene Re… ║  
   ║                    │                                                     ║  
   ║                    │                                                     ║  
   ║                    │                                                     ║  
-  ║                    │                                                     ║  
-  ║                    │                                                     ║  
-  ║                    │                                                     ║  
 ──║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
   ║                                                                          ║  
   ║ enter Details  u aufräumen  R Neu laden  / Suchen  esc Schließen         ║  
 ──╚══════════════════════════════════════════════════════════════════════════╝──

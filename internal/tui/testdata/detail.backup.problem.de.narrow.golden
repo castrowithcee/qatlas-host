@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Bearbeiten  verwerfen                                ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ Bearbeiten  ⇤ Verwerfen                              ↯ Aktionen  ? Hilfe 
   ◎  │  Backup eines Stacks                                                     
   ▣  │                                                                          
   ◈  │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien
@@ -15,10 +15,10 @@
      │ Volumes                                                                 ▕
      │ keine in den Compose-Dateien (benannte Volumes der Compose-Dateien.     ▕
      │ Leertaste hakt ab)                                                      ▕
-     │─────────────────────────────────────────────────────────────────────────▕
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ⚙  │                                                                         ▕
      │                                                                         ▕
-─────│                                                                         ▕
-  ⚙  │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

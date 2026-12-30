@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
   ▸ ◎ Host               ▐│ ╔═ Zurück auf den Stand davor ═════════════════════════════ × ═╗                           ▐
   ▸ ▣ Sicherheit         ▐│ ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║                           ▐
   ▸ ◈ Backups            ▐│ ║   20261030T140200Z-0000000c zurücksetzen?                    ║                           ▐
@@ -17,7 +17,7 @@
         Änderungen       ▕│╭║ Dieser Lauf hat kein Backup gemacht, daher kann nur die      ║──────────────────────────╮▕
         Läufe            ▕││║ Version zurück.                                              ║                          │▕
         Container        ▕││║                                                              ║                          │▕
-──────────────────────────││║                               > abbrechen <  [ nur Version ] ║                          │▕
+──────────────────────────││║                               > Abbrechen <  [ Nur Version ] ║                          │▕
     ⚙ Einstellungen       ││╚══════════════════════════════════════════════════════════════╝                          │▕
   « Einklappen            ││                                                                                          │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

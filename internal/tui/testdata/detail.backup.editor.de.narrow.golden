@@ -1,17 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + hinzufügen  ✐ ändern  entfernen  fertig            ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  Backup-Befehl                                                           
-  ▣  │  Das Programm und seine Argumente, der Reihe nach. K und J verschieben   
-  ◈  │  den Eintrag.                                                            
-  ◷  │                                                                          
-  ▦  │  ARGUMENT                                                                
-  ◌  │  ────────                                                                
- [▤] │> pg_dump                                                                 
+  ◉  │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ▴ Nach oben     ↯ Aktionen  ? Hilfe 
+  ◎  │ ⇅ Nach unten  ⇤ Fertig                                                   
+  ▣  │  Backup-Befehl                                                           
+  ◈  │  Das Programm und seine Argumente, der Reihe nach. K und J verschieben   
+  ◷  │  den Eintrag.                                                            
+  ▦  │                                                                          
+  ◌  │  ARGUMENT                                                                
+ [▤] │  ────────                                                                
+     │> pg_dump                                                                 
      │  --clean                                                                 
-     │                                                                          
-     │                                                                          
-     │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -19,6 +17,8 @@
      │                                                                          
 ─────│                                                                          
   ⚙  │                                                                          
+     │                                                                          
   »  │                                                                          
+     │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

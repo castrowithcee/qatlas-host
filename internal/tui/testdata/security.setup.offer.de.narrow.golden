@@ -1,13 +1,16 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Ersteinrichtung    
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Zurück                       ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭─ Ersteinrichtung ─────────────────────────────╮ 
- [▣] ││ Administrator mit SSH-Schlüssel: demo-admin   │ 
-  ◈  ││ Anmeldung mit dem Schlüssel getestet: erledig │ 
-  ◷  ││ SSH: nur Schlüssel, keine Anmeldung als root: │ 
-  ▦  ││ Passwort von root gesperrt: erledigt          │ 
-  ◌  ││ SSH-Port (optional): 24680                    │ 
-  ▤  ││ Firewall: offen                               │ 
+  ◉  │ Firewall einschalten         ↯ Aktionen  ? Hilfe 
+  ◎  │ ⇥ Überspringen  ▯ Einrichtungsdatei              
+ [▣] │ ▯ Profil von Qatlas Host  ≣ Menü  ↻ Neu laden    
+  ◈  │ ✕ Beenden  ⇤ Zurück                              
+  ◷  │╭─ Ersteinrichtung ─────────────────────────────╮ 
+  ▦  ││ Administrator mit SSH-Schlüssel: demo-admin   │ 
+  ◌  ││ Anmeldung mit dem Schlüssel getestet: erledig │ 
+  ▤  ││ SSH: nur Schlüssel, keine Anmeldung als root: │ 
+     ││ Passwort von root gesperrt: erledigt          │ 
+     ││ SSH-Port (optional): 24680                    │ 
+     ││ Firewall: offen                               │ 
      ││ Automatische Sicherheitsupdates: offen        │ 
      ││ Sperre bei Fehlanmeldungen: offen             │ 
      ││ Bereiche von Qatlas Host: offen               │ 
@@ -20,13 +23,10 @@
      │  du öffnest. Qatlas Host öffnet zuerst SSH auf   
      │  Port 24680, damit deine Anmeldung weiter        
      │  klappt.                                         
-     │                                                  
-     │  Bestätige sie danach aus einer neuen SSH-       
-     │  Anmeldung. Ohne das schaltet Qatlas Host die    
-     │  Firewall nach 10m wieder aus.                   
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
-  »  │                                                  
+  ⚙  │  Bestätige sie danach aus einer neuen SSH-       
+     │  Anmeldung. Ohne das schaltet Qatlas Host die    
+  »  │  Firewall nach 10m wieder aus.                   
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

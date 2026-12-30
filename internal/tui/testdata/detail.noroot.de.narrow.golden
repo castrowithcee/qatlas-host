@@ -1,13 +1,21 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Log  ⇩ update  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  demo-stack                                     ▐
-  ▣  │                                                 ▐
-  ◈  │╭───────────────────────────────────────────────╮▐
-  ◷  ││   ▾ ✗ Teile des Stacks lassen sich nicht      │▐
-  ▦  ││       lesen.                                  │▐
-  ◌  ││     Changelog: Nur root kann das lesen, darum │▐
- [▤] ││     kann diese Seite es nicht zeigen.         │▐
+  ◉  │ ▯ Log  ⇩ Update              ↯ Aktionen  ? Hilfe 
+  ◎  │ Zurück auf Stand davor                           
+  ▣  │ ⌫ Einstellungen entfernen  ⌕ Registries prüfen   
+  ◈  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
+  ◷  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
+  ▦  │ Backup einspielen  Auf- oder zuklappen           
+  ◌  │ ⬚ Prüfung  ◿ Dateien  ◙ Freigeben                
+ [▤] │ ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü  ↻ Neu laden   
+     │ ✕ Beenden  ⇤ Zurück                              
+     │  demo-stack                                     ▐
+     │                                                 ▐
+     │╭───────────────────────────────────────────────╮▐
+     ││   ▾ ✗ Teile des Stacks lassen sich nicht      │▐
+     ││       lesen.                                  │▐
+     ││     Changelog: Nur root kann das lesen, darum │▐
+     ││     kann diese Seite es nicht zeigen.         │▐
      ││     [ Neu laden (R) ]                         │▐
      │╰───────────────────────────────────────────────╯▐
      │  Modus    automatisch                           ▐
@@ -17,31 +25,23 @@
      │╭─ Image-Versionen ─────────────────────────────╮▐
      ││ APP_VERSION  example/app                      │▐
      ││   1.4.2 -> 1.5.0  Update verfügbar            │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Container ───────────────────────────────────╮▐
-     ││ Keine Container dieses Stacks. Sein Deploy    │▐
-     ││ legt sie an.                                  │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Changelog ───────────────────────────────────╮▐
-     ││ Nicht gelesen.                                │▐
-     │╰───────────────────────────────────────────────╯▐
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Container ───────────────────────────────────╮▕
+     ││ Keine Container dieses Stacks. Sein Deploy    │▕
+     ││ legt sie an.                                  │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Changelog ───────────────────────────────────╮▕
+     ││ Nicht gelesen.                                │▕
+     │╰───────────────────────────────────────────────╯▕
      │╭─ Geheimnisse ─────────────────────────────────╮▕
      ││ API_SIGNING_KEY                               │▕
      ││ DB_PASSWORD                                   │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Webhooks ────────────────────────────────────╮▕
-     ││ Kein Webhook-Empfänger eingerichtet. Richte   │▕
-     ││ ihn unter Deployment > Webhooks ein.          │▕
+─────││ Kein Webhook-Empfänger eingerichtet. Richte   │▕
+  ⚙  ││ ihn unter Deployment > Webhooks ein.          │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Freigaben ───────────────────────────────────╮▕
+  »  │╭─ Freigaben ───────────────────────────────────╮▕
      ││ Eine Freigabe gilt für den Benutzer und für   │▕
-     ││ jeden Agenten, der unter seinem Konto         │▕
-     ││ arbeitet.                                     │▕
-     ││ Keine Freigaben für diesen Stack. z gibt eine │▕
-     ││ Aktion darauf frei.                           │▕
-     │╰───────────────────────────────────────────────╯▕
-─────│╭─ Backups ─────────────────────────────────────╮▕
-  ⚙  ││ 20261030T140100Z-0123abcd                     │▕
-  »  ││   10-30 14:01  12.0 MiB                       │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

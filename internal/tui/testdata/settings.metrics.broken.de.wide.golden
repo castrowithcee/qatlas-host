@@ -1,23 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+  ▸ ◉ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▾ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-        Gr║  ⌕ Suchen…                                                                                       ║          
-        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
-        Vo║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
-        Än║   Allgemein        │                                                                             ║          
-        Pr║ > Host             │  Rohwerte behalten                                1d                       ▕║          
-        Up║   Zeitplan         │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                       ▕║          
-        Le║   Host-Kanäle      │                                                                            ▕║          
-        Di║   Speicher         │  Minuten behalten                                 7d                       ▕║          
-        Pr║   Bereiche         │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte             ▕║          
-  ▸ ▣ Sich║                    │                                                                            ▕║          
-  ▸ ◈ Back║                    │  Stunden behalten                               > 365d_                    ▕║          
-  ▸ ◷ Über║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten            ▕║          
-  ▸ ▦ Soft║                    │                                                                            ▐║          
-  ▸ ◌ Netz║                    │  Container-Metriken behalten                      the settings file        ▐║          
-  ▸ ▤ Depl║                    │                                                   /var/lib/qhost/container ▐║          
+        Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+        Or║ │ ⌕ Suchen…                                                                                    │ ║          
+        Vo║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+        Än║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+        Pr║   Allgemein        │                                                                             ║          
+        Up║ > Host             │  Rohwerte behalten                                1d                       ▕║          
+        Le║   Zeitplan         │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                       ▕║          
+        Di║   Host-Kanäle      │                                                                            ▕║          
+        Pr║   Speicher         │  Minuten behalten                                 7d                       ▕║          
+  ▸ ▣ Sich║   Bereiche         │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte             ▕║          
+  ▸ ◈ Back║                    │                                                                            ▕║          
+  ▸ ◷ Über║                    │  Stunden behalten                               > 365d_                    ▕║          
+  ▸ ▦ Soft║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten            ▕║          
+  ▸ ◌ Netz║                    │                                                                            ▐║          
+  ▸ ▤ Depl║                    │  Container-Metriken behalten                      the settings file        ▐║          
+          ║                    │                                                   /var/lib/qhost/container ▐║          
           ║                    │                                                   -metrics.json of the     ▐║          
           ║                    │                                                   container metrics cannot ▐║          
           ║                    │                                                   be used (invalid). Fix   ▐║          
@@ -27,7 +28,6 @@
           ║                    │                                                   days                     ▐║          
           ║                    │  die Einstellungsdatei ist nicht nutzbar, daher wird die Aufbewahrung hier ▐║          
           ║                    │  nicht geändert                                                            ▐║          
-          ║                    │                                                                            ▐║          
           ║                    │                                                                            ▐║─────────╮
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │

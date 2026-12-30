@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ schließen                  ↯ Aktionen  ⍰ Hilfe 
+  ◉  │ ⊗ Schließen                  ↯ Aktionen  ? Hilfe 
   ◎  │  stop beendet: 1 ok, 1 fehlgeschlagen            
   ▣  │                                                  
   ◈  │  demo-stack  ok                                  
@@ -15,10 +15,10 @@
      │    ein früherer Stack ist fehlgeschlagen         
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
 ─────│                                                  
   ⚙  │                                                  
+     │                                                  
   »  │                                                  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
       ⠋ Lauf web-shop 0:42  ● Stop 3 Stacks: gescheitert

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ cancel move  menu  ⇄ reload  ✕ quit  back            ↯ actions  ⍰ help 
+  ◉  │ ⊗ Cancel move  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back        ↯ Actions  ? Help 
   ◎  │  Move from web.example.org to spare.example.org                         ▐
   ▣  │                                                                         ▐
   ◈  │  running, started 10-28 09:00, moved 1 of 3, open 2                     ▐
@@ -15,10 +15,10 @@
      │      SHA256:DemoDemoDemoDemoDemoDemoDemoDemoDemoDemo012                 ▐
      │    From the approval on the stack stands still until its move is over.  ▐
      │                                                                         ▐
-     │  blog: waits for its turn                                               ▐
-     │                                                                         ▐
-─────│  To do outside of Qatlas Host                                           ▕
-  ⚙  │    shop: Point the DNS records that lead to it at the new host:         ▕
-  »  │    shop.example.org                                                     ▕
+─────│  blog: waits for its turn                                               ▐
+  ⚙  │                                                                         ▐
+     │  To do outside of Qatlas Host                                           ▕
+  »  │    shop: Point the DNS records that lead to it at the new host:         ▕
+     │    shop.example.org                                                     ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

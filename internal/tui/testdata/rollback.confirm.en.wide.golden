@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
   ▸ ◎ Host               ▐│  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
   ▸ ▣ Security           ▐│  ───────────────────────────────────────────────────────────────────────────────────────    
   ▸ ◈ Backups            ▐│  web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b    
@@ -13,7 +13,7 @@
        [Runs]            ▐│ ║ the stack starts on the old versions. The stack is pinned    ║                            
         Containers       ▐│ ║ afterwards.                                                  ║                            
         Proposals        ▐│ ║                                                              ║                            
-        Credentials      ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Credentials      ▐│ ║                                   > Cancel <  [!Yes, do it ] ║                            
         Maintenance wind…▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             

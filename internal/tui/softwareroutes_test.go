@@ -147,7 +147,7 @@ func routesModel(t *testing.T, lang i18n.Lang, width, height int) (*Model, *fake
 func TestRoutesListsOwnRoutesAndThoseFromLabelsWithTheirState(t *testing.T) {
 	for lang, want := range map[i18n.Lang][]string{
 		i18n.English: {"Recipes", "Routes", "STATE", "app.example.org", "service web of stack shop, port 8080", "made by the proxy", "Let's Encrypt",
-			"wiki.example.org", "labels of wiki/web", "active", "not active", "cannot check", "replaced", "could not be read", "add route", "remove route",
+			"wiki.example.org", "labels of wiki/web", "active", "not active", "cannot check", "replaced", "could not be read", "Add route", "Remove route",
 			"Qatlas Host leaves them alone"},
 		i18n.German: {"Rezepte", "Routen", "STAND", "Dienst web von Stack shop, Port 8080", "vom Proxy erzeugt", "Labels von legacy/web", "nicht aktiv",
 			"nicht prüfbar", "ersetzt", "Route anlegen"},
@@ -165,7 +165,7 @@ func TestRoutesSaysWhyAndWhatTheMarkedRowOffers(t *testing.T) {
 		offer bool
 	}{
 		"wiki.example.org":   {[]string{"Labels of wiki/web. Found in: running container wiki-web-1", "Traefik sends the requests"}, false},
-		"legacy.example.org": {[]string{"the label traefik.enable=true is missing", "add a route in Qatlas Host instead", "route instead"}, true},
+		"legacy.example.org": {[]string{"the label traefik.enable=true is missing", "add a route in Qatlas Host instead", "Route instead"}, true},
 		"files.example.org":  {[]string{"Traefik takes the lowest, 80"}, true},
 		"blog.example.org":   {[]string{"Labels of blog/web"}, false},
 	} {
@@ -176,7 +176,7 @@ func TestRoutesSaysWhyAndWhatTheMarkedRowOffers(t *testing.T) {
 		}
 	}
 	m.sw.rt.list.Select("blog.example.org")
-	contains(t, m, "The labels of blog/web serve the domain. The route has no effect and can be removed.", "remove route")
+	contains(t, m, "The labels of blog/web serve the domain. The route has no effect and can be removed.", "Remove route")
 }
 
 func TestRoutesOffersARouteInPlaceOfLabelsThatDoNotWork(t *testing.T) {

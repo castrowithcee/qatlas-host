@@ -1,6 +1,6 @@
 ◆ Qatlas╔═ Change the host ════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Set up automatic updates: security updates only, with a    ║────────
-  ◉  │  ║   restart when an update needs one?                          ║ ⍰ help 
+  ◉  │  ║   restart when an update needs one?                          ║ ? Help 
  [◎] │╭─║                                                              ║───────╮
   ▣  ││ ║ The restart stops all services and all stacks of this host.  ║       │
   ◈  ││ ║ A late update run can hit the window of the deployment while ║old    │
@@ -15,10 +15,10 @@
      │> ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▕║        
      │  ║   f                                                         ▕║        
      │  ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║es      
-     │  ║   onf                                                       ▕║        
-     │  ║ The package unattended-upgrades is not installed. It is     ▕║        
-─────│  ║ installed now, from the package sources of this host.       ▕║        
-  ⚙  │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▕║        
-  »  │  ║                                                              ║        
-─────┴──║                               > cancel <  [!yes, with sudo ] ║────────
+─────│  ║   onf                                                       ▕║        
+  ⚙  │  ║ The package unattended-upgrades is not installed. It is     ▕║        
+     │  ║ installed now, from the package sources of this host.       ▕║        
+  »  │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▕║        
+     │  ║                                                              ║        
+─────┴──║                               > Cancel <  [!Yes, with sudo ] ║────────
         ╚══════════════════════════════════════════════════════════════╝hop 0:42
