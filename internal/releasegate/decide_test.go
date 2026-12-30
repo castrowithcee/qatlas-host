@@ -189,3 +189,18 @@ func TestWorkflowNamesEveryReason(t *testing.T) {
 		}
 	}
 }
+
+// A tag can never be removed, so it comes last: the called workflow sets it after building and signing, and nothing
+// here creates one before that.
+func TestWorkflowTagsAfterSigning(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("..", "..", ".github", "workflows", "release.yml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(data), "\n      set-tag: true\n") {
+		t.Error("release.yml does not let the called workflow set the tag after signing")
+	}
+	if strings.Contains(string(data), "/git/refs") || strings.Contains(string(data), "git push") {
+		t.Error("release.yml creates a tag itself")
+	}
+}

@@ -2,8 +2,9 @@ name: Release
 
 # The only way to a release tag v*. Started by hand: starting it is the release approval for exactly that version.
 # It takes the commit of the input, or else the newest commit of main with a green final-check, and checks that the
-# commit is on main and that its final-check run or status is green. It never runs a check itself. It sets the tag only
-# then, and builds and publishes in the same run. A dry run does everything except the tag and the publication.
+# commit is on main and that its final-check run or status is green. It never runs a check itself. Only then it builds
+# and signs, sets the tag and publishes, all in the same run. A tag can never be removed, so a failed build or a refused
+# approval of the signature must not leave one behind. A dry run ends after the build.
 # A release candidate vX.Y.Z-rc.N is published as a prerelease, which neither the self-update nor the installer
 # picks without an explicit version. Its release vX.Y.Z goes on the same commit, given as commit, without new tests.
 on:
@@ -90,27 +91,9 @@ jobs:
         if: failure() && steps.verify.outputs.reason == 'unreadable'
         run: exit 1
 
-  tag:
-    name: tag
-    needs: verify
-    if: ${{ !inputs.dry_run }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      # Creating the ref fails if the tag appeared since the verification, so a tag is never moved.
-      - name: Create the tag on the verified commit
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.verify.outputs.version }}
-          COMMIT: ${{ needs.verify.outputs.commit }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$TAG" -f "sha=$COMMIT"
-
   release:
     name: release
-    needs: [verify, tag]
-    if: ${{ !cancelled() && needs.verify.result == 'success' && (inputs.dry_run || needs.tag.result == 'success') }}
+    needs: verify
     uses: castrowithcee/qatlas-kit/.github/workflows/release.yml@7c0c06969a12e400d79cbd859c55203988773790 # v0.65.0
     permissions:
       contents: write
@@ -122,6 +105,7 @@ jobs:
       dry-run: ${{ inputs.dry_run }}
       version: ${{ needs.verify.outputs.version }}
       commit: ${{ inputs.dry_run == false && needs.verify.outputs.commit || '' }}
+      set-tag: true
       # The verify job has proved the final-check of this commit, so go test does not run again for it.
       verified-commit: ${{ needs.verify.outputs.commit }}
     secrets:
