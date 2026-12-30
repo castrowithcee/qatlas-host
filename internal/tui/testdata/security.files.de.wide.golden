@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ ✓ Als bekannt markieren  ⬚ Systemdateien prüfen                         ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ ✎ Automatische Reaktion  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
+  ▸ ▭ Host                │ ✎ Automatische Reaktion  ⌕ Suchen  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                         
   ▾ ⌔ Sicherheit          │  ZEIT              WAS GESCHAH                     BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
         Bewertung         │  ────────────────────────────────────────────────────────────────────────────────────────── 
         SSH               │> 2026-10-30 09:45  geänderte Systemdateien                   /etc (2 Dateie…                

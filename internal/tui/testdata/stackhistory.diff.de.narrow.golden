@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
   ⊞  │ ⌕ Suchen                     ↯ Aktionen  ? Hilfe 
-  ▭  │ ‣ Zeilen umbrechen  ≔ Zeilennummern  ≣ Menü      
-  ⌔  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
+  ▭  │ ‣ Zeilen umbrechen  ≔ Zeilennummern  ↻ Neu laden 
+  ⌔  │ ✕ Beenden  ⇤ Zurück                              
   ▬  │  222222222222 Update the app image               
   ▟  │  diff --git a/demo-stack/compose.yaml b/demo-st… 
   ⬘  │  index 1111111..2222222 100644                   

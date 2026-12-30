@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ + Port öffnen  ⇥ Zone  ≣ Menü  ↻ Neu laden           ↯ Aktionen  ? Hilfe 
-  ▭  │ ✕ Beenden                                                                
->[⌔] │╭───────────────────────────────────────────────────────────────────────╮▐
-  ▬  ││   ▾ ⚠ Die Regeln der Firewall sind noch nicht gelesen.                │▐
-  ▟  ││     Nur root kann sie lesen, darum ist unbekannt, welche Ports die    │▐
-  ⬘  ││     Firewall durchlässt. Das Lesen läuft über sudo und ändert nichts. │▐
-  ◍  ││     [ Neu laden (R) ]                                                 │▐
-  ➤  │╰───────────────────────────────────────────────────────────────────────╯▐
-     │╭───────────────────────────────────────────────────────────────────────╮▐
+  ⊞  │ + Port öffnen  ⇥ Zone  ↻ Neu laden  ✕ Beenden        ↯ Aktionen  ? Hilfe 
+  ▭  │╭───────────────────────────────────────────────────────────────────────╮▐
+>[⌔] ││   ▾ ⚠ Die Regeln der Firewall sind noch nicht gelesen.                │▐
+  ▬  ││     Nur root kann sie lesen, darum ist unbekannt, welche Ports die    │▐
+  ▟  ││     Firewall durchlässt. Das Lesen läuft über sudo und ändert nichts. │▐
+  ⬘  ││     [ Neu laden (R) ]                                                 │▐
+  ◍  │╰───────────────────────────────────────────────────────────────────────╯▐
+  ➤  │╭───────────────────────────────────────────────────────────────────────╮▐
      ││   ▸ ⚠ Ports von Containern fehlen hier.                               │▐
      │╰───────────────────────────────────────────────────────────────────────╯▐
      │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
      ││ Firewall: ufw                                                         │▐
      ││ Wer sie führt: Qatlas Host kann sie führen                            │▐
      ││ Regeln: nicht gelesen, sie brauchen root                              │▐
-─────││ Docker nutzt: iptables                                                │▐
-  ✲  │╰───────────────────────────────────────────────────────────────────────╯▐
-     │  Container von Docker-Engines ohne Deploy-Dienst werden nicht gelesen.  ▐
-  »  │╭─ Erreichbare Ports ─────────────────────────────────────────────── 2 ─╮▕
-     ││ 22/tcp    0.0.0.0         Host: sshd (root)  unbekannt                │▕
+     ││ Docker nutzt: iptables                                                │▐
+─────│╰───────────────────────────────────────────────────────────────────────╯▐
+  ✲  │  Container von Docker-Engines ohne Deploy-Dienst werden nicht gelesen.  ▐
+     │╭─ Erreichbare Ports ─────────────────────────────────────────────── 2 ─╮▐
+  »  ││ 22/tcp    0.0.0.0         Host: sshd (root)  unbekannt                │▐
+     ││ 8080/tcp  0.0.0.0         Container web (docker)  unbekannt           │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

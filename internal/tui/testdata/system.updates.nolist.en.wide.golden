@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ ↻ Refresh list  ✎ Automatic updates  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit   ↯ Actions  ? Help 
-  ▾ ▭ Host                │ ⇤ Back                                                                                      
-        Users             │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-        Groups            ││   ▾ ⚠ The package list of the source demo-baseos is not loaded yet.                       │
-        Folders           ││     Without it nobody can tell which updates exist. Refreshing asks the package sources   │
-        Proposals         ││     over the network and installs nothing.                                                │
-        Changes           ││     [ Refresh list (l) ]                                                                  │
-        Log               │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-       [Updates]          │  Automatic updates run without Qatlas Host, through unattended-upgrades.                    
+  ▸ ⊞ Overview            │ ↻ Refresh list  ✎ Automatic updates  ⌕ Search  ↻ Reload  ✕ Quit  ⇤ Back   ↯ Actions  ? Help 
+  ▾ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Users             ││   ▾ ⚠ The package list of the source demo-baseos is not loaded yet.                       │
+        Groups            ││     Without it nobody can tell which updates exist. Refreshing asks the package sources   │
+        Folders           ││     over the network and installs nothing.                                                │
+        Proposals         ││     [ Refresh list (l) ]                                                                  │
+        Changes           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Log               │  Automatic updates run without Qatlas Host, through unattended-upgrades.                    
+       [Updates]          │                                                                                             
         Control stations  │                                                                                             
         Services          │                                                                                             
         Profiles          │                                                                                             

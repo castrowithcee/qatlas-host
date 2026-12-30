@@ -2,13 +2,13 @@
 ─────┬──────────────────────────────────────────────────
   ⊞  │ ⟫ Group  ⊤ Way                 ↯ Actions  ? Help 
   ▭  │ ➤ Send a profile  + Add device  Details          
-  ⌔  │ ⌕ Search  ⇰ Moves  ≣ Menu  ↻ Reload  ✕ Quit      
-  ▬  │ ⇤ Back                                           
-  ▟  │  HOST                 STATE             KEY SWAP 
-  ⬘  │  ─────────────────────────────────────────────── 
-  ◍  │> web.example.org      reachable         -        
-  ➤  │  db.example.org:2222  unreachable: ho…  -        
- [⊜] │  new.example.org      not checked yet   -        
+  ⌔  │ ⌕ Search  ⇰ Moves  ↻ Reload  ✕ Quit  ⇤ Back      
+  ▬  │  HOST                 STATE             KEY SWAP 
+  ▟  │  ─────────────────────────────────────────────── 
+  ⬘  │> web.example.org      reachable         -        
+  ◍  │  db.example.org:2222  unreachable: ho…  -        
+  ➤  │  new.example.org      not checked yet   -        
+ [⊜] │                                                  
      │                                                  
      │                                                  
 ─────│                                                  

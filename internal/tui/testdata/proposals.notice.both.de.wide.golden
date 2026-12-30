@@ -2,7 +2,7 @@
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
   ▸ ▭ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇥ Zone  ✧ Deploy-Dienst einrichten  ⇓ Import    
-  ▸ ⌔ Sicherheit          │ ≣ Menü  ↻ Neu laden  ✕ Beenden                                                              
+  ▸ ⌔ Sicherheit          │ ↻ Neu laden  ✕ Beenden                                                                      
   ▸ ▬ Backups             │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
   ▸ ▟ Überwachung         │          ────────────────────────────────────────────────────────────────────────────────── 
   ▸ ⬘ Software            │  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
@@ -30,11 +30,11 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                  ╭────────────────────────────────────────╮ 
-                          │                                                  │ ● 5 offene Vorschläge warten auf dich. │ 
-                          │                                                  │   Öffne Übersicht > Vorschläge im Menü │ 
-──────────────────────────│                                                  │   (m), um sie zu prüfen.               │ 
-    ✲ Einstellungen       │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
-  « Einklappen            │                                                  ╰────────────────────────────────────────╯ 
+                          │                                                ╭──────────────────────────────────────────╮ 
+                          │                                                │ ● 5 offene Vorschläge warten auf dich.   │ 
+                          │                                                │   Öffne Übersicht > Vorschläge mit m, um │ 
+──────────────────────────│                                                │   sie zu prüfen.                         │ 
+    ✲ Einstellungen       │                                                │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+  « Einklappen            │                                                ╰──────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

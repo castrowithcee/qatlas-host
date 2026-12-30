@@ -1,36 +1,35 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup    
-──╔═ Actions ════════════════════════════════════ × ═╗──
-  ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║p 
+─────┬──────────────────────────────────────────────────
+  ⊞  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
+  ╔═ Actions ════════════════════════════════════ × ═╗  
+  ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║  
   ║ ┃ ⌕ _Search…                                   ┃ ║  
   ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║  
   ║                                                  ║  
   ║ This screen                                      ║  
-  ║ >   Open or confirm                        enter ║  
-  ║ >   Opens the choices of the field, or takes the ║  
- [║ >   marked entry.                                ║  
-  ║   ⇥ Next field                               tab ║━ 
+ [║ >   Open or confirm                        enter ║  
+  ║ >   Opens the choices of the field, or takes the ║━ 
+  ║ >   marked entry.                                ║  
+  ║   ⇥ Next field                               tab ║  
   ║     Moves to the next field of the form.         ║  
   ║     Previous field                     shift+tab ║  
-  ║     Moves to the previous field of the form.     ║  
+  ║     Moves to the previous field of the form.     ║─ 
   ║   ⬕ Save                                  ctrl+s ║  
-  ║     Saves your changes.                          ║─ 
+  ║     Saves your changes.                          ║  
   ║     Tick                                   space ║  
-  ║     Opens the choices of the field.              ║  
+  ║     Opens the choices of the field.              ║─ 
   ║                                                  ║  
-  ║ Everywhere                                       ║─ 
-  ║   ? Help                                    ?/F9 ║  
+  ║ Everywhere                                       ║  
+  ║   ? Help                                    ?/F9 ║─ 
   ║     Opens the help with topics and the keys of   ║  
-  ║     this screen.                                 ║─ 
-  ║   ⟨ Commands                                   : ║  
-  ║     Goes to a page or runs an action by its      ║  
-  ║     name.                                        ║─ 
-  ║   ◧ Sidebar                                    | ║  
+  ║     this screen.                                 ║  
+  ║   ◧ Sidebar                                    | ║─ 
   ║     Collapses the sidebar to a strip of icons or ║  
-  ║     expands it.                                  ║─ 
-  ║   ⊠ Running work                              F3 ║  
+  ║     expands it.                                  ║  
+  ║   ⊠ Running work                              F3 ║─ 
   ║     Lists the work under way and how the last    ║  
-  ║     work ended.                                  ║─ 
-  ║   ♫ Messages                                   ! ║  
+  ║     work ended.                                  ║  
+  ║   ♫ Messages                                   ! ║─ 
   ║     Shows the messages with their details.       ║  
   ║   ✕ Quit                                  ctrl+c ║  
   ║     Ends the program at once, without asking.    ║  
@@ -38,10 +37,11 @@
   ║     Goes back one step or closes what is open.   ║  
   ║   ↯ Actions                      ctrl+space/k/F4 ║  
   ║     Lists the actions of this screen and those   ║  
-──║     that work everywhere, each with its key and  ║  
-  ║     a sentence.                                  ║  
+  ║     that work everywhere, each with its key and  ║  
+──║     a sentence.                                  ║  
   ║                                                  ║  
   ║ enter run  esc/ctrl+space close                  ║  
   ╚══════════════════════════════════════════════════╝  
+     │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

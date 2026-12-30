@@ -17,7 +17,7 @@ type commandState struct {
 	text bool
 }
 
-// commandStates are the views the command line is tried in: every area, its pages, the lists and the opened
+// commandStates are the views the commands are tried in: every area, its pages, the lists and the opened
 // parts, a log and a form.
 func commandStates() []commandState {
 	states := []commandState{
@@ -88,7 +88,7 @@ func rendered(m *Model) string {
 	return m.render()
 }
 
-// runCommand types the name of a command into the open command line and runs it.
+// runCommand types the name of a command into the search that ":" opens and runs it.
 func runCommand(m *Model, name string) {
 	for _, k := range append(append([]string{":"}, strings.Split(name, "")...), "enter") {
 		_, cmd := m.Update(keyMsg(k))
@@ -97,33 +97,61 @@ func runCommand(m *Model, name string) {
 	m.render()
 }
 
-func TestColonOpensTheCommandLineInEveryView(t *testing.T) {
+func TestColonAndMenuKeyOpenTheSearchInEveryView(t *testing.T) {
 	for _, st := range commandStates() {
-		m := commandModel(t, i18n.English, st)
-		send(m, ":")
-		if open := m.cmdline != nil; open == st.text {
-			t.Errorf("%s: command line open %v, text field has the keys %v", st.name, open, st.text)
-		}
-		if st.text {
-			continue
-		}
-		if !strings.Contains(m.render(), "Commands") {
-			t.Errorf("%s: no command line on the screen:\n%s", st.name, m.render())
-		}
-		send(m, "esc")
-		if m.cmdline != nil {
-			t.Errorf("%s: esc left the command line open", st.name)
+		for _, key := range []string{":", "m"} {
+			m := commandModel(t, i18n.English, st)
+			send(m, key)
+			if open := m.actionOv != nil; open == st.text {
+				t.Errorf("%s: %q opened the search %v, text field has the keys %v", st.name, key, open, st.text)
+			}
+			if st.text {
+				continue
+			}
+			send(m, "esc")
+			if m.helpOpen {
+				t.Errorf("%s: esc left the search open", st.name)
+			}
+			release(m)
 		}
 	}
 }
 
-func TestCommandLineBuildsInBothLanguages(t *testing.T) {
+// k, ":" and "m" show the same screen, and no command is listed before text is typed.
+func TestTheThreeKeysShowTheSameOverview(t *testing.T) {
 	for name, lang := range goldenLangs {
-		m := newTestModel(t, lang, demoBackend(), wideWidth, 30)
-		send(m, ":")
-		if m.cmdline == nil || toldFailure(m) != "" {
-			t.Errorf("%s: command line not built: %q", name, toldFailure(m))
+		var screens []string
+		for _, key := range []string{"k", ":", "m"} {
+			m := newTestModel(t, lang, demoBackend(), wideWidth, 60)
+			send(m, key)
+			if m.actionOv == nil || toldFailure(m) != "" {
+				t.Fatalf("%s: %q opens no overview: %q", name, key, toldFailure(m))
+			}
+			screens = append(screens, rendered(m))
 		}
+		if screens[0] != screens[1] || screens[0] != screens[2] {
+			t.Errorf("%s: the screens differ:\n%s\n%s\n%s", name, screens[0], screens[1], screens[2])
+		}
+		for _, row := range []string{" go host", " do doctor"} {
+			if strings.Contains(screens[0], row) {
+				t.Errorf("%s: %q is listed without typed text:\n%s", name, row, screens[0])
+			}
+		}
+	}
+}
+
+// Under a question the search keys do nothing, and the overview k opens there holds no command.
+func TestAQuestionHasNoSearchForCommands(t *testing.T) {
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
+	runCommand(m, "update")
+	send(m, ":", "m")
+	if m.helpOpen || m.modal == nil {
+		t.Fatalf("the question was left:\n%s", m.render())
+	}
+	send(m, "k")
+	send(m, typed("deployment runs")...)
+	if strings.Contains(m.render(), "go deployment runs") {
+		t.Fatalf("a command is found under a question:\n%s", m.render())
 	}
 }
 
@@ -137,8 +165,7 @@ func TestCommandsActWhereTheirKeyActs(t *testing.T) {
 			continue
 		}
 		probe := commandModel(t, i18n.English, st)
-		send(probe, ":")
-		commands := probe.cmdline.Matches()
+		commands := probe.commands()
 		places := len(probe.shownAreas()) + len(subTabs(probe)) + shownSections(t, probe)
 		release(probe)
 		if len(commands) != places+len(commandRows)+1 { // the usage command has no key
@@ -176,7 +203,7 @@ func TestCommandsActWhereTheirKeyActs(t *testing.T) {
 			}
 			byLine := commandModel(t, i18n.English, st)
 			runCommand(byLine, c.Name)
-			if byLine.cmdline != nil || rendered(byLine) != rendered(byKey) {
+			if byLine.helpOpen || rendered(byLine) != rendered(byKey) {
 				t.Errorf("%s: %q differs from its key:\n%s\nkey:\n%s", st.name, c.Name, rendered(byLine), rendered(byKey))
 			}
 			release(byKey, byLine)
@@ -195,12 +222,12 @@ func shownSections(t *testing.T, m *Model) int {
 	return len(sections)
 }
 
-// An area opens as its tab does, and the line is closed for the screen it opens.
+// An area opens as its tab does, and the search is closed for the screen it opens.
 func TestAreaCommandOpensTheArea(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	runCommand(m, "deployment runs")
-	if m.cmdline != nil || m.area != areaRuns {
-		t.Fatalf("area %s, command line open %v", m.area, m.cmdline != nil)
+	if m.helpOpen || m.area != areaRuns {
+		t.Fatalf("area %s, search open %v", m.area, m.helpOpen)
 	}
 	runCommand(m, "host")
 	if m.area != areaSystem {
@@ -213,11 +240,11 @@ func TestAreaCommandOpensTheArea(t *testing.T) {
 	}
 }
 
-// Where the view does not offer an action, the line stays open and says where to go.
+// Where the view does not offer an action, the search stays open and says where to go.
 func TestUnavailableCommandNamesTheNextStep(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	runCommand(m, "rollback")
-	if m.cmdline == nil || !strings.Contains(m.render(), "rollback: open Deployment > Runs first") {
+	if !m.helpOpen || !strings.Contains(m.render(), "rollback: open Deployment > Runs first") {
 		t.Fatalf("no refusal:\n%s", m.render())
 	}
 	send(m, "esc")
@@ -230,7 +257,7 @@ func TestUnavailableCommandNamesTheNextStep(t *testing.T) {
 	}
 }
 
-// The search of Credentials and Notifications opens by its key exactly where the command line offers it: not in an
+// The search of Credentials and Notifications opens by its key exactly where the commands offer it: not in an
 // empty list, but in a filled one and in one whose filter finds nothing.
 func TestSearchCommandAndKeyAgree(t *testing.T) {
 	for name, page := range map[string][]string{"credentials": toCreds, "notifications": toNotify} {
@@ -251,7 +278,7 @@ func TestSearchCommandAndKeyAgree(t *testing.T) {
 				send(m, seq(page, st.keys)...)
 				offered, _ := m.commandAvailable(actSearch, "")(kittui.Context{})
 				if offered != st.want {
-					t.Errorf("the command line offers the search: %v, want %v", offered, st.want)
+					t.Errorf("the commands offer the search: %v, want %v", offered, st.want)
 				}
 				send(m, "/")
 				if got := m.set.activeList().Searching(); got != st.want {
@@ -275,9 +302,9 @@ func TestCommandAsksAsItsKeyDoes(t *testing.T) {
 	}
 }
 
-func TestGoldenCommandLine(t *testing.T) {
-	goldenScreens(t, "commandline", goldenRows, demoBackend, ":")
-	goldenScreens(t, "commandline.typed", goldenRows, demoBackend, ":", "r", "e", "s")
+// Typing in the overview finds commands, places and actions.
+func TestGoldenSearch(t *testing.T) {
+	goldenScreens(t, "search", goldenRows, demoBackend, ":", "r", "e", "s")
 }
 
 // subTabs are the pages of the areas that are shown; the area Network is hidden in a model without a source of the hub.
@@ -305,19 +332,21 @@ func TestCommandsCarryAKindAndThePrefixFilters(t *testing.T) {
 		{"go doctor", "doctor", true}, {"do wrap lines", "wrap lines", true}, {"go wrap lines", "wrap lines", false},
 	} {
 		send(m, ":")
-		for _, k := range strings.Split(tc.typed, "") {
-			send(m, k)
+		send(m, typed(tc.typed)...)
+		kind := kittui.CommandDo
+		if i := slices.IndexFunc(m.commands(), func(c kittui.Command) bool { return c.Name == tc.want }); i >= 0 {
+			kind = m.commands()[i].Kind
 		}
-		found := slices.ContainsFunc(m.cmdline.Matches(), func(c kittui.Command) bool { return c.Name == tc.want })
+		row := string(kind) + " " + tc.want
+		// The filter line shows the typed text itself.
+		found := strings.Count(m.render(), row) > strings.Count(tc.typed, row)
 		if found != tc.found {
-			t.Errorf("%q finds %q: %v, want %v", tc.typed, tc.want, found, tc.found)
+			t.Errorf("%q finds %q: %v, want %v:\n%s", tc.typed, tc.want, found, tc.found, m.render())
 		}
 		send(m, "esc")
 	}
 }
 
-// Every page is a go target that opens its page, with no key in its key column, and only while its area is
-// shown. Every area is run in both languages.
 // Every page has a go command that opens it from each area and from the detail of a stack.
 func TestSubTabCommandsOpenThePage(t *testing.T) {
 	en := newTestModel(t, i18n.English, detailGrantBackend(), wideWidth, 30)
@@ -346,7 +375,7 @@ func openEveryTab(t *testing.T, m *Model, from string, start func()) {
 			m.closePane()
 		}
 		m.modal = nil // a page that only root can read says so when it is shown, as there is no sudo here
-		runCommand(m, "go "+c.Name)
+		runCommand(m, c.Name)
 		if c.Area == areaPlatform {
 			if got := m.set.pane.view.Section(); !m.set.pane.open || string(got) != string(c.Tab) {
 				t.Fatalf("%s from %s opens the settings at %q", c.Name, from, got)
@@ -354,8 +383,8 @@ func openEveryTab(t *testing.T, m *Model, from string, start func()) {
 			m.closePane()
 			continue
 		}
-		if m.cmdline != nil || m.tabArea() != c.Area || m.activeTab() != c.Tab {
-			t.Fatalf("%s from %s: line open %v, shows %s %s", c.Name, from, m.cmdline != nil, m.tabArea(), m.activeTab())
+		if m.helpOpen || m.tabArea() != c.Area || m.activeTab() != c.Tab {
+			t.Fatalf("%s from %s: search open %v, shows %s %s", c.Name, from, m.helpOpen, m.tabArea(), m.activeTab())
 		}
 	}
 }
@@ -379,7 +408,7 @@ func TestSubTabCommandAsksBeforeItDropsAForm(t *testing.T) {
 	if m.set.form == nil || !m.set.form.form.Changed() {
 		t.Fatalf("the form holds no input:\n%s", m.render())
 	}
-	drain(m, m.commandDone(kittui.Command{Area: areaHost, Tab: kittui.TabID(pageUsers)}, true))
+	drain(m, m.runCommand(kittui.Command{Area: areaHost, Tab: kittui.TabID(pageUsers)}))
 	if m.modal == nil || m.area != areaSettings {
 		t.Fatalf("the input was dropped without a question: area %s", m.area)
 	}
@@ -409,4 +438,40 @@ func TestNoCommandNamesAFormerMainPoint(t *testing.T) {
 			}
 		}
 	}
+}
+
+// Every main point is found by its name in both languages, and the settings open as a window.
+func TestEveryAreaIsFoundByName(t *testing.T) {
+	for name, lang := range goldenLangs {
+		m := newTestModel(t, lang, demoBackend(), wideWidth, 30)
+		for _, a := range m.shownAreas() {
+			title := strings.ToLower(m.text.Lookup(a.Title))
+			runCommand(m, title)
+			if a.Window {
+				if !m.set.pane.open {
+					t.Errorf("%s: %q opens no settings:\n%s", name, title, m.render())
+				}
+				m.closePane()
+				continue
+			}
+			if m.tabArea() != a.ID {
+				t.Errorf("%s: %q leads to %s", name, title, m.tabArea())
+			}
+			m.modal = nil // a page only root can read says so
+		}
+	}
+}
+
+// A click on a command of the search shows its page and leaves the focus on the sidebar.
+func TestAClickOnAFoundCommandShowsItsPage(t *testing.T) {
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
+	m.mouseOn = true
+	send(m, "m")
+	send(m, typed("control stations")...)
+	x, y := cellOf(t, m, "go host control")
+	clickAt(m, x, y)
+	if m.helpOpen || m.area != areaSystem || m.sys.page != pageStations {
+		t.Fatalf("search open %v, area %s:\n%s", m.helpOpen, m.area, m.render())
+	}
+	wantZone(t, m, kittui.ZoneSidebar)
 }

@@ -8,8 +8,8 @@
   ⬘  │ Backup einspielen  Auf- oder zuklappen           
   ◍  │ ⊡ Prüfung  ▱ Dateien  + Freigeben                
  [➤] │ ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen     
-     │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden           
-     │ ✕ Beenden  ⇤ Zurück                              
+     │ ⌄ Alle ausklappen  ↻ Neu laden  ✕ Beenden        
+     │ ⇤ Zurück                                         
      ││   20261029T020000Z-00000010                   │▕
      ││   compose pull failed: registry unreachable   │▕
      │╰───────────────────────────────────────────────╯▕

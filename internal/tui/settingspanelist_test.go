@@ -215,9 +215,11 @@ func TestTheWaysToASettingLeadToItsSection(t *testing.T) {
 		})
 	}
 	m := newTestModel(t, i18n.English, storageBackend(), wideWidth, 40)
-	send(m, "m", "end", "enter")
+	send(m, "m")
+	send(m, typed("settings")...)
+	send(m, "enter")
 	if !m.set.pane.open {
-		t.Fatalf("the menu opens no settings:\n%s", m.render())
+		t.Fatalf("the search opens no settings:\n%s", m.render())
 	}
 }
 

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ⊞  │ ✎ Address  ⇥ Zone  ≣ Menu      ↯ Actions  ? Help 
-  ▭  │ ↻ Reload  ✕ Quit                                 
+  ⊞  │ ✎ Address  ⇥ Zone  ↻ Reload    ↯ Actions  ? Help 
+  ▭  │ ✕ Quit                                           
   ⌔  │╭─ Webhooks ─────────────────────────── running ─╮
   ▬  ││ Hooks: 2                                       │
   ▟  │╰────────────────────────────────────────────────╯

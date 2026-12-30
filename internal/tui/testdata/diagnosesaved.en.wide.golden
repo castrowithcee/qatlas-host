@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ▟ Monitoring         ▕│ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
-  ▸ ⬘ Software           ▐│ ▿ Level  ⬘ Diagnose  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                       
+  ▸ ⬘ Software           ▐│ ▿ Level  ⬘ Diagnose  ↻ Reload  ✕ Quit  ⇤ Back                                               
   ▸ ◍ Network            ▐│  Service log                                    ╭─────────────────────────────────────────╮s
   ▾ ➤ Deployment         ▐│  INFO service started version=1.2.3             │ ✓ Diagnostic package saved to           │ 
         Stacks           ▕│  DEBUG poll tick                                │   /home/demo/qhost/qhost-diagnose-demo- │ 

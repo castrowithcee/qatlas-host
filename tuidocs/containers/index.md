@@ -17,7 +17,7 @@ The restarts are those the container engine made itself. The column "by Qatlas H
 - {new} takes over the foreign project of the marked row, see the page on adopting a project.
 - {adoptmulti} moves several foreign projects into one source, chosen in a table, see the page on adopting several projects.
 - {stackdetail} opens the detail of the own stack of the marked container or group.
-- {reload} reads the list now, {menu} switches the area.
+- {reload} reads the list now, {menu} and a name go to another area.
 
 A group marked as a conflict has the name of a stack but another folder.
 An engine without a deploy service is read-only: no key acts on its containers, and without root it is not listed.

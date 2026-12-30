@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Overview            │ ✎ Edit  + New  ✐ Rename  ❐ Copy  ⌫ Delete  i Permissions  Open  ⌕ Search  ↯ Actions  ? Help 
-  ▾ ▭ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▾ ▭ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
         Users             │  root / etc                                                                                 
         Groups            │    NAME                         SIZE  MODIFIED          RIGHTS     OWNER                    
        [Folders]          │    ─────────────────────────────────────────────────────────────────────                    

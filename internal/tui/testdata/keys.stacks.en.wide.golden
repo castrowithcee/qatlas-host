@@ -4,44 +4,44 @@
   ▸ ▭ Host          ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║                    
   ▸ ⌔ Security      ║                                                                              ║NDINGS              
   ▸ ▬ Backups       ║ This screen                                                                 ▐║────────            
-  ▸ ▟ Monitoring    ║ > ⬚ Check all           Looks for newer images of all                      K▐║warning             
-  ▸ ⬘ Software      ║ >                       stacks of every engine at the                       ▐║ne                  
-  ▸ ◍ Network       ║ >                       registries.                                         ▐║ne                  
-  ▾ ➤ Deployment    ║   + Add                 Creates a new item.                                n▐║error               
-       [Stacks]     ║   ⇓ Import              Sets up a stack from the encrypted                 Q▐║ne                  
-        Changes     ║                         archive of an export on another                     ▐║warnings            
-        Runs        ║                         host: asks for the file, its                        ▐║                    
-        Containers  ║                         passphrase and the new folder,                      ▐║                    
-        Proposals   ║                         reads the archive and shows a                       ▐║                    
-        Credentials ║                         preview of what the stack may do on                 ▐║                    
-        Maintenance ║                         this host, then asks again. It also                 ▐║                    
-        Notification║                         works on an empty page.                             ▐║                    
-        Webhooks    ║   ⇥ Next field          Moves the focus to the next part of              tab▐║                    
-        Backups     ║                         the screen.                                         ▐║                    
-        Limits      ║     Previous field      Moves the focus to the previous            shift+tab▐║                    
-                    ║                         part of the screen.                                 ▐║                    
+  ▸ ▟ Monitoring    ║ > ⬚ Check all               Looks for newer images of all                  K▐║warning             
+  ▸ ⬘ Software      ║ >                           stacks of every engine at the                   ▐║ne                  
+  ▸ ◍ Network       ║ >                           registries.                                     ▐║ne                  
+  ▾ ➤ Deployment    ║   + Add                     Creates a new item.                            n▐║error               
+       [Stacks]     ║   ⇓ Import                  Sets up a stack from the                       Q▐║ne                  
+        Changes     ║                             encrypted archive of an export                  ▐║warnings            
+        Runs        ║                             on another host: asks for the                   ▐║                    
+        Containers  ║                             file, its passphrase and the                    ▐║                    
+        Proposals   ║                             new folder, reads the archive                   ▐║                    
+        Credentials ║                             and shows a preview of what the                 ▐║                    
+        Maintenance ║                             stack may do on this host, then                 ▐║                    
+        Notification║                             asks again. It also works on an                 ▐║                    
+        Webhooks    ║                             empty page.                                     ▐║                    
+        Backups     ║   ⇥ Next field              Moves the focus to the next                  tab▐║                    
+        Limits      ║                             part of the screen.                             ▐║                    
+                    ║     Previous field          Moves the focus to the previous        shift+tab▐║                    
+                    ║                             part of the screen.                             ▐║                    
                     ║   Stack row                                                                 ▐║                    
-                    ║   ➤ Deploy              Rolls out the stack from its                       a▐║                    
-                    ║                         repository right away.                              ▐║                    
-                    ║   ✦ Update              Moves the stack to the newest                      u▐║                    
-                    ║                         versions its rules allow.                           ▕║                    
-                    ║   ❚ Pause               Stops the stack from being updated                 p▕║                    
-                    ║                         until you lift the pause.                           ▕║                    
-                    ║   ⬚ Check registries    Looks for newer images of the stack                G▕║                    
-                    ║                         at the registries.                                  ▕║                    
-                    ║     Open or confirm     Opens the stack.                               enter▕║                    
-                    ║   ⌕ Search              Searches the text or list in view.                 /▕║                    
-                    ║     Tick                Ticks or unticks the selected                  space▕║                    
-                    ║                         entry.                                              ▕║                    
-                    ║   ► Unpause             Lets the stack be updated again.                   P▕║                    
-                    ║   ↧ Pin                 Keeps the stack on its current                     y▕║                    
-                    ║                         version.                                            ▕║                    
-                    ║   ↧ Unpin               Lets the stack move to newer                       Y▕║                    
-                    ║                         versions again.                                     ▕║                    
-                    ║   ► Start               Starts all containers of the stack.                s▕║                    
-                    ║   ▮ Stop                Stops all containers of the stack.                 S▕║                    
-────────────────────║   ⇄ Restart             Restarts all containers of the                ctrl+r▕║                    
-    ✲ Settings      ║                         stack.                                              ▕║                    
+                    ║   ➤ Deploy                  Rolls out the stack from its                   a▐║                    
+                    ║                             repository right away.                          ▕║                    
+                    ║   ✦ Update                  Moves the stack to the newest                  u▕║                    
+                    ║                             versions its rules allow.                       ▕║                    
+                    ║   ❚ Pause                   Stops the stack from being                     p▕║                    
+                    ║                             updated until you lift the                      ▕║                    
+                    ║                             pause.                                          ▕║                    
+                    ║   ⬚ Check registries        Looks for newer images of the                  G▕║                    
+                    ║                             stack at the registries.                        ▕║                    
+                    ║     Open or confirm         Opens the stack.                           enter▕║                    
+                    ║   ⌕ Search                  Searches the text or list in                   /▕║                    
+                    ║                             view.                                           ▕║                    
+                    ║     Tick                    Ticks or unticks the selected              space▕║                    
+                    ║                             entry.                                          ▕║                    
+                    ║   ► Unpause                 Lets the stack be updated                      P▕║                    
+                    ║                             again.                                          ▕║                    
+                    ║   ↧ Pin                     Keeps the stack on its current                 y▕║                    
+                    ║                             version.                                        ▕║                    
+────────────────────║   ↧ Unpin                   Lets the stack move to newer                   Y▕║                    
+    ✲ Settings      ║                             versions again.                                 ▕║                    
   « Collapse        ║                                                                              ║                    
 ────────────────────║ enter run  esc/ctrl+space close                                              ║────────────────────
                     ╚══════════════════════════════════════════════════════════════════════════════╝ ⠋ Run web-shop 0:42

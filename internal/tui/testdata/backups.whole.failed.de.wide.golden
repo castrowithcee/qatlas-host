@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ Erneut versuchen  ⇥ Auslassen  ⇥ Nächster Schritt  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
+  ▸ ⊞ Übersicht           │ Erneut versuchen  ⇥ Auslassen  ⇥ Nächster Schritt  ↻ Neu laden          ↯ Aktionen  ? Hilfe 
   ▸ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
   ▸ ⌔ Sicherheit          │  Schritt 6 von 18: Software-Rezepte und Docker                                              
   ▾ ▬ Backups             │  Richtet Docker und die Werkzeuge ein, die Qatlas Host installiert hatte, mit ihren alten   

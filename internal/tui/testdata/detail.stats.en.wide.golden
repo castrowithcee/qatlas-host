@@ -3,7 +3,7 @@
   ▸ ⊞ Overview            │ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
   ▸ ▭ Host                │ ⬚ Check registries  ▿ Period  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret             
   ▸ ⌔ Security            │ ⌫ Delete secret  Restore backup  Open or close  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check    
-  ▸ ▬ Backups             │ ⇪ Export  ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                    
+  ▸ ▬ Backups             │ ⇪ Export  ⌃ Collapse all  ⌄ Expand all  ↻ Reload  ✕ Quit  ⇤ Back                            
   ▸ ▟ Monitoring          ││     - fixes the upload limit                                                             │▕
   ▸ ⬘ Software            ││ > ▸ 1.4.3  2026-10-20                                                                    │▕
   ▸ ◍ Network             ││   more at https://example.invalid/app/releases                                           │▕

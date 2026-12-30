@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ + Hinzufügen  ⌫ Entfernen  ⊜ Instanz  ≣ Menü  ↻ Neu laden  ✕ Beenden    ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
-  ▸ ⌔ Sicherheit          │  Instanz: system                                                                            
-  ▸ ▬ Backups             │  NAME                GESPEICHERT                                                            
-  ▸ ▟ Überwachung         │  ────────────────────────────────────                                                       
-  ▸ ⬘ Software            │> registry.docker.io  2026-10-30 09:00                                                       
+  ▸ ⊞ Übersicht           │ + Hinzufügen  ⌫ Entfernen  ⊜ Instanz  ↻ Neu laden  ✕ Beenden  ⇤ Zurück  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Instanz: system                                                                            
+  ▸ ⌔ Sicherheit          │  NAME                GESPEICHERT                                                            
+  ▸ ▬ Backups             │  ────────────────────────────────────                                                       
+  ▸ ▟ Überwachung         │> registry.docker.io  2026-10-30 09:00                                                       
+  ▸ ⬘ Software            │                                                                                             
   ▸ ◍ Netzwerk            │                                                                                             
   ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             

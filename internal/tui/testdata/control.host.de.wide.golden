@@ -1,15 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ ⟫ Gruppe  ⊤ Weg  ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
-  ▸ ⌔ Sicherheit          │  web.example.org                                                                           ▐
-  ▸ ▬ Backups             │                                                                                            ▐
-  ▸ ▟ Überwachung         │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ⬘ Software            ││ Zustand            erreichbar                                                            │▐
-  ▸ ◍ Netzwerk            ││ Zuletzt abgefragt  2026-10-28 09:30:00                                                   │▐
-  ▸ ➤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-    ⊜[Leitstelle]         │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ Version                  v1.4.0                                                          │▐
+  ▸ ⊞ Übersicht           │ ⟫ Gruppe  ⊤ Weg  ◉ Schlüssel zeigen  ↻ Neu laden  ✕ Beenden  ⇤ Zurück   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  web.example.org                                                                           ▐
+  ▸ ⌔ Sicherheit          │                                                                                            ▐
+  ▸ ▬ Backups             │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ▟ Überwachung         ││ Zustand            erreichbar                                                            │▐
+  ▸ ⬘ Software            ││ Zuletzt abgefragt  2026-10-28 09:30:00                                                   │▐
+  ▸ ◍ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+  ▸ ➤ Deployment          │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮▐
+    ⊜[Leitstelle]         ││ Version                  v1.4.0                                                          │▐
                           ││ CPU                      12 %                                                            │▐
                           ││ Kerne                    4                                                               │▐
                           ││ Last 1/5/15 min          0.50 / 0.40 / 0.30                                              │▐
@@ -30,15 +29,16 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Dieser Host meldet seine Stacks nicht. Aktualisiere Qatlas Host dort, um sie zu sehen.   │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Adresse                                 web.example.org                                  │▕
                           ││ Port                                    22                                               │▕
                           ││ Über qrelay                             -                                                │▕
                           ││ Zuletzt genutzter Weg                   -                                                │▕
                           ││ Typ des Host-Keys                       ssh-ed25519                                      │▕
-──────────────────────────││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
-    ✲ Einstellungen       ││ Rolle                                   lesen                                            │▕
-  « Einklappen            ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
+                          ││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
+──────────────────────────││ Rolle                                   lesen                                            │▕
+    ✲ Einstellungen       ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
+  « Einklappen            ││ Gruppe                                  -                                                │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ⊞ Overview            │ ✓ Approve  ⊘ Reject  ▿ Filter  Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ↯ Actions  ? Help 
-        Overview          │ ✕ Quit  ⇤ Back                                                                              
+  ▾ ⊞ Overview            │ ✓ Approve  ⊘ Reject  ▿ Filter  Details  ⌕ Search  Tick  ↻ Reload  ✕ Quit  ↯ Actions  ? Help 
+        Overview          │ ⇤ Back                                                                                      
        [Proposals (4)]    │  3 selected · open a proposal to see its full effect                                        
   ▸ ▭ Host                │      AREA                         KIND            FROM  REASON        EXPIRES      STATE    
   ▸ ⌔ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 

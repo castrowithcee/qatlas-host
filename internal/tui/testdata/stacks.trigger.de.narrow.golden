@@ -2,7 +2,7 @@
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen     ↯ Aktionen  ? Hilfe 
   ▭  │ ⬚ Alle prüfen  Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import      
-  ⌔  │ ≣ Menü  ↻ Neu laden  ✕ Beenden                                           
+  ⌔  │ ↻ Neu laden  ✕ Beenden                                                   
   ▬  │          STACK            VERSION      VERFÜGBAR   ZUSTAND   BEFUNDE     
   ▟  │          ─────────────────────────────────────────────────────────────── 
   ⬘  │  ▾ [ ] ■ /srv/stacks (0)  Klon                               -           

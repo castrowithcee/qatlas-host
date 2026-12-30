@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Ersteinrichtung    
 ─────┬──────────────────────────────────────────────────
-  ⊞  │ ≣ Menü  ↻ Neu laden          ↯ Aktionen  ? Hilfe 
-  ▭  │ ✕ Beenden  ⇤ Zurück                              
+  ⊞  │ ↻ Neu laden  ✕ Beenden       ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇤ Zurück                                         
  [⌔] │╭─ Ersteinrichtung ─────────────────────────────╮ 
   ▬  ││ Administrator mit SSH-Schlüssel: demo-admin   │ 
   ▟  ││ Anmeldung mit dem Schlüssel getestet: offen   │ 

@@ -21,19 +21,6 @@ func (m *model) buildWindows() (err error) {
 	return err
 }
 
-// buildLines makes the command line and the menu.
-func (m *model) buildLines() (err error) {
-	if m.cmdline, err = kittui.NewCommandLine(kittui.CommandLineSpec{Commands: m.commands(), CloseOutside: true, Keys: kittui.CommandLineKeys{
-		Up: tuiparts.ActUp, Down: tuiparts.ActDown, Next: tuiparts.ActNext, Prev: tuiparts.ActPrev, Enter: tuiparts.ActEnter, Back: kittui.ActionBack}},
-		m.keys, m.text); err != nil {
-		return err
-	}
-	m.pathnav, err = kittui.NewPathNav(kittui.PathNavKeys{Up: tuiparts.ActUp, Down: tuiparts.ActDown, PageUp: tuiparts.ActPageUp, PageDown: tuiparts.ActPageDown,
-		First: tuiparts.ActFirst, Last: tuiparts.ActLast, Left: tuiparts.ActLeft, Right: tuiparts.ActRight, Enter: tuiparts.ActEnter,
-		Back: kittui.ActionBack, CloseOutside: true}, m.keys, m.text)
-	return err
-}
-
 // say tells the person what happened; text carries the word of its kind.
 func (m *model) say(kind kittui.MessageKind, text string) { m.msgs.Tell(m.now(), kind, text) }
 
@@ -128,11 +115,13 @@ func (m *model) openHelp() {
 }
 
 func (m *model) openOverview() {
-	spec := kittui.ActionOverviewSpec{Keys: tuiparts.OverviewKeys(), CloseOutside: true, Hints: m.footerHints()}
+	at := kittui.Context{Area: areaControl, Tab: tabControl, Zone: m.zone, Focus: m.input()}
+	spec := kittui.ActionOverviewSpec{Keys: tuiparts.OverviewKeys(), CloseOutside: true, Hints: m.footerHints(),
+		Commands: m.commands(), Context: at}
 	for _, h := range unique(m.footerHints()) {
 		row := kittui.ActionOverviewRow{Action: h.Action, Name: h.Label}
 		switch h.Action {
-		case kittui.ActionLock, kittui.ActionUpdate, actHost, kittui.ActionMenu, kittui.ActionCommand, kittui.ActionHelp, kittui.ActionQuit:
+		case kittui.ActionLock, kittui.ActionUpdate, actHost, kittui.ActionHelp, kittui.ActionQuit:
 			spec.Everywhere = append(spec.Everywhere, h.Action)
 		default:
 			spec.Screen = append(spec.Screen, row)
@@ -150,6 +139,9 @@ func (m *model) openOverview() {
 	m.windows.Open(o, func(act kittui.ActionID) (tea.Cmd, bool) {
 		if !o.Chosen() {
 			return nil, true
+		}
+		if c, ok := o.Command(); ok {
+			return m.runCommand(c), true
 		}
 		return m.runHint(act), true
 	})
@@ -169,13 +161,21 @@ func (m *model) runHint(act kittui.ActionID) tea.Cmd {
 	return m.run(act)
 }
 
-// commands are the main points and the actions of the station.
+// commands are the main points, the sections of the settings and the actions of the station.
 func (m *model) commands() []kittui.Command {
 	var cmds []kittui.Command
 	for _, a := range m.areas() {
 		title := m.text.Lookup(a.Title)
 		cmds = append(cmds, kittui.Command{Name: strings.ToLower(title), Kind: kittui.CommandGo, Description: textCmdOpen, DescriptionArgs: []any{title},
 			Area: a.ID, Available: kittui.Always})
+		if a.ID != areaPlatform {
+			continue
+		}
+		for _, s := range m.sections {
+			section := m.text.Lookup(s.Title)
+			cmds = append(cmds, kittui.Command{Name: strings.ToLower(title + " " + section), Kind: kittui.CommandGo,
+				Description: textCmdOpen, DescriptionArgs: []any{section}, Area: a.ID, Tab: kittui.TabID(s.ID), Available: kittui.Always})
+		}
 	}
 	open := func(kittui.Context) (bool, string) {
 		return m.phase == phaseOpen, m.text.Lookup(textCmdLocked)
@@ -204,14 +204,14 @@ func (m *model) commands() []kittui.Command {
 	return cmds
 }
 
-func (m *model) openCommandLine() {
-	m.cmdline.Reset()
-	m.cmdline.SetContext(kittui.Context{Area: areaControl, Tab: tabControl, Zone: m.zone, Focus: kittui.InputNavigation})
-	m.windows.OpenCommandLine(m.cmdline, func(c kittui.Command) tea.Cmd {
-		if c.Area == areaPlatform {
-			m.openSettings()
-			return nil
+// runCommand runs a chosen command: the settings open at their section, any other command runs its action.
+func (m *model) runCommand(c kittui.Command) tea.Cmd {
+	if c.Area == areaPlatform {
+		if c.Tab != "" {
+			m.settings.Show(kittui.SectionID(c.Tab))
 		}
-		return m.run(c.Action)
-	})
+		m.openSettings()
+		return nil
+	}
+	return m.run(c.Action)
 }

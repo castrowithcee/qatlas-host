@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
   ⊞  │ ⌕ Search  ‣ Wrap lines         ↯ Actions  ? Help 
-  ▭  │ ≔ Line numbers  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back 
+  ▭  │ ≔ Line numbers  ↻ Reload  ✕ Quit  ⇤ Back         
   ⌔  │  demo-stack/.env                                 
   ▬  │  diff --git a/demo-stack/.env b/demo-stack/.env  
   ▟  │  index 1111111..2222222 100644                   

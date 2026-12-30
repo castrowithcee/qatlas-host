@@ -2,8 +2,8 @@
 ─────┬──────────────────────────────────────────────────
   ⊞  │ Firewall einschalten         ↯ Aktionen  ? Hilfe 
   ▭  │ ⇥ Überspringen  ▯ Einrichtungsdatei              
- [⌔] │ ▞ Profil von Qatlas Host  ≣ Menü  ↻ Neu laden    
-  ▬  │ ✕ Beenden  ⇤ Zurück                              
+ [⌔] │ ▞ Profil von Qatlas Host  ↻ Neu laden  ✕ Beenden 
+  ▬  │ ⇤ Zurück                                         
   ▟  │╭─ Ersteinrichtung ─────────────────────────────╮ 
   ⬘  ││ Administrator mit SSH-Schlüssel: demo-admin   │ 
   ◍  ││ Anmeldung mit dem Schlüssel getestet: erledig │ 

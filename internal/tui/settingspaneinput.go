@@ -26,7 +26,7 @@ func (m *Model) paneParts() []any {
 
 // paneOnTop reports whether the window or its form is the uppermost part of the screen.
 func (m *Model) paneOnTop() bool {
-	return m.set.pane.open && m.modal == nil && !m.helpOpen && m.msgs.window == nil && m.cmdline == nil && m.win.menu == nil && !m.navOpen()
+	return m.set.pane.open && m.modal == nil && !m.helpOpen && m.msgs.window == nil && m.win.menu == nil
 }
 
 // paneCovered reports whether the stack has a window of its own over the settings.

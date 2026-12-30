@@ -200,11 +200,8 @@ type Model struct {
 	makeDirs func(datadir.Request) (datadir.Result, error)
 	help     *kittui.Help
 	actionOv *kittui.ActionOverview
-	// sidebar is the navigation; pnav is the menu, nil or closed when it does not show.
+	// sidebar is the navigation.
 	sidebar *kittui.Sidebar
-	pnav    *kittui.PathNav
-	// cmdline is the open command line, nil while it is closed.
-	cmdline *kittui.CommandLine
 	// mouseOn is the mouse preference, mouseMap the click targets of the frame drawn last, sel the text selection.
 	mouseOn  bool
 	mouseMap *kittui.MouseMap

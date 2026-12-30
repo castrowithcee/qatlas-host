@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Overview           ▐│ + Add  + Add remote  ⌫ Release  Details  ⌕ Search  Tick  ◷ History        ↯ Actions  ? Help 
-  ▸ ▭ Host               ▐│ ▱ Files  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit                                                 
+  ▸ ▭ Host               ▐│ ▱ Files  ⇓ Import  ↻ Reload  ✕ Quit                                                         
   ▸ ⌔ Security           ▐│          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
   ▸ ▬ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▟ Monitoring         ▐│> ▾ [ ] ■ /srv/local-example (0)   local                                 poll failed: the w… 

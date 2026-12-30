@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
   ⊞  │ ✓ Committen  ⌫ Verwerfen     ↯ Aktionen  ? Hilfe 
-  ▭  │ Unterschied  ⌕ Suchen  ≣ Menü  ↻ Neu laden       
-  ⌔  │ ✕ Beenden  ⇤ Zurück                              
+  ▭  │ Unterschied  ⌕ Suchen  ↻ Neu laden  ✕ Beenden    
+  ⌔  │ ⇤ Zurück                                         
   ▬  │  Nicht committete Änderungen in /srv/stacks-exam…
   ▟  │                                                  
   ⬘  │  DATEI                    ART       STACK        

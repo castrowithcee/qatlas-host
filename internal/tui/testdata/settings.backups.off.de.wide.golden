@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▭ Host               ▕│ ✎ Einschalten  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▕│ ✎ Einschalten  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                         ↯ Aktionen  ? Hilfe 
   ▸ ⌔ Sicherheit         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▬ Backups            ▐││ Backups auf diesem Host sind für alle Stacks aus, ein Rollback stellt darum nur den       │
   ▸ ▟ Überwachung        ▐││ Commit wieder her.                                                                        │

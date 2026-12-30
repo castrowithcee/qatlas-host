@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines             ↯ Actions  ? Help 
-  ▭  │ ◷ Timestamps  ⬕ Save log  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back               
+  ▭  │ ◷ Timestamps  ⬕ Save log  ↻ Reload  ✕ Quit  ⇤ Back                       
   ⌔  │  demo-stack-app-1                                                        
   ▬  │  app started on port 8080                                                
   ▟  │  GET /health 200                                                         

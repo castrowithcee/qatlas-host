@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup    
-──╔═ Aktionen ═══════════════════════════════════ × ═╗──
-  ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║e 
+─────┬──────────────────────────────────────────────────
+  ╔═ Aktionen ═══════════════════════════════════ × ═╗e 
+  ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║  
   ║ ┃ ⌕ _Suchen…                                   ┃ ║  
   ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║  
-  ║                                                  ║  
-  ║ Dieser Bildschirm                                ║t.
+  ║                                                  ║t.
+  ║ Dieser Bildschirm                                ║  
   ║ >   Öffnen oder bestätigen                 enter ║  
-  ║ >   Öffnet die Auswahl des Feldes oder übernimmt ║  
- [║ >   den markierten Eintrag.                      ║  
-  ║   ⇥ Nächstes Feld                            tab ║━ 
+ [║ >   Öffnet die Auswahl des Feldes oder übernimmt ║  
+  ║ >   den markierten Eintrag.                      ║━ 
+  ║   ⇥ Nächstes Feld                            tab ║  
   ║     Wechselt zum nächsten Feld des Formulars.    ║  
   ║     Voriges Feld                       shift+tab ║  
   ║     Wechselt zum vorigen Feld des Formulars.     ║  
   ║   ⬕ Speichern                             ctrl+s ║  
-  ║     Speichert Ihre Änderungen.                   ║  
-  ║     Markieren                              space ║─ 
+  ║     Speichert Ihre Änderungen.                   ║─ 
+  ║     Markieren                              space ║  
   ║     Öffnet die Auswahl des Feldes.               ║  
   ║                                                  ║  
-  ║ Überall                                          ║  
-  ║   ? Hilfe                                   ?/F9 ║─ 
+  ║ Überall                                          ║─ 
+  ║   ? Hilfe                                   ?/F9 ║  
   ║     Öffnet die Hilfe mit Themen und den Tasten   ║  
-  ║     dieses Bildschirms.                          ║  
-  ║   ⟨ Befehle                                    : ║─ 
-  ║     Öffnet eine Seite oder führt eine Aktion     ║  
-  ║     aus, jeweils über den Namen.                 ║  
-  ║   ◧ Seitenleiste                               | ║─ 
+  ║     dieses Bildschirms.                          ║─ 
+  ║   ◧ Seitenleiste                               | ║  
   ║     Klappt die Seitenleiste zu einem Streifen    ║  
-  ║     mit Icons ein oder wieder aus.               ║  
-  ║   ⊠ Laufende Arbeit                           F3 ║─ 
+  ║     mit Icons ein oder wieder aus.               ║─ 
+  ║   ⊠ Laufende Arbeit                           F3 ║  
   ║     Listet die laufende Arbeit und wie die       ║  
-  ║     letzte Arbeit endete.                        ║  
-  ║   ♫ Meldungen                                  ! ║─ 
+  ║     letzte Arbeit endete.                        ║─ 
+  ║   ♫ Meldungen                                  ! ║  
   ║     Zeigt die Meldungen mit ihren Details.       ║  
-  ║   ✕ Beenden                               ctrl+c ║  
+  ║   ✕ Beenden                               ctrl+c ║─ 
   ║     Beendet das Programm sofort, ohne Rückfrage. ║  
   ║   ⇤ Zurück                                   esc ║  
   ║     Geht einen Schritt zurück oder schließt, was ║  
   ║     offen ist.                                   ║  
   ║   ↯ Aktionen                     ctrl+space/k/F4 ║  
-──║     Listet die Aktionen dieses Bildschirms und   ║  
+  ║     Listet die Aktionen dieses Bildschirms und   ║  
   ║     die überall gültigen auf, jede mit Taste und ║  
-  ║     einem Satz.                                  ║  
+──║     einem Satz.                                  ║  
   ║                                                  ║  
   ║ enter ausführen  esc/ctrl+space Schließen        ║  
-──╚══════════════════════════════════════════════════╝──
+  ╚══════════════════════════════════════════════════╝  
+     │                                                  
+─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

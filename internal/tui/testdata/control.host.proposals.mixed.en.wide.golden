@@ -2,7 +2,7 @@
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Overview            │ ⇩ Install updates  ⬘ Recipe  ⇄ Restart a service  ⇄ Restart stack         ↯ Actions  ? Help 
   ▸ ▭ Host                │ ✦ Update stack  ➤ Deploy stack  ⊗ Withdraw  ⟫ Group  ⊤ Way  ➤ Send a profile  ◉ Show keys   
-  ▸ ⌔ Security            │ ➜ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
+  ▸ ⌔ Security            │ ➜ Move stacks  ↻ Reload  ✕ Quit  ⇤ Back                                                     
   ▸ ▬ Backups             │  web.example.org                                                                            
   ▸ ▟ Monitoring          │                                                                                             
   ▸ ⬘ Software            │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮ 

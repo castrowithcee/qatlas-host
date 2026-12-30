@@ -65,8 +65,8 @@ func proposalEnglish() map[kittui.TextID]string {
 
 		textPropEmpty:     "No proposals yet. Proposals from agents, users and control stations appear here.",
 		textPropLoading:   "Reading the proposals…",
-		textPropNotice:    "%d open proposals wait for you. Open %s from the menu (m) to review them.",
-		textPropNoticeOne: "%d open proposal waits for you. Open %s from the menu (m) to review it.",
+		textPropNotice:    "%d open proposals wait for you. Open %s with m to review them.",
+		textPropNoticeOne: "%d open proposal waits for you. Open %s with m to review it.",
 
 		textPropKindSourceAdd: "stack folder",
 		textPropOpen:          "open",
@@ -114,8 +114,8 @@ func proposalGerman() map[kittui.TextID]string {
 
 		textPropEmpty:     "Noch keine Vorschläge. Hier erscheinen die Vorschläge von Agenten, Benutzern und Leitstellen.",
 		textPropLoading:   "Vorschläge werden gelesen…",
-		textPropNotice:    "%d offene Vorschläge warten auf dich. Öffne %s im Menü (m), um sie zu prüfen.",
-		textPropNoticeOne: "%d offener Vorschlag wartet auf dich. Öffne %s im Menü (m), um ihn zu prüfen.",
+		textPropNotice:    "%d offene Vorschläge warten auf dich. Öffne %s mit m, um sie zu prüfen.",
+		textPropNoticeOne: "%d offener Vorschlag wartet auf dich. Öffne %s mit m, um ihn zu prüfen.",
 
 		textPropKindSourceAdd: "Stack-Ordner",
 		textPropOpen:          "offen",

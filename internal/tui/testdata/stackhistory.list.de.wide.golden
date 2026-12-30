@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht          ▐│ Dateien  ⌕ Suchen  ∓ Unterschied  ≣ Menü  ↻ Neu laden  ✕ Beenden        ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host               ▐│ ⇤ Zurück                                                                                    
-  ▸ ⌔ Sicherheit         ▐│  Verlauf von /srv/stacks-example                                                            
-  ▸ ▬ Backups            ▐│                                                                                             
-  ▸ ▟ Überwachung        ▐│  DATUM             AUTOR        BETREFF                                                     
-  ▸ ⬘ Software           ▐│  ───────────────────────────────────────────────────                                        
-  ▸ ◍ Netzwerk           ▐│> 2026-11-02 09:30  Ada Example  Update the app image                                        
-  ▾ ➤ Deployment         ▐│  2026-10-30 16:05  Ben Example  Add the demo stack                                          
+  ▸ ⊞ Übersicht          ▐│ Dateien  ⌕ Suchen  ∓ Unterschied  ↻ Neu laden  ✕ Beenden  ⇤ Zurück      ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Verlauf von /srv/stacks-example                                                            
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│  DATUM             AUTOR        BETREFF                                                     
+  ▸ ▟ Überwachung        ▐│  ───────────────────────────────────────────────────                                        
+  ▸ ⬘ Software           ▐│> 2026-11-02 09:30  Ada Example  Update the app image                                        
+  ▸ ◍ Netzwerk           ▐│  2026-10-30 16:05  Ben Example  Add the demo stack                                          
+  ▾ ➤ Deployment         ▐│                                                                                             
        [Stacks]          ▐│                                                                                             
         Änderungen       ▐│                                                                                             
         Läufe            ▐│                                                                                             

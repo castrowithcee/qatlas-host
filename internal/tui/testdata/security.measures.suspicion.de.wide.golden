@@ -2,7 +2,7 @@
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
 > ▸ ⊞ Übersicht           │ ✓ Alle Vorschläge ausführen  ⇩ Fail2ban installieren                    ↯ Aktionen  ? Hilfe 
   ▸ ▭ Host                │ ⌦ Verdacht klären  ∓ Programme vergleichen  ✎ Automatische Reaktion  ⌕ Suchen  ⇥ Zone       
-  ▾ ⌔ Sicherheit          │ ≣ Menü  ↻ Neu laden  ✕ Beenden                                                              
+  ▾ ⌔ Sicherheit          │ ↻ Neu laden  ✕ Beenden                                                                      
         Bewertung         │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         SSH               ││     ⚠ Der letzte Vergleich der Programmdateien ist unvollständig.                         │
         Firewall          ││     Lauf vom 2026-10-27 03:10: einige Programme ließen sich nicht lesen.                  │

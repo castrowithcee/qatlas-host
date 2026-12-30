@@ -2,7 +2,7 @@
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen     ↯ Aktionen  ? Hilfe 
   ▭  │ ⬚ Alle prüfen  Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import      
-  ⌔  │ ≣ Menü  ↻ Neu laden  ✕ Beenden                                           
+  ⌔  │ ↻ Neu laden  ✕ Beenden                                                   
   ▬  │          STACK                    VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE   
   ▟  │          ─────────────────────────────────────────────────────────────── 
   ⬘  │  ▾ [ ] ■ /srv/local-example (0)   lokal                        Abruf fe… 
@@ -14,11 +14,11 @@
      │      [ ] web-shop                 5.2.0,…  6.0.0 (n…  läuft    keine     
      │      [ ] wiki                     1.41.0   ungeprüft  gepinnt  2 Warnun… 
      │                                                                          
-     │                               ╭────────────────────────────────────────╮ 
-─────│                               │ ● 3 offene Vorschläge warten auf dich. │ 
-  ✲  │                               │   Öffne Übersicht > Vorschläge im Menü │ 
-     │                               │   (m), um sie zu prüfen.               │ 
-  »  │                               │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
-     │                               ╰────────────────────────────────────────╯ 
+     │                             ╭──────────────────────────────────────────╮ 
+─────│                             │ ● 3 offene Vorschläge warten auf dich.   │ 
+  ✲  │                             │   Öffne Übersicht > Vorschläge mit m, um │ 
+     │                             │   sie zu prüfen.                         │ 
+  »  │                             │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+     │                             ╰──────────────────────────────────────────╯ 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Host › Log                                              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ⬕ Save log  ⊜ Service  ⌕ Search  ≣ Menu  ↻ Reload      ↯ Actions  ? Help 
- [▭] │ ✕ Quit  ⇤ Back                                                           
+  ⊞  │ ⬕ Save log  ⊜ Service  ⌕ Search  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+ [▭] │ ⇤ Back                                                                   
   ⌔  │  Service: deploy, engine system                                          
   ▬  │                                                                          
   ▟  │  TIME                 USER  FUNCTION       STACK  RESULT         ORIGIN  

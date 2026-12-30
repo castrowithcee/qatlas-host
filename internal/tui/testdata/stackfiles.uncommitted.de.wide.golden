@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht          ▐│ + Hinzufügen  ◛ Jetzt abrufen  ✎ Deploy-Schlüssel  ⌫ Lösen  Details     ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host               ▐│ ⌕ Suchen  Markieren  ∓ Änderungen  ✓ Committen  ◷ Verlauf  ▱ Dateien  ⇓ Import  ≣ Menü      
-  ▸ ⌔ Sicherheit         ▐│ ↻ Neu laden  ✕ Beenden                                                                      
+  ▸ ▭ Host               ▐│ ⌕ Suchen  Markieren  ∓ Änderungen  ✓ Committen  ◷ Verlauf  ▱ Dateien  ⇓ Import  ↻ Neu laden 
+  ▸ ⌔ Sicherheit         ▐│ ✕ Beenden                                                                                   
   ▸ ▬ Backups            ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
   ▸ ▟ Überwachung        ▐│          ────────────────────────────────────────────────────────────────────────────────── 
   ▸ ⬘ Software           ▐│  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 

@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview           ▐│ + Add  ⌫ Remove  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit                         ↯ Actions  ? Help 
+  ▸ ⊞ Overview           ▐│ + Add  ⌫ Remove  ⇥ Zone  ↻ Reload  ✕ Quit                                 ↯ Actions  ? Help 
   ▸ ▭ Host               ▐│  No credentials stored, so registries and GitHub are queried without login. n adds one.     
   ▸ ⌔ Security           ▐│                                                                                             
   ▸ ▬ Backups            ▐│                                                                                             

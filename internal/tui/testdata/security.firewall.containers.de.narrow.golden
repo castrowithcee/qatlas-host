@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ + Port öffnen  ✎ Firewall für Container  ⇥ Zone      ↯ Aktionen  ? Hilfe 
-  ▭  │ ≣ Menü  ↻ Neu laden  ✕ Beenden                                           
+  ▭  │ ↻ Neu laden  ✕ Beenden                                                   
 >[⌔] │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
   ▬  ││ Firewall: ufw                                                         │▐
   ▟  ││ Wer sie führt: Qatlas Host kann sie führen                            │▐

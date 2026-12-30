@@ -2,14 +2,14 @@
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
   ▸ ▭ Host                │ ⇄ Stack neu starten  ✦ Stack aktualisieren  ➤ Stack ausrollen  ⟫ Gruppe  ⊤ Weg              
-  ▸ ⌔ Sicherheit          │ ➤ Profil senden  ◉ Schlüssel zeigen  ➜ Stacks umziehen  ≣ Menü  ↻ Neu laden  ✕ Beenden      
-  ▸ ▬ Backups             │ ⇤ Zurück                                                                                    
-  ▸ ▟ Überwachung         │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ⬘ Software            ││   ▾ ✗ Die Vorschläge des Hosts lassen sich nicht lesen.                                   │
-  ▸ ◍ Netzwerk            ││     Die Version von Qatlas Host auf dem Host kennt keine Vorschläge einer Leitstelle.     │
-  ▸ ➤ Deployment          ││     Nächster Schritt: Aktualisiere Qatlas Host auf dem Host und drücke dann R.            │
-    ⊜[Leitstelle]         ││     [ Neu laden (R) ]                                                                     │
-                          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ⌔ Sicherheit          │ ➤ Profil senden  ◉ Schlüssel zeigen  ➜ Stacks umziehen  ↻ Neu laden  ✕ Beenden  ⇤ Zurück    
+  ▸ ▬ Backups             │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▟ Überwachung         ││   ▾ ✗ Die Vorschläge des Hosts lassen sich nicht lesen.                                   │
+  ▸ ⬘ Software            ││     Die Version von Qatlas Host auf dem Host kennt keine Vorschläge einer Leitstelle.     │
+  ▸ ◍ Netzwerk            ││     Nächster Schritt: Aktualisiere Qatlas Host auf dem Host und drücke dann R.            │
+  ▸ ➤ Deployment          ││     [ Neu laden (R) ]                                                                     │
+    ⊜[Leitstelle]         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────╮▕
                           ││ shop  gestört                                                                            │▕
                           ││   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2, letzter Lauf: failed 10-28 03:05      │▕
@@ -23,7 +23,7 @@
                           ││ Adresse                                 web.example.org                                  │▕
                           ││ Port                                    22                                               │▕
                           ││ Über qrelay                             -                                                │▕
-                          ││ Zuletzt genutzter Weg                   -                                                │▕
+                          ││ Zuletzt genutzter Weg                   -                                                │▐
                           ││ Typ des Host-Keys                       ssh-ed25519                                      │▐
                           ││ Kennung dieser Leitstelle auf dem Host  office                                           │▐
                           ││ Rolle                                   anfragen                                         │▐

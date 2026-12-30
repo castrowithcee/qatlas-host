@@ -2,8 +2,8 @@
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
   ▸ ▭ Host                │ ⇄ Stack neu starten  ✦ Stack aktualisieren  ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe     
-  ▸ ⌔ Sicherheit          │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen  ➜ Stacks umziehen  ≣ Menü  ↻ Neu laden          
-  ▸ ▬ Backups             │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⌔ Sicherheit          │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen  ➜ Stacks umziehen  ↻ Neu laden  ✕ Beenden       
+  ▸ ▬ Backups             │ ⇤ Zurück                                                                                    
   ▸ ▟ Überwachung         ││ updates   Paketliste auffrischen                                                         │▕
   ▸ ⬘ Software            ││           alle Updates einspielen                                                        │▕
   ▸ ◍ Netzwerk            ││           Sicherheitsupdates einspielen                                                  │▕

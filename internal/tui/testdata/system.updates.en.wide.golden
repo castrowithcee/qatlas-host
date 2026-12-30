@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Overview            │ ↻ Refresh list  ⇩ Install all  ⇩ Install security  ‣ Restart packages     ↯ Actions  ? Help 
-  ▾ ▭ Host                │ ⇄ Restart host  ✎ Automatic updates  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             
+  ▾ ▭ Host                │ ⇄ Restart host  ✎ Automatic updates  ⌕ Search  ↻ Reload  ✕ Quit  ⇤ Back                     
         Users             │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Groups            ││   ▾ ⚠ The host needs a restart.                                                           │
         Folders           ││     1 package takes effect only after a restart. Until then the old versions keep         │

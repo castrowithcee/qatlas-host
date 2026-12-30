@@ -1,0 +1,14 @@
+◆ Qatlas Host  v1.2.╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗                    
+────────────────────║  ⌕ res_                                                                      ║────────────────────
+  ▸ ⌔ Sicherheit    ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║↯ Aktionen  ? Hilfe 
+  ▸ ▬ Backups       ║                                                                              ║                    
+  ▸ ▟ Überwachung   ║ > ⇄ Restart                 Startet alle Container des                ctrl+r▐║FUNDE               
+  ▸ ⬘ Software      ║ >                           Stacks neu.                                     ▐║─────────           
+  ▸ ◍ Netzwerk      ║   ► Resume                  Nimmt den Stack nach einem                     g▕║Warnung             
+  ▾ ➤ Deployment    ║                             fehlgeschlagenen Update wieder                  ▕║ine                 
+       [Stacks]     ║                             in die regelmäßigen Updates                     ▕║ine                 
+────────────────────║                             auf.                                            ▕║Fehler              
+    ✲ Einstellungen ║     do wiederaufnehmen      Die markierten oder angehakten                 g▕║ine                 
+  « Einklappen      ║                                                                              ║Warnungen           
+────────────────────║ enter ausführen  esc/ctrl+space Schließen                                    ║────────────────────
+                    ╚══════════════════════════════════════════════════════════════════════════════╝⠋ Lauf web-shop 0:42

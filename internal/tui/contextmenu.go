@@ -87,7 +87,7 @@ func (m *Model) menuMarker(r kittui.MouseResult) func() bool {
 
 // openContextMenu marks the entry under the pointer and opens its menu; an entry without an action opens none.
 func (m *Model) openContextMenu(r kittui.MouseResult) tea.Cmd {
-	if m.modal != nil || m.helpOpen || m.navOpen() || m.sidebarOpen() {
+	if m.modal != nil || m.helpOpen || m.sidebarOpen() {
 		return nil
 	}
 	mark := m.menuMarker(r)

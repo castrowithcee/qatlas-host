@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
   ⊞  │ ⌕ Suchen                     ↯ Aktionen  ? Hilfe 
-  ▭  │ ‣ Zeilen umbrechen  ≔ Zeilennummern  ≣ Menü      
-  ⌔  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
+  ▭  │ ‣ Zeilen umbrechen  ≔ Zeilennummern  ↻ Neu laden 
+  ⌔  │ ✕ Beenden  ⇤ Zurück                              
   ▬  │  demo-stack/.env                                 
   ▟  │  diff --git a/demo-stack/.env b/demo-stack/.env  
   ⬘  │  index 1111111..2222222 100644                   

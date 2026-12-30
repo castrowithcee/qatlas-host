@@ -1,12 +1,12 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten       
 ─────┬──────────────────────────────────────────────────
   ⊞  │ + Hinzufügen  ⌫ Entfernen    ↯ Aktionen  ? Hilfe 
-  ▭  │ ⊜ Instanz  ≣ Menü  ↻ Neu laden  ✕ Beenden        
-  ⌔  │ ⇤ Zurück                                         
-  ▬  │  Instanz: system                                 
-  ▟  │  NAME                GESPEICHERT                 
-  ⬘  │  ────────────────────────────────────            
-  ◍  │> registry.docker.io  2026-10-30 09:00            
+  ▭  │ ⊜ Instanz  ↻ Neu laden  ✕ Beenden  ⇤ Zurück      
+  ⌔  │  Instanz: system                                 
+  ▬  │  NAME                GESPEICHERT                 
+  ▟  │  ────────────────────────────────────            
+  ⬘  │> registry.docker.io  2026-10-30 09:00            
+  ◍  │                                                  
  [➤] │                                                  
      │                                                  
      │                                                  

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ▟ Monitoring         ▕│ ⬕ Save log  ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps      ↯ Actions  ? Help 
-  ▸ ⬘ Software           ▐│ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▸ ⬘ Software           ▐│ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
   ▸ ◍ Network            ▐│  demo-stack                                             succeeded  20261030T140200Z-0000000c
   ▾ ➤ Deployment         ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB                                           ▕
         Stacks           ▕│  step deploy                                     ╭────────────────────────────────────────╮▕

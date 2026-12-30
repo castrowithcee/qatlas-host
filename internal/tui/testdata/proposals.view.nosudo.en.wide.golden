@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                     ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ ✓ Approve  ⊘ Reject  ↻ Reload  ✕ Quit  ⇤ Back                             ↯ Actions  ? Help 
   ▸ ▭ Host                │  stack folder                                                                        p-0005 
   ▸ ⌔ Security            │                                                                                             
   ▸ ▬ Backups             │  why proposed: The demo stacks live in this folder and should be deployed from it.          

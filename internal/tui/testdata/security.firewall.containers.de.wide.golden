@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ + Port öffnen  ✎ Firewall für Container  ⇥ Zone  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▸ ⊞ Übersicht           │ + Port öffnen  ✎ Firewall für Container  ⇥ Zone  ↻ Neu laden            ↯ Aktionen  ? Hilfe 
   ▸ ▭ Host                │ ✕ Beenden                                                                                   
   ▾ ⌔ Sicherheit          │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
         Bewertung         ││ Firewall: ufw                                                                            │ 

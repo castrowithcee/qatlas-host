@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ ⊜ Dienst  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                      ↯ Aktionen  ? Hilfe 
+  ▸ ⊞ Übersicht           │ ⊜ Dienst  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                              ↯ Aktionen  ? Hilfe 
   ▾ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Benutzer          ││     ✗ Das Aktionsprotokoll dieses Deploy-Dienstes lässt sich nicht lesen.                 │
         Gruppen           ││     Der Deploy-Dienst der Engine rootless:alice ist nicht eingerichtet oder läuft nicht.  │

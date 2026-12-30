@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ▟ Überwachung        ▕│ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ◷ Zeitstempel    ↯ Aktionen  ? Hilfe 
-  ▸ ⬘ Software           ▐│ ⬕ Log speichern  ▿ Stufe  ⬘ Diagnose  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              
+  ▸ ⬘ Software           ▐│ ⬕ Log speichern  ▿ Stufe  ⬘ Diagnose  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                      
   ▸ ◍ Netzwerk           ▐│  Dienstlog                                                                       alle Stufen
   ▾ ➤ Deployment         ▐│  INFO service started version=1.2.3                                                         
         Stacks           ▕│  DEBUG poll tick                                ╭─────────────────────────────────────────╮ 

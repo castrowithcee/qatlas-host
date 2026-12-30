@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ✎ Port reason  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ⊞  │ ✎ Port reason  ⇥ Zone  ↻ Reload  ✕ Quit                ↯ Actions  ? Help 
   ▭  │╭───────────────────────────────────────────────────────────────────────╮▐
 >[⌔] ││   ▾ ⚠ Qatlas Host does not take over the firewall of nftables.        │▐
   ▬  ││     It would have to guess what the rules marked below mean, so       │▐

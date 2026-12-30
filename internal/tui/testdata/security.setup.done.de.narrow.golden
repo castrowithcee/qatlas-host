@@ -2,7 +2,7 @@
 ─────┬──────────────────────────────────────────────────
   ⊞  │ Port ändern  ⇥ Überspringen  ↯ Aktionen  ? Hilfe 
   ▭  │ ▯ Einrichtungsdatei  ▞ Profil von Qatlas Host    
- [⌔] │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück         
+ [⌔] │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
   ▬  │╭─ Ersteinrichtung ─────────────────────────────╮▐
   ▟  ││ Administrator mit SSH-Schlüssel: demo-admin   │▐
   ⬘  ││ Anmeldung mit dem Schlüssel getestet: erledig │▐

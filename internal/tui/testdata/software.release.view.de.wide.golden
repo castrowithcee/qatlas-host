@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ ⌫ Entfernen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                   ↯ Aktionen  ? Hilfe 
+  ▸ ⊞ Übersicht           │ ⌫ Entfernen  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                           ↯ Aktionen  ? Hilfe 
   ▸ ▭ Host                │╭─ Qatlas Argus ───────────────────────────────────────────────────────────────────────────╮ 
   ▸ ⌔ Sicherheit          ││ Installiert Qatlas Argus (qargus) für einen Benutzer. Es macht eine Codebasis und ihre   │ 
   ▸ ▬ Backups             ││ Tests sichtbar und führt die Tests auf diesem Host aus. Qatlas Host prüft die Signatur   │ 

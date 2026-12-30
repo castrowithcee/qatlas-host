@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu       ↯ Actions  ? Help 
- [▭] │ ↻ Reload  ✕ Quit  ⇤ Back                                                 
+  ⊞  │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ↻ Reload     ↯ Actions  ? Help 
+ [▭] │ ✕ Quit  ⇤ Back                                                           
   ⌔  │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
   ▬  │      ─────────────────────────────────────────────────────────────────── 
   ▟  │  ▾ ■ Users (3)                                                           

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⊡ Prüfung  ⇥ Zone  ≣ Menü         ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⊞ Übersicht           │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⊡ Prüfung  ⇥ Zone  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
   ▸ ⌔ Sicherheit          │  Backup eines Stacks                                                                        
   ▸ ▬ Backups             │                                                                                             
   ▸ ▟ Überwachung         │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           

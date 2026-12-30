@@ -3,7 +3,7 @@
   ⊞  │ ⊠ Held back stacks  ➤ Deploy   ↯ Actions  ? Help 
   ▭  │ ✦ Update  ❚ Pause  ⬚ Check registries            
   ⌔  │ ⬚ Check all  Details  ⌕ Search  Tick  + Add      
-  ▬  │ ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit               
+  ▬  │ ⇓ Import  ↻ Reload  ✕ Quit                       
   ▟  │  ⚠ 1 new stack in /srv/stacks-example (system) is
   ⬘  │  held back and waits for your decision. Over the 
   ◍  │  limit: 256 stacks in total.                     

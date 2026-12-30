@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ ▿ Filter  ⇥ Next page  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Summary      ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ ▿ Filter  ⇥ Next page  ⌕ Search  ↻ Reload  ✕ Quit  ⇤ Summary              ↯ Actions  ? Help 
   ▸ ▭ Host                │  Page 1 of 2, 2 entries match. Service: demo-failing.service, severity: all, since: 24h,    
   ▸ ⌔ Security            │  until: now, text: -.                                                                       
   ▸ ▬ Backups             │  Read with: sudo qhost logs --full --service=demo-failing.service --page=1 --page-size=100 -

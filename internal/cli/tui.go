@@ -61,7 +61,7 @@ func newTUICommand() *cobra.Command {
 		Short: "Open the terminal interface",
 		Long: "tui opens the terminal interface. Its main points are Overview, Host, Security, Backups, Monitoring,\n" +
 			"Software, Network, Deployment and Control (each once it is switched on) and Settings. They stand in a sidebar at the\n" +
-			"left, where the interface starts, with their pages below them; the menu (m) and the command line (:) lead there too. It starts by\n" +
+			"left, where the interface starts, with their pages below them; the search (k, m or :) leads there too. It starts by\n" +
 			"default in Overview (Settings > General changes the start point). Up and down move in the sidebar, left and right\n" +
 			"fold a main point, enter shows a page, and tab or enter again leads into it; esc leads back to the sidebar. " + tuiLongOverview +
 			"Deployment (shown only where a deploy service is wanted) holds the stacks and what belongs to them, on\n" +

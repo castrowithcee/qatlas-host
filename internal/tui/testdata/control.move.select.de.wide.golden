@@ -1,18 +1,18 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ Ziel wählen  Anhaken  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden          ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
-  ▸ ⌔ Sicherheit          │  Stacks von web.example.org umziehen                                                        
-  ▸ ▬ Backups             │                                                                                             
-  ▸ ▟ Überwachung         │  Hake die Stacks an, die umziehen, und wähle dann das Ziel.                                 
-  ▸ ⬘ Software            │  2 angehakt                                                                                 
-  ▸ ◍ Netzwerk            │                                                                                             
-  ▸ ➤ Deployment          │      STACK  ZUSTAND   ENGINE          VERSION                                               
-    ⊜[Leitstelle]         │      ────────────────────────────────────────────────────────────────────────────────       
-                          │  [x] shop   gestört                   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2       
+  ▸ ⊞ Übersicht           │ Ziel wählen  Anhaken  ⌕ Suchen  ↻ Neu laden  ✕ Beenden  ⇤ Zurück        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Stacks von web.example.org umziehen                                                        
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Hake die Stacks an, die umziehen, und wähle dann das Ziel.                                 
+  ▸ ▟ Überwachung         │  2 angehakt                                                                                 
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │      STACK  ZUSTAND   ENGINE          VERSION                                               
+  ▸ ➤ Deployment          │      ────────────────────────────────────────────────────────────────────────────────       
+    ⊜[Leitstelle]         │  [x] shop   gestört                   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2       
                           │> [x] web    läuft                     1.2.3, Update auf 1.3.0                               
                           │  [ ] blog   pausiert  rootless:alice                                                        
                           │  [ ] mail   gesperrt  rootless:alice  4.1                                                   
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

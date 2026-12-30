@@ -32,7 +32,7 @@ func (m *Model) sidebarOpen() bool { return m.sidebar.Open(m.width) && m.uncover
 
 // uncovered reports whether nothing stands over the page and takes its keys and clicks.
 func (m *Model) uncovered() bool {
-	return m.modal == nil && !m.set.pane.open && !m.helpOpen && m.msgs.window == nil && m.cmdline == nil && m.win.menu == nil && !m.navOpen() &&
+	return m.modal == nil && !m.set.pane.open && !m.helpOpen && m.msgs.window == nil && m.win.menu == nil &&
 		!m.overlayOpen() && !m.doctorConfirming()
 }
 

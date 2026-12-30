@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ + Open port  ✎ Firewall for containers  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit  ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ + Open port  ✎ Firewall for containers  ⇥ Zone  ↻ Reload  ✕ Quit          ↯ Actions  ? Help 
   ▸ ▭ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ⌔ Security            ││ Firewall: ufw                                                                            │ 
         Assessment        ││ Who leads it: Qatlas Host can lead it                                                    │ 

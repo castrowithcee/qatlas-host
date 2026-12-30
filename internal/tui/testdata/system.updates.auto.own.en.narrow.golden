@@ -2,7 +2,7 @@
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ ↻ Refresh list  ⇩ Install all  ⇩ Install security      ↯ Actions  ? Help 
  [▭] │ ‣ Restart packages  ⇄ Restart host  ✎ Automatic updates  ⌕ Search        
-  ⌔  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                         
+  ⌔  │ ↻ Reload  ✕ Quit  ⇤ Back                                                 
   ▬  │╭────────────────────────────────────────────────────────────────────────╮
   ▟  ││   ▾ ⚠ The host needs a restart.                                        │
   ⬘  ││     1 package takes effect only after a restart. Until then the old    │

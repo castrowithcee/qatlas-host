@@ -3,7 +3,7 @@
   ▸ ⊞ Overview            │ ▯ Log  ✦ Update  ✦ Update to newest  ↶ Back to before update              ↯ Actions  ? Help 
   ▸ ▭ Host                │ ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret     
   ▸ ⌔ Security            │ ⌫ Delete secret  Restore backup  Open or close  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check    
-  ▸ ▬ Backups             │ ⇪ Export  ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                    
+  ▸ ▬ Backups             │ ⇪ Export  ⌃ Collapse all  ⌄ Expand all  ↻ Reload  ✕ Quit  ⇤ Back                            
   ▸ ▟ Monitoring          │  demo-stack                                                                                ▐
   ▸ ⬘ Software            │                                                                                            ▐
   ▸ ◍ Network             │  mode      automatic                                                                       ▐

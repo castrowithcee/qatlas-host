@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ▟ Überwachung        ▕│ ↶ Zurück auf Stand davor  ▯ Dienstlog  ▿ Alle Stacks  Log  ⌕ Suchen     ↯ Aktionen  ? Hilfe 
-  ▸ ⬘ Software           ▐│ ◉ Stack-Details  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                   
+  ▸ ⬘ Software           ▐│ ◉ Stack-Details  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                           
   ▸ ◍ Netzwerk           ▐│  Nur Läufe von demo-stack. f zeigt alle Stacks.                                             
   ▾ ➤ Deployment         ▐│  STACK       START        ERGEBNIS        AUSLÖSER  DAUER  LAUF                       TAG   
         Stacks           ▕│  ────────────────────────────────────────────────────────────────────────────────────────   

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ☐ Tick movable  Preview  ⌕ Search  Tick  ≣ Menu        ↯ Actions  ? Help 
-  ▭  │ ↻ Reload  ✕ Quit  ⇤ Back                                                 
+  ⊞  │ ☐ Tick movable  Preview  ⌕ Search  Tick  ↻ Reload      ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                                           
   ⌔  │  Target source: /srv/stacks-example                                      
   ▬  │      FOLDER                 ENGINE  RUNNING  STATE                       
   ▟  │      ─────────────────────────────────────────────────────────────────── 

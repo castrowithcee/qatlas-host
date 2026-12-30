@@ -2,7 +2,7 @@
 ─────┬──────────────────────────────────────────────────────────────────────────
 > ⊞  │ ✓ Run all proposals  ⇩ Install fail2ban                ↯ Actions  ? Help 
   ▭  │ ⌦ Clear suspicion  ∓ Compare programs  ✎ Automatic reaction  ⌕ Search    
- [⌔] │ ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit                                         
+ [⌔] │ ⇥ Zone  ↻ Reload  ✕ Quit                                                 
   ▬  │╭────────────────────────────────────────────────────────────────────────╮
   ▟  ││     ⚠ The last comparison of the program files is incomplete.          │
   ⬘  ││     Run of 2026-10-27 03:10: some programs could not be read.          │

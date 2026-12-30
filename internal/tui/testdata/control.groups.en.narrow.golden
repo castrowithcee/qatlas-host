@@ -2,16 +2,16 @@
 ─────┬──────────────────────────────────────────────────
   ⊞  │ ⟫ Group  ✐ Rename group        ↯ Actions  ? Help 
   ▭  │ ⊤ Way  ➤ Send a profile  + Add device  Details   
-  ⌔  │ ⌕ Search  ⇰ Moves  ≣ Menu  ↻ Reload  ✕ Quit      
-  ▬  │ ⇤ Back                                           
-  ▟  │      HOST                 STATE         KEY SWAP 
-  ⬘  │      ─────────────────────────────────────────── 
-  ◍  │  ▾ ■ Customers (1)                               
-  ➤  │>     web.example.org      reachable     -        
- [⊜] │  ▾ ■ Family (1)                                  
-     │      db.example.org:2222  unreachable…  -        
+  ⌔  │ ⌕ Search  ⇰ Moves  ↻ Reload  ✕ Quit  ⇤ Back      
+  ▬  │      HOST                 STATE         KEY SWAP 
+  ▟  │      ─────────────────────────────────────────── 
+  ⬘  │  ▾ ■ Customers (1)                               
+  ◍  │>     web.example.org      reachable     -        
+  ➤  │  ▾ ■ Family (1)                                  
+ [⊜] │      db.example.org:2222  unreachable…  -        
      │  ▾ ■ Without a group (1)                         
-─────│      new.example.org      not checked…  -        
+     │      new.example.org      not checked…  -        
+─────│                                                  
   ✲  │                                                  
      │  This host asks every host in the list over SSH  
   »  │  every 5 minutes only fixed read questions and   

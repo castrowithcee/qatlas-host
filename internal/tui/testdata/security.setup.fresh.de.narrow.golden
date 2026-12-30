@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Ersteinrichtung    
 ─────┬──────────────────────────────────────────────────
   ⊞  │ Administrator anlegen        ↯ Aktionen  ? Hilfe 
-  ▭  │ ▯ Einrichtungsdatei  ≣ Menü  ↻ Neu laden         
- [⌔] │ ✕ Beenden  ⇤ Zurück                              
+  ▭  │ ▯ Einrichtungsdatei  ↻ Neu laden  ✕ Beenden      
+ [⌔] │ ⇤ Zurück                                         
   ▬  │╭─ Ersteinrichtung ─────────────────────────────╮ 
   ▟  ││ Administrator mit SSH-Schlüssel: offen        │ 
   ⬘  ││ Anmeldung mit dem Schlüssel getestet: offen   │ 

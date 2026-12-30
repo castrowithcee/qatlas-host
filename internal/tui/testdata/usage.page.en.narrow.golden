@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Monitoring › Usage                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ▿ Period  Previous value  Next value  ≣ Menu           ↯ Actions  ? Help 
-  ▭  │ ↻ Reload  ✕ Quit  ⇤ Back                                                 
+  ⊞  │ ▿ Period  Previous value  Next value  ↻ Reload         ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                                           
   ⌔  │ [CPU] Load  Memory  Swap  Disk  GPU  Network                             
   ▬  │  Live [1 hour] 24 hours  7 days                                          
  [▟] │                                                                          

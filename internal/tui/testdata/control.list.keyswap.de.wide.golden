@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ ⟫ Gruppe  ⊤ Weg  ➤ Profil senden  + Gerät hinzufügen  Details           ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ ⌕ Suchen  ⇰ Umzüge  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                
+  ▸ ▭ Host                │ ⌕ Suchen  ⇰ Umzüge  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                        
   ▸ ⌔ Sicherheit          │  Schlüsseltausch offen: Ein Host nimmt noch nur einen älteren Schlüssel dieser Leitstelle   
   ▸ ▬ Backups             │  an. Er wird beim nächsten Kontakt nachgezogen, solange der Zweckbereich Leitstelle an ist, 
   ▸ ▟ Überwachung         │  oder beim nächsten Tausch des Schlüssels unter Host > Leitstellen.                         

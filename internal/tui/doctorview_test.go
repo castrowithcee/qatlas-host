@@ -54,7 +54,7 @@ func doctorModel(t *testing.T, lang i18n.Lang, euid, width, rows int) (*Model, *
 	return m, c, f
 }
 
-// openDoctorByCommand runs the command line the way a person does.
+// openDoctorByCommand runs the command the way a person does.
 func openDoctorByCommand(m *Model) {
 	send(m, ":")
 	send(m, typed("doctor")...)

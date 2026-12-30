@@ -229,8 +229,6 @@ func screenState(tm tea.Model) string {
 // shownHints are the hints of what the person sees: of the part on top, else of the footer.
 func (m *Model) shownHints() []kittui.Hint {
 	switch {
-	case m.cmdline != nil:
-		return m.cmdline.Hints()
 	case m.helpOpen:
 		return m.helpPart().Hints()
 	case m.msgs.window != nil:

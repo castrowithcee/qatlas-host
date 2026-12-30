@@ -2,7 +2,7 @@
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ ↻ Liste auffrischen  ⇩ Alle einspielen  ⇩ Sicherheit einspielen         ↯ Aktionen  ? Hilfe 
   ▾ ▭ Host                │ ‣ Neustart-Pakete  ⇄ Host neu starten  ✎ Automatische Updates  Auf- oder zuklappen          
-        Benutzer          │ ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                          
+        Benutzer          │ ⌕ Suchen  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                  
         Gruppen           │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Ordner            ││   ▾ ⚠ Der Host braucht einen Neustart.                                                    │
         Vorschläge        ││     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter.  │

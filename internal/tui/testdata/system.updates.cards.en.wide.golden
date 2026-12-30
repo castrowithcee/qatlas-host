@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Overview            │ ↻ Refresh list  ⇩ Install all  ⇩ Install security  ‣ Restart packages     ↯ Actions  ? Help 
-  ▾ ▭ Host                │ ⇄ Restart host  ✎ Automatic updates  Open or close  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit      
-        Users             │ ⇤ Back                                                                                      
-        Groups            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-        Folders           ││   ▾ ⚠ The host needs a restart.                                                           │
-        Proposals         ││     1 package takes effect only after a restart. Until then the old versions keep         │
-        Changes           ││     running. Press p to see which packages these are.                                     │
-        Log               ││     [ Restart host (B) ]                                                                  │
-       [Updates]          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-        Control stations  │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-        Services          ││   ▸ ⚠ The package list was last refreshed 9 days ago.                                     │
-        Profiles          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ⌔ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▬ Backups             ││ > ▸ ⚠ Automatic updates are set up by Qatlas Host, but not running.                       │
-  ▸ ▟ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ⬘ Software            │                                                                                             
-  ▸ ◍ Network             │  PACKAGE      INSTALLED  AVAILABLE  STATUS                                                  
-  ▸ ➤ Deployment          │  ──────────────────────────────────────────────────────────────────                         
-                          │  libdemo1     1.2.3-1    1.2.4-1    security                                                
+  ▾ ▭ Host                │ ⇄ Restart host  ✎ Automatic updates  Open or close  ⌕ Search  ↻ Reload  ✕ Quit  ⇤ Back      
+        Users             │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Groups            ││   ▾ ⚠ The host needs a restart.                                                           │
+        Folders           ││     1 package takes effect only after a restart. Until then the old versions keep         │
+        Proposals         ││     running. Press p to see which packages these are.                                     │
+        Changes           ││     [ Restart host (B) ]                                                                  │
+        Log               │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+       [Updates]          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Control stations  ││   ▸ ⚠ The package list was last refreshed 9 days ago.                                     │
+        Services          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Profiles          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⌔ Security            ││ > ▸ ⚠ Automatic updates are set up by Qatlas Host, but not running.                       │
+  ▸ ▬ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │  PACKAGE      INSTALLED  AVAILABLE  STATUS                                                  
+  ▸ ◍ Network             │  ──────────────────────────────────────────────────────────────────                         
+  ▸ ➤ Deployment          │  libdemo1     1.2.3-1    1.2.4-1    security                                                
                           │  demo-tools   2.0-1      2.1-1      update                                                  
                           │  demo-server  3.1-2      3.2-1      held back: rolled out in stages                         
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

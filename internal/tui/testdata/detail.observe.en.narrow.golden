@@ -4,11 +4,10 @@
   ▭  │ ⬚ Check registries  ✎ Update rules  ▬ Backup     
   ⌔  │ ▯ Compose  + Set secret  ⌫ Delete secret         
   ▬  │ Restore backup  ⊡ Checks  ▱ Files  + Grant       
-  ▟  │ ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit 
-  ⬘  │ ⇤ Back                                           
-  ◍  │  mail-relay                                     ▐
- [➤] │                                                 ▐
-     │  mode         manual                            ▐
+  ▟  │ ⬚ Move check  ⇪ Export  ↻ Reload  ✕ Quit  ⇤ Back 
+  ⬘  │  mail-relay                                     ▐
+  ◍  │                                                 ▐
+ [➤] │  mode         manual                            ▐
      │  state        observed until 12:00              ▐
      │  findings     none                              ▐
      │  Observation  update bbbbbbbbbbbb until 12:00, …▐
@@ -34,14 +33,15 @@
      │╭─ Secrets ─────────────────────────────────────╮▐
      ││ No secrets.                                   │▐
      │╰───────────────────────────────────────────────╯▐
-     │╭─ Webhooks ────────────────────────────────────╮▕
+     │╭─ Webhooks ────────────────────────────────────╮▐
      ││ No webhook receiver is set up. Set it up      │▕
      ││ under Deployment > Webhooks.                  │▕
      │╰───────────────────────────────────────────────╯▕
-─────│╭─ Grants ──────────────────────────────────────╮▕
-  ✲  ││ A grant applies to the user and to every      │▕
-     ││ agent working under the account of the user.  │▕
-  »  ││ No grants for this stack. z grants an action  │▕
-     ││ on it.                                        │▕
+     │╭─ Grants ──────────────────────────────────────╮▕
+─────││ A grant applies to the user and to every      │▕
+  ✲  ││ agent working under the account of the user.  │▕
+     ││ No grants for this stack. z grants an action  │▕
+  »  ││ on it.                                        │▕
+     │╰───────────────────────────────────────────────╯▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:00

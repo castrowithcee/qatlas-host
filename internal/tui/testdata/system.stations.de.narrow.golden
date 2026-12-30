@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ + Leitstelle einladen  + Mit Host koppeln            ↯ Aktionen  ? Hilfe 
- [▭] │ ⊸ Schlüssel ersetzen  Berechtigungen  ⌫ Entfernen  ⌕ Suchen  ≣ Menü      
-  ⌔  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
+ [▭] │ ⊸ Schlüssel ersetzen  Berechtigungen  ⌫ Entfernen  ⌕ Suchen  ↻ Neu laden 
+  ⌔  │ ✕ Beenden  ⇤ Zurück                                                      
   ▬  │  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS     LETZTER ZUGRIFF     
   ▟  │  ─────────────────────────────────────────────────────────────────────── 
   ⬘  │> office   lesen     SHA256:AbCdEf0123456789AbCdEf0…  2026-10-28 09:30:00 

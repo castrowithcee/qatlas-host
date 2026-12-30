@@ -101,22 +101,10 @@ tui_into_list() {
 	sleep 0.3
 }
 
-# tui_area_marked tells whether the marked row of the open menu holds the area title matched by the pattern $1; the
-# menu draws in a frame (│, or ║ in other charsets), a marked row starts with '>' and an area with pages shows a
-# triangle before its title.
-tui_area_marked() {
-	grep -qE "[│║] > *(▾ |▸ )?($1) *(▐|▕)?[│║]"
-}
-
-# tui_area_folded tells whether the marked row of the open menu is the area title matched by the pattern $1 with a
-# triangle, that is with pages.
-tui_area_folded() {
-	grep -qE "[│║] > *(▾|▸) ($1) *(▐|▕)?[│║]"
-}
-
-# tui_menu_open tells whether the menu of all areas is on the screen, by its title in either language.
-tui_menu_open() {
-	tui_screen | grep -qE 'All areas|Alle Bereiche'
+# tui_search_open tells whether the search, the action overview, is on the screen, by its title in either language and
+# the cross that closes it.
+tui_search_open() {
+	tui_screen | grep -qE '(─|═) (Actions|Aktionen) .*× (─|═)'
 }
 
 # tui_place sets the title of the main point and of the page of the place $1, which is overview, overview/proposals, security,
@@ -267,50 +255,36 @@ tui_main_shown() {
 	tui_side | grep -qE "^[> ] ▾ [^ ]+[ [](${1})[] ]"
 }
 
-# tui_area_menu opens the place $1, see tui_place, from the menu: m opens it, Home goes to its first row and Down
-# walks to the title of the main point and then to the title of the page below it, both unfolded in the menu.
-# Enter chooses it. The menu must be gone afterwards, and the focus ends in the content. The detail of a stack
-# shows its sections for the Stacks entry, so the detail is left with Escape before. The settings are the last row and
-# have no pages below them: Enter opens their window, see tui_settings_section.
-tui_area_menu() {
+# tui_area_search opens the place $1, see tui_place, from the search: m opens it, and the title of the main point and of
+# the page typed together is the name of the command of the place. An exact name is the first hit, so Enter runs it.
+# The search must be gone afterwards, and the focus ends in the content. A page of the settings opens their window,
+# see tui_settings_section.
+tui_area_search() {
 	tui_place "$1"
+	tas_name=$tp_click_title
+	[ -z "$tp_page" ] || tas_name="$tas_name $tp_click_sub"
 	tui_send m
-	tui_wait 'the menu' 10 tui_menu_open
-	if [ "$tp_page" = stacks ] && tui_screen | grep -qE 'Stacks > '; then
-		tui_send Escape
-		sleep 0.5
-		tui_send Escape
-		sleep 0.5
-		tui_send m
-		tui_wait 'the menu' 10 tui_menu_open
-	fi
+	tui_wait 'the search' 10 tui_search_open
+	tui_send -l "$tas_name"
+	sleep 0.3
+	tui_send Enter
+	i=0
+	while tui_search_open; do
+		i=$((i + 1))
+		[ "$i" -lt 20 ] || fail "the search stays open after the choice of $1: $(tui_screen)"
+		sleep 0.25
+	done
 	case $1 in platform/*)
-		tui_send End
-		sleep 0.3
-		tui_walk_down 'the settings in the menu' tui_area_marked "$tp_title"
-		tui_send Enter
 		tui_settings_section "$tp_click_sub"
 		return
 		;;
 	esac
-	tui_send Home
 	sleep 0.3
-	tui_walk_down "the main point $1 in the menu" tui_area_marked "$tp_title"
-	if [ -n "$tp_page" ]; then
-		tui_send Down
+	# The command of a page leaves the focus on the sidebar.
+	if tui_side_focused; then
+		tui_send Tab
 		sleep 0.3
-		tui_walk_down "the page $1 in the menu" tui_area_marked "$tp_sub"
 	fi
-	tui_send Enter
-	i=0
-	while tui_menu_open; do
-		i=$((i + 1))
-		[ "$i" -lt 20 ] || fail "the menu stays open after the choice of $1: $(tui_screen)"
-		sleep 0.25
-	done
-	# The choice leaves the focus on the sidebar.
-	tui_send Tab
-	sleep 0.3
 }
 
 # tui_page clicks the page $1 of the main point that is open and leads the focus into its content.

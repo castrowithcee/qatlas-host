@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Ersteinrichtung                            
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ Aus Backup wiederherstellen  ⇥ Überspringen          ↯ Aktionen  ? Hilfe 
-  ▭  │ ▯ Einrichtungsdatei  ▞ Profil von Qatlas Host  ≣ Menü  ↻ Neu laden       
- [⌔] │ ✕ Beenden  ⇤ Zurück                                                      
+  ▭  │ ▯ Einrichtungsdatei  ▞ Profil von Qatlas Host  ↻ Neu laden  ✕ Beenden    
+ [⌔] │ ⇤ Zurück                                                                 
   ▬  │╭─ Ersteinrichtung ─────────────────────────────────────────────────────╮▐
   ▟  ││ Administrator mit SSH-Schlüssel: demo-admin                           │▐
   ⬘  ││ Anmeldung mit dem Schlüssel getestet: erledigt                        │▐

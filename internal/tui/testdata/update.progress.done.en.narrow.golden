@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
   ⊞  │ ⌕ Search  Log  ► Follow        ↯ Actions  ? Help 
-  ▭  │ ‣ Wrap lines  ◷ Timestamps  ≣ Menu  ↻ Reload     
-  ⌔  │ ✕ Quit  ⇤ Close                                  
+  ▭  │ ‣ Wrap lines  ◷ Timestamps  ↻ Reload  ✕ Quit     
+  ⌔  │ ⇤ Close                                          
   ▬  │  Update of 2 stacks      finished: 2 ok, 0 failed
   ▟  │                                                  
   ⬘  │  demo-stack  ok                                  

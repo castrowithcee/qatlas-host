@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Notifications      
 ─────┬──────────────────────────────────────────────────
   ⊞  │ + Add  ✎ Edit  ⨀ Send test     ↯ Actions  ? Help 
-  ▭  │ ⌫ Remove  Follow host  ≣ Menu  ↻ Reload  ✕ Quit  
-  ⌔  │ ⇤ Back                                           
-  ▬  │  This instance sends through its own channels    
-  ▟  │  below, not through those of the host.           
-  ⬘  │  NAME      TYPE     TARGET                       
-  ◍  │  ─────────────────────────────────────────────── 
- [➤] │> ops-hook  webhook  -                            
-     │  ops-mail  smtp     mail.example.test:587 -> op… 
+  ▭  │ ⌫ Remove  Follow host  ↻ Reload  ✕ Quit  ⇤ Back  
+  ⌔  │  This instance sends through its own channels    
+  ▬  │  below, not through those of the host.           
+  ▟  │  NAME      TYPE     TARGET                       
+  ⬘  │  ─────────────────────────────────────────────── 
+  ◍  │> ops-hook  webhook  -                            
+ [➤] │  ops-mail  smtp     mail.example.test:587 -> op… 
+     │                                                  
      │                                                  
      │                                                  
      │                                                  

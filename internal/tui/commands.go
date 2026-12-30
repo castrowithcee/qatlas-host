@@ -9,9 +9,9 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// The command line names the actions of the key table that trigger something on a screen, and the areas. A
-// command runs through the key of its action or the click on the tab of its area, so it asks what they ask and
-// does no more than they do.
+// The commands of the action overview name the actions of the key table that trigger something on a screen, and
+// the areas. A command runs through the key of its action or the click on the tab of its area, so it asks what
+// they ask and does no more than they do.
 
 func commandText(id kittui.ActionID, part string) kittui.TextID {
 	return kittui.TextID("cmd." + string(id) + "." + part)
@@ -67,7 +67,7 @@ func (m *Model) settingsCommands(area kittui.AreaID, name string) []kittui.Comma
 
 // goActions are the actions whose command only opens something, where the others trigger or switch.
 var goActions = map[kittui.ActionID]bool{
-	actMenu: true, actDoctor: true, actContainerLogs: true, actServiceLog: true, actStackDetail: true, actFiles: true,
+	actDoctor: true, actContainerLogs: true, actServiceLog: true, actStackDetail: true, actFiles: true,
 	actChanges: true, actHistory: true, actShowCommit: true, actRights: true, actBackup: true, actCompose: true,
 	actCheckForm: true, actMoveCheck: true, actAdoptMulti: true, actStackExport: true, actStackImport: true, actShowBans: true, actHeld: true,
 }
@@ -144,32 +144,30 @@ func (m *Model) formKeyHints(shown []kittui.Hint) []kittui.Hint {
 	return hints
 }
 
-// commandKey gives a key to the open command line, or opens it on its key; taken is false for any other key.
-func (m *Model) commandKey(msg tea.KeyPressMsg) (cmd tea.Cmd, taken bool) {
-	if m.cmdline != nil {
-		line, done := m.cmdline.Update(msg)
-		return m.commandDone(line, done), true
+// searchKey opens the action overview for the keys of the search, ":" and "m", where they type nothing and no
+// question is open.
+func (m *Model) searchKey(msg tea.KeyPressMsg) bool {
+	id, ok := m.pageKeys().Match(msg, m.input())
+	if !ok || id != actCommand && id != actMenu || m.modal != nil || m.helpOpen {
+		return false
 	}
-	if id, ok := m.pageKeys().Match(msg, m.input()); !ok || id != actCommand || m.modal != nil || m.helpOpen {
-		return nil, false
-	}
-	line, err := kittui.NewCommandLine(kittui.CommandLineSpec{Commands: m.commands(), Keys: kittui.CommandLineKeys{
-		Up: actUp, Down: actDown, Next: actNext, Prev: actPrev, Enter: actEnter, Back: actBack}}, m.keys, m.text)
-	if err != nil {
-		m.fail(err.Error())
-		return nil, true
-	}
-	line.SetContext(kittui.Context{Area: m.tabArea(), Tab: m.activeTab(), Zone: m.focus(), Focus: m.input()})
-	m.cmdline = line
-	return nil, true
+	m.openActionOverview()
+	return true
 }
 
-// commandDone closes the line and runs the command it chose as the key of the action or the tab of the area would.
-func (m *Model) commandDone(c kittui.Command, done bool) tea.Cmd {
-	if !done {
-		return nil
+// settledCommands are the commands with where each acts decided now: the open overview types, so the screen
+// behind it would offer no action.
+func (m *Model) settledCommands(at kittui.Context) []kittui.Command {
+	cmds := m.commands()
+	for i, c := range cmds {
+		ok, reason := c.Available(at)
+		cmds[i].Available = func(kittui.Context) (bool, string) { return ok, reason }
 	}
-	m.cmdline = nil
+	return cmds
+}
+
+// runCommand runs a chosen command as the key of its action or the tab of its area would.
+func (m *Model) runCommand(c kittui.Command) tea.Cmd {
 	if c.Tab != "" {
 		return m.openTab(c.Area, c.Tab)
 	}
@@ -192,22 +190,11 @@ func (m *Model) commandDone(c kittui.Command, done bool) tea.Cmd {
 	return nil
 }
 
-// pointer gives a mouse event to the toast, the open command line, or the selection and the screen when it is closed.
+// pointer gives a mouse event to the toast, else to the selection and the screen.
 func (m *Model) pointer(msg tea.MouseMsg) tea.Cmd {
 	at := msg.Mouse()
 	if _, click := msg.(tea.MouseClickMsg); click && at.Button == tea.MouseLeft && m.msgs.Click(m.mouseMap.Hit(at.X, at.Y)) {
 		return nil
 	}
-	if m.cmdline == nil {
-		return m.selectMouse(msg)
-	}
-	res := m.mouseMap.Handle(msg)
-	if res.WheelSteps != 0 {
-		m.cmdline.Wheel(res.WheelSteps)
-		return nil
-	}
-	if !res.Handled {
-		return nil
-	}
-	return m.commandDone(m.cmdline.Click(res))
+	return m.selectMouse(msg)
 }

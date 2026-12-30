@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines             ↯ Actions  ? Help 
-  ▭  │ ◷ Timestamps  ⬕ Save log  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back               
+  ▭  │ ◷ Timestamps  ⬕ Save log  ↻ Reload  ✕ Quit  ⇤ Back                       
   ⌔  │  demo-stack                                                all containers
   ▬  │  demo-stack-app-1 app started on port 8080                               
   ▟  │  demo-stack-db-1  database system is ready                               

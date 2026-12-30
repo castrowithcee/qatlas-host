@@ -2,8 +2,8 @@
 ─────┬──────────────────────────────────────────────────
   ⊞  │ ➤ Deploy  ✦ Update  ❚ Pause    ↯ Actions  ? Help 
   ▭  │ ⬚ Check registries  ⬚ Check all  Details         
-  ⌔  │ ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu          
-  ▬  │ ↻ Reload  ✕ Quit                                 
+  ⌔  │ ⌕ Search  Tick  + Add  ⇓ Import  ↻ Reload        
+  ▬  │ ✕ Quit                                           
   ▟  │          STACK                    CURRENT  AVAILA
   ⬘  │          ─────────────────────────────────────── 
   ◍  │  ▾ [ ] ■ /srv/stacks-example (6)  clone        … 

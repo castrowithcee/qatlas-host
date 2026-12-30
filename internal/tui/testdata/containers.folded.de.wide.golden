@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ Details  ⌕ Suchen  ▯ Log  ► Start  ▮ Stop  ⇄ Restart  ◉ Stack-Details   ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ Mehrere übernehmen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                
+  ▸ ▭ Host                │ Mehrere übernehmen  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                        
   ▸ ⌔ Sicherheit          │      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS            
   ▸ ▬ Backups             │      ───────────────────────────────────────────────────────────────────────────            
   ▸ ▟ Überwachung         │> ▸ ■ eigener Stack demo-stack (2)                                                           

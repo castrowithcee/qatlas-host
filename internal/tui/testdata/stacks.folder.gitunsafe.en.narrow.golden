@@ -2,8 +2,8 @@
 ─────┬──────────────────────────────────────────────────
   ⊞  │ + Add  ◛ Fetch now             ↯ Actions  ? Help 
   ▭  │ ✎ Deploy key  ⌫ Release  Details  ⌕ Search  Tick 
-  ⌔  │ ✞ Secure  ◷ History  ▱ Files  ⇓ Import  ≣ Menu   
-  ▬  │ ↻ Reload  ✕ Quit                                 
+  ⌔  │ ✞ Secure  ◷ History  ▱ Files  ⇓ Import  ↻ Reload 
+  ▬  │ ✕ Quit                                           
   ▟  │          STACK                    CURRENT  AVAILA
   ⬘  │          ─────────────────────────────────────── 
   ◍  │  ▾ [ ] ■ /srv/local-example (0)   local        …▐

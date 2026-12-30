@@ -16,7 +16,7 @@
   ║   ⌫ Clear settings                             s▐║ ▐
   ║     Removes all settings of the stack after     ▐║╮▐
   ║     asking.                                     ▐║│▐
-  ║   ⬚ Check registries                           G▕║│▐
+  ║   ⬚ Check registries                           G▐║│▐
   ║     Looks for newer images of the stack at the  ▕║╯▐
   ║     registries.                                 ▕║╮▐
   ║   ✎ Edit                                       e▕║│▐

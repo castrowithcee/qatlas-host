@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ⊞  │ ⌕ Search  ∓ Diff  ≣ Menu       ↯ Actions  ? Help 
-  ▭  │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ⊞  │ ⌕ Search  ∓ Diff  ↻ Reload     ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                   
   ⌔  │╭────────────────────────────────────────────────╮
   ▬  ││     ⚠ The list is not complete.                │
   ▟  ││     More files changed than are listed.        │

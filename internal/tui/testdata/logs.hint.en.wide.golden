@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                          ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ ↻ Reload  ✕ Quit  ⇤ Back                                                  ↯ Actions  ? Help 
   ▸ ▭ Host                │  The system log is not read yet. R reads it with sudo.                                      
   ▸ ⌔ Security            │                                                                                             
   ▸ ▬ Backups             │                                                                                             

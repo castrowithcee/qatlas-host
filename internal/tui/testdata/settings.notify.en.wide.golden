@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview           ▐│ + Add  ✎ Edit  ⨀ Send test  ⌫ Remove  Follow host  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
-  ▸ ▭ Host               ▐│ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⊞ Overview           ▐│ + Add  ✎ Edit  ⨀ Send test  ⌫ Remove  Follow host  ↻ Reload  ✕ Quit       ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ⇤ Back                                                                                      
   ▸ ⌔ Security           ▐│  This instance sends through its own channels below, not through those of the host.         
   ▸ ▬ Backups            ▐│  NAME      TYPE     EVENTS              REPORT  TARGET                                      
   ▸ ▟ Monitoring         ▐│  ────────────────────────────────────────────────────────────────────────────────────────   

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ Details  ⌕ Search  Tick  ↻ Reload  ✕ Quit  ⇤ Back                         ↯ Actions  ? Help 
   ▸ ▭ Host                │      KIND          FROM  REASON                          SUBMITTED    EXPIRES      STATE    
   ▸ ⌔ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▬ Backups             │> [ ] stack folder  ana   The demo stacks live in this …  10-30 16:00  11-13 16:00  open     

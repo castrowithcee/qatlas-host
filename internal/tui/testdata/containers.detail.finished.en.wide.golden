@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ ▯ Log  ► Start  ▮ Stop  ⇄ Restart  ◉ Stack detail  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
-  ▸ ▭ Host                │ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⊞ Overview            │ ▯ Log  ► Start  ▮ Stop  ⇄ Restart  ◉ Stack detail  ↻ Reload  ✕ Quit       ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⇤ Back                                                                                      
   ▸ ⌔ Security            │  demo-stack-migrate-1                                                                       
   ▸ ▬ Backups             │                                                                                             
   ▸ ▟ Monitoring          │  group                             own stack demo-stack                                     

@@ -5,8 +5,8 @@
   ⌔  │ ⬚ Check registries  ✎ Update rules  ▬ Backup     
   ▬  │ ▯ Compose  + Set secret  ⌫ Delete secret         
   ▟  │ Restore backup  Open or close  ⊡ Checks  ▱ Files 
-  ⬘  │ + Grant  ⬚ Move check  ⇪ Export  ≣ Menu          
-  ◍  │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ⬘  │ + Grant  ⬚ Move check  ⇪ Export  ↻ Reload        
+  ◍  │ ✕ Quit  ⇤ Back                                   
  [➤] │  demo-stack                                     ▐
      │                                                 ▐
      │╭───────────────────────────────────────────────╮▐

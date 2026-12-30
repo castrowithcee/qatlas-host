@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                                              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ Umzug starten  ≣ Menü  ↻ Neu laden  ✕ Beenden        ↯ Aktionen  ? Hilfe 
-  ▭  │ ⇤ Zurück                                                                 
-  ⌔  │  2 Stacks vergleichen: web.example.org nach spare.example.org           ▐
-  ▬  │                                                                         ▐
-  ▟  │  Stacks                                                                 ▐
-  ⬘  │    shop: gesperrt                                                       ▐
-  ◍  │      Sperre: nicht committete Änderungen im Stack-Ordner                ▐
-  ➤  │      Warnungen: ein Webhook ruft ihn auf                                ▐
- [⊜] │    web: unbekannt, die Quelle hat nicht geantwortet                     ▐
-     │                                                                         ▐
+  ⊞  │ Umzug starten  ↻ Neu laden  ✕ Beenden  ⇤ Zurück      ↯ Aktionen  ? Hilfe 
+  ▭  │  2 Stacks vergleichen: web.example.org nach spare.example.org           ▐
+  ⌔  │                                                                         ▐
+  ▬  │  Stacks                                                                 ▐
+  ▟  │    shop: gesperrt                                                       ▐
+  ⬘  │      Sperre: nicht committete Änderungen im Stack-Ordner                ▐
+  ◍  │      Warnungen: ein Webhook ruft ihn auf                                ▐
+  ➤  │    web: unbekannt, die Quelle hat nicht geantwortet                     ▐
+ [⊜] │                                                                         ▐
      │  Mögliche Konflikte                                                     ▐
      │    Die Auswahl brauchte in der Spitze 6.0 GiB Arbeitsspeicher, das Ziel ▐
      │    hat 8.0 GiB, davon 3.0 GiB belegt: Das reicht vielleicht nicht.      ▐
      │      Grundlage: die Spitzen der Stacks aus bis zu 7 Tagen, addiert, die ▐
      │      Summe liegt daher hoch                                             ▐
-─────│                                                                         ▕
-  ✲  │  Hinweise                                                               ▕
-     │    Der Bedarf an Arbeitsspeicher und CPU ist für web unbekannt.         ▕
-  »  │      Grundlage: keine Lastwerte dieser Stacks auf der Quelle            ▕
-     │    A rule of a later release.                                           ▕
+     │                                                                         ▐
+─────│  Hinweise                                                               ▕
+  ✲  │    Der Bedarf an Arbeitsspeicher und CPU ist für web unbekannt.         ▕
+     │      Grundlage: keine Lastwerte dieser Stacks auf der Quelle            ▕
+  »  │    A rule of a later release.                                           ▕
+     │      Grundlage: something new                                           ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

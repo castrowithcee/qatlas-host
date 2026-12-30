@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview           ▐│ ✓ Commit  ☐ All ready  ∓ Folder  Files  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ↯ Actions  ? Help 
-  ▸ ▭ Host               ▐│ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⊞ Overview           ▐│ ✓ Commit  ☐ All ready  ∓ Folder  Files  ⌕ Search  Tick  ↻ Reload  ✕ Quit  ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ⇤ Back                                                                                      
   ▸ ⌔ Security           ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▬ Backups            ▐││     ✗ Not every folder gives its changes.                                                 │
   ▸ ▟ Monitoring         ▐││     The changes of /srv/local-example could not be read: cannot open the repository       │

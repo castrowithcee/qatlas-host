@@ -1,19 +1,19 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Backups            
 ─────┬──────────────────────────────────────────────────
-  ⊞  │ ≣ Menu  ↻ Reload  ✕ Quit       ↯ Actions  ? Help 
-  ▭  │ ⇤ Back                                           
-  ⌔  │╭────────────────────────────────────────────────╮
-  ▬  ││   ▾ ✗ The backup switch of this host cannot be │
-  ▟  ││       used.                                    │
-  ⬘  ││     the host backup file cannot be used:       │
-  ◍  ││     /etc/qhost-deploy/backup.json is           │
- [➤] ││     malformed. The file is left as it is. Fix  │
-     ││     it or move it aside.                       │
+  ⊞  │ ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
+  ▭  │╭────────────────────────────────────────────────╮
+  ⌔  ││   ▾ ✗ The backup switch of this host cannot be │
+  ▬  ││       used.                                    │
+  ▟  ││     the host backup file cannot be used:       │
+  ⬘  ││     /etc/qhost-deploy/backup.json is           │
+  ◍  ││     malformed. The file is left as it is. Fix  │
+ [➤] ││     it or move it aside.                       │
      ││     [ Reload (R) ]                             │
      │╰────────────────────────────────────────────────╯
      │╭─ Backups ──────────────────────────────────────╮
      ││ The choice cannot be changed here.             │
      │╰────────────────────────────────────────────────╯
+     │                                                  
      │                                                  
 ─────│                                                  
   ✲  │                                                  

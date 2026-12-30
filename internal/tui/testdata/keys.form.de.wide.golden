@@ -2,41 +2,41 @@
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
   ▸ ▭ Host                │  Backup eines Stacks                                                                        
-  ▸ ⌔ Sicherheit    ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗                    
-  ▸ ▬ Backups       ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║n bleiben           
-  ▸ ▟ Überwachung   ║ ┃ ⌕ _Suchen…                                                               ┃ ║                    
-  ▸ ⬘ Software      ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║                    
-  ▸ ◍ Netzwerk      ║                                                                              ║                    
-  ▾ ➤ Deployment    ║ Dieser Bildschirm                                                            ║                 ▾  
-        Stacks      ║ >   Öffnen oder bestä…  Öffnet die Auswahl des Feldes oder             enter ║━━━━━━━━━━━━━━━━━━━ 
-          Übersicht ║ >                       übernimmt den markierten Eintrag.                    ║isten unten bleiben 
-          Update-Reg║   ⇥ Nächstes Feld       Wechselt zum nächsten Feld des                   tab ║                    
-         [Backup]   ║                         Formulars.                                           ║                    
-          Compose   ║     Voriges Feld        Wechselt zum vorigen Feld des              shift+tab ║                    
-          Prüfung   ║                         Formulars.                                           ║─────────────────── 
-        Änderungen  ║   ⬕ Speichern           Speichert Ihre Änderungen.                    ctrl+s ║                    
-        Läufe       ║     Markieren           Öffnet die Auswahl des Feldes.                 space ║taste hakt ab)      
-        Container   ║                                                                              ║─────────────────── 
-        Vorschläge  ║ Überall                                                                      ║                    
-        Zugangsdaten║   ? Hilfe               Öffnet die Hilfe mit Themen und den             ?/F9 ║                    
-        Wartungsfens║                         Tasten dieses Bildschirms.                           ║─────────────────── 
-        Benachrichti║   ⟨ Befehle             Öffnet eine Seite oder führt eine                  : ║                    
-        Webhooks    ║                         Aktion aus, jeweils über den Namen.                  ║                 ▾  
-        Backups     ║   ◧ Seitenleiste        Klappt die Seitenleiste zu einem                   | ║─────────────────── 
-        Limits      ║                         Streifen mit Icons ein oder wieder                   ║                    
-                    ║                         aus.                                                 ║                    
-                    ║   ⊠ Laufende Arbeit     Listet die laufende Arbeit und wie                F3 ║─────────────────── 
-                    ║                         die letzte Arbeit endete.                            ║                    
-                    ║   ♫ Meldungen           Zeigt die Meldungen mit ihren                      ! ║                    
-                    ║                         Details.                                             ║─────────────────── 
-                    ║   ✕ Beenden             Beendet das Programm sofort, ohne             ctrl+c ║                    
-                    ║                         Rückfrage.                                           ║                    
-                    ║   ⇤ Zurück              Geht einen Schritt zurück oder                   esc ║                    
-                    ║                         schließt, was offen ist.                             ║                    
-                    ║   ↯ Aktionen            Listet die Aktionen dieses           ctrl+space/k/F4 ║                    
-                    ║                         Bildschirms und die überall                          ║                    
-                    ║                         gültigen auf, jede mit Taste und                     ║                    
-                    ║                         einem Satz.                                          ║                    
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups       ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗n bleiben           
+  ▸ ▟ Überwachung   ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║                    
+  ▸ ⬘ Software      ║ ┃ ⌕ _Suchen…                                                               ┃ ║                    
+  ▸ ◍ Netzwerk      ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║                    
+  ▾ ➤ Deployment    ║                                                                              ║                 ▾  
+        Stacks      ║ Dieser Bildschirm                                                            ║━━━━━━━━━━━━━━━━━━━ 
+          Übersicht ║ >   Öffnen oder bestätigen  Öffnet die Auswahl des Feldes              enter ║isten unten bleiben 
+          Update-Reg║ >                           oder übernimmt den markierten                    ║                    
+         [Backup]   ║ >                           Eintrag.                                         ║                    
+          Compose   ║   ⇥ Nächstes Feld           Wechselt zum nächsten Feld des               tab ║                    
+          Prüfung   ║                             Formulars.                                       ║─────────────────── 
+        Änderungen  ║     Voriges Feld            Wechselt zum vorigen Feld des          shift+tab ║                    
+        Läufe       ║                             Formulars.                                       ║taste hakt ab)      
+        Container   ║   ⬕ Speichern               Speichert Ihre Änderungen.                ctrl+s ║─────────────────── 
+        Vorschläge  ║     Markieren               Öffnet die Auswahl des Feldes.             space ║                    
+        Zugangsdaten║                                                                              ║                    
+        Wartungsfens║ Überall                                                                      ║─────────────────── 
+        Benachrichti║   ? Hilfe                   Öffnet die Hilfe mit Themen und             ?/F9 ║                    
+        Webhooks    ║                             den Tasten dieses Bildschirms.                   ║                 ▾  
+        Backups     ║   ◧ Seitenleiste            Klappt die Seitenleiste zu                     | ║─────────────────── 
+        Limits      ║                             einem Streifen mit Icons ein                     ║                    
+                    ║                             oder wieder aus.                                 ║                    
+                    ║   ⊠ Laufende Arbeit         Listet die laufende Arbeit und                F3 ║─────────────────── 
+                    ║                             wie die letzte Arbeit endete.                    ║                    
+                    ║   ♫ Meldungen               Zeigt die Meldungen mit ihren                  ! ║                    
+                    ║                             Details.                                         ║─────────────────── 
+                    ║   ✕ Beenden                 Beendet das Programm sofort,              ctrl+c ║                    
+                    ║                             ohne Rückfrage.                                  ║                    
+                    ║   ⇤ Zurück                  Geht einen Schritt zurück oder               esc ║                    
+                    ║                             schließt, was offen ist.                         ║                    
+                    ║   ↯ Aktionen                Listet die Aktionen dieses       ctrl+space/k/F4 ║                    
+                    ║                             Bildschirms und die überall                      ║                    
+                    ║                             gültigen auf, jede mit Taste                     ║                    
+                    ║                             und einem Satz.                                  ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  esc/ctrl+space Schließen                                    ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

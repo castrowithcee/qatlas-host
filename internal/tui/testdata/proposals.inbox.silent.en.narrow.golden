@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Overview › Proposals (3)                                
 ─────┬──────────────────────────────────────────────────────────────────────────
  [⊞] │ ✓ Approve  ⊘ Reject  ▿ Filter  Details  ⌕ Search       ↯ Actions  ? Help 
-  ▭  │ Tick  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                   
+  ▭  │ Tick  ↻ Reload  ✕ Quit  ⇤ Back                                           
   ⌔  │╭────────────────────────────────────────────────────────────────────────╮
   ▬  ││   ▾ ⚠ Not every service gives its proposals.                           │
   ▟  ││     The deploy service rootless:alice does not answer, its proposals   │

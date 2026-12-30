@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Overview › Proposals (4)                                
 ─────┬──────────────────────────────────────────────────────────────────────────
- [⊞] │ ▿ Filter  Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload    ↯ Actions  ? Help 
-  ▭  │ ✕ Quit  ⇤ Back                                                           
+ [⊞] │ ▿ Filter  Details  ⌕ Search  Tick  ↻ Reload  ✕ Quit    ↯ Actions  ? Help 
+  ▭  │ ⇤ Back                                                                   
   ⌔  │      AREA                         KIND  FROM  REASON      EXPIRES  STATE 
   ▬  │      ─────────────────────────────────────────────────────────────────── 
   ▟  │> [ ] Deployment (rootless:alice)  mai…  ana   -           11-12 …  open  

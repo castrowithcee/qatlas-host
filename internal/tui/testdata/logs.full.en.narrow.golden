@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Monitoring › Logs                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ▿ Filter  ⇥ Next page  ⌕ Search  ≣ Menu  ↻ Reload      ↯ Actions  ? Help 
-  ▭  │ ✕ Quit  ⇤ Summary                                                        
+  ⊞  │ ▿ Filter  ⇥ Next page  ⌕ Search  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+  ▭  │ ⇤ Summary                                                                
   ⌔  │  Page 1 of 2, 2 entries match. Service: demo-failing.service, severity:  
   ▬  │  all, since: 24h, until: now, text: -.                                   
  [▟] │  Read with: sudo qhost logs --full --service=demo-failing.service --     
