@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/compose"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
@@ -114,10 +115,15 @@ func (s *containerService) finished(ctx context.Context, all []docker.Container,
 	return out
 }
 
-// stoppedByHand reports whether the container of an own stack was stopped through qhost.
+// stoppedByHand reports whether somebody stopped the container of an own stack, through qhost or outside of it.
 func (s *containerService) stoppedByHand(stack, id string) bool {
 	st, ok, err := s.eng.Stack(stack)
-	return err == nil && ok && slices.Contains(st.StoppedContainers, id)
+	return err == nil && ok && markedStopped(st, id)
+}
+
+func markedStopped(st engine.StackState, id string) bool {
+	return slices.Contains(st.StoppedContainers, id) || st.Outside != nil &&
+		slices.ContainsFunc(st.Outside.Containers, func(c engine.OutsideContainer) bool { return c.ID == id })
 }
 
 // stoppedStack reports whether an own stack was stopped, through qhost or outside of it.
