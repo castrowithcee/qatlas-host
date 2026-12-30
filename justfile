@@ -16,7 +16,7 @@ test-fast *args:
 test *args:
     @if [ $# -eq 0 ]; then set -- ./...; fi; {{run}} sh -ec 'f=$(gofmt -l .); [ -z "$f" ] || { echo "gofmt: $f" >&2; exit 1; }; go vet "$@"; go test -count=1 "$@"' sh "$@"
 
-# One part of the tests as CI runs them side by side: tui, stationtui or rest (scripts/test-part).
+# One part of the tests as CI runs them side by side: see scripts/test-part.
 test-part part:
     @{{run}} scripts/test-part "$@"
 

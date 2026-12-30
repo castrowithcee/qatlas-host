@@ -32,6 +32,8 @@ jobs:
       matrix:
         include:
           - unit: tui
+          - unit: tui-english
+          - unit: tui-german
           - unit: stationtui
           - unit: rest
     steps:
