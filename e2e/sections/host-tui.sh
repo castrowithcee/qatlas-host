@@ -40,12 +40,12 @@
 
 # tui_browse_filtered tells whether the file browser shows the line of its filter, which is no line of the action bar.
 tui_browse_filtered() {
-	tui_screen | grep -E '^ *⌕ [^ ]+ *$' | grep -qvE '⌕ (Search|Suchen) *$'
+	tui_screen | grep -E '^(│ )? *⌕ [^ ]+ *│?$' | grep -qvE '⌕ (Search|Suchen) *$'
 }
 
 # tui_browse_mark marks the entry $1 of the folder the file browser shows: / filters by the name, enter keeps the
-# filter, and the marked row must then be the entry. A filter the browser kept across a reload is cleared first, since
-# / would add to it.
+# filter, and the marked row, with its icon before the name, must then be the entry. A filter the browser kept across a
+# reload is cleared first, since / would add to it.
 tui_browse_mark() {
 	if tui_browse_filtered; then
 		tui_send Escape
@@ -60,7 +60,7 @@ tui_browse_mark() {
 	tui_type "$1"
 	tui_send Enter
 	i=0
-	until tui_screen | grep -qE "^> $1(/| |\$)"; do
+	until tui_screen | grep -qE "^> ([^ -~]+ )?$1(/| |\$)"; do
 		i=$((i + 1))
 		[ "$i" -lt 40 ] || fail "the file browser does not mark $1: $(tui_screen)"
 		sleep 0.25
