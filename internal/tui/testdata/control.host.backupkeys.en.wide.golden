@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
-  ▸ ◎ Host                │  web.example.org                                                                            
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          ││ State         reachable                                                                  │ 
-  ▸ ▦ Software            ││ Last checked  2026-10-28 09:30:00                                                        │ 
-  ▸ ◌ Network             │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▤ Deployment          │╭─ Readings ───────────────────────────────────────────────────────────────────────────────╮ 
-    ⌖[Control]            ││ Version               v1.4.0                                                             │ 
+  ▸ ⊞ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
+  ▸ ▭ Host                │  web.example.org                                                                            
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ▟ Monitoring          ││ State         reachable                                                                  │ 
+  ▸ ⬘ Software            ││ Last checked  2026-10-28 09:30:00                                                        │ 
+  ▸ ◍ Network             │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ➤ Deployment          │╭─ Readings ───────────────────────────────────────────────────────────────────────────────╮ 
+    ⊜[Control]            ││ Version               v1.4.0                                                             │ 
                           ││ CPU                   12 %                                                               │ 
                           ││ Cores                 4                                                                  │ 
                           ││ Load 1/5/15 min       0.50 / 0.40 / 0.30                                                 │ 
@@ -54,7 +54,7 @@
                           │╭─ Proposals ──────────────────────────────────────────────────────────────────────────────╮ 
                           ││ This station has the role read on the host, so it can only look. To propose changes, an  │ 
 ──────────────────────────││ administrator of that host removes this station under Host > Control stations and        │ 
-    ⚙ Settings            ││ invites it again with the role propose. Then pair again under Host > Control stations.   │ 
+    ✲ Settings            ││ invites it again with the role propose. Then pair again under Host > Control stations.   │ 
   « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

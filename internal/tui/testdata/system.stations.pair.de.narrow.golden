@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
- [◎] │  Mit einem Host koppeln                                                  
-  ▣  │                                                                          
-  ◈  │Füge das Token ein, das der andere Host erzeugt hat. Es bleibt verdeckt,  
-  ◷  │wird nie gespeichert und steht nie in einer Befehlszeile. Erst nach       
-  ▦  │deiner Bestätigung mit sudo wird etwas gesendet.                          
-  ◌  │                                                                          
-  ▤  │Token                                                                    ▐
+  ⊞  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
+ [▭] │  Mit einem Host koppeln                                                  
+  ⌔  │                                                                          
+  ▬  │Füge das Token ein, das der andere Host erzeugt hat. Es bleibt verdeckt,  
+  ▟  │wird nie gespeichert und steht nie in einer Befehlszeile. Erst nach       
+  ⬘  │deiner Bestätigung mit sudo wird etwas gesendet.                          
+  ◍  │                                                                          
+  ➤  │Token                                                                    ▐
      │ _                                                                       ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │Die ganze Zeile, die mit qhost-pair- beginnt.                            ▐
@@ -16,7 +16,7 @@
      │─────────────────────────────────────────────────────────────────────────▐
      │Rechner in qrelay                                                        ▕
 ─────│ leer                                                                    ▕
-  ⚙  │─────────────────────────────────────────────────────────────────────────▕
+  ✲  │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
   »  │                                                                          
      │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]

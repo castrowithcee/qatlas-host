@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▯ Log  ⇩ Update  Zurück auf Stand davor  ⌫ Einstellungen entfernen      ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⌕ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
-  ▸ ▣ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien           
-  ▸ ◈ Backups             │ + Hook anlegen  ⌫ Hook entfernen  ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen   
-  ▸ ◷ Überwachung         │ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                   
-  ▸ ▦ Software            │  demo-stack                                                                                ▐
-  ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │  Modus    automatisch, Webhook                                                             ▐
+  ▸ ⊞ Übersicht           │ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor  ⌫ Einstellungen entfernen    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⬚ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ⌔ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien           
+  ▸ ▬ Backups             │ + Hook anlegen  ⌫ Hook entfernen  + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen 
+  ▸ ▟ Überwachung         │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                 
+  ▸ ⬘ Software            │  demo-stack                                                                                ▐
+  ▸ ◍ Netzwerk            │                                                                                            ▐
+  ▾ ➤ Deployment          │  Modus    automatisch, Webhook                                                             ▐
         Stacks            │  Zustand  deployt                                                                          ▐
          [Übersicht]      │  Befunde  1 Warnung                                                                        ▐
           Update-Regeln   │                                                                                            ▐
@@ -58,7 +58,7 @@
                           ││   compose pull failed: registry unreachable                                              │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────│╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────╮▕
-    ⚙ Einstellungen       ││ Deploy  geht                                                                             │▕
+    ✲ Einstellungen       ││ Deploy  geht                                                                             │▕
   « Einklappen            ││   Compose starts the stack from compose.yaml                                             │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

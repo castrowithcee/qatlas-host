@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
-  ◎  │      NAME               STATE       IMAGE               UPTIME  RESTARTS 
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │  ▾ ■ foreign project legacy-blog (2)                                     
-  ◷  │  ╔═ stop ═══════════════════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Stop container demo-stack-app-1 (own stack demo-stack)?    ║        
-  ◌  │  ║                                                              ║r] (1)  
- [▤] │  ║ Signals the container to end and kills it after 10 seconds.  ║4       
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │      NAME               STATE       IMAGE               UPTIME  RESTARTS 
+  ⌔  │      ─────────────────────────────────────────────────────────────────── 
+  ▬  │  ▾ ■ foreign project legacy-blog (2)                                     
+  ▟  │  ╔═ Stop ═══════════════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Stop container demo-stack-app-1 (own stack demo-stack)?    ║        
+  ◍  │  ║                                                              ║r] (1)  
+ [➤] │  ║ Signals the container to end and kills it after 10 seconds.  ║4       
      │  ║ Whatever it serves is unavailable until it is started again. ║        
      │> ║ The stack is not marked as stopped: a run of the stack       ║        
      │  ║ (deploy, update or the maintenance window) can start the     ║        
@@ -16,7 +16,7 @@
      │  ║                                                              ║        
      │  ║                                   > Cancel <  [ Yes, do it ] ║        
 ─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

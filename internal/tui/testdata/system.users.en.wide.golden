@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
-  ▾ ◎ Host                │ ⇤ Back                                                                                      
+  ▸ ⊞ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ⇤ Back                                                                                      
        [Users]            │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
         Groups            │      ───────────────────────────────────────────────────────────────────                    
         Folders           │  ▾ ■ Users (3)                                                                              
@@ -12,12 +12,12 @@
         Control stations  │      root       0      no                        no      unknown                            
         Services          │      daemon     1      no                        no      unknown                            
         Profiles          │      nobody     65534  no                        no      unknown                            
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           ││ Further groups: -                                                                         │
                           ││ Access: administrator with access to Qatlas Host                                          │
 ──────────────────────────││ Login: unknown                                                                            │
-    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
+    ✲ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

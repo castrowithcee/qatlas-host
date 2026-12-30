@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
-  ◎  │  Tag-Filter                                                              
-  ▣  │                                                                          
-  ◈  │Variable                                                                  
-  ◷  │ APP_VERSION                                                           ▾  
-  ▦  │───────────────────────────────────────────────────────────────────────── 
-  ◌  │Muster                                                                    
- [▤] │ ^[0-9]+\.[0-9]+\.[0-9]+$                                                 
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+  ▭  │  Tag-Filter                                                              
+  ⌔  │                                                                          
+  ▬  │Variable                                                                  
+  ▟  │ APP_VERSION                                                           ▾  
+  ⬘  │───────────────────────────────────────────────────────────────────────── 
+  ◍  │Muster                                                                    
+ [➤] │ ^[0-9]+\.[0-9]+\.[0-9]+$                                                 
      │───────────────────────────────────────────────────────────────────────── 
      │Vorlage                                                                   
      │ wählen, um das Muster zu füllen                                       ▾  
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                            [ Verwerfen ]  [ Übernehmen ] 
+  ✲  │                                            [ Verwerfen ]  [ Übernehmen ] 
      │                                                                          
   »  │  Passende Tags, neueste zuerst: 1.5.0, 1.4.3, 1.4.2 und 7 weitere        
      │  Qatlas Host würde wählen: 1.5.0                                         

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  ⚠ Vorschlag p-0011 freigeben und diese Einstellungen auf den Stack demo anwenden?          
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und speichert 
-  ▸ ◷ Überwachung         │  dann die gezeigten Einstellungen, so wie qhost stack settings set sie speichert. Er lehnt  
-  ▸ ▦ Software            │  ab und wendet nichts an, wenn der Vorschlag nicht der gezeigte ist. Das Ergebnis bleibt am 
-  ▸ ◌ Netzwerk            │  Vorschlag.                                                                                 
-  ▾ ▤ Deployment          │    Diese Einstellungen würden sich ändern:                                                  
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Vorschlag p-0011 freigeben und diese Einstellungen auf den Stack demo anwenden?          
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und speichert 
+  ▸ ▟ Überwachung         │  dann die gezeigten Einstellungen, so wie qhost stack settings set sie speichert. Er lehnt  
+  ▸ ⬘ Software            │  ab und wendet nichts an, wenn der Vorschlag nicht der gezeigte ist. Das Ergebnis bleibt am 
+  ▸ ◍ Netzwerk            │  Vorschlag.                                                                                 
+  ▾ ➤ Deployment          │    Diese Einstellungen würden sich ändern:                                                  
         Stacks            │    !! backup.command[0]                                                                     
         Änderungen        │       - vorher:  -                                                                          
         Läufe             │       + nachher: "sh"                                                                       
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⌕ Suchen                     ↯ Aktionen  ? Hilfe 
-  ◎  │ ‣ Zeilen umbrechen  ≔ Zeilennummern  ≣ Menü      
-  ▣  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
-  ◈  │  demo-stack/.env                                 
-  ◷  │  diff --git a/demo-stack/.env b/demo-stack/.env  
-  ▦  │  index 1111111..2222222 100644                   
-  ◌  │  --- a/demo-stack/.env                           
- [▤] │  +++ b/demo-stack/.env                           
+  ⊞  │ ⌕ Suchen                     ↯ Aktionen  ? Hilfe 
+  ▭  │ ‣ Zeilen umbrechen  ≔ Zeilennummern  ≣ Menü      
+  ⌔  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
+  ▬  │  demo-stack/.env                                 
+  ▟  │  diff --git a/demo-stack/.env b/demo-stack/.env  
+  ⬘  │  index 1111111..2222222 100644                   
+  ◍  │  --- a/demo-stack/.env                           
+ [➤] │  +++ b/demo-stack/.env                           
      │  @@ -1 +1 @@                                     
      │  -APP_VERSION=1.4.2                              
      │  +APP_VERSION=1.5.0                              
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │[ Suchen ]  [ Zeilen umbrechen aus ]         1-7/7

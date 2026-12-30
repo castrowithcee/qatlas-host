@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ▯ Log  ⇄ Restart  ▮ Stop  ► Start  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
-  ▸ ◎ Host                │  example-cache                                                                              
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  group                             single container                                         
-  ▸ ◷ Monitoring          │  state                             ok (running)                                             
-  ▸ ▦ Software            │  image                             example.invalid/cache:7                                  
-  ▸ ◌ Network             │  uptime                            45s                                                      
-  ▾ ▤ Deployment          │  restarts                          0                                                        
+  ▸ ⊞ Overview            │ ▯ Log  ⇄ Restart  ▮ Stop  ► Start  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
+  ▸ ▭ Host                │  example-cache                                                                              
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  group                             single container                                         
+  ▸ ▟ Monitoring          │  state                             ok (running)                                             
+  ▸ ⬘ Software            │  image                             example.invalid/cache:7                                  
+  ▸ ◍ Network             │  uptime                            45s                                                      
+  ▾ ➤ Deployment          │  restarts                          0                                                        
         Stacks            │  restarts by Qatlas Host (7 days)  -                                                        
         Changes           │                                                                                             
         Runs              │╭─ Health check ───────────────────────────────────────────────────────────────────────────╮ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

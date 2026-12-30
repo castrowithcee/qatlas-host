@@ -19,7 +19,7 @@ const (
 
 func selfUpdateEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeySelfUpdate:       "update Qatlas Host",
+		textKeySelfUpdate:       "Update Qatlas Host",
 		textTitleSelfUpdate:     "Update Qatlas Host",
 		textAskSelfUpdate:       "Update Qatlas Host from %s to %s?",
 		textWhatSelfUpdate:      "The release is installed and the deploy service restarts. The running interface keeps the old version until you restart it.",

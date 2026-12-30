@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
-  ◎  │  Update rules of a stack                                                 
-  ▣  │                                                                          
-  ◈  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
-  ◷  │  they are.                                                               
-  ▦  │                                                                          
-  ◌  │ Mode                                                                    ▐
- [▤] │ manual                                                                ▾ ▐
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+  ▭  │  Update rules of a stack                                                 
+  ⌔  │                                                                          
+  ▬  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
+  ▟  │  they are.                                                               
+  ⬘  │                                                                          
+  ◍  │ Mode                                                                    ▐
+ [➤] │ manual                                                                ▾ ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │ automatic updates in the maintenance window, manual only on request     ▐
      │ Ceiling                                                                 ▕
@@ -16,7 +16,7 @@
      │ Major jump                                                              ▕
      │ stepwise                                                              ▾ ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                         ▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
   »  │                                                                          
      │                                                                          

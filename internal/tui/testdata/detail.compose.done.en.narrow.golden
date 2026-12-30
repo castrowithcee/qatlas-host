@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
-  ◎  │  Compose files of a stack                                                
-  ▣  │                                                                          
-  ◈  │  Compose files of the stack demo-stack. Update rules, backup and check   
-  ◷  │  stay as they are.                                                       
-  ▦  │                                                                          
-  ◌  │●F╔═ Done ═══════════════════════════════════════════════════ × ═╗        
- [▤] │ c║ Compose files of the stack demo-stack saved.                 ║d.yaml  
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  Compose files of a stack                                                
+  ⌔  │                                                                          
+  ▬  │  Compose files of the stack demo-stack. Update rules, backup and check   
+  ▟  │  stay as they are.                                                       
+  ⬘  │                                                                          
+  ◍  │●F╔═ Done ═══════════════════════════════════════════════════ × ═╗        
+ [➤] │ c║ Compose files of the stack demo-stack saved.                 ║d.yaml  
      │━━║                                                              ║━━━━━━━ 
      │ i║ commit: 222222222222                                         ║s       
      │ C║                                                              ║        
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                    [ Discard ]  [ Save ] 

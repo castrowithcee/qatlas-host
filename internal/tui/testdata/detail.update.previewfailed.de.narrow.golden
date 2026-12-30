@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
-  ◎  │  Tag-Filter                                                              
-  ▣  │                                                                          
-  ◈  │Variable                                                                  
-  ◷  │ APP_VERSION                                                           ▾  
-  ▦  │───────────────────────────────────────────────────────────────────────── 
-  ◌  │Muster                                                                    
- [▤] │ ^1_                                                                      
+  ⊞  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
+  ▭  │  Tag-Filter                                                              
+  ⌔  │                                                                          
+  ▬  │Variable                                                                  
+  ▟  │ APP_VERSION                                                           ▾  
+  ⬘  │───────────────────────────────────────────────────────────────────────── 
+  ◍  │Muster                                                                    
+ [➤] │ ^1_                                                                      
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │ein regulärer Ausdruck, z. B. ^[0-9.]+$                                   
      │Vorlage                                                                   
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                            [ Verwerfen ]  [ Übernehmen ] 
   »  │                                                                          
      │  Keine Vorschau: the registry did not answer                             

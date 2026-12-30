@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
-  ◎  │  Backup of a stack                                                       
-  ▣  │                                                                          
-  ◈  │  Backup of the stack demo-stack. Update rules, check and compose files   
-  ◷  │  stay as they are.                                                       
-  ▦  │                                                                          
-  ◌  │ Other database                                                          ▕
- [▤] │ none: files as they are                                               ▾ ▕
+  ⊞  │ ⇤ Discard                                              ↯ Actions  ? Help 
+  ▭  │  Backup of a stack                                                       
+  ⌔  │                                                                          
+  ▬  │  Backup of the stack demo-stack. Update rules, check and compose files   
+  ▟  │  stay as they are.                                                       
+  ⬘  │                                                                          
+  ◍  │ Other database                                                          ▕
+ [➤] │ none: files as they are                                               ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │●Keep (number)                                                           ▕
      │ 0_                                                               was: 3 ▕
@@ -16,7 +16,7 @@
      │ [!] Keep is a whole number of at least 1, or empty. Correct the field.  ▐
      │ Maximum age (days)                                                      ▐
 ─────│ 30                                                                      ▐
-  ⚙  │─────────────────────────────────────────────────────────────────────────▐
+  ✲  │─────────────────────────────────────────────────────────────────────────▐
      │                                                                         ▐
   »  │                                                                          
      │● 1 unsaved change                                   [ Discard ]  [ Save ]

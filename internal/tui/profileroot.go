@@ -67,7 +67,7 @@ const (
 
 func profileRootEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyProfileCompare: "compare with sudo",
+		textKeyProfileCompare: "Compare with sudo",
 		textWhatDriftRoot:     "This is one change of the host. Compare with sudo again afterwards for the next difference.",
 		textDriftOrderOpen:    "A change of the host waits for its confirmation. Confirm it from a new login or wait until it is taken back, then match the host.",
 	}
@@ -75,7 +75,7 @@ func profileRootEnglish() map[kittui.TextID]string {
 
 func profileRootGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyProfileCompare: "mit sudo vergleichen",
+		textKeyProfileCompare: "Mit sudo vergleichen",
 		textWhatDriftRoot:     "Das ist eine einzelne Änderung am Host. Vergleiche danach erneut mit sudo für die nächste Abweichung.",
 		textDriftOrderOpen:    "Eine Änderung am Host wartet auf ihre Bestätigung. Bestätige sie aus einer neuen Anmeldung oder warte, bis sie zurückgenommen ist, und gleiche dann den Host an.",
 	}

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
-  ◎  │  Changelog-Repositories                                                  
-  ▣  │                                                                          
-  ◈  │Variable                                                                  
-  ◷  │ APP_VERSION                                                           ▾  
-  ▦  │───────────────────────────────────────────────────────────────────────── 
-  ◌  │Repository                                                                
- [▤] │ nowhere_                                                                 
+  ⊞  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
+  ▭  │  Changelog-Repositories                                                  
+  ⌔  │                                                                          
+  ▬  │Variable                                                                  
+  ▟  │ APP_VERSION                                                           ▾  
+  ⬘  │───────────────────────────────────────────────────────────────────────── 
+  ◍  │Repository                                                                
+ [➤] │ nowhere_                                                                 
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │owner/name auf GitHub                                                     
      │[!] Gib ein GitHub-Repository als owner/name an. Korrigiere das Feld.     
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                            [ Verwerfen ]  [ Übernehmen ] 

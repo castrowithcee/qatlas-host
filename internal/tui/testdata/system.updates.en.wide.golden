@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⇄ Refresh list  ⇩ Install all  ⇩ Install security  ‣ Restart packages     ↯ Actions  ? Help 
-  ▾ ◎ Host                │ ⇄ Restart host  ✎ Automatic updates  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             
+  ▸ ⊞ Overview            │ ↻ Refresh list  ⇩ Install all  ⇩ Install security  ‣ Restart packages     ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ⇄ Restart host  ✎ Automatic updates  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             
         Users             │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Groups            ││   ▾ ⚠ The host needs a restart.                                                           │
         Folders           ││     1 package takes effect only after a restart. Until then the old versions keep         │
@@ -12,12 +12,12 @@
         Control stations  │  Package list refreshed 2 days ago. Newer updates are not shown.                            
         Services          │                                                                                             
         Profiles          │  PACKAGE      INSTALLED  AVAILABLE  STATUS                                                  
-  ▸ ▣ Security            │  ──────────────────────────────────────────────────────────────────                         
-  ▸ ◈ Backups             │> libdemo1     1.2.3-1    1.2.4-1    security                                                
-  ▸ ◷ Monitoring          │  demo-tools   2.0-1      2.1-1      update                                                  
-  ▸ ▦ Software            │  demo-server  3.1-2      3.2-1      held back: rolled out in stages                         
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │  ──────────────────────────────────────────────────────────────────                         
+  ▸ ▬ Backups             │> libdemo1     1.2.3-1    1.2.4-1    security                                                
+  ▸ ▟ Monitoring          │  demo-tools   2.0-1      2.1-1      update                                                  
+  ▸ ⬘ Software            │  demo-server  3.1-2      3.2-1      held back: rolled out in stages                         
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

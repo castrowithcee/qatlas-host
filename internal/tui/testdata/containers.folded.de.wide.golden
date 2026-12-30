@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Details  ⌕ Suchen  ▯ Log  ► Start  ▮ Stop  ⇄ Restart  ◉ Stack-Details   ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ Mehrere übernehmen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                
-  ▸ ▣ Sicherheit          │      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS            
-  ▸ ◈ Backups             │      ───────────────────────────────────────────────────────────────────────────            
-  ▸ ◷ Überwachung         │> ▸ ■ eigener Stack demo-stack (2)                                                           
-  ▸ ▦ Software            │  ▾ ■ einzelne Container (1)                                                                 
-  ▸ ◌ Netzwerk            │      example-cache      ok        example.invalid/cache:7    45s       0                    
-  ▾ ▤ Deployment          │  ▾ ■ fremdes Projekt legacy-blog (2)                                                        
+  ▸ ⊞ Übersicht           │ Details  ⌕ Suchen  ▯ Log  ► Start  ▮ Stop  ⇄ Restart  ◉ Stack-Details   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ Mehrere übernehmen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                
+  ▸ ⌔ Sicherheit          │      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS            
+  ▸ ▬ Backups             │      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ▟ Überwachung         │> ▸ ■ eigener Stack demo-stack (2)                                                           
+  ▸ ⬘ Software            │  ▾ ■ einzelne Container (1)                                                                 
+  ▸ ◍ Netzwerk            │      example-cache      ok        example.invalid/cache:7    45s       0                    
+  ▾ ➤ Deployment          │  ▾ ■ fremdes Projekt legacy-blog (2)                                                        
         Stacks            │      legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0                    
         Änderungen        │      legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0                    
         Läufe             │  ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner] (1)                 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

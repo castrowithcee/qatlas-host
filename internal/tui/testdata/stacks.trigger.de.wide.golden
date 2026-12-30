@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Registries prüfen  ⌕ Alle prüfen         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
-  ▸ ▣ Sicherheit          │          STACK            VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE                     
-  ▸ ◈ Backups             │          ──────────────────────────────────────────────────────────────────                 
-  ▸ ◷ Überwachung         │  ▾ [ ] ■ /srv/stacks (0)  Klon                                  -                           
-  ▸ ▦ Software            │  ▾ [ ] ■ ohne Gruppe (6)                                                                    
-  ▸ ◌ Netzwerk            │>     [ ] demo-stack       1.4.2        1.5.0          deployt   1 Warnung                   
-  ▾ ▤ Deployment          │      [ ] mail-relay       3.1          aktuell        offen     keine                       
+  ▸ ⊞ Übersicht           │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ▸ ⌔ Sicherheit          │          STACK            VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE                     
+  ▸ ▬ Backups             │          ──────────────────────────────────────────────────────────────────                 
+  ▸ ▟ Überwachung         │  ▾ [ ] ■ /srv/stacks (0)  Klon                                  -                           
+  ▸ ⬘ Software            │  ▾ [ ] ■ ohne Gruppe (6)                                                                    
+  ▸ ◍ Netzwerk            │>     [ ] demo-stack       1.4.2        1.5.0          deployt   1 Warnung                   
+  ▾ ➤ Deployment          │      [ ] mail-relay       3.1          aktuell        offen     keine                       
        [Stacks]           │      [ ] old-tool         -            ungeprüft      entfernt  keine                       
         Änderungen        │      [ ] photo-album      2.0.1        Fehler         Rollback  1 Fehler                    
         Läufe             │      [ ] web-shop         5.2.0, 16.4  6.0.0 (neuer)  läuft     keine                       
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

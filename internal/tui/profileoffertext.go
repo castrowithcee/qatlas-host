@@ -86,7 +86,7 @@ func profileOfferEnglish() map[kittui.TextID]string {
 		textOfferAccess:          "Access: this change decides who gets into this host.",
 		textOfferPassword:        "You enter the initial password of this administrator after this sheet.",
 		textOfferOpen:            "These differences stay, Qatlas Host has no change for them",
-		textKeyOfferNext:         "next change",
+		textKeyOfferNext:         "Next change",
 		textOfferDone:            "The profile is assigned to the layer %s. Matched: %d, failed: %d, open: %d.",
 		textOfferRest:            "The order of the control station %s assigned this profile already and ran what needs no approval. Only the changes that need one are shown. Nothing is assigned again.",
 		textOfferRestView:        "Yes compares the host with the profile through sudo and shows the changes that still need an approval. Nothing is changed before you answer that sheet.",
@@ -104,7 +104,7 @@ func profileOfferEnglish() map[kittui.TextID]string {
 		textOfferOpenLeftOut:     "open, left out",
 		textOfferOpenWaits:       "open, waits for the confirmation",
 		textOfferOpenNotReached:  "open, not reached",
-		textAnswerOfferProfiles:  "open Profiles",
+		textAnswerOfferProfiles:  "Open Profiles",
 		textOriginStation:        "From control station %s",
 	}
 }
@@ -140,7 +140,7 @@ func profileOfferGerman() map[kittui.TextID]string {
 		textOfferAccess:          "Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.",
 		textOfferPassword:        "Das Startpasswort dieses Administrators gibst du nach diesem Blatt ein.",
 		textOfferOpen:            "Diese Abweichungen bleiben, Qatlas Host hat keine Änderung dafür",
-		textKeyOfferNext:         "nächste Änderung",
+		textKeyOfferNext:         "Nächste Änderung",
 		textOfferDone:            "Das Profil ist der Ebene %s zugewiesen. Angeglichen: %d, gescheitert: %d, offen: %d.",
 		textOfferRest:            "Der Auftrag der Control station %s hat dieses Profil bereits zugewiesen und ausgeführt, was keine Genehmigung braucht. Gezeigt werden nur die Änderungen, die eine brauchen. Zugewiesen wird nichts erneut.",
 		textOfferRestView:        "Ja vergleicht den Host mit sudo mit dem Profil und zeigt die Änderungen, die noch eine Genehmigung brauchen. Vor deiner Antwort auf jenes Blatt ändert sich nichts.",

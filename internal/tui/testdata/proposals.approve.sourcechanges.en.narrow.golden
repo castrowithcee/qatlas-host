@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ Cancel  ✓ Yes, do it                                 ↯ Actions  ? Help 
-  ◎  │  ⚠ Why proposed: “Our bot changed the version of the demo stack.”       ▐
-  ▣  │    Approve proposal p-0030 and DELETE the local changes of these files? ▐
-  ◈  │                                                                         ▐
-  ◷  │  Yes runs the command shown. It marks the proposal as approved, then    ▐
-  ▦  │  deletes the local changes of exactly these files, as qhost source      ▐
-  ◌  │  discard does. They cannot be brought back. It refuses and changes      ▐
- [▤] │  nothing if the head or a file is not as it was when the proposal was   ▐
+  ⊞  │ ⊗ Cancel  ✓ Yes, do it                                 ↯ Actions  ? Help 
+  ▭  │  ⚠ Why proposed: “Our bot changed the version of the demo stack.”       ▐
+  ⌔  │    Approve proposal p-0030 and DELETE the local changes of these files? ▐
+  ▬  │                                                                         ▐
+  ▟  │  Yes runs the command shown. It marks the proposal as approved, then    ▐
+  ⬘  │  deletes the local changes of exactly these files, as qhost source      ▐
+  ◍  │  discard does. They cannot be brought back. It refuses and changes      ▐
+ [➤] │  nothing if the head or a file is not as it was when the proposal was   ▐
      │  submitted.                                                             ▐
      │    folder: /srv/stacks-example                                          ▐
      │    action: DISCARD the local changes of these files                     ▐
@@ -16,7 +16,7 @@
      │      demo-stack/compose.yaml                                            ▐
      │    affected stacks: demo-stack                                          ▐
 ─────│    !! The local changes of these files are deleted. They cannot be      ▐
-  ⚙  │    brought back.                                                        ▐
+  ✲  │    brought back.                                                        ▐
      │    Only root sees the diff of the files, because it can hold secrets.   ▐
   »  │    Open this interface as root, or run sudo qhost source diff.          ▕
      │                                                                         ▕

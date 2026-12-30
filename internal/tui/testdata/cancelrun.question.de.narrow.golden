@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
-  ▣  │      ─────────────────────────────────────────── 
-  ◈  │  [ ] demo-stack   1.4.2    1.5.0      deployt  … 
-  ◷  │  [ ] mail-relay   3.1      aktuell    offen    … 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
+  ⌔  │      ─────────────────────────────────────────── 
+  ▬  │  [ ] demo-stack   1.4.2    1.5.0      deployt  … 
+  ▟  │  [ ] mail-relay   3.1      aktuell    offen    … 
   ╔═ Lauf abbrechen ═════════════════════════════ × ═╗… 
   ║ ⚠ Den Lauf des Stacks web-shop abbrechen?        ║… 
  [║                                                  ║… 
@@ -16,7 +16,7 @@
   ║                 > Abbrechen <  [!Ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

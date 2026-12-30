@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▯ Log  ⇩ Update  ⇩ Auf neueste aktualisieren  Zurück auf Stand davor    ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⌫ Einstellungen entfernen  ⌕ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose        
-  ▸ ▣ Sicherheit          │ + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  
-  ▸ ◈ Backups             │ ◿ Dateien  ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen  Alle ausklappen  ≣ Menü 
-  ▸ ◷ Überwachung         │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ▦ Software            │  demo-stack                                                                                ▐
-  ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │  Modus    automatisch                                                                      ▐
+  ▸ ⊞ Übersicht           │ ▯ Log  ✦ Update  ✦ Auf neueste aktualisieren  ↶ Zurück auf Stand davor  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose        
+  ▸ ⌔ Sicherheit          │ + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  
+  ▸ ▬ Backups             │ ▱ Dateien  + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen  ⌄ Alle ausklappen     
+  ▸ ▟ Überwachung         │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                    
+  ▸ ⬘ Software            │  demo-stack                                                                                ▐
+  ▸ ◍ Netzwerk            │                                                                                            ▐
+  ▾ ➤ Deployment          │  Modus    automatisch                                                                      ▐
         Stacks            │  Zustand  deployt                                                                          ▐
          [Übersicht]      │  Befunde  1 Warnung                                                                        ▐
           Update-Regeln   │                                                                                            ▐
@@ -34,7 +34,7 @@
                           ││       Breaking: the old API is gone.                                                     │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────│╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
-    ⚙ Einstellungen       ││ API_SIGNING_KEY                                                                          │▕
+    ✲ Einstellungen       ││ API_SIGNING_KEY                                                                          │▕
   « Einklappen            ││ DB_PASSWORD                                                                              │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Registries prüfen  ⌕ Alle prüfen         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
-  ▸ ▣ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups             ││     ⚠ Eine Engine des Hosts wurde nicht geprüft.                                          │
-  ▸ ◷ Überwachung         ││     Engine rootless:bob: its deploy service is not running.                               │
-  ▸ ▦ Software            ││     [ Neu laden (R) ]                                                                     │
-  ▸ ◌ Netzwerk            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment          │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
+  ▸ ⊞ Übersicht           │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ▸ ⌔ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││     ⚠ Eine Engine des Hosts wurde nicht geprüft.                                          │
+  ▸ ▟ Überwachung         ││     Engine rootless:bob: its deploy service is not running.                               │
+  ▸ ⬘ Software            ││     [ Neu laden (R) ]                                                                     │
+  ▸ ◍ Netzwerk            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ➤ Deployment          │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
        [Stacks]           │║           STACK                    VERSION  VERFÜGBAR  MODUS    ZUSTAND  BEFUNDE          ║
         Änderungen        │║           ──────────────────────────────────────────────────────────────────────────────  ║
         Läufe             │║   ▾ [ ] ■ /srv/stacks-example (2)  Klon                                  abgerufen 2026…  ║
@@ -26,5 +26,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             

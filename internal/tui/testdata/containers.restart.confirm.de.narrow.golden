@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │  ▾ ■ eigener Stack demo-stack (2)                                        
-  ◷  │  ╔═ restart ════════════════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
-  ◌  │  ║   (restart)?                                                 ║        
- [▤] │> ║                                                              ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
+  ⌔  │      ─────────────────────────────────────────────────────────────────── 
+  ▬  │  ▾ ■ eigener Stack demo-stack (2)                                        
+  ▟  │  ╔═ Restart ════════════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
+  ◍  │  ║   (restart)?                                                 ║        
+ [➤] │> ║                                                              ║        
      │  ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
      │  ║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
      │  ║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
@@ -16,7 +16,7 @@
      │  ║                                                              ║        
      │  ║                             > Abbrechen <  [ Ja, ausführen ] ║        
 ─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

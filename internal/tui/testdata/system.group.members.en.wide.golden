@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Toggle  ⇤ Discard                                                         ↯ Actions  ? Help 
-  ▾ ◎ Host                │  Members of media                                                                           
+  ▸ ⊞ Overview            │ Toggle  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▾ ▭ Host                │  Members of media                                                                           
         Users             │                                                                                             
        [Groups]           │One confirmation covers all changes. A user whose primary group this is cannot be added or   
         Folders           │removed.                                                                                     
@@ -12,12 +12,12 @@
         Control stations  │●Remove                                                                                      
         Services          │ >[x] cleo                                                                        was: none  
         Profiles          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ▣ Security            │ Space ticks a user. Several at once are fine.                                               
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │ Space ticks a user. Several at once are fine.                                               
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● 2 unsaved changes                                                     [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

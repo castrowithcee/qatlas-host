@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
-  ◎  │  Update-Regeln eines Stacks                                              
-  ▣  │                                                                          
-  ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │  Speichert und pusht nach example.test … 3 s                             
- [▤] │                                                                          
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+  ▭  │  Update-Regeln eines Stacks                                              
+  ⌔  │                                                                          
+  ▬  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
+  ▟  │  bleiben unverändert.                                                    
+  ⬘  │                                                                          
+  ◍  │  Speichert und pusht nach example.test … 3 s                             
+ [➤] │                                                                          
      │●Modus                                                                   ▐
      │ manuell                                          ▾  vorher: automatisch ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
@@ -16,7 +16,7 @@
      │ patch                                                                 ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
 ─────│ Major-Sprung                                                            ▕
-  ⚙  │ direct                                                                ▾ ▕
+  ✲  │ direct                                                                ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
   »  │                                                                          
      │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]

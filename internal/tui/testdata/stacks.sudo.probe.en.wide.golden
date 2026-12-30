@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Address of the repository to clone                                                         
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │SSH URL                                                                                      
-  ▸ ◷ Monitoring          │ ssh://git.example.test/ops/stacks.git_                                                      
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network             │user@host:path or ssh://[user@]host[:port]/path                                              
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Address of the repository to clone                                                         
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │SSH URL                                                                                      
+  ▸ ▟ Monitoring          │ ssh://git.example.test/ops/stacks.git_                                                      
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network             │user@host:path or ssh://[user@]host[:port]/path                                              
+  ▾ ➤ Deployment          │                                                                                             
        [Stacks]           │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

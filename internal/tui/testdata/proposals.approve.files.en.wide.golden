@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⟜ With a remote  ⊗ Cancel  ✓ Yes, do it                                   ↯ Actions  ? Help 
-  ▸ ◎ Host                │  ⚠ Why proposed: “The demo stacks live in this folder and should be deployed from it.”     ▐
-  ▸ ▣ Security            │    Approve proposal p-0005 and apply these changes to /srv/files-example?                  ▐
-  ▸ ◈ Backups             │                                                                                            ▐
-  ▸ ◷ Monitoring          │  Yes marks the proposal as approved and then makes the changes shown, the way adding the   ▐
-  ▸ ▦ Software            │  folder by hand makes them. Right before that the proposal and its effect are read again,  ▐
-  ▸ ◌ Network             │  and nothing is applied if either differs from what you saw. The result is kept on the     ▐
-  ▾ ▤ Deployment          │  proposal. Containers of these stacks already run, so deploying would create duplicate     ▐
+  ▸ ⊞ Overview            │ ⟜ With a remote  ⊗ Cancel  ✓ Yes, do it                                   ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Why proposed: “The demo stacks live in this folder and should be deployed from it.”     ▐
+  ▸ ⌔ Security            │    Approve proposal p-0005 and apply these changes to /srv/files-example?                  ▐
+  ▸ ▬ Backups             │                                                                                            ▐
+  ▸ ▟ Monitoring          │  Yes marks the proposal as approved and then makes the changes shown, the way adding the   ▐
+  ▸ ⬘ Software            │  folder by hand makes them. Right before that the proposal and its effect are read again,  ▐
+  ▸ ◍ Network             │  and nothing is applied if either differs from what you saw. The result is kept on the     ▐
+  ▾ ➤ Deployment          │  proposal. Containers of these stacks already run, so deploying would create duplicate     ▐
         Stacks            │  containers and take their ports twice. Qatlas Host only warns.                            ▐
         Changes           │                                                                                            ▐
         Runs              │    folder: /srv/files-example                                                              ▐
@@ -34,7 +34,7 @@
                           │      engine system                                                                         ▐
                           │                                                                                            ▕
 ──────────────────────────│  Changes after yes                                                                         ▕
-    ⚙ Settings            │    A git repository is started with branch main and a first commit of the listed files as  ▕
+    ✲ Settings            │    A git repository is started with branch main and a first commit of the listed files as  ▕
   « Collapse              │    qhost. It is taken over as a local stack folder.                                        ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ▿ Filtern  Details  ⌕ Suchen  Markieren        ↯ Aktionen  ? Hilfe 
+  ▾ ⊞ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ▿ Filtern  Details  ⌕ Suchen  Markieren        ↯ Aktionen  ? Hilfe 
         Übersicht         │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                    
        [Vorschläge (4)]   │  3 ausgewählt · öffne einen Vorschlag für die volle Wirkung                                 
-  ▸ ◎ Host                │      BEREICH                      ART            VON  BEGRÜNDUNG    LÄUFT AB     ZUSTAND    
-  ▸ ▣ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │  [x] Deployment (rootless:alice)  Wartungsfens…  ana  -             11-12 12:00  offen      
-  ▸ ◷ Überwachung         │  [x] Host                         Host-Änderung  ada  -             11-13 09:00  offen      
-  ▸ ▦ Software            │> [x] Deployment (system)          Wartungsfens…  ana  -             11-13 12:00  offen      
-  ▸ ◌ Netzwerk            │  [ ] Host                         Host-Änderung  ben  Cleo needs …  11-13 16:00  offen      
-  ▸ ▤ Deployment          │  [ ] Host                         Host-Änderung  ada  -             11-12 12:00  angewendet 
+  ▸ ▭ Host                │      BEREICH                      ART            VON  BEGRÜNDUNG    LÄUFT AB     ZUSTAND    
+  ▸ ⌔ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups             │  [x] Deployment (rootless:alice)  Wartungsfens…  ana  -             11-12 12:00  offen      
+  ▸ ▟ Überwachung         │  [x] Host                         Host-Änderung  ada  -             11-13 09:00  offen      
+  ▸ ⬘ Software            │> [x] Deployment (system)          Wartungsfens…  ana  -             11-13 12:00  offen      
+  ▸ ◍ Netzwerk            │  [ ] Host                         Host-Änderung  ben  Cleo needs …  11-13 16:00  offen      
+  ▸ ➤ Deployment          │  [ ] Host                         Host-Änderung  ada  -             11-12 12:00  angewendet 
                           │  [ ] Host                         Host-Änderung  ben  -             11-11 08:00  abgelehnt  
                           │                                                                                             
                           │                                                                                             
@@ -36,5 +36,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             

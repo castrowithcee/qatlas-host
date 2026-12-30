@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
-  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║          
-  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◈ Back║   Appearance       │ [ Clean up ]                                                                ║          
-  ▸ ◷ Moni║   General       ╔═ Clean up stored data ═══════════════════════════════════ × ═╗                 ║          
-  ▸ ▦ Soft║   Schedule      ║ ⚠ Delete everything that is older than its retention in      ║TION             ║          
-  ▸ ◌ Netw║   Host channels ║   every store, and give the space back?                      ║─────            ║          
-  ▾ ▤ Depl║ > Storage       ║                                                              ║                 ║          
+  ▸ ⊞ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ▭ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ⌔ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Appearance       │ [ Clean up ]                                                                ║          
+  ▸ ▟ Moni║   General       ╔═ Clean up stored data ═══════════════════════════════════ × ═╗                 ║          
+  ▸ ⬘ Soft║   Schedule      ║ ⚠ Delete everything that is older than its retention in      ║TION             ║          
+  ▸ ◍ Netw║   Host channels ║   every store, and give the space back?                      ║─────            ║          
+  ▾ ➤ Depl║ > Storage       ║                                                              ║                 ║          
        [St║   Areas         ║ Only expired data goes, and it is gone for good. A store     ║ule              ║          
         Ch║                 ║ with no retention keeps all it has. Backups of a stack keep  ║                 ║          
         Ru║                 ║ following the rules of their stack.                          ║                 ║          
@@ -18,7 +18,7 @@
         No║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Sett║                                                                                                  ║          
-  « Collap║ enter details  u clean up  R reload  / search  esc close                                         ║          
+    ✲ Sett║                                                                                                  ║          
+  « Collap║ enter Details  u Clean up  R reload  / search  esc close                                         ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

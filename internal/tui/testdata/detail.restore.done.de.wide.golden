@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ▯ Log  ⇩ Update  Zurück auf Stand davor  ⌫ Einstellungen entfernen      ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│ ⌕ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
-  ▸ ▣ Sicherheit         ▐│ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien           
-  ▸ ◈ Backups            ▐│ ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen  Alle ausklappen  ≣ Menü            
-  ▸ ◷ Überwachung        ▐│ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ▦ Software           ▐│  demo-stack                                                                                ▐
-  ▸ ◌ Netzwerk           ▐│                                                                                            ▐
-  ▾ ▤ Deployment         ▐│  Modus    automatisch                                                                      ▐
+  ▸ ⊞ Übersicht          ▐│ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor  ⌫ Einstellungen entfernen    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ⬚ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ⌔ Sicherheit         ▐│ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien           
+  ▸ ▬ Backups            ▐│ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen  ⌄ Alle ausklappen  ≣ Menü        
+  ▸ ▟ Überwachung        ▐│ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⬘ Software           ▐│  demo-stack                                                                                ▐
+  ▸ ◍ Netzwerk           ▐│                                                                                            ▐
+  ▾ ➤ Deployment         ▐│  Modus    automatisch                                                                      ▐
         Stacks           ▐│  Zustand  deployt                                                                          ▕
          [Übersicht]     ▐│  Befunde  1 Warnung                                                                        ▕
           Update-Regeln  ▐│                                                                                            ▕
@@ -18,7 +18,7 @@
         Läufe            ▕│╭─ Container ─────────────────────────────────────╭────────────────────────────────────────╮▕
         Container        ▕││ Keine Container dieses Stacks. Sein Deploy legt │ ✓ Backup 20261023T031000Z-4567cdef für │▕
 ──────────────────────────│╰─────────────────────────────────────────────────│   den Stack demo-stack eingespielt.    │▕
-    ⚙ Einstellungen       │╭─ Changelog ─────────────────────────────────────│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+    ✲ Einstellungen       │╭─ Changelog ─────────────────────────────────────│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
   « Einklappen            ││ APP_VERSION  1.4.2 -> 1.5.0                     ╰────────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

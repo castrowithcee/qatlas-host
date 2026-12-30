@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + Hinzufügen  ✎ Ändern       ↯ Aktionen  ? Hilfe 
-  ◎  │ ⨀ Test senden  ⌫ Entfernen  ↻ Neu laden          
-  ▣  │ ⌕ Suchen  ⎈ Tresor  ⇤ Schließen                  
-  ◈  │Einstellungen                                   × 
-  ◷  │╭───────────────────────────────────────────────╮ 
-  ▦  ││ ⌕ Suchen…                                     │ 
+  ⊞  │ + Hinzufügen  ✎ Ändern       ↯ Aktionen  ? Hilfe 
+  ▭  │ ⨀ Test senden  ⌫ Entfernen  ↻ Neu laden          
+  ⌔  │ ⌕ Suchen  ⎈ Tresor  ⇤ Schließen                  
+  ▬  │Einstellungen                                   × 
+  ▟  │╭───────────────────────────────────────────────╮ 
+  ⬘  ││ ⌕ Suchen…                                     │ 
   ╔═ Benachrichtigungen ═════════════════════════ × ═╗╯ 
  [║ ⚠ Eine Testnachricht über host-hook senden?      ║› 
   ║                                                  ║  
@@ -16,7 +16,7 @@
   ╚══════════════════════════════════════════════════╝  
      │  selbst.                                         
 ─────│  NAME       TYP      EREIGNISSE  BERICHT  ZIEL   
-  ⚙  │  ─────────────────────────────────────────────   
+  ✲  │  ─────────────────────────────────────────────   
      │> host-hook  webhook  failed      täglich  -      
   »  │                                                  
      │                                                  

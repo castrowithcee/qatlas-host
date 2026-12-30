@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Settings of Test tool                                                                      
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Test tool is set up with these settings. Saving shows what changes and the exact commands    
-  ▸ ◷ Monitoring          │before anything runs. A secret is never shown: leave its field empty to keep what the vault  
-  ▾ ▦ Software            │holds.                                                                                       
+  ▸ ⊞ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Settings of Test tool                                                                      
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Test tool is set up with these settings. Saving shows what changes and the exact commands    
+  ▸ ▟ Monitoring          │before anything runs. A secret is never shown: leave its field empty to keep what the vault  
+  ▾ ⬘ Software            │holds.                                                                                       
        [Recipes]          │                                                                                             
         Routes            │Greeting                                                                                     
-  ▸ ◌ Network             │ hello_                                                                                      
-  ▸ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network             │ hello_                                                                                      
+  ▸ ➤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │A word the tool shows.                                                                       
                           │Mode                                                                                         
                           │ quiet                                                                                    ▾  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

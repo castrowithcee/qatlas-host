@@ -1,14 +1,14 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht           │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                ↯ Aktionen  ? Hilfe 
+  ▾ ⊞ Übersicht           │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                ↯ Aktionen  ? Hilfe 
        [Übersicht]        │  Host ──────────────────────────────────────────────────────────────────────────────────────
         Vorschläge        │> Host-Dienst  -                                                                             
-  ▸ ◎ Host                │  Vorschläge   -                                                                             
-  ▸ ▣ Sicherheit          │  Überwachung ───────────────────────────────────────────────────────────────────────────────
-  ▸ ◈ Backups             │  Die Auslastung des Hosts kann nicht gelesen werden.                                        
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▭ Host                │  Vorschläge   -                                                                             
+  ▸ ⌔ Sicherheit          │  Überwachung ───────────────────────────────────────────────────────────────────────────────
+  ▸ ▬ Backups             │  Die Auslastung des Hosts kann nicht gelesen werden.                                        
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -36,5 +36,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             

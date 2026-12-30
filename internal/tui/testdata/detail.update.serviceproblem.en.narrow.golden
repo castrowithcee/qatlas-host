@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Edit  ⇤ Discard                                        ↯ Actions  ? Help 
-  ◎  │  Update rules of a stack                                                 
-  ▣  │                                                                          
-  ◈  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
-  ◷  │  they are.                                                               
-  ▦  │                                                                          
-  ◌  │ Tag filters                                                             ▕
- [▤] │ APP_VERSION → ^1\.[0-9.]+$                                              ▕
+  ⊞  │ Edit  ⇤ Discard                                        ↯ Actions  ? Help 
+  ▭  │  Update rules of a stack                                                 
+  ⌔  │                                                                          
+  ▬  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
+  ▟  │  they are.                                                               
+  ⬘  │                                                                          
+  ◍  │ Tag filters                                                             ▕
+ [➤] │ APP_VERSION → ^1\.[0-9.]+$                                              ▕
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▕
      │ per version variable a regular expression the tags must match           ▕
      │ [!] the service refused the request: stack settings:                    ▕
@@ -16,7 +16,7 @@
      │ Changelog repositories                                                  ▐
      │ APP_VERSION → example/app                                               ▐
 ─────│─────────────────────────────────────────────────────────────────────────▐
-  ⚙  │                                                                         ▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
   »  │                                                                          
      │● 1 unsaved change                                   [ Discard ]  [ Save ]

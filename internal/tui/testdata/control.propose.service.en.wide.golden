@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Propose to restart a service                                                               
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Proposes to restart one service: it stops and starts again when an administrator of the host 
-  ▸ ◷ Monitoring          │applies the proposal.                                                                        
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │Service                                                                                      
-  ▸ ▤ Deployment          │ _                                                                                           
-    ⌖[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⊞ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Propose to restart a service                                                               
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Proposes to restart one service: it stops and starts again when an administrator of the host 
+  ▸ ▟ Monitoring          │applies the proposal.                                                                        
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │Service                                                                                      
+  ▸ ➤ Deployment          │ _                                                                                           
+    ⊜[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │The full name of the service, such as nginx.service. It does not restart the host.           
                           │Reason (optional)                                                                            
                           │ empty                                                                                       
@@ -24,7 +24,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Overview › Overview             
 ─────┬──────────────────────────────────────────────────
- [◉] │ Open  ≣ Menu  ↻ Reload         ↯ Actions  ? Help 
-  ◎  │ ✕ Quit  ⇤ Back                                   
-  ▣  │  Host ───────────────────────────────────────────
-  ◈  │> Host service      -                             
-  ◷  │  Proposals         -                             
-  ▦  │  Monitoring ─────────────────────────────────────
-  ◌  │  The load of the host cannot be read.            
-  ▤  │  Deployment ─────────────────────────────────────
+ [⊞] │ Open  ≣ Menu  ↻ Reload         ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                   
+  ⌔  │  Host ───────────────────────────────────────────
+  ▬  │> Host service      -                             
+  ▟  │  Proposals         -                             
+  ⬘  │  Monitoring ─────────────────────────────────────
+  ◍  │  The load of the host cannot be read.            
+  ➤  │  Deployment ─────────────────────────────────────
      │╭─ Running ────╮ ╭─ Stopped ────╮ ╭─ Paused ─────╮
      ││      4       │ │      0       │ │      1       │
      │╰──────────────╯ ╰──────────────╯ ╰──────────────╯
@@ -32,7 +32,7 @@
      │  web-shop          10-30 12:00  rolled back      
      │  photo-album       10-29 03:10  rollback failed  
 ─────│  demo-stack        10-29 02:00  failed           
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

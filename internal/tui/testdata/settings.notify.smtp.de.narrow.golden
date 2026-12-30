@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Benachrichtigungen 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
-  ◎  │  Einstellungen des Kanals                        
-  ▣  │                                                  
-  ◈  │Port                                             ▕
-  ◷  │ leer                                            ▐
-  ▦  │─────────────────────────────────────────────────▐
-  ◌  │Verschlüsselung                                  ▐
- [▤] │ starttls                                      ▾ ▐
+  ⊞  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  Einstellungen des Kanals                        
+  ⌔  │                                                  
+  ▬  │Port                                             ▕
+  ▟  │ leer                                            ▐
+  ⬘  │─────────────────────────────────────────────────▐
+  ◍  │Verschlüsselung                                  ▐
+ [➤] │ starttls                                      ▾ ▐
      │─────────────────────────────────────────────────▐
      │Benutzer                                         ▐
      │ leer                                            ▐
@@ -24,7 +24,7 @@
      │─────────────────────────────────────────────────▕
      │Absendername                                     ▕
 ─────│ leer                                            ▕
-  ⚙  │─────────────────────────────────────────────────▕
+  ✲  │─────────────────────────────────────────────────▕
      │                                                  
   »  │● noch nicht gespeichert                          
      │                      [ Verwerfen ]  [ Speichern ]

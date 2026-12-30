@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Changelog repositories                                                                     
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Variable                                                                                     
-  ▸ ◷ Monitoring          │ APP_VERSION                                                                              ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network             │Repository                                                                                   
-  ▾ ▤ Deployment          │ nowhere_                                                                                    
+  ▸ ⊞ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Changelog repositories                                                                     
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Variable                                                                                     
+  ▸ ▟ Monitoring          │ APP_VERSION                                                                              ▾  
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network             │Repository                                                                                   
+  ▾ ➤ Deployment          │ nowhere_                                                                                    
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Overview        │owner/name on GitHub                                                                         
          [Update rules]   │[!] Use a GitHub repository as owner/name. Correct the field.                                
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                      [ Discard ]  [ Apply ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

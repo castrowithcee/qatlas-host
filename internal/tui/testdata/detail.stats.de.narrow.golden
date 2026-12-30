@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update              ↯ Aktionen  ? Hilfe 
-  ◎  │ Zurück auf Stand davor                           
-  ▣  │ ⌫ Einstellungen entfernen  ⌕ Registries prüfen   
-  ◈  │ ▿ Zeitraum  ✎ Update-Regeln  ▬ Backup  ▯ Compose 
-  ◷  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
-  ▦  │ Backup einspielen  Auf- oder zuklappen           
-  ◌  │ ⬚ Prüfung  ◿ Dateien  ◙ Freigeben                
- [▤] │ ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen       
-     │ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  
-     │ ⇤ Zurück                                         
+  ⊞  │ ▯ Log  ✦ Update              ↯ Aktionen  ? Hilfe 
+  ▭  │ ↶ Zurück auf Stand davor                         
+  ⌔  │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen   
+  ▬  │ ▿ Zeitraum  ✎ Update-Regeln  ▬ Backup  ▯ Compose 
+  ▟  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
+  ⬘  │ Backup einspielen  Auf- oder zuklappen           
+  ◍  │ ⊡ Prüfung  ▱ Dateien  + Freigeben                
+ [➤] │ ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen     
+     │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden           
+     │ ✕ Beenden  ⇤ Zurück                              
      │╰───────────────────────────────────────────────╯▕
      │╭─ Auslastung, letzte 7 Tage ───────────────────╮▕
      ││ Werte seit 10-28 08:00: Der Verlauf reicht    │▕
@@ -42,7 +42,7 @@
      ││   CPU       Spitze 80%, meist höchstens 20%,  │▕
      ││   Limit 100%, 80 % genutzt                    │▕
 ─────││   Prozesse  Spitze 12, meist höchstens 10,    │▕
-  ⚙  ││   kein Limit                                  │▕
+  ✲  ││   kein Limit                                  │▕
      ││   Ein Limit wurde erreicht: Speicherlimit 3-  │▕
   »  ││   mal (2 Prozesse beendet), 5 neue Prozesse   │▕
      ││   abgelehnt, CPU in 12 % der Zeit gebremst    │▕

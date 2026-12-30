@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
- [◎] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
-  ▣  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
-  ◈  │  ║ ⚠ cleo zuerst sperren und die laufenden Prozesse beenden,    ║        
-  ◷  │  ║   was sich nicht rückgängig machen lässt. Den Benutzer cleo  ║        
-  ▦  │  ║   löschen. Home und Dateien bleiben.                         ║        
-  ◌  │> ║                                                              ║        
-  ▤  │  ║ Läuft mit sudo. Das lässt sich nicht rückgängig machen.      ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
+  ⌔  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
+  ▬  │  ║ ⚠ cleo zuerst sperren und die laufenden Prozesse beenden,    ║        
+  ▟  │  ║   was sich nicht rückgängig machen lässt. Den Benutzer cleo  ║        
+  ⬘  │  ║   löschen. Home und Dateien bleiben.                         ║        
+  ◍  │> ║                                                              ║        
+  ➤  │  ║ Läuft mit sudo. Das lässt sich nicht rückgängig machen.      ║        
      │  ║ Zu beendende Prozesse (1), zuerst per Abmeldung, dann mit    ║        
      │  ║ SIGTERM:                                                     ║        
      │  ║ 4711 sleep 600                                               ║        
@@ -16,7 +16,7 @@
      ││ ║ $ userdel cleo                                               ║       │
      ││ ║                                                              ║       │
 ─────││ ║                              > Abbrechen <  [!Ja, mit sudo ] ║       │
-  ⚙  ││ ╚══════════════════════════════════════════════════════════════╝       │
+  ✲  ││ ╚══════════════════════════════════════════════════════════════╝       │
      ││ Login: unbekannt                                                       │
   »  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
      │╰────────────────────────────────────────────────────────────────────────╯

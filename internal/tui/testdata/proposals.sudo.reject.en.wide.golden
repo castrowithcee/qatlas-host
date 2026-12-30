@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Reject a proposal                                                                          
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │reason                                                                                       
-  ▸ ◷ Monitoring          │ not this host_                                                                              
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network             │optional, at most 300 characters. The submitter reads it with qhost proposal show            
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Reject a proposal                                                                          
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │reason                                                                                       
+  ▸ ▟ Monitoring          │ not this host_                                                                              
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network             │optional, at most 300 characters. The submitter reads it with qhost proposal show            
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

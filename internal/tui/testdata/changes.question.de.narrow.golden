@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Änderungen         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
-  ◎  │ ✓ Ja, ausführen                                  
-  ▣  │  ⚠ 4 Änderungen nacheinander committen und jede ▐
-  ◈  │    ausrollen?                                   ▐
-  ◷  │                                                 ▐
-  ▦  │  Jeder Eintrag bekommt einen eigenen Commit, der▐
-  ◌  │  bei einem Ordner mit Remote gepusht wird. Der  ▐
- [▤] │  nächste beginnt, wenn der Lauf beendet ist. Ein▐
+  ⊞  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✓ Ja, ausführen                                  
+  ⌔  │  ⚠ 4 Änderungen nacheinander committen und jede ▐
+  ▬  │    ausrollen?                                   ▐
+  ▟  │                                                 ▐
+  ⬘  │  Jeder Eintrag bekommt einen eigenen Commit, der▐
+  ◍  │  bei einem Ordner mit Remote gepusht wird. Der  ▐
+ [➤] │  nächste beginnt, wenn der Lauf beendet ist. Ein▐
      │  gescheiterter Stack wird zurückgenommen, die   ▐
      │  übrigen laufen weiter. Nach einem gescheiterten▐
      │  Push beginnt der Rest dieses Ordners nicht. Ein▐
@@ -16,7 +16,7 @@
      │  demo-stack  /srv/stacks-example                ▕
      │    demo-stack/.env  geändert                    ▕
 ─────│    demo-stack/compose.yaml  geändert            ▕
-  ⚙  │                                                 ▕
+  ✲  │                                                 ▕
      │  mail-relay  /srv/stacks-example                ▕
   »  │    mail-relay/.env  geändert                    ▕
      │                                                 ▕

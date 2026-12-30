@@ -6,8 +6,8 @@
 # the sidebar. The command keeps the pane after qhost ends, so the exit code can be read from the screen.
 # The icons of the main points in the default setting (unicode), which the pane's UTF-8 locale draws; an icon
 # stands before the name.
-tui_icon_overview='◉'
-tui_icon_deployment='▤'
+tui_icon_overview='⊞'
+tui_icon_deployment='➤'
 
 # tui_side_columns are the columns of the sidebar with its names and of the line beside it, in the default width.
 tui_side_columns=27
@@ -419,11 +419,15 @@ tui_has() {
 }
 
 # tui_has_action checks that the interface offers the action $1, a name or a pattern of names such as
-# 'release|deploy', in the action bar or as a button of a dialog or form. The bar ends with the action overview
-# and the help, parts its buttons by two blanks and puts an icon, a sign or a plus, before most names.
+# 'Release|Deploy', in the action bar or as a button of a dialog or form. The first row of the bar ends with the action
+# overview and the help, and up to two rows below it hold what did not fit. Buttons are parted by two blanks, with an
+# icon, a sign, a plus or a question mark, before most names.
 tui_has_action() {
-	tui_screen | grep -E '(actions|Aktionen) +([^ -~]+ )?(help|Hilfe) *$|\[[ !]|> ' |
-		grep -qE -- "(^ |  |\[[ !]|> )([^ -~]+ |\+ )?($1)(  | \]| <|\$)"
+	tui_screen | awk '
+		/(Actions|Aktionen) +([^ ]+ )?(Help|Hilfe) *$/ { bar = 3 }
+		bar > 0 { bar--; print; next }
+		/\[[ !]|> / { print }' |
+		grep -qE -- "(^ |  |\[[ !]|> )([^ -~]+ |\+ |\? )?($1)(  | \]| <|\$)"
 }
 
 # tui_setting_focused tells whether the field $1 in the window of the settings has the focus: its value, which stands

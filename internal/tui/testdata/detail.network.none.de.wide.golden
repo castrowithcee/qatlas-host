@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▯ Log  ⇩ Update  Zurück auf Stand davor  ⌫ Einstellungen entfernen      ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⌕ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
-  ▸ ▣ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien           
-  ▸ ◈ Backups             │ ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ◛ Netz beitreten  Alle einklappen  Alle ausklappen  
-  ▸ ◷ Überwachung         │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                    
-  ▸ ▦ Software            │  demo-stack                                                                                ▐
-  ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │  Modus    automatisch                                                                      ▐
+  ▸ ⊞ Übersicht           │ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor  ⌫ Einstellungen entfernen    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⬚ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ⌔ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien           
+  ▸ ▬ Backups             │ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  + Netz beitreten  ⌃ Alle einklappen                 
+  ▸ ▟ Überwachung         │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                 
+  ▸ ⬘ Software            │  demo-stack                                                                                ▐
+  ▸ ◍ Netzwerk            │                                                                                            ▐
+  ▾ ➤ Deployment          │  Modus    automatisch                                                                      ▐
         Stacks            │  Zustand  deployt                                                                          ▐
          [Übersicht]      │  Befunde  1 Warnung                                                                        ▐
           Update-Regeln   │                                                                                            ▐
@@ -41,7 +41,7 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
-    ⚙ Einstellungen       ││ arbeitet.                                                                                │▕
+    ✲ Einstellungen       ││ arbeitet.                                                                                │▕
   « Einklappen            ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

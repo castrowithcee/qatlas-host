@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ▯ Log  ⇩ Update  Back to before update  ⌫ Clear settings                  ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│ ⌕ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
-  ▸ ▣ Security           ▐│ Restore backup  Open or close  ⬚ Checks  ◿ Files  ◙ Grant  ⬚ Move check  ⇪ Export           
-  ▸ ◈ Backups            ▐│ Collapse all  Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                  
-  ▸ ◷ Monitoring         ▐│  demo-stack                                                                                ▐
-  ▸ ▦ Software           ▐│                                                                                            ▐
-  ▸ ◌ Network            ▐│  mode      automatic                                                                       ▐
-  ▾ ▤ Deployment         ▐│  state     deployed                                                                        ▐
+  ▸ ⊞ Overview           ▐│ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
+  ▸ ⌔ Security           ▐│ Restore backup  Open or close  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export           
+  ▸ ▬ Backups            ▐│ ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                              
+  ▸ ▟ Monitoring         ▐│  demo-stack                                                                                ▐
+  ▸ ⬘ Software           ▐│                                                                                            ▐
+  ▸ ◍ Network            ▐│  mode      automatic                                                                       ▐
+  ▾ ➤ Deployment         ▐│  state     deployed                                                                        ▐
         Stacks           ▐│  findings  1 warning                                                                       ▕
          [Overview]      ▐│                                                                                            ▕
           Update rules   ▐│╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▕
@@ -18,7 +18,7 @@
         Runs             ▕││ No containers of this stack. Deploying it creates ╭──────────────────────────────────────╮▕
         Containers       ▕│╰───────────────────────────────────────────────────│ ✓ Backup 20261023T031000Z-4567cdef   │▕
 ──────────────────────────│╭─ Changelog ───────────────────────────────────────│   restored for the stack demo-stack. │▕
-    ⚙ Settings            ││ APP_VERSION  1.4.2 -> 1.5.0                       │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+    ✲ Settings            ││ APP_VERSION  1.4.2 -> 1.5.0                       │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
   « Collapse              ││   source example/app                              ╰──────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

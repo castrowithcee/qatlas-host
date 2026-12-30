@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Changes            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ✓ Commit  ⬚ All ready          ↯ Actions  ? Help 
-  ◎  │ ∓ Folder  Files  ⌕ Search  Tick  ≣ Menu          
-  ▣  │ ↻ Reload  ✕ Quit  ⇤ Back                         
-  ◈  │╭────────────────────────────────────────────────╮
-  ◷  ││   ▾ ✗ Not every folder gives its changes.      │
-  ▦  ││     The changes of /srv/local-example could    │
-  ◌  ││     not be read: cannot open the repository    │
- [▤] ││     [ Reload (R) ]                             │
+  ⊞  │ ✓ Commit  ☐ All ready          ↯ Actions  ? Help 
+  ▭  │ ∓ Folder  Files  ⌕ Search  Tick  ≣ Menu          
+  ⌔  │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ▬  │╭────────────────────────────────────────────────╮
+  ▟  ││   ▾ ✗ Not every folder gives its changes.      │
+  ⬘  ││     The changes of /srv/local-example could    │
+  ◍  ││     not be read: cannot open the repository    │
+ [➤] ││     [ Reload (R) ]                             │
      │╰────────────────────────────────────────────────╯
      │      STACK                FILES  STATE           
      │      ─────────────────────────────────────────   
@@ -16,7 +16,7 @@
      │  [ ] ▸ shop, shop-worker  1      ready          ▐
      │> [ ] ▸ wiki               1      run under way  ▕
 ─────│╭─ wiki ───────────────────────── run under way ─╮
-  ⚙  ││ /srv/stacks-example                            │
+  ✲  ││ /srv/stacks-example                            │
      ││ invented detail of run-active                  │
   »  ││ N opens the folder, where a change is          │
      │╰────────────────────────────────────────────────╯

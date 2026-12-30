@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
-  ◎  │  Tag filters                                                             
-  ▣  │                                                                          
-  ◈  │ Variable                                                                 
-  ◷  │ APP_VERSION                                                           ▾  
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │ an image version variable of the stack                                   
- [▤] │ Pattern                                                                  
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+  ▭  │  Tag filters                                                             
+  ⌔  │                                                                          
+  ▬  │ Variable                                                                 
+  ▟  │ APP_VERSION                                                           ▾  
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │ an image version variable of the stack                                   
+ [➤] │ Pattern                                                                  
      │ ^1\.[0-9.]+$                                                             
      │───────────────────────────────────────────────────────────────────────── 
      │ Template                                                                 
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                   [ Discard ]  [ Apply ] 
   »  │                                                                          
      │  Looking up the tags…                                                    

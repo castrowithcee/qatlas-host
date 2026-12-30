@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                          ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││     ✗ The containers cannot be read.                                                      │
-  ▸ ◈ Backups             ││     error: the container engine is not reachable. Start it, then press R                  │
-  ▸ ◷ Monitoring          ││     [ Reload (R) ]                                                                        │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                          ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⌔ Security            ││     ✗ The containers cannot be read.                                                      │
+  ▸ ▬ Backups             ││     error: the container engine is not reachable. Start it, then press R                  │
+  ▸ ▟ Monitoring          ││     [ Reload (R) ]                                                                        │
+  ▸ ⬘ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

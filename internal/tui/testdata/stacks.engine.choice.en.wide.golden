@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Add a stack folder                                                                         
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Engine                                                                                       
-  ▸ ◷ Monitoring          │ rootless:alice (2 containers of the folder run here)                                     ▾  
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network             │preselected is the engine where containers of the folder run. The folder is inspected again  
-  ▾ ▤ Deployment          │for another one                                                                              
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Add a stack folder                                                                         
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Engine                                                                                       
+  ▸ ▟ Monitoring          │ rootless:alice (2 containers of the folder run here)                                     ▾  
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network             │preselected is the engine where containers of the folder run. The folder is inspected again  
+  ▾ ➤ Deployment          │for another one                                                                              
        [Stacks]           │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

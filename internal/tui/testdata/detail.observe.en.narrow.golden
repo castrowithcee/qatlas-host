@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⌫ Clear settings        ↯ Actions  ? Help 
-  ◎  │ ⌕ Check registries  ✎ Update rules  ▬ Backup     
-  ▣  │ ▯ Compose  + Set secret  ⌫ Delete secret         
-  ◈  │ Restore backup  ⬚ Checks  ◿ Files  ◙ Grant       
-  ◷  │ ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit 
-  ▦  │ ⇤ Back                                           
-  ◌  │  mail-relay                                     ▐
- [▤] │                                                 ▐
+  ⊞  │ ▯ Log  ⌫ Clear settings        ↯ Actions  ? Help 
+  ▭  │ ⬚ Check registries  ✎ Update rules  ▬ Backup     
+  ⌔  │ ▯ Compose  + Set secret  ⌫ Delete secret         
+  ▬  │ Restore backup  ⊡ Checks  ▱ Files  + Grant       
+  ▟  │ ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit 
+  ⬘  │ ⇤ Back                                           
+  ◍  │  mail-relay                                     ▐
+ [➤] │                                                 ▐
      │  mode         manual                            ▐
      │  state        observed until 12:00              ▐
      │  findings     none                              ▐
@@ -39,7 +39,7 @@
      ││ under Deployment > Webhooks.                  │▕
      │╰───────────────────────────────────────────────╯▕
 ─────│╭─ Grants ──────────────────────────────────────╮▕
-  ⚙  ││ A grant applies to the user and to every      │▕
+  ✲  ││ A grant applies to the user and to every      │▕
      ││ agent working under the account of the user.  │▕
   »  ││ No grants for this stack. z grants an action  │▕
      ││ on it.                                        │▕

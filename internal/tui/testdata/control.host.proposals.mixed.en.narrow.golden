@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇩ Install updates  ⬘ Recipe    ↯ Actions  ? Help 
-  ◎  │ ⇄ Restart a service  ⇄ Restart stack             
-  ▣  │ ⇩ Update stack  ➤ Deploy stack  ⊗ Withdraw       
-  ◈  │ ⟫ Group  ⊤ Way  ➤ Send a profile  ◉ Show keys    
-  ◷  │ ⇰ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  
-  ▦  │  web.example.org                                 
-  ◌  │                                                  
-  ▤  │╭─ State ───────────────────────────────────────╮ 
- [⌖] ││ State         reachable                       │ 
+  ⊞  │ ⇩ Install updates  ⬘ Recipe    ↯ Actions  ? Help 
+  ▭  │ ⇄ Restart a service  ⇄ Restart stack             
+  ⌔  │ ✦ Update stack  ➤ Deploy stack  ⊗ Withdraw       
+  ▬  │ ⟫ Group  ⊤ Way  ➤ Send a profile  ◉ Show keys    
+  ▟  │ ➜ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  
+  ⬘  │  web.example.org                                 
+  ◍  │                                                  
+  ➤  │╭─ State ───────────────────────────────────────╮ 
+ [⊜] ││ State         reachable                       │ 
      ││ Last checked  2026-10-28 09:30:00             │ 
      │╰───────────────────────────────────────────────╯ 
      │╭─ Readings ────────────────────────────────────╮ 
@@ -82,7 +82,7 @@
      ││ only.                                         │ 
      │╰───────────────────────────────────────────────╯ 
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

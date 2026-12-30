@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Registries prüfen  ⌕ Alle prüfen         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
-  ▸ ▣ Sicherheit         ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ◈ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◷ Überwachung        ▐│  ▾ [ ] ■ /srv/empty-example (0)   lokal                                 abgerufen 2026-10-… 
-  ▸ ▦ Software           ▐│  ▾ [ ] ■ /srv/local-example (1)   lokal                                 abgerufen 2026-10-… 
-  ▸ ◌ Netzwerk           ▐│>     [ ] local-app                -            -              deployt   keine               
-  ▾ ▤ Deployment         ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Abruf fehlgeschlag… 
+  ▸ ⊞ Übersicht          ▐│ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ▸ ⌔ Sicherheit         ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▬ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Überwachung        ▐│  ▾ [ ] ■ /srv/empty-example (0)   lokal                                 abgerufen 2026-10-… 
+  ▸ ⬘ Software           ▐│  ▾ [ ] ■ /srv/local-example (1)   lokal                                 abgerufen 2026-10-… 
+  ▸ ◍ Netzwerk           ▐│>     [ ] local-app                -            -              deployt   keine               
+  ▾ ➤ Deployment         ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Abruf fehlgeschlag… 
        [Stacks]          ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
         Änderungen       ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
         Läufe            ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

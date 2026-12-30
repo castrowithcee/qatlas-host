@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Überwachung        ▕│ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ◷ Zeitstempel    ↯ Aktionen  ? Hilfe 
-  ▸ ▦ Software           ▐│ ⬕ Log speichern  ▿ Stufe  ⬘ Diagnose  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              
-  ▸ ◌ Netzwerk           ▐│  Dienstlog                                                                     Stufe ab warn
-  ▾ ▤ Deployment         ▐│  WARN maintenance window without a bound source window="night shift"                        
+  ▸ ▟ Überwachung        ▕│ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ◷ Zeitstempel    ↯ Aktionen  ? Hilfe 
+  ▸ ⬘ Software           ▐│ ⬕ Log speichern  ▿ Stufe  ⬘ Diagnose  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              
+  ▸ ◍ Netzwerk           ▐│  Dienstlog                                                                     Stufe ab warn
+  ▾ ➤ Deployment         ▐│  WARN maintenance window without a bound source window="night shift"                        
         Stacks           ▕│  ERROR registry unreachable                                                                 
         Änderungen       ▕│                                                                                             
        [Läufe]           ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │[ Mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]     Zeilen 1-2 von 2
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

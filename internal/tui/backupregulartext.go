@@ -172,9 +172,9 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 	textColBkrTime:     {"Time", "Zeit"},
 	textColBkrSize:     {"Size", "Größe"},
 	textColBkrAdded:    {"New data", "Neue Daten"},
-	textKeyBkOn:        {"switch on", "einschalten"},
-	textKeyBkOff:       {"switch off", "ausschalten"},
-	textKeyBkNow:       {"run now", "jetzt sichern"},
+	textKeyBkOn:        {"Switch on", "Einschalten"},
+	textKeyBkOff:       {"Switch off", "Ausschalten"},
+	textKeyBkNow:       {"Run now", "Jetzt sichern"},
 	textTitleBkEnable:  {"Switch on the regular backup", "Regelmäßiges Backup einschalten"},
 	textLeadBkEnable: {
 		"Choose the target the backups go to. They run at the time of the backup place of the schedule. Choosing another target later moves the backups there. The snapshots at the old target stay.",

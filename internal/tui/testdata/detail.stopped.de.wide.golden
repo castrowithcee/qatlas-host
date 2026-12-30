@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▯ Log  ⌫ Einstellungen entfernen  ⌕ Registries prüfen  ✎ Update-Regeln  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen             
-  ▸ ▣ Sicherheit          │ Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien  ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü   
-  ▸ ◈ Backups             │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ◷ Überwachung         │  mail-relay                                                                                ▐
-  ▸ ▦ Software            │                                                                                            ▐
-  ▸ ◌ Netzwerk            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-  ▾ ▤ Deployment          ││   ▾ ⚠ Gestoppt                                                                           │▐
+  ▸ ⊞ Übersicht           │ ▯ Log  ⌫ Einstellungen entfernen  ⬚ Registries prüfen  ✎ Update-Regeln  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen             
+  ▸ ⌔ Sicherheit          │ Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien  + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü   
+  ▸ ▬ Backups             │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ▟ Überwachung         │  mail-relay                                                                                ▐
+  ▸ ⬘ Software            │                                                                                            ▐
+  ▸ ◍ Netzwerk            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▾ ➤ Deployment          ││   ▾ ⚠ Gestoppt                                                                           │▐
         Stacks            ││     Gestoppt seit 10-29 16:40                                                            │▐
          [Übersicht]      ││     Der Stack bleibt gestoppt: Commits, das Wartungsfenster und Updates lassen ihn aus.  │▐
           Update-Regeln   ││     s in Deployment > Stacks startet ihn und hebt die Markierung auf.                    │▐
@@ -41,7 +41,7 @@
                           ││ Keine Backups.                                                                           │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────│╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▕
-    ⚙ Einstellungen       ││ erfolgreich  10-28 03:10  poll  31s                                                      │▕
+    ✲ Einstellungen       ││ erfolgreich  10-28 03:10  poll  31s                                                      │▕
   « Einklappen            ││   20261028T031000Z-0000000e                                                              │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

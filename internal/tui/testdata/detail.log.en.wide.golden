@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
-  ▸ ▣ Security            │  demo-stack                                                                   all containers
-  ▸ ◈ Backups             │  demo-stack-app-1 app started on port 8080                                                  
-  ▸ ◷ Monitoring          │  demo-stack-db-1  database system is ready                                                  
-  ▸ ▦ Software            │  demo-stack-app-1 GET /health 200                                                           
-  ▸ ◌ Network             │  demo-stack-db-1  checkpoint complete                                                       
-  ▾ ▤ Deployment          │  demo-stack-app-1 token is ***                                                              
+  ▸ ⊞ Overview            │ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▸ ⌔ Security            │  demo-stack                                                                   all containers
+  ▸ ▬ Backups             │  demo-stack-app-1 app started on port 8080                                                  
+  ▸ ▟ Monitoring          │  demo-stack-db-1  database system is ready                                                  
+  ▸ ⬘ Software            │  demo-stack-app-1 GET /health 200                                                           
+  ▸ ◍ Network             │  demo-stack-db-1  checkpoint complete                                                       
+  ▾ ➤ Deployment          │  demo-stack-app-1 token is ***                                                              
         Stacks            │                                                                                             
          [Overview]       │                                                                                             
           Update rules    │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │[ Following ]  [ Search ]  [ Period: all ]  [ Wrap lines off ]                 lines 1-5 of 5
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │  Update-Regeln eines Stacks                                              
-  ▣  │                                                                          
-  ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │●M╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗       ▐
- [▤] │ m║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║atisch ▐
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  Update-Regeln eines Stacks                                              
+  ⌔  │                                                                          
+  ▬  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
+  ▟  │  bleiben unverändert.                                                    
+  ⬘  │                                                                          
+  ◍  │●M╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗       ▐
+ [➤] │ m║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║atisch ▐
      │━━║                                                              ║━━━━━━━▐
      │ a║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║rderung▐
      │ O║                                                              ║       ▕
@@ -16,7 +16,7 @@
      │ Major-Sprung                                                            ▕
      │ direct                                                                ▾ ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                         ▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
   »  │                                                                          
      │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]

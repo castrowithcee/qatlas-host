@@ -1,8 +1,8 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden                                    ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▾ ▣ Sicherheit          ││     ✗ Die gesperrten Adressen lassen sich nicht lesen.                                    │
+  ▸ ⊞ Übersicht           │ ⇥ Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▾ ⌔ Sicherheit          ││     ✗ Die gesperrten Adressen lassen sich nicht lesen.                                    │
         Bewertung         ││     Diese Oberfläche hat keinen Weg zum Host-Dienst.                                      │
         SSH               ││     [ Neu laden (R) ]                                                                     │
         Firewall          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -10,15 +10,15 @@
 >        [Gesperrte Adr…] │                                                                                             
         Auffälligkeiten   │                                                                                             
         Ersteinrichtung   │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

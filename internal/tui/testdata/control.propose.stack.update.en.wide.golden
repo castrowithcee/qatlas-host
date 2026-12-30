@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Propose to update a stack                                                                  
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Proposes to update a stack to the versions its update rule allows. Only stacks with an       
-  ▸ ◷ Monitoring          │update are offered. Nothing happens on the host until an administrator there approves the    
-  ▸ ▦ Software            │proposal.                                                                                    
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │Stack                                                                                        
-    ⌖[Control]            │ shop, failing                                                                            ▾  
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Propose to update a stack                                                                  
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Proposes to update a stack to the versions its update rule allows. Only stacks with an       
+  ▸ ▟ Monitoring          │update are offered. Nothing happens on the host until an administrator there approves the    
+  ▸ ⬘ Software            │proposal.                                                                                    
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │Stack                                                                                        
+    ⊜[Control]            │ shop, failing                                                                            ▾  
                           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Stacks the host reported, with their engine when it is not the system one.                   
                           │Reason (optional)                                                                            
@@ -24,7 +24,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

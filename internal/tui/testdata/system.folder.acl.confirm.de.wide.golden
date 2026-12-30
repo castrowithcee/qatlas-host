@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
         Benutzer          ││ Art: Ordner                                                                               │
         Gruppen           ││ Besitzer cleo darf: lesen und schreiben                                                   │
        [Ordner]           ││ Gruppe media darf: lesen                                                                  │
@@ -12,12 +12,12 @@
         Leitstellen       ││ aber auf: lesen, ausführen (r-x)                                                          │
         Dienste           ││ Gruppe dev darf: lesen, ausführen (r-x)                                                   │
         Profile           ││╔═ Host ändern ════════════════════════════════════════════ × ═╗e:                         │
-  ▸ ▣ Sicherheit          ││║ ⚠ Ändern, wer /srv/media nutzen darf: für diesen Ordner,     ║                           │
-  ▸ ◈ Backups             ││║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║n Eintrag hier kann mehr   │
-  ▸ ◷ Überwachung         ││║   Danach: nichts (---).                                      ║enfalls daran gebunden.    │
-  ▸ ▦ Software            │╰║                                                              ║───────────────────────────╯
-  ▸ ◌ Netzwerk            │ ║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║                            
-  ▸ ▤ Deployment          │ ║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║                            
+  ▸ ⌔ Sicherheit          ││║ ⚠ Ändern, wer /srv/media nutzen darf: für diesen Ordner,     ║                           │
+  ▸ ▬ Backups             ││║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║n Eintrag hier kann mehr   │
+  ▸ ▟ Überwachung         ││║   Danach: nichts (---).                                      ║enfalls daran gebunden.    │
+  ▸ ⬘ Software            │╰║                                                              ║───────────────────────────╯
+  ▸ ◍ Netzwerk            │ ║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║                            
+  ▸ ➤ Deployment          │ ║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║                            
                           │ ║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║                            
                           │ ║ rückgängig machen.                                           ║                            
                           │ ║ $ [builtin] folder-acl-edit /srv/media once                  ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

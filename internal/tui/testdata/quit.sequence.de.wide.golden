@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
-  ▸ ▣ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
-  ▸ ◈ Backups            ▐│  [x] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
-  ▸ ◷ Überwachung        ▐│> [x] mail-relay   3.1          aktuell        man · major   offen     keine                 
-  ▸ ▦ Software           ▐│ ╔═ Beenden ════════════════════════════════════════════════ × ═╗ernt  keine                 
-  ▸ ◌ Netzwerk           ▐│ ║ ⚠ Trotzdem beenden?                                          ║back  1 Fehler              
-  ▾ ▤ Deployment         ▐│ ║                                                              ║t     keine                 
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ⌔ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
+  ▸ ▬ Backups            ▐│  [x] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
+  ▸ ▟ Überwachung        ▐│> [x] mail-relay   3.1          aktuell        man · major   offen     keine                 
+  ▸ ⬘ Software           ▐│ ╔═ Beenden ════════════════════════════════════════════════ × ═╗ernt  keine                 
+  ▸ ◍ Netzwerk           ▐│ ║ ⚠ Trotzdem beenden?                                          ║back  1 Fehler              
+  ▾ ➤ Deployment         ▐│ ║                                                              ║t     keine                 
        [Stacks]          ▐│ ║ Das Beenden verliert oder bricht ab, was hier steht.         ║nnt   2 Warnungen           
-        Änderungen       ▐│ ║ Stacks, die die Aktion deploy noch nicht gestartet hat: 1.   ║                            
+        Änderungen       ▐│ ║ Stacks, die die Aktion Deploy noch nicht gestartet hat: 1.   ║                            
         Läufe            ▐│ ║ Ohne die Oberfläche starten sie nicht.                       ║                            
         Container        ▐│ ║                                                              ║                            
         Vorschläge       ▐│ ║                                     > Bleiben <  [!Beenden ] ║                            
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                         ⠋ Deploy 1/2: demo-stack 0:00 +1

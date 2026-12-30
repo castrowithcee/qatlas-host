@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Nächster Schritt  ⇄ Noch einmal  ≣ Menü  ↻ Neu laden  ✕ Beenden         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇤ Zurück                                                                                    
-  ▸ ▣ Sicherheit          │  Schritt 5 von 18: Paketquellen und Pakete                                                  
-  ▾ ◈ Backups             │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen     
+  ▸ ⊞ Übersicht           │ Nächster Schritt  ⇄ Noch einmal  ≣ Menü  ↻ Neu laden  ✕ Beenden         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
+  ▸ ⌔ Sicherheit          │  Schritt 5 von 18: Paketquellen und Pakete                                                  
+  ▾ ▬ Backups             │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen     
         Ziele             │  Quellen.                                                                                   
         Regelmäßiges Bac… │                                                                                             
        [Host wiederhers…] │  Erledigt, aber nicht alles Angehakte kam zurück (es fehlen: 1). Es steht oben.             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  EINTRAG            ERGEBNIS             GUT ZU WISSEN                                      
-  ▸ ◌ Netzwerk            │  ─────────────────────────────────────────────────────────────────────────────────────      
-  ▸ ▤ Deployment          │> package:demo-tool  ⚠ nicht zurück       keine Paketquelle dieses Servers bietet es an      
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  EINTRAG            ERGEBNIS             GUT ZU WISSEN                                      
+  ▸ ◍ Netzwerk            │  ─────────────────────────────────────────────────────────────────────────────────────      
+  ▸ ➤ Deployment          │> package:demo-tool  ⚠ nicht zurück       keine Paketquelle dieses Servers bietet es an      
                           │  source:demo.list   ✓ wiederhergestellt                                                     
                           │  package:restic       war schon da       dieser Server hat es schon                         
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │  keine Paketquelle dieses Servers bietet es an                                              
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

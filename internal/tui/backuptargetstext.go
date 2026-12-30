@@ -168,15 +168,15 @@ var backupTexts = map[kittui.TextID][2]string{
 		"keine",
 	},
 	textKeyBkAdd: {
-		"add target",
+		"Add target",
 		"Ziel hinzufügen",
 	},
 	textKeyBkCheck: {
-		"check",
-		"prüfen",
+		"Check",
+		"Prüfen",
 	},
 	textKeyBkShowKey: {
-		"show key",
+		"Show key",
 		"Schlüssel zeigen",
 	},
 	textTitleBkTarget: {

@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Filter the system log                                                                      
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │The entries are read with sudo qhost logs --full and these values. An empty field limits     
-  ▾ ◷ Monitoring          │nothing.                                                                                     
+  ▸ ⊞ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Filter the system log                                                                      
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │The entries are read with sudo qhost logs --full and these values. An empty field limits     
+  ▾ ▟ Monitoring          │nothing.                                                                                     
         Usage             │                                                                                             
        [Logs]             │Service                                                                                      
         Alerts            │ demo-failing.service_                                                                       
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network             │the systemd unit, such as ssh.service or ssh. Empty for all services                         
-  ▸ ▤ Deployment          │Severity                                                                                     
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network             │the systemd unit, such as ssh.service or ssh. Empty for all services                         
+  ▸ ➤ Deployment          │Severity                                                                                     
                           │ all                                                                                      ▾  
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │Since                                                                                        
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Close  ✓ Approve                                                        ↯ Actions  ? Help 
-  ▾ ◎ Host                │  ⚠ Why proposed: “The new web hosts.” Proposal h-0010 from control station office           
+  ▸ ⊞ Overview            │ ⊗ Close  ✓ Approve                                                        ↯ Actions  ? Help 
+  ▾ ▭ Host                │  ⚠ Why proposed: “The new web hosts.” Proposal h-0010 from control station office           
         Users             │                                                                                             
         Groups            │  Yes compares the host with the profile through sudo and shows every change with its        
         Folders           │  commands. Nothing is changed before you answer that sheet.                                 
@@ -12,12 +12,12 @@
         Control stations  │  expires    11-13 09:00                                                                     
         Services          │  state      open                                                                            
         Profiles          │                                                                                             
-  ▸ ▣ Security            │  Proposed profile for the layer Role, word for word                                         
-  ▸ ◈ Backups             │    > format: 1                                                                              
-  ▸ ◷ Monitoring          │    > # web hosts                                                                            
-  ▸ ▦ Software            │    > ssh:                                                                                   
-  ▸ ◌ Network             │    >   harden: true                                                                         
-  ▸ ▤ Deployment          │    >   port: 40222                                                                          
+  ▸ ⌔ Security            │  Proposed profile for the layer Role, word for word                                         
+  ▸ ▬ Backups             │    > format: 1                                                                              
+  ▸ ▟ Monitoring          │    > # web hosts                                                                            
+  ▸ ⬘ Software            │    > ssh:                                                                                   
+  ▸ ◍ Network             │    >   harden: true                                                                         
+  ▸ ➤ Deployment          │    >   port: 40222                                                                          
                           │    > firewall:                                                                              
                           │    >   ports: []                                                                            
                           │    > updates:                                                                               
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▯ Log  ⇄ Restart  ▮ Stop  Details  ⌕ Suchen  ► Start  ◉ Stack-Details   ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ Mehrere übernehmen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                
-  ▸ ▣ Sicherheit          │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
-  ▸ ◈ Backups             │║       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS         ║
-  ▸ ◷ Überwachung         │║       ───────────────────────────────────────────────────────────────────────────         ║
-  ▸ ▦ Software            │║   ▾ ■ eigener Stack demo-stack (2)                                                        ║
-  ▸ ◌ Netzwerk            │║ >     demo-stack-app-1   ok        example.invalid/app:1.4.2  3h2m      0                 ║
-  ▾ ▤ Deployment          │║       demo-stack-db-1    ungesund  example.invalid/db:16      1m        2                 ║
+  ▸ ⊞ Übersicht           │ ▯ Log  ⇄ Restart  ▮ Stop  Details  ⌕ Suchen  ► Start  ◉ Stack-Details   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ Mehrere übernehmen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                
+  ▸ ⌔ Sicherheit          │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
+  ▸ ▬ Backups             │║       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS         ║
+  ▸ ▟ Überwachung         │║       ───────────────────────────────────────────────────────────────────────────         ║
+  ▸ ⬘ Software            │║   ▾ ■ eigener Stack demo-stack (2)                                                        ║
+  ▸ ◍ Netzwerk            │║ >     demo-stack-app-1   ok        example.invalid/app:1.4.2  3h2m      0                 ║
+  ▾ ➤ Deployment          │║       demo-stack-db-1    ungesund  example.invalid/db:16      1m        2                 ║
         Stacks            │║   ▾ ■ einzelne Container (1)                                                              ║
         Änderungen        │║       example-cache      ok        example.invalid/cache:7    45s       0                 ║
         Läufe             │║   ▾ ■ fremdes Projekt legacy-blog (2)                                                     ║
@@ -34,7 +34,7 @@
                           ││   ▾ ■ fremdes Projekt old-shop (1)                                                        │
                           ││       old-shop-web-1  gestoppt  example.invalid/shop:1   -         0                      │
 ──────────────────────────│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

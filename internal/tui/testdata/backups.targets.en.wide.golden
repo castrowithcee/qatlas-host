@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + Add target  ⨀ Check  ⇈ Snapshots  ◉ Show key  ⌫ Remove  ≣ Menu          ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
-  ▸ ▣ Security            │                                                                                             
-  ▾ ◈ Backups             │  NAME     KIND    TOOL    REPOSITORY                   LOGIN     KEYS KEPT BY               
+  ▸ ⊞ Overview            │ + Add target  ⬚ Check  ⇈ Snapshots  ◉ Show key  ⌫ Remove  ≣ Menu          ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
+  ▸ ⌔ Security            │                                                                                             
+  ▾ ▬ Backups             │  NAME     KIND    TOOL    REPOSITORY                   LOGIN     KEYS KEPT BY               
        [Targets]          │  ────────────────────────────────────────────────────────────────────────────               
         Regular backup    │> disk     folder  restic  /mnt/backup/restic           none      -                          
         Restore a host    │  offsite  SFTP    restic  sftp:u100@192.0.2.10:restic  password  -                          
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

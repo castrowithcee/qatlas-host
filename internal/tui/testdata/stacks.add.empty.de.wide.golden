@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ⟜ Repository klonen  ⊗ Abbrechen  ✓ Leer anlegen                        ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│  ⚠ /srv/empty-example als leeren Stack-Ordner anlegen oder ein Repository hineinklonen?    ▐
-  ▸ ▣ Sicherheit         ▐│                                                                                            ▐
-  ▸ ◈ Backups            ▐│  Ja nimmt die unten aufgeführten Änderungen vor und setzt kein Remote. Füge eines später   ▐
-  ▸ ◷ Überwachung        ▐│  auf seiner Zeile hinzu. Die andere Antwort fragt zuerst nach der SSH-Adresse und zeigt den▐
-  ▸ ▦ Software           ▐│  Hostschlüssel. Vor der letzten Frage ändert sich nichts.                                  ▐
-  ▸ ◌ Netzwerk           ▐│                                                                                            ▐
-  ▾ ▤ Deployment         ▐│    Ordner: /srv/empty-example                                                              ▐
+  ▸ ⊞ Übersicht          ▐│ ⟜ Repository klonen  ⊗ Abbrechen  ✓ Leer anlegen                        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  ⚠ /srv/empty-example als leeren Stack-Ordner anlegen oder ein Repository hineinklonen?    ▐
+  ▸ ⌔ Sicherheit         ▐│                                                                                            ▐
+  ▸ ▬ Backups            ▐│  Ja nimmt die unten aufgeführten Änderungen vor und setzt kein Remote. Füge eines später   ▐
+  ▸ ▟ Überwachung        ▐│  auf seiner Zeile hinzu. Die andere Antwort fragt zuerst nach der SSH-Adresse und zeigt den▐
+  ▸ ⬘ Software           ▐│  Hostschlüssel. Vor der letzten Frage ändert sich nichts.                                  ▐
+  ▸ ◍ Netzwerk           ▐│                                                                                            ▐
+  ▾ ➤ Deployment         ▐│    Ordner: /srv/empty-example                                                              ▐
        [Stacks]          ▐│    Fall: leer (der Ordner fehlt oder ist leer. Er wird ein leerer Stack-Ordner ohne Remote ▐
         Änderungen       ▐│    oder bekommt einen Klon)                                                                ▐
         Läufe            ▐│    der Ordner fehlt. Der nächste vorhandene Ordner ist /srv                                ▐
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│  Änderungen nach Ja                                                                        ▐
         Webhooks         ▕│    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.                       ▐
 ──────────────────────────│    Im Ordner wird ein Git-Repository auf dem Branch main mit einem Commit über einen leeren▐
-    ⚙ Einstellungen       │    Baum und ohne Remote angelegt und als lokaler Stack-Ordner gebunden. Es wird keine Datei▕
+    ✲ Einstellungen       │    Baum und ohne Remote angelegt und als lokaler Stack-Ordner gebunden. Es wird keine Datei▕
   « Einklappen            │    geschrieben.                                                                            ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
-  ╔═ start ══════════════════════════════════════ × ═╗─ 
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │      STACK        CURRENT  AVAILABLE  STATE  FIND
+  ╔═ Start ══════════════════════════════════════ × ═╗─ 
   ║ ⚠ Start mail-relay?                              ║… 
   ║                                                  ║… 
   ║ Starts the containers of the stack, removes the  ║… 

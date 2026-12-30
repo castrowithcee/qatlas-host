@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ▯ Log  ⇩ Update  Back to before update  ⌫ Clear settings                  ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ⌕ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
-  ▸ ▣ Security            │ Restore backup  Open or close  ⬚ Checks  ◿ Files  ◙ Grant  ⬚ Move check  ⇪ Export           
-  ▸ ◈ Backups             │ ◛ Join network  Collapse all  Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                  
-  ▸ ◷ Monitoring          │  demo-stack                                                                                ▐
-  ▸ ▦ Software            │                                                                                            ▐
-  ▸ ◌ Network             │  mode      automatic                                                                       ▐
-  ▾ ▤ Deployment          │  state     deployed                                                                        ▐
+  ▸ ⊞ Overview            │ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
+  ▸ ⌔ Security            │ Restore backup  Open or close  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export           
+  ▸ ▬ Backups             │ + Join network  ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back              
+  ▸ ▟ Monitoring          │  demo-stack                                                                                ▐
+  ▸ ⬘ Software            │                                                                                            ▐
+  ▸ ◍ Network             │  mode      automatic                                                                       ▐
+  ▾ ➤ Deployment          │  state     deployed                                                                        ▐
         Stacks            │  findings  1 warning                                                                       ▐
          [Overview]       │                                                                                            ▐
           Update rules    │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
@@ -41,7 +41,7 @@
                           │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▕
                           ││ A grant applies to the user and to every agent working under the account of the user.    │▕
 ──────────────────────────││ No grants for this stack. z grants an action on it.                                      │▕
-    ⚙ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+    ✲ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
   « Collapse              │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

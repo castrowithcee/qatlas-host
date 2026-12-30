@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update              ↯ Aktionen  ? Hilfe 
-  ◎  │ Zurück auf Stand davor                           
-  ▣  │ ⌫ Einstellungen entfernen  ⌕ Registries prüfen   
-  ◈  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
-  ◷  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
-  ▦  │ Backup einspielen  Auf- oder zuklappen           
-  ◌  │ ⬚ Prüfung  ◿ Dateien  ◙ Freigeben                
- [▤] │ ⬚ Umzugsprüfung  ⇪ Export  ◛ Netz beitreten      
-     │ ⊖ Beitritt beenden  Alle einklappen              
-     │ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  
-     │ ⇤ Zurück                                         
+  ⊞  │ ▯ Log  ✦ Update              ↯ Aktionen  ? Hilfe 
+  ▭  │ ↶ Zurück auf Stand davor                         
+  ⌔  │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen   
+  ▬  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
+  ▟  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
+  ⬘  │ Backup einspielen  Auf- oder zuklappen           
+  ◍  │ ⊡ Prüfung  ▱ Dateien  + Freigeben                
+ [➤] │ ⬚ Umzugsprüfung  ⇪ Export  + Netz beitreten      
+     │ ✕ Beitritt beenden  ⌃ Alle einklappen            
+     │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden           
+     │ ✕ Beenden  ⇤ Zurück                              
      │  demo-stack                                     ▐
      │                                                 ▐
      │  Modus    automatisch                           ▐
@@ -39,7 +39,7 @@
      │╭─ Changelog ───────────────────────────────────╮▕
      ││ APP_VERSION  1.4.2 -> 1.5.0                   │▕
 ─────││   Quelle example/app                          │▕
-  ⚙  ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
+  ✲  ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
      ││     Adds a dark theme.                        │▕
   »  ││                                               │▕
      ││     - faster start                            │▕

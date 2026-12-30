@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Umzug abbrechen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Umzug von web.example.org nach spare.example.org                                           
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  läuft, begonnen 10-28 09:00, umgezogen 1 von 3, offen 2                                    
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  shop: umgezogen, läuft auf spare.example.org                                               
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │  web: wartet auf die Freigabe des Exports auf web.example.org                               
-    ⌖[Leitstelle]         │    Ein Admin von web.example.org gibt das dort unter Deployment, Vorschläge frei.           
+  ▸ ⊞ Übersicht           │ ⊗ Umzug abbrechen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Umzug von web.example.org nach spare.example.org                                           
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  läuft, begonnen 10-28 09:00, umgezogen 1 von 3, offen 2                                    
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  shop: umgezogen, läuft auf spare.example.org                                               
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │  web: wartet auf die Freigabe des Exports auf web.example.org                               
+    ⊜[Leitstelle]         │    Ein Admin von web.example.org gibt das dort unter Deployment, Vorschläge frei.           
                           │    Vergleiche vor der Freigabe mit dem Schlüssel-Fingerabdruck, den spare.example.org zu    
                           │    dieser Übergabe zeigt:                                                                   
                           │      SHA256:DemoDemoDemoDemoDemoDemoDemoDemoDemoDemo012                                     
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

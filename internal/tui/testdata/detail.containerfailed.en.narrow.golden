@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⌫ Clear settings        ↯ Actions  ? Help 
-  ◎  │ ⌕ Check registries  ✎ Update rules  ▬ Backup     
-  ▣  │ ▯ Compose  + Set secret  ⌫ Delete secret         
-  ◈  │ Restore backup  Open or close  ⬚ Checks  ◿ Files 
-  ◷  │ ◙ Grant  ⬚ Move check  ⇪ Export  ≣ Menu          
-  ▦  │ ↻ Reload  ✕ Quit  ⇤ Back                         
-  ◌  │  mail-relay                                     ▐
- [▤] │                                                 ▐
+  ⊞  │ ▯ Log  ⌫ Clear settings        ↯ Actions  ? Help 
+  ▭  │ ⬚ Check registries  ✎ Update rules  ▬ Backup     
+  ⌔  │ ▯ Compose  + Set secret  ⌫ Delete secret         
+  ▬  │ Restore backup  Open or close  ⊡ Checks  ▱ Files 
+  ▟  │ + Grant  ⬚ Move check  ⇪ Export  ≣ Menu          
+  ⬘  │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ◍  │  mail-relay                                     ▐
+ [➤] │                                                 ▐
      │╭───────────────────────────────────────────────╮▐
      ││   ▾ ✗ A container of the stack failed.        │▐
      ││     unhealthy: mail-relay-relay-1, since 10-  │▐
@@ -39,7 +39,7 @@
      │╭─ Webhooks ────────────────────────────────────╮▕
      ││ No webhook receiver is set up. Set it up      │▕
 ─────││ under Deployment > Webhooks.                  │▕
-  ⚙  │╰───────────────────────────────────────────────╯▕
+  ✲  │╰───────────────────────────────────────────────╯▕
      │╭─ Grants ──────────────────────────────────────╮▕
   »  ││ A grant applies to the user and to every      │▕
      ││ agent working under the account of the user.  │▕

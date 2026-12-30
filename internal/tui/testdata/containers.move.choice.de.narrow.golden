@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen  ⇤ Zurück                     ↯ Aktionen  ? Hilfe 
-  ◎  │  Fremdes Projekt übernehmen                                              
-  ▣  │                                                                          
-  ◈  │Übernehmen als                                                            
-  ◷  │ eigene Quelle                                                         ▾  
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │╔════════════════════════════════════════════════╗hoben, wobei die        
- [▤] │║ > eigene Quelle                                ║                        
+  ⊞  │ Auswählen  ⇤ Verwerfen  ⇤ Zurück                     ↯ Aktionen  ? Hilfe 
+  ▭  │  Fremdes Projekt übernehmen                                              
+  ⌔  │                                                                          
+  ▬  │Übernehmen als                                                            
+  ▟  │ eigene Quelle                                                         ▾  
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │╔════════════════════════════════════════════════╗hoben, wobei die        
+ [➤] │║ > eigene Quelle                                ║                        
      │║   in die Quelle /srv/stacks-example verschoben ║                        
      │╚════════════════════════════════════════════════╝                        
      │                                                                          
@@ -32,7 +32,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                             [ Verwerfen ]  [ Speichern ] 

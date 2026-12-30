@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✎ Ändern  ☻ Zugriffsliste  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück     ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Übersicht           │ ✎ Ändern  ☻ Zugriffsliste  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück     ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
         Benutzer          ││ Art: Ordner                                                                               │
         Gruppen           ││ Besitzer cleo darf: lesen und schreiben                                                   │
        [Ordner]           ││ Gruppe media darf: lesen                                                                  │
@@ -12,12 +12,12 @@
         Leitstellen       ││ aber auf: lesen, ausführen (r-x)                                                          │
         Dienste           ││ Gruppe dev darf: lesen, ausführen (r-x)                                                   │
         Profile           ││ Neue Dateien und Ordner darin erhalten diese zusätzlichen Rechte:                         │
-  ▸ ▣ Sicherheit          ││ Benutzer ada darf: lesen, ausführen (r-x)                                                 │
-  ▸ ◈ Backups             ││ Mit einer ACL ist die Stufe der Gruppe oben die Obergrenze: Kein Eintrag hier kann mehr   │
-  ▸ ◷ Überwachung         ││ erlauben als die Stufe der Gruppe, und die Gruppe selbst ist ebenfalls daran gebunden.    │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          ││ Benutzer ada darf: lesen, ausführen (r-x)                                                 │
+  ▸ ▬ Backups             ││ Mit einer ACL ist die Stufe der Gruppe oben die Obergrenze: Kein Eintrag hier kann mehr   │
+  ▸ ▟ Überwachung         ││ erlauben als die Stufe der Gruppe, und die Gruppe selbst ist ebenfalls daran gebunden.    │
+  ▸ ⬘ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

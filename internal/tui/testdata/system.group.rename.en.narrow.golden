@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Groups                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
- [◎] │  Rename media                                                            
-  ▣  │                                                                          
-  ◈  │Configurations such as sudoers address a group by its name. They keep the 
-  ◷  │old name.                                                                 
-  ▦  │                                                                          
-  ◌  │New name                                                                  
-  ▤  │ studio_                                                                  
+  ⊞  │ ⇤ Discard                                              ↯ Actions  ? Help 
+ [▭] │  Rename media                                                            
+  ⌔  │                                                                          
+  ▬  │Configurations such as sudoers address a group by its name. They keep the 
+  ▟  │old name.                                                                 
+  ⬘  │                                                                          
+  ◍  │New name                                                                  
+  ➤  │ studio_                                                                  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Lower-case letters, digits, _ and -, at most 32.                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                    [ Discard ]  [ Save ] 

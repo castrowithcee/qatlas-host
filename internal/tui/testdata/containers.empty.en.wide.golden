@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                          ↯ Actions  ? Help 
-  ▸ ◎ Host                │  No containers on this host. Deploying a stack creates them.                                
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                          ↯ Actions  ? Help 
+  ▸ ▭ Host                │  No containers on this host. Deploying a stack creates them.                                
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

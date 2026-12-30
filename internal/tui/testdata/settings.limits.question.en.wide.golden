@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│                                                                           ↯ Actions  ? Help 
-  ▸ ◈ Backups            ▕│  Limits for new stacks                                                                      
-  ▸ ◷ Monitoring         ▐│                                                                                             
-  ▸ ▦ Software           ▐│300 new stacks are held back. Before anything changes you see how many of them start.        
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│●╔═ Change limits ══════════════════════════════════════════ × ═╗                            
+  ▸ ⌔ Security           ▕│                                                                           ↯ Actions  ? Help 
+  ▸ ▬ Backups            ▕│  Limits for new stacks                                                                      
+  ▸ ▟ Monitoring         ▐│                                                                                             
+  ▸ ⬘ Software           ▐│300 new stacks are held back. Before anything changes you see how many of them start.        
+  ▸ ◍ Network            ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│●╔═ Change limits ══════════════════════════════════════════ × ═╗                            
         Stacks           ▐│ ║ ⚠ Change the limits for new stacks?                          ║                  was: 256  
         Changes          ▐│─║                                                              ║─────────────────────────── 
         Runs             ▐│●║ After this 300 stacks start.                                 ║                            
@@ -18,7 +18,7 @@
         Backups          ▐│                                                                                             
        [Limits]          ▐│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● 2 unsaved changes                                                     [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

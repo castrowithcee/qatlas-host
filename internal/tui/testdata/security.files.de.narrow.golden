@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Auffälligkeiten                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Als bekannt markieren  ✑ Systemdateien prüfen      ↯ Aktionen  ? Hilfe 
-  ◎  │ ✎ Automatische Reaktion  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden        
- [▣] │ ⇤ Zurück                                                                 
-  ◈  │  ZEIT              WAS GESCHAH  BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
-  ◷  │  ─────────────────────────────────────────────────────────────────────── 
-  ▦  │> 2026-10-30 09:45  geänderte …            /etc (2 Dateie…               ▐
-  ◌  │                      Datei                /etc/hosts                    ▐
-  ▤  │                      Datei                /etc/demo.conf                ▐
+  ⊞  │ ✓ Als bekannt markieren  ⬚ Systemdateien prüfen      ↯ Aktionen  ? Hilfe 
+  ▭  │ ✎ Automatische Reaktion  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+ [⌔] │ ⇤ Zurück                                                                 
+  ▬  │  ZEIT              WAS GESCHAH  BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
+  ▟  │  ─────────────────────────────────────────────────────────────────────── 
+  ⬘  │> 2026-10-30 09:45  geänderte …            /etc (2 Dateie…               ▐
+  ◍  │                      Datei                /etc/hosts                    ▐
+  ➤  │                      Datei                /etc/demo.conf                ▐
      │  2026-10-29 02:00  neue Syste…            /usr/local/bin…               ▕
      │                      Datei                /usr/local/bin…               ▕
      │  Automatische Reaktion: aus.                                             
@@ -16,7 +16,7 @@
      │                                                                          
      │  Letzte Prüfung der Systemdateien: 2026-10-30 03:40, vollständig, 4321   
 ─────│  Dateien verglichen, 12 Änderungen erklärt.                              
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen 
   »  │  Administratoren, SSH-Schlüsseln, Ports, Diensten und Cronjobs und       
      │  vergleicht die Programmdateien einmal am Tag.                           

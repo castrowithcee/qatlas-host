@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Vorschlag: Updates einspielen                                                              
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Schlägt vor, den Host zu aktualisieren, sobald ein Admin dort den Vorschlag übernimmt.       
-  ▸ ◷ Überwachung         │Sicherheitsupdates allein stehen nicht zur Wahl, weil sie nur direkt laufen und der Host das 
-  ▸ ▦ Software            │nicht erlaubt.                                                                               
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │Updates                                                                                      
-    ⌖[Leitstelle]         │ alle Updates                                                                             ▾  
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Vorschlag: Updates einspielen                                                              
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Schlägt vor, den Host zu aktualisieren, sobald ein Admin dort den Vorschlag übernimmt.       
+  ▸ ▟ Überwachung         │Sicherheitsupdates allein stehen nicht zur Wahl, weil sie nur direkt laufen und der Host das 
+  ▸ ⬘ Software            │nicht erlaubt.                                                                               
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │Updates                                                                                      
+    ⊜[Leitstelle]         │ alle Updates                                                                             ▾  
                           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Der Host wird nie neu gestartet.                                                             
                           │Grund (optional)                                                                             
@@ -24,7 +24,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

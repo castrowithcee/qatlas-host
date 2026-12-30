@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Security            ││ Firewall: ufw                                                                            │ 
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Security            ││ Firewall: ufw                                                                            │ 
         Assessment        ││ Who leads it: Qatlas Host can lead it                                                    │ 
         SSH               ││ Rules: read                                                                              │ 
         Firewall          ││ Docker uses: Docker is not installed                                                     │ 
@@ -10,11 +10,11 @@
           Blocked addres… │╭─ Ports that can be reached ────────────────────────────────────────────────────────── 4 ─╮ 
         Unusual activity  ││ 22/tcp    0.0.0.0         host: sshd (root)  let through                                 │ 
         First setup       ││ 8443/tcp  0.0.0.0         host: demo-web (www)  let through  why: web server of the demo │ 
-  ▸ ◈ Backups             ││ 5432/tcp  192.0.2.10      host: postgres (postgres)  blocked                             │ 
-  ▸ ◷ Monitoring          ││ 9090/tcp  any             open in the firewall, nothing listens  let through  why: demo  │ 
-  ▸ ▦ Software            │╰╔═ Change the host ════════════════════════════════════════ × ═╗──────────────────────────╯ 
-  ▸ ◌ Network             │ ║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║                            
-  ▸ ▤ Deployment          │ ║   Reason: demo blog                                          ║                            
+  ▸ ▬ Backups             ││ 5432/tcp  192.0.2.10      host: postgres (postgres)  blocked                             │ 
+  ▸ ▟ Monitoring          ││ 9090/tcp  any             open in the firewall, nothing listens  let through  why: demo  │ 
+  ▸ ⬘ Software            │╰╔═ Change the host ════════════════════════════════════════ × ═╗──────────────────────────╯ 
+  ▸ ◍ Network             │ ║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║                            
+  ▸ ➤ Deployment          │ ║   Reason: demo blog                                          ║                            
                           │ ║                                                              ║                            
                           │ ║ Runs with sudo, goes into the journal and can be undone.     ║                            
                           │ ║ $ ufw allow 8080/tcp comment 'demo blog'                     ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

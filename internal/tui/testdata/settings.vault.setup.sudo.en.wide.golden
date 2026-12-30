@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
-  ▸ ▣ Secu╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
-  ▸ ◈ Back║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
-  ▸ ◷ Moni║ │ ⌕ Search…                                                                                    │ ║          
-  ▸ ▦ Soft║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◌ Netw║   Appearance       │ [ Add ]  [ Edit ]  [ Send test ]  [ Remove ]  [ Vault ]                     ║          
-  ▾ ▤ Depl║   General          │                                                                             ║          
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ⌔ Secu╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
+  ▸ ▬ Back║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+  ▸ ▟ Moni║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ⬘ Soft║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◍ Netw║   Appearance       │ [ Add ]  [ Edit ]  [ Send test ]  [ Remove ]  [ Vault ]                     ║          
+  ▾ ➤ Depl║   General          │                                                                             ║          
        [St║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
         Ch║ > Host channels    │ │   ▾ ⚠ Credentials of the host lie unencrypted.                           │║          
         Ru║   Storage       ╔═ Set up the vault ═══════════════════════════════════════ × ═╗t encrypts      │║          
@@ -32,9 +32,9 @@
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                                                                                                  ║          
-          ║ n add  e edit  t send test  delete/d remove  $ vault  R reload  / search  esc close              ║          
+          ║ n Add  e Edit  t Send test  delete/d Remove  $ Vault  R reload  / search  esc close              ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -42,13 +42,13 @@ const (
 
 func securitySSHPortEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeySSHPort:     "change port",
-		textKeySSHConfirm:  "confirm port change",
-		textKeySSHFinish:   "finish port change",
+		textKeySSHPort:     "Change port",
+		textKeySSHConfirm:  "Confirm port change",
+		textKeySSHFinish:   "Finish port change",
 		textSecPortTitle:   "Port",
 		textSecPortTrial:   "change waits for confirmation",
 		textSecUnfinished:  "change did not finish",
-		textKeySSHJournal:  "open journal",
+		textKeySSHJournal:  "Open journal",
 		textSecPortListens: "SSH listens on port",
 		textSecPortSuggest: "Suggested new port: %d (random, free, no well-known port)",
 		textSecPortIdle: "Moving SSH to another port keeps bots that try port 22 away. Steps: 1. Qatlas Host opens the new port in the firewall where it leads ufw or firewalld. " +

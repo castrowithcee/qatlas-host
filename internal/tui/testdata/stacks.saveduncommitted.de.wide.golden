@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ➤ Deploy  ⇩ Update  ∓ Änderungen  ❚ Pause  ⌕ Registries prüfen          ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│ ⌕ Alle prüfen  Details  ⌕ Suchen  Markieren  ✓ Committen  + Hinzufügen  ⇓ Import  ≣ Menü    
-  ▸ ▣ Sicherheit         ▐│ ↻ Neu laden  ✕ Beenden                                                                      
-  ▸ ◈ Backups            ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ◷ Überwachung        ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software           ▐│  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
-  ▸ ◌ Netzwerk           ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  nicht committet     
-  ▾ ▤ Deployment         ▐│>     [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung, nicht c… 
+  ▸ ⊞ Übersicht          ▐│ ➤ Deploy  ✦ Update  ∓ Änderungen  ❚ Pause  ⬚ Registries prüfen          ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ⬚ Alle prüfen  Details  ⌕ Suchen  Markieren  ✓ Committen  + Hinzufügen  ⇓ Import  ≣ Menü    
+  ▸ ⌔ Sicherheit         ▐│ ↻ Neu laden  ✕ Beenden                                                                      
+  ▸ ▬ Backups            ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▟ Überwachung        ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⬘ Software           ▐│  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
+  ▸ ◍ Netzwerk           ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  nicht committet     
+  ▾ ➤ Deployment         ▐│>     [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung, nicht c… 
        [Stacks]          ▐│      [ ] mail-relay               3.1          aktuell        offen     nicht committet     
         Änderungen       ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
         Läufe            ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                  ╭────────────────────────────────────────╮ 
         Webhooks         ▕│                                                  │ ✓ Gespeichert, noch nicht committet. + │ 
 ──────────────────────────│                                                  │   committet den Ordner.                │ 
-    ⚙ Einstellungen       │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+    ✲ Einstellungen       │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Einklappen            │                                                  ╰────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  ⠋ Lauf web-shop 0:42  ● nicht committet

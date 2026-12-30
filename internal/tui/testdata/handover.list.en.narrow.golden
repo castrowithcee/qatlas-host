@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
-  ◎  │ ⇤ Back                                                                   
-  ▣  │      KIND                     FROM      REASON        SUBMITTED  STATE   
-  ◈  │      ─────────────────────────────────────────────────────────────────── 
-  ◷  │> [ ] maintenance window       ana       Quiet hours…  10-30 18…  open    
-  ▦  │  [ ] stack settings           ana       -             10-30 17…  open    
-  ◌  │  [ ] stack settings           ana       -             10-30 16…  open    
- [▤] │  [ ] stack handover: export   control…  -             10-30 15…  open    
+  ⊞  │ Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+  ▭  │ ⇤ Back                                                                   
+  ⌔  │      KIND                     FROM      REASON        SUBMITTED  STATE   
+  ▬  │      ─────────────────────────────────────────────────────────────────── 
+  ▟  │> [ ] maintenance window       ana       Quiet hours…  10-30 18…  open    
+  ⬘  │  [ ] stack settings           ana       -             10-30 17…  open    
+  ◍  │  [ ] stack settings           ana       -             10-30 16…  open    
+ [➤] │  [ ] stack handover: export   control…  -             10-30 15…  open    
      │  [ ] stack handover: import   control…  -             10-30 14…  open    
      │  [ ] stack handover: removal  control…  -             10-30 13…  open    
      │  [ ] stack handover: out      office    shop with h…  10-30 09…  export… 
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

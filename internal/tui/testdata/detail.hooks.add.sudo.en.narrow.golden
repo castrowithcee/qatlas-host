@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │  demo-stack                                     ▐
-  ▣  │                                                 ▐
-  ◈  │  mode      automatic, webhook                   ▐
-  ◷  │  state     deployed                             ▐
-  ▦  │  findings  1 warning                            ▐
-  ◌  │                                                 ▐
- [▤] │╭─ Image versions ──────────────────────────────╮▐
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  demo-stack                                     ▐
+  ⌔  │                                                 ▐
+  ▬  │  mode      automatic, webhook                   ▐
+  ▟  │  state     deployed                             ▐
+  ⬘  │  findings  1 warning                            ▐
+  ◍  │                                                 ▐
+ [➤] │╭─ Image versions ──────────────────────────────╮▐
      ││ APP_VERSION  example/app                      │▐
      ││   1.4.2 -> 1.5.0  update available            │▐
      │╰───────────────────────────────────────────────╯▐
@@ -56,7 +56,7 @@
      ││   compose pull failed: registry unreachable   │▕
      │╰───────────────────────────────────────────────╯▕
 ─────│╭─ Functions ───────────────────────────────────╮▕
-  ⚙  ││ Deploy  works                                 │▕
+  ✲  ││ Deploy  works                                 │▕
      ││   Compose starts the stack from compose.yaml  │▕
   »  ││ Update  works, automatic                      │▕
      ││   the maintenance window updates APP_VERSION  │▕

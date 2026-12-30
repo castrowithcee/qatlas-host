@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Leitstelle einladen  + Mit Host koppeln  ⊸ Schlüssel ersetzen         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │ Berechtigungen  ⌫ Entfernen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             
+  ▸ ⊞ Übersicht           │ + Leitstelle einladen  + Mit Host koppeln  ⊸ Schlüssel ersetzen         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ Berechtigungen  ⌫ Entfernen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             
         Benutzer          │  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS    SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF     
         Gruppen           │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Ordner            │> office   lesen     SHA256:AbCdEf0123456789AbCdEf…  nein                2026-10-28 09:30:00 
@@ -12,12 +12,12 @@
        [Leitstellen]      │                                                                                             
         Dienste           │                                                                                             
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

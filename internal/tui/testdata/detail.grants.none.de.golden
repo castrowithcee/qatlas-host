@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update  Zurück auf Stand davor              ↯ Aktionen  ? Hilfe 
-  ◎  │ ⌫ Einstellungen entfernen  ⌕ Registries prüfen  ✎ Update-Regeln          
-  ▣  │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen             
-  ◈  │ Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien             
-  ◷  │ ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen  Alle ausklappen 
-  ▦  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                 
-  ◌  │  demo-stack                                                             ▐
- [▤] │                                                                         ▐
+  ⊞  │ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor            ↯ Aktionen  ? Hilfe 
+  ▭  │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen  ✎ Update-Regeln          
+  ⌔  │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen             
+  ▬  │ Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien             
+  ▟  │ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen                
+  ⬘  │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              
+  ◍  │  demo-stack                                                             ▐
+ [➤] │                                                                         ▐
      │  Modus    automatisch                                                   ▐
      │  Zustand  deployt                                                       ▐
      │  Befunde  1 Warnung                                                     ▐
@@ -40,7 +40,7 @@
      │╰───────────────────────────────────────────────────────────────────────╯▕
      │╭─ Freigaben ───────────────────────────────────────────────────────────╮▕
 ─────││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter  │▕
-  ⚙  ││ seinem Konto arbeitet.                                                │▕
+  ✲  ││ seinem Konto arbeitet.                                                │▕
      ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.     │▕
   »  │╰───────────────────────────────────────────────────────────────────────╯▕
      │╭─ Backups ─────────────────────────────────────────────────────────────╮▕

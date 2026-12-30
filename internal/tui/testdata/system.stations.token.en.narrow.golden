@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ Close                                                ↯ Actions  ? Help 
- [◎] │  Token for the control station office                                    
-  ▣  │                                                                          
-  ◈  │  qhost-pair-eyJ2IjoxLCJhZGRyZXNzIjoiMjAzLjAuMTEzLjciLCJwb3J0IjoyMiwiaG9z 
-  ◷  │  dF9rZXlfdHlwZSI6InNzaC1lZDI1NTE5IiwiaG9zdF9rZXlfZmluZ2VycHJpbnQiOiJTSEE 
-  ▦  │  yNTY6ZGVtb0RlbW9EZW1vIiwiaWQiOiJvZmZpY2UiLCJyb2xlIjoicmVhZCIsImV4cGlyZX 
-  ◌  │  MiOiIyMDI2LTEwLTMwVDE2OjAwOjQyWiIsImtleSI6ImRlbW8tc2luZ2xlLXVzZS1rZXkif 
-  ▤  │  Q                                                                       
+  ⊞  │ ⊗ Close                                                ↯ Actions  ? Help 
+ [▭] │  Token for the control station office                                    
+  ⌔  │                                                                          
+  ▬  │  qhost-pair-eyJ2IjoxLCJhZGRyZXNzIjoiMjAzLjAuMTEzLjciLCJwb3J0IjoyMiwiaG9z 
+  ▟  │  dF9rZXlfdHlwZSI6InNzaC1lZDI1NTE5IiwiaG9zdF9rZXlfZmluZ2VycHJpbnQiOiJTSEE 
+  ⬘  │  yNTY6ZGVtb0RlbW9EZW1vIiwiaWQiOiJvZmZpY2UiLCJyb2xlIjoicmVhZCIsImV4cGlyZX 
+  ◍  │  MiOiIyMDI2LTEwLTMwVDE2OjAwOjQyWiIsImtleSI6ImRlbW8tc2luZ2xlLXVzZS1rZXkif 
+  ➤  │  Q                                                                       
      │                                                                          
      │  It is shown only now and does not appear again. Copy it before closing, 
      │  then paste it on the other host under Pair with a host or into 'sudo    
@@ -16,7 +16,7 @@
      │  connect to 203.0.113.7 port 22.                                         
      │  In the background: the single-use key is the only thing the token holds 
 ─────│  that opens this host. It can do one thing, register the permanent key   
-  ⚙  │  of the station, and SSH refuses it after the end time. The station      
+  ✲  │  of the station, and SSH refuses it after the end time. The station      
      │  checks the host key in the token and then swaps the single-use key for  
   »  │  its own.                                                                
      │                                                                          

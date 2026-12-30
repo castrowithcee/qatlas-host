@@ -27,7 +27,7 @@ const (
 
 func promoteEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyPromote:       "take versions of other stack",
+		textKeyPromote:       "Take versions of other stack",
 		textTitlePromotePick: "Take over the versions of",
 		textTitlePromote:     "Take over versions",
 		textAskPromote:       "Set the image versions of %s to those %s runs?",

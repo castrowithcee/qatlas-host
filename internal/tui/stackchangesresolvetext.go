@@ -32,10 +32,10 @@ const (
 
 func stackChangesResolveEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyTakeMine:     "take mine",
-		textKeyTakeTheirs:   "take theirs",
-		textKeyEditConflict: "edit",
-		textKeyCommitMerge:  "commit merge",
+		textKeyTakeMine:     "Take mine",
+		textKeyTakeTheirs:   "Take theirs",
+		textKeyEditConflict: "Edit",
+		textKeyCommitMerge:  "Commit merge",
 		textMergeOpen: "%s. The paths marked ! are not merged. For the marked path, %s takes mine (the checked-out branch), %s takes theirs " +
 			"(the merged branch) and %s edits the file by hand. When none is left, %s commits the merge. %s aborts it instead.",
 		textMergeReady:        "%s. Every path is settled: %s commits the merge and pushes it to the remote. %s aborts it instead.",

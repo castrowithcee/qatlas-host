@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ▯ Log  ⇩ Update  Back to before update  ⌫ Clear settings                  ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ⌕ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
-  ▸ ▣ Security            │ Restore backup  ⬚ Checks  ◿ Files  ◙ Grant  ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload        
-  ▸ ◈ Backups             │ ✕ Quit  ⇤ Back                                                                              
-  ▸ ◷ Monitoring          │  demo-stack                                                                                ▐
-  ▸ ▦ Software            │                                                                                            ▐
-  ▸ ◌ Network             │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-  ▾ ▤ Deployment          ││     ✗ Some parts of the stack cannot be read.                                            │▐
+  ▸ ⊞ Overview            │ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
+  ▸ ⌔ Security            │ Restore backup  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload        
+  ▸ ▬ Backups             │ ✕ Quit  ⇤ Back                                                                              
+  ▸ ▟ Monitoring          │  demo-stack                                                                                ▐
+  ▸ ⬘ Software            │                                                                                            ▐
+  ▸ ◍ Network             │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▾ ➤ Deployment          ││     ✗ Some parts of the stack cannot be read.                                            │▐
         Stacks            ││     Changelog: Only root can read this, so this page cannot show it.                     │▐
          [Overview]       ││     [ Reload (R) ]                                                                       │▐
           Update rules    │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
@@ -41,7 +41,7 @@
                           ││   10-30 14:01  12.0 MiB                                                                  │▕
                           ││ 20261023T031000Z-4567cdef                                                                │▕
 ──────────────────────────││   10-23 03:10  11.0 MiB                                                                  │▕
-    ⚙ Settings            ││ 20261016T031000Z-89abcdef                                                                │▕
+    ✲ Settings            ││ 20261016T031000Z-89abcdef                                                                │▕
   « Collapse              ││   0 B  incomplete                                                                        │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

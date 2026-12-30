@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + Adopt  Details  ⌕ Search  ▯ Log  ► Start  ▮ Stop  ⇄ Restart             ↯ Actions  ? Help 
-  ▸ ◎ Host                │ Adopt several  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
-  ▸ ▣ Security            │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
-  ▸ ◈ Backups             │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◷ Monitoring          │> ▸ ■ foreign project legacy-blog (2)                                                        
-  ▸ ▦ Software            │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
-  ▸ ◌ Network             │      wiki-app-1         restarting  example.invalid…  -       14        -                   
-  ▾ ▤ Deployment          │  ▾ ■ own stack demo-stack (2)                                                               
+  ▸ ⊞ Overview            │ + Adopt  Details  ⌕ Search  ▯ Log  ► Start  ▮ Stop  ⇄ Restart             ↯ Actions  ? Help 
+  ▸ ▭ Host                │ Adopt several  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
+  ▸ ⌔ Security            │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
+  ▸ ▬ Backups             │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Monitoring          │> ▸ ■ foreign project legacy-blog (2)                                                        
+  ▸ ⬘ Software            │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
+  ▸ ◍ Network             │      wiki-app-1         restarting  example.invalid…  -       14        -                   
+  ▾ ➤ Deployment          │  ▾ ■ own stack demo-stack (2)                                                               
         Stacks            │      demo-stack-app-1   ok          example.invalid…  3h2m    0         0                   
         Changes           │      demo-stack-db-1    unhealthy   example.invalid…  1m      2         2                   
         Runs              │  ▾ ■ single containers (1)                                                                  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

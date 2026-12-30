@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⟫ Group  ⊤ Way                 ↯ Actions  ? Help 
-  ◎  │ ➤ Send a profile  ❘ Add device  Details          
-  ▣  │ ⌕ Search  ⇰ Moves  ≣ Menu  ↻ Reload  ✕ Quit      
-  ◈  │ ⇤ Back                                           
-  ◷  │╭────────────────────────────────────────────────╮
-  ▦  ││     ⚠ A host has not let this control station  │
-  ◌  ││       in yet.                                  │
-  ▤  ││     Its view shows the next step.              │
- [⌖] ││     [ Reload (R) ]                             │
+  ⊞  │ ⟫ Group  ⊤ Way                 ↯ Actions  ? Help 
+  ▭  │ ➤ Send a profile  + Add device  Details          
+  ⌔  │ ⌕ Search  ⇰ Moves  ≣ Menu  ↻ Reload  ✕ Quit      
+  ▬  │ ⇤ Back                                           
+  ▟  │╭────────────────────────────────────────────────╮
+  ⬘  ││     ⚠ A host has not let this control station  │
+  ◍  ││       in yet.                                  │
+  ➤  ││     Its view shows the next step.              │
+ [⊜] ││     [ Reload (R) ]                             │
      │╰────────────────────────────────────────────────╯
      │  HOST                 STATE             KEY SWAP 
      │  ─────────────────────────────────────────────── 
      │> web.example.org      reachable         -        
 ─────│  db.example.org:2222  waiting for adm…  -        
-  ⚙  │  new.example.org      unreachable: no…  -        
+  ✲  │  new.example.org      unreachable: no…  -        
      │                                                  
   »  │                                                  
      │                                                  

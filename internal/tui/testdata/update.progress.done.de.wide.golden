@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⌕ Suchen  Log  ► Mitlaufen  ‣ Zeilen umbrechen  ◷ Zeitstempel  ≣ Menü   ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Schließen                                                         
-  ▸ ▣ Sicherheit          │  Update von 2 Stacks                                         beendet: 2 ok, 0 fehlgeschlagen
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  demo-stack  ok                                                                             
-  ▸ ▦ Software            │    APP_VERSION 1.4.2 -> 1.5.0  erfolgreich                                                  
-  ▸ ◌ Netzwerk            │      data-dirs  1s                                                                          
-  ▾ ▤ Deployment          │      backup  9s                                                                             
+  ▸ ⊞ Übersicht           │ ⌕ Suchen  Log  ► Mitlaufen  ‣ Zeilen umbrechen  ◷ Zeitstempel  ≣ Menü   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Schließen                                                         
+  ▸ ⌔ Sicherheit          │  Update von 2 Stacks                                         beendet: 2 ok, 0 fehlgeschlagen
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  demo-stack  ok                                                                             
+  ▸ ⬘ Software            │    APP_VERSION 1.4.2 -> 1.5.0  erfolgreich                                                  
+  ▸ ◍ Netzwerk            │      data-dirs  1s                                                                          
+  ▾ ➤ Deployment          │      backup  9s                                                                             
        [Stacks]           │      pull  30s                                                                              
         Änderungen        │      up  12s                                                                                
         Läufe             │    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich                                                 
@@ -20,7 +20,7 @@
         Backups           │  info   pulling example/app:1.5.0                                                          ▐
         Limits            │  info   half a line                                                                        ▐
 ──────────────────────────│  step   up                                                                                 ▐
-    ⚙ Einstellungen       │  result succeeded                                                                          ▐
+    ✲ Einstellungen       │  result succeeded                                                                          ▐
   « Einklappen            │[ Mitlaufend ]  [ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]    Zeilen 4-9 von 9
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                 ⠋ Lauf web-shop 19:00:30  ● Update 2 Stacks: erfolgreich

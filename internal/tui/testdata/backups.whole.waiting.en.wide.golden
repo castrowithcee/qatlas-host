@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Confirm  ⇥ Next step  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                    ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Step 13 of 18: Open ports of the firewall                                                  
-  ▸ ▣ Security            │  Opens the ports that everyone could reach on the old server. No port is closed, and your   
-  ▾ ◈ Backups             │  SSH access stays.                                                                          
+  ▸ ⊞ Overview            │ Confirm  ⇥ Next step  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Step 13 of 18: Open ports of the firewall                                                  
+  ▸ ⌔ Security            │  Opens the ports that everyone could reach on the old server. No port is closed, and your   
+  ▾ ▬ Backups             │  SSH access stays.                                                                          
         Targets           │                                                                                             
         Regular backup    │  The change stands, but it is taken back at 2026-03-04 12:08 unless a new login confirms it 
        [Restore a host]   │  (8 min left).                                                                              
-  ▸ ◷ Monitoring          │  Keep this session open. Log in again over SSH from a second terminal, start Qatlas Host    
-  ▸ ▦ Software            │  there, open Backups > Restore a host and confirm this step.                                
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │  ENTRY    RESULT      WHAT TO KNOW                                                          
+  ▸ ▟ Monitoring          │  Keep this session open. Log in again over SSH from a second terminal, start Qatlas Host    
+  ▸ ⬘ Software            │  there, open Backups > Restore a host and confirm this step.                                
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │  ENTRY    RESULT      WHAT TO KNOW                                                          
                           │  ─────────────────────────────────                                                          
                           │> 443/tcp  ✓ restored                                                                        
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

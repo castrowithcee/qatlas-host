@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Monitoring         ▕│ ⬕ Save log  ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps      ↯ Actions  ? Help 
-  ▸ ▦ Software           ▐│ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
-  ▸ ◌ Network            ▐│  demo-stack                                             succeeded  20261030T140200Z-0000000c
-  ▾ ▤ Deployment         ▐│  info middle line                                                                           
+  ▸ ▟ Monitoring         ▕│ ⬕ Save log  ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps      ↯ Actions  ? Help 
+  ▸ ⬘ Software           ▐│ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▸ ◍ Network            ▐│  demo-stack                                             succeeded  20261030T140200Z-0000000c
+  ▾ ➤ Deployment         ▐│  info middle line                                                                           
         Stacks           ▕│  info late line                                                                             
         Changes          ▕│                                                                                             
        [Runs]            ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │[ Following ]  [ Search ]  [ Period: last 2 h ]  [ Wrap lines off ]            lines 1-2 of 2
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                   ⠋ Run web-shop 3:00:00

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Regular backup                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
-  ◎  │  Switch on the regular backup                                            
-  ▣  │                                                                          
- [◈] │Choose the target the backups go to. They run at the time of the backup   
-  ◷  │place of the schedule. Choosing another target later moves the backups    
-  ▦  │there. The snapshots at the old target stay.                              
-  ◌  │                                                                          
-  ▤  │Target                                                                    
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+  ▭  │  Switch on the regular backup                                            
+  ⌔  │                                                                          
+ [▬] │Choose the target the backups go to. They run at the time of the backup   
+  ▟  │place of the schedule. Choosing another target later moves the backups    
+  ⬘  │there. The snapshots at the old target stay.                              
+  ◍  │                                                                          
+  ➤  │Target                                                                    
      │ disk                                                                  ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │one of the targets of the Targets page                                    
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                    [ Discard ]  [ Save ] 

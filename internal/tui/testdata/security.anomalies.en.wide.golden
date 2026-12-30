@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✓ Mark known  ✎ Automatic reaction  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit    ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ⇤ Back                                                                                      
-  ▾ ▣ Security            │  TIME              WHAT HAPPENED           USER   FROM OR DETAIL           KNOWN PLACE      
+  ▸ ⊞ Overview            │ ✓ Mark known  ✎ Automatic reaction  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit    ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⇤ Back                                                                                      
+  ▾ ⌔ Security            │  TIME              WHAT HAPPENED           USER   FROM OR DETAIL           KNOWN PLACE      
         Assessment        │  ─────────────────────────────────────────────────────────────────────────────────────      
         SSH               │> 2026-10-30 09:05  many failed logins             203.0.113.9 12 attempts  no               
         Firewall          │  2026-10-30 08:40  login from a new place  ben    198.51.100.7             no               
@@ -10,11 +10,11 @@
           Blocked addres… │  2026-10-28 07:30  login from a new place  alice  192.0.2.44               yes              
        [Unusual activity] │                                                                                             
         First setup       │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │  many failed logins: 203.0.113.9 12 attempts                                                
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and    
+    ✲ Settings            │  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and    
   « Collapse              │  cron jobs every few minutes and compares the program files once a day.                     
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

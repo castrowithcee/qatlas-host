@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Notifications                              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
-  ◎  │  Settings of the channel                                                 
-  ▣  │                                                                          
-  ◈  │Webhook URL                                                               
-  ◷  │ (entered, hidden)                                                        
-  ▦  │──╔═ Add a notification channel ═════════════════════════════ × ═╗─────── 
-  ◌  │Si║ ⚠ Add the channel deploy-hook (webhook)?                     ║        
- [▤] │ •║                                                              ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  Settings of the channel                                                 
+  ⌔  │                                                                          
+  ▬  │Webhook URL                                                               
+  ▟  │ (entered, hidden)                                                        
+  ⬘  │──╔═ Add a notification channel ═════════════════════════════ × ═╗─────── 
+  ◍  │Si║ ⚠ Add the channel deploy-hook (webhook)?                     ║        
+ [➤] │ •║                                                              ║        
      │━━║ The service stores the secret parts and never shows them     ║━━━━━━━ 
      │hi║ again.                                                       ║        
      │Se║ $ sudo qhost notify add --type webhook --events succeeded    ║        
@@ -16,7 +16,7 @@
      │  ║                               > Cancel <  [ Yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │● not saved yet                                      [ Discard ]  [ Save ]

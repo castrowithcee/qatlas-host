@@ -27,7 +27,7 @@ const (
 
 func firstSetupProfileEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyFsProfile:   "shipped profile",
+		textKeyFsProfile:   "Shipped profile",
 		textTitleFsProfile: "Setup from a profile of Qatlas Host",
 		textLeadFsProfile: "Choose the base every host needs and, if you like, a role for its purpose. Qatlas Host shows per entry what it would do " +
 			"and every change with its commands, and runs nothing before you confirm. The profiles hold no administrator and no password: " +

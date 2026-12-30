@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
- [◎] │  Updates are not supported on this system yet. Only systems with the     
-  ▣  │  package manager apt, such as Ubuntu and Debian, or dnf, such as Rocky   
-  ◈  │  Linux and AlmaLinux, are shown so far.                                  
-  ◷  │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
-  ▤  │                                                                          
+  ⊞  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
+ [▭] │  Updates are not supported on this system yet. Only systems with the     
+  ⌔  │  package manager apt, such as Ubuntu and Debian, or dnf, such as Rocky   
+  ▬  │  Linux and AlmaLinux, are shown so far.                                  
+  ▟  │                                                                          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

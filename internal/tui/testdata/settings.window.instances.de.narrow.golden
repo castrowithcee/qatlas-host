@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Wartungsfenster    
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + Eigenes Fenster            ↯ Aktionen  ? Hilfe 
-  ◎  │ ⊜ Instanz  ⌫ Host folgen  Zone  ≣ Menü           
-  ▣  │ ↻ Neu laden  ✕ Beenden                           
-  ◈  │╭────────────────────────────────────────────────╮
-  ◷  ││   ▾ ⚠ Das Wartungsfenster hat eine Warnung.    │
-  ▦  ││     Warnung: the host window file is damaged;  │
-  ◌  ││     the default window applies                 │
->[▤] │╰────────────────────────────────────────────────╯
+  ⊞  │ + Eigenes Fenster            ↯ Aktionen  ? Hilfe 
+  ▭  │ ⊜ Instanz  ⌫ Host folgen  ⇥ Zone  ≣ Menü         
+  ⌔  │ ↻ Neu laden  ✕ Beenden                           
+  ▬  │╭────────────────────────────────────────────────╮
+  ▟  ││   ▾ ⚠ Das Wartungsfenster hat eine Warnung.    │
+  ⬘  ││     Warnung: the host window file is damaged;  │
+  ◍  ││     the default window applies                 │
+>[➤] │╰────────────────────────────────────────────────╯
      │  Instanz: system                                 
      │╭─ system ──────────────────────── Host-Fenster ─╮
      ││ Tage: so                                       │
@@ -24,7 +24,7 @@
      │╰────────────────────────────────────────────────╯
      │    Das Fenster des Hosts folgt dem Platz         
 ─────│    Deployment des Zeitplans. Ändere es unter     
-  ⚙  │    Einstellungen > Zeitplan.                     
+  ✲  │    Einstellungen > Zeitplan.                     
      │                                                  
   »  │                                                  
      │                                                  

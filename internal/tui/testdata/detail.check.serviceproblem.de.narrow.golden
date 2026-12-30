@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
-  ◎  │  Prüfung eines Stacks                                                    
-  ▣  │                                                                          
-  ◈  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │ Adresse (URL)                                                           ▕
- [▤] │ http://localhost:8080/health_                                           ▕
+  ⊞  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
+  ▭  │  Prüfung eines Stacks                                                    
+  ⌔  │                                                                          
+  ▬  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
+  ▟  │  bleiben unverändert.                                                    
+  ⬘  │                                                                          
+  ◍  │ Adresse (URL)                                                           ▕
+ [➤] │ http://localhost:8080/health_                                           ▕
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │ Eine absolute http- oder https-URL, zum Beispiel                        ▐
      │ http://localhost:8080/health. Leer, wenn unten ein Dienst steht.        ▐
@@ -16,7 +16,7 @@
      │ Korrigiere das Feld.                                                    ▕
      │ Dienst                                                                  ▕
 ─────│ leer                                                                    ▕
-  ⚙  │─────────────────────────────────────────────────────────────────────────▕
+  ✲  │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
   »  │                                                                          
      │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]

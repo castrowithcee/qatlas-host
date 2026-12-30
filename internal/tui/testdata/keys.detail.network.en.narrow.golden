@@ -7,16 +7,16 @@
   ║ > ▯ Log                                        l▐║  
   ║ >   Shows the output of the container, or of the▐║  
   ║ >   whole stack.                                ▐║  
- [║   ⇩ Update                                     u▐║  
+ [║   ✦ Update                                     u▐║  
   ║     Moves the stack to the newest versions its  ▐║ ▐
   ║     rules allow.                                ▐║ ▐
-  ║     Back to before update                      B▐║ ▐
+  ║   ↶ Back to before update                      B▐║ ▐
   ║     Returns the stack to the state before its   ▐║ ▐
   ║     last update.                                ▐║ ▐
   ║   ⌫ Clear settings                             s▐║ ▐
   ║     Removes all settings of the stack after     ▐║╮▐
   ║     asking.                                     ▐║│▐
-  ║   ⌕ Check registries                           G▕║│▐
+  ║   ⬚ Check registries                           G▕║│▐
   ║     Looks for newer images of the stack at the  ▕║╯▐
   ║     registries.                                 ▕║╮▐
   ║   ✎ Edit                                       e▕║│▐
@@ -26,10 +26,10 @@
   ║   ▯ Compose                                    p▕║│▕
   ║     Opens the compose file settings of the      ▕║│▕
   ║     stack.                                      ▕║│▕
-  ║   ⬚ Checks                                     H▕║│▕
+  ║   ⊡ Checks                                     H▕║│▕
   ║     Opens the checks that decide whether the    ▕║│▕
   ║     stack runs well.                            ▕║│▕
-  ║   ◿ Files                                      I▕║│▕
+  ║   ▱ Files                                      I▕║│▕
   ║     Opens the files of the stack folder.        ▕║│▕
   ║   + Add                                        n▕║│▕
   ║     Creates a new item.                         ▕║╯▕
@@ -38,7 +38,7 @@
   ║     Restore backup                             o▕║│▕
   ║     Brings back the data of a backup of the     ▕║│▕
   ║     stack.                                      ▕║│▕
-──║   ◙ Grant                                      z▕║│▕
+──║   + Grant                                      z▕║│▕
   ║     Allows a user or a control station to run an▕║│▕
   ║     action on the stack.                        ▕║│▕
   ║   ⬚ Move check                                 X▕║│▕

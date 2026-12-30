@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update  ⇩ Auf neueste aktualisieren         ↯ Aktionen  ? Hilfe 
-  ◎  │ Zurück auf Stand davor  ⌫ Einstellungen entfernen  ⌕ Registries prüfen   
-  ▣  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen                 
-  ◈  │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung   
-  ◷  │ ◿ Dateien  ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen       
-  ▦  │ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                
-  ◌  │  demo-stack                                                             ▐
- [▤] │                                                                         ▐
+  ⊞  │ ▯ Log  ✦ Update  ✦ Auf neueste aktualisieren         ↯ Aktionen  ? Hilfe 
+  ▭  │ ↶ Zurück auf Stand davor  ⌫ Einstellungen entfernen  ⬚ Registries prüfen 
+  ⌔  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen                 
+  ▬  │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung   
+  ▟  │ ▱ Dateien  + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen     
+  ⬘  │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              
+  ◍  │  demo-stack                                                             ▐
+ [➤] │                                                                         ▐
      │  Modus    automatisch                                                   ▐
      │  Zustand  deployt                                                       ▕
      │  Befunde  1 Warnung                                                     ▕
@@ -16,7 +16,7 @@
      ││ APP_VERSION  example/app                                              │▕
      ││   1.4.2 -> 1.5.0  neuere Version 2.0.0  Update verfügbar              │▕
 ─────│╰───────────────────────────────────────────────────────────────────────╯▕
-  ⚙  │╭─ Container ───────────────────────────────────────────────────────────╮▕
+  ✲  │╭─ Container ───────────────────────────────────────────────────────────╮▕
      ││ Keine Container dieses Stacks. Sein Deploy legt sie an.               │▕
   »  │╰───────────────────────────────────────────────────────────────────────╯▕
      │╭─ Changelog ───────────────────────────────────────────────────────────╮▕

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊜ Instance  Zone  ≣ Menu  ↻ Reload  ✕ Quit                                ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││     ⚠ New stacks wait for your decision.                                                  │
-  ▸ ◈ Backups             ││     12 new stacks are held back. Decide about them in Deployment > Stacks.                │
-  ▸ ◷ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │  Instance: system                                                                           
-  ▸ ◌ Network             │╭─ system ──────────────────────────────────────────────────────────────────────────────────╮
-  ▾ ▤ Deployment          ││ This version of the deploy service has no limits to set.                                  │
+  ▸ ⊞ Overview            │ ⊜ Instance  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit                              ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⌔ Security            ││     ⚠ New stacks wait for your decision.                                                  │
+  ▸ ▬ Backups             ││     12 new stacks are held back. Decide about them in Deployment > Stacks.                │
+  ▸ ▟ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ⬘ Software            │  Instance: system                                                                           
+  ▸ ◍ Network             │╭─ system ──────────────────────────────────────────────────────────────────────────────────╮
+  ▾ ➤ Deployment          ││ This version of the deploy service has no limits to set.                                  │
         Stacks            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Changes           │╭─ rootless:alice ──────────────────────────────────────────────────────────────────────────╮
         Runs              ││ Stacks in total: at most 256 (default 256, highest 2000)                                  │
@@ -26,5 +26,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             

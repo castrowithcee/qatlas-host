@@ -49,7 +49,7 @@ const (
 
 func rekeyEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		TextKeyRekey: "replace key",
+		TextKeyRekey: "Replace key",
 
 		textAskStationRekey: "Replace the key of this host as a control station on every coupled host?",
 		textWhatStationRekey: "This host makes a new key and saves it first, keeping the old one. Then it logs in to each coupled host with the old key over the usual connection, " +

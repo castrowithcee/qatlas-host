@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯ Log                        ↯ Aktionen  ? Hilfe 
-  ◎  │ ⌫ Einstellungen entfernen  ⌕ Registries prüfen   
-  ▣  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
-  ◈  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
-  ◷  │ Backup einspielen  ⬚ Prüfung  ◿ Dateien          
-  ▦  │ ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü   
-  ◌  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
- [▤] │  mail-relay                                     ▐
+  ⊞  │ ▯ Log                        ↯ Aktionen  ? Hilfe 
+  ▭  │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen   
+  ⌔  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
+  ▬  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
+  ▟  │ Backup einspielen  ⊡ Prüfung  ▱ Dateien          
+  ⬘  │ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü   
+  ◍  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
+ [➤] │  mail-relay                                     ▐
      │                                                 ▐
      │  Modus        manuell                           ▐
      │  Zustand      beobachtet bis 12:00              ▐
@@ -39,7 +39,7 @@
      │╭─ Webhooks ────────────────────────────────────╮▕
      ││ Kein Webhook-Empfänger eingerichtet. Richte   │▕
 ─────││ ihn unter Deployment > Webhooks ein.          │▕
-  ⚙  │╰───────────────────────────────────────────────╯▕
+  ✲  │╰───────────────────────────────────────────────╯▕
      │╭─ Freigaben ───────────────────────────────────╮▕
   »  ││ Eine Freigabe gilt für den Benutzer und für   │▕
      ││ jeden Agenten, der unter seinem Konto         │▕

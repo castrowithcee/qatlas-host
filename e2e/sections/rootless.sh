@@ -836,7 +836,7 @@ scenario_tui_engine() {
 	tui_has 'sudo qhost stack deploy --output json --engine' && tui_has "$te_engine -- demo-rootless" ||
 		fail "the question does not show the command with the engine: $(tui_screen)"
 	tui_send y
-	tui_wait 'deploy finished: 1 ok, 0 failed' 240
+	tui_wait 'Deploy finished: 1 ok, 0 failed' 240
 	tui_send Escape
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	# A run is listed once it has ended.
@@ -899,7 +899,7 @@ scenario_tui_containers_engine() {
 	tui_has 'sudo qhost container restart --yes --output json --engine' && tui_has "$tc_engine --" ||
 		fail "the question does not show the command with the engine: $(tui_screen)"
 	tui_send y
-	tui_wait 'restart finished: 1 ok, 0 failed' 120
+	tui_wait 'Restart finished: 1 ok, 0 failed' 120
 	tui_send Escape
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	[ "$(as_rootless "docker inspect -f '{{.State.StartedAt}}' $tc_ct")" != "$tc_started" ] ||

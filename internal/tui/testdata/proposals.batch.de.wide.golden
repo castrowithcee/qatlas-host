@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▾ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
         Übersicht         │  ⚠ 2 Vorschläge nacheinander freigeben?                                                     
        [Vorschläge (4)]   │                                                                                             
-  ▸ ◎ Host                │  Jeder wird als root in der gezeigten Reihenfolge angewendet. Der erste Fehler hält den     
-  ▸ ▣ Sicherheit          │  Rest an, er bleibt offen.                                                                  
-  ▸ ◈ Backups             │  Deployment (rootless:alice) · Wartungsfenster · p-0001                                     
-  ▸ ◷ Überwachung         │    Von ana                                                                                  
-  ▸ ▦ Software            │  Host · Host-Änderung · h-0002: nicht enthalten, die Freigabe braucht deine Eingabe         
-  ▸ ◌ Netzwerk            │  Deployment (system) · Wartungsfenster · p-0001                                             
-  ▸ ▤ Deployment          │    Von ana                                                                                  
+  ▸ ▭ Host                │  Jeder wird als root in der gezeigten Reihenfolge angewendet. Der erste Fehler hält den     
+  ▸ ⌔ Sicherheit          │  Rest an, er bleibt offen.                                                                  
+  ▸ ▬ Backups             │  Deployment (rootless:alice) · Wartungsfenster · p-0001                                     
+  ▸ ▟ Überwachung         │    Von ana                                                                                  
+  ▸ ⬘ Software            │  Host · Host-Änderung · h-0002: nicht enthalten, die Freigabe braucht deine Eingabe         
+  ▸ ◍ Netzwerk            │  Deployment (system) · Wartungsfenster · p-0001                                             
+  ▸ ➤ Deployment          │    Von ana                                                                                  
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -36,5 +36,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             

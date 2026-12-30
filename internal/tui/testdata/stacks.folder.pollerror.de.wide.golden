@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ + Hinzufügen  ⟜ Remote hinzufügen  ⌫ Lösen  Details  ⌕ Suchen           ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│ Markieren  ◷ Verlauf  ◿ Dateien  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden                   
-  ▸ ▣ Sicherheit         ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ◈ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◷ Überwachung        ▐│> ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
-  ▸ ▦ Software           ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
-  ▸ ◌ Netzwerk           ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
-  ▾ ▤ Deployment         ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
+  ▸ ⊞ Übersicht          ▐│ + Hinzufügen  + Remote hinzufügen  ⌫ Lösen  Details  ⌕ Suchen           ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ Markieren  ◷ Verlauf  ▱ Dateien  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden                   
+  ▸ ⌔ Sicherheit         ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▬ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Überwachung        ▐│> ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
+  ▸ ⬘ Software           ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
+  ▸ ◍ Netzwerk           ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+  ▾ ➤ Deployment         ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
        [Stacks]          ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
         Änderungen       ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
         Läufe            ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│╭─ /srv/local-example ──────────────────────────────────────────────────────────────────────╮
 ──────────────────────────││ letzter Abruf: Fr 2026-10-30 14:25                                                        │
-    ⚙ Einstellungen       ││ Abruf fehlgeschlagen: the working copy has uncommitted changes in demo/compose.yaml       │
+    ✲ Einstellungen       ││ Abruf fehlgeschlagen: the working copy has uncommitted changes in demo/compose.yaml       │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
-  ◎  │  Install or set up a recipe                      
-  ▣  │                                                  
-  ◈  │Installs a software recipe or sets up the one on  
-  ◷  │the host. Recipes marked as direct run without an 
-  ▦  │approval, every other one becomes a proposal.     
-  ◌  │                                                  
-  ▤  │Recipe                                            
- [⌖] │ borg (direct)                                 ▾  
+  ⊞  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
+  ▭  │  Install or set up a recipe                      
+  ⌔  │                                                  
+  ▬  │Installs a software recipe or sets up the one on  
+  ▟  │the host. Recipes marked as direct run without an 
+  ⬘  │approval, every other one becomes a proposal.     
+  ◍  │                                                  
+  ➤  │Recipe                                            
+ [⊜] │ borg (direct)                                 ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Only recipes that can be installed or set up from 
      │here are offered.                                 
@@ -36,7 +36,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │● not saved yet              [ Discard ]  [ Save ]

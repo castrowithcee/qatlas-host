@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │  stack handover: export                                                              p-0030 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  from       control station office                                                          
-  ▸ ◷ Monitoring          │  submitted  10-30 15:00                                                                     
-  ▸ ▦ Software            │  expires    11-13 15:00                                                                     
-  ▸ ◌ Network             │  state      open                                                                            
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  stack handover: export                                                              p-0030 
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  from       control station office                                                          
+  ▸ ▟ Monitoring          │  submitted  10-30 15:00                                                                     
+  ▸ ⬘ Software            │  expires    11-13 15:00                                                                     
+  ▸ ◍ Network             │  state      open                                                                            
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │  Proposed                                                                                   
         Changes           │  stack            shop                                                                      
         Runs              │ ╔═ Handover: export ═══════════════════════════════════════ × ═╗                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update                ↯ Actions  ? Help 
-  ◎  │ Back to before update  ⌫ Clear settings          
-  ▣  │ ⌕ Check registries  ✎ Update rules  ▬ Backup     
-  ◈  │ ▯ Compose  + Set secret  ⌫ Delete secret         
-  ◷  │ Restore backup  Open or close  ⬚ Checks  ◿ Files 
-  ▦  │ ◙ Grant  ⬚ Move check  ⇪ Export  Collapse all    
-  ◌  │ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     
- [▤] │  demo-stack                                     ▐
+  ⊞  │ ▯ Log  ✦ Update                ↯ Actions  ? Help 
+  ▭  │ ↶ Back to before update  ⌫ Clear settings        
+  ⌔  │ ⬚ Check registries  ✎ Update rules  ▬ Backup     
+  ▬  │ ▯ Compose  + Set secret  ⌫ Delete secret         
+  ▟  │ Restore backup  Open or close  ⊡ Checks  ▱ Files 
+  ⬘  │ + Grant  ⬚ Move check  ⇪ Export  ⌃ Collapse all  
+  ◍  │ ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back   
+ [➤] │  demo-stack                                     ▐
      │                                                 ▐
      │  mode      automatic                            ▐
      │  state     deployed                             ▐
@@ -39,7 +39,7 @@
      │╰───────────────────────────────────────────────╯▕
      │╭─ Webhooks ────────────────────────────────────╮▕
 ─────││ No webhook receiver is set up. Set it up      │▕
-  ⚙  ││ under Deployment > Webhooks.                  │▕
+  ✲  ││ under Deployment > Webhooks.                  │▕
      │╰───────────────────────────────────────────────╯▕
   »  │╭─ Grants ──────────────────────────────────────╮▕
      ││ A grant applies to the user and to every      │▕

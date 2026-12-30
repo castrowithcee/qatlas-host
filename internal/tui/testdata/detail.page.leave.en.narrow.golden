@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
-  ◎  │  Update rules of a stack                                                 
-  ▣  │                                                                          
-  ◈  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
-  ◷  │  they are.                                                               
-  ▦  │                                                                          
-  ◌  │●M╔═ Discard the changes ════════════════════════════════════ × ═╗       ▐
- [▤] │ m║ ⚠ Discard the changes to this form?                          ║omatic ▐
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  Update rules of a stack                                                 
+  ⌔  │                                                                          
+  ▬  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
+  ▟  │  they are.                                                               
+  ⬘  │                                                                          
+  ◍  │●M╔═ Discard the changes ════════════════════════════════════ × ═╗       ▐
+ [➤] │ m║ ⚠ Discard the changes to this form?                          ║omatic ▐
      │━━║                                                              ║━━━━━━━▐
      │ a║ The changes you made here are lost.                          ║st     ▐
      │ C║                                                              ║       ▕
@@ -16,7 +16,7 @@
      │ Major jump                                                              ▕
      │ direct                                                                ▾ ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                         ▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
   »  │                                                                          
      │● 1 unsaved change                                   [ Discard ]  [ Save ]

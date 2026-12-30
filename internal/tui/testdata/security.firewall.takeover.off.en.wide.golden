@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Security            ││ Firewall: nftables                                                                       │ 
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Security            ││ Firewall: nftables                                                                       │ 
         Assessment        ││ Who leads it: another tool leads it, Qatlas Host only assesses it                        │ 
         SSH               ││ Rules: read                                                                              │ 
         Firewall          ││ Docker uses: Docker is not installed                                                     │ 
@@ -10,11 +10,11 @@
           Blocked addres… │ ╔═ Change the host ════════════════════════════════════════ × ═╗ close ports. You can still 
         Unusual activity  │ ║ ⚠ Take over the firewall from nftables, step 2 of 2: turn    ║file.                       
         First setup       │╭║   nftables off?                                              ║────────────────────── 1 ─╮ 
-  ▸ ◈ Backups             ││║                                                              ║                          │ 
-  ▸ ◷ Monitoring          │╰║ Runs with sudo, goes into the journal and can be undone.     ║──────────────────────────╯ 
-  ▸ ▦ Software            │ ║ Step 1 is done: ufw is on next to nftables. Open another     ║                            
-  ▸ ◌ Network             │ ║ terminal now and check that you can still log in.            ║                            
-  ▸ ▤ Deployment          │ ║ Qatlas Host deletes the rules of nftables for incoming       ║                            
+  ▸ ▬ Backups             ││║                                                              ║                          │ 
+  ▸ ▟ Monitoring          │╰║ Runs with sudo, goes into the journal and can be undone.     ║──────────────────────────╯ 
+  ▸ ⬘ Software            │ ║ Step 1 is done: ufw is on next to nftables. Open another     ║                            
+  ▸ ◍ Network             │ ║ terminal now and check that you can still log in.            ║                            
+  ▸ ➤ Deployment          │ ║ Qatlas Host deletes the rules of nftables for incoming       ║                            
                           │ ║ connections and keeps its services from loading them at the  ║                            
                           │ ║ next start. From then on ufw alone decides which connections ║                            
                           │ ║ come in. Answer no to keep both firewalls on. Step 2 then    ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

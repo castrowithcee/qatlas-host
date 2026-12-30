@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ► Start  ⇄ Restart  Öffnen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden    ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │ ⇤ Zurück                                                                                    
+  ▸ ⊞ Übersicht           │ ► Start  ⇄ Restart  Öffnen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden    ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ⇤ Zurück                                                                                    
         Benutzer          │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                          
         Gruppen           │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Ordner            │> demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job                
@@ -12,12 +12,12 @@
         Leitstellen       │                                                                                             
        [Dienste]          │                                                                                             
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

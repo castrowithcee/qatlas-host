@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │  demo-stack                                     ▐
-  ▣  │                                                 ▐
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  demo-stack                                     ▐
+  ⌔  │                                                 ▐
   ╔═ Backup einspielen ══════════════════════════ × ═╗ ▐
   ║ ⚠ Das Backup 20261023T031000Z-4567cdef des       ║ ▐
   ║   Stacks demo-stack einspielen?                  ║ ▐
@@ -16,7 +16,7 @@
   ║                                                  ║│▕
   ║                 > Abbrechen <  [!Ja, ausführen ] ║╯▕
 ──╚══════════════════════════════════════════════════╝╮▕
-  ⚙  ││ APP_VERSION  1.4.2 -> 1.5.0                   │▕
+  ✲  ││ APP_VERSION  1.4.2 -> 1.5.0                   │▕
      ││   Quelle example/app                          │▕
   »  ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
      ││     Adds a dark theme.                        │▕

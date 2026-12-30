@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ⌕ Search  Log  ► Follow  ‣ Wrap lines  ◷ Timestamps  ≣ Menu  ↻ Reload     ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│ ✕ Quit  ⇤ Close                                                                             
-  ▸ ▣ Security           ▐│  Commit and roll out                                            finished: 1 succeeded, 2 not
-  ▸ ◈ Backups            ▐│                                                                                             
-  ▸ ◷ Monitoring         ▐│  STACK        RESULT       REASON                                                           
-  ▸ ▦ Software           ▐│  ───────────────────────────────────────────────────────                                    
-  ▸ ◌ Network            ▐│  demo-stack   succeeded                                                                    ▐
-  ▾ ▤ Deployment         ▐│> mail-relay   rolled back  the container exited                                            ▐
+  ▸ ⊞ Overview           ▐│ ⌕ Search  Log  ► Follow  ‣ Wrap lines  ◷ Timestamps  ≣ Menu  ↻ Reload     ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ✕ Quit  ⇤ Close                                                                             
+  ▸ ⌔ Security           ▐│  Commit and roll out                                            finished: 1 succeeded, 2 not
+  ▸ ▬ Backups            ▐│                                                                                             
+  ▸ ▟ Monitoring         ▐│  STACK        RESULT       REASON                                                           
+  ▸ ⬘ Software           ▐│  ───────────────────────────────────────────────────────                                    
+  ▸ ◍ Network            ▐│  demo-stack   succeeded                                                                    ▐
+  ▾ ➤ Deployment         ▐│> mail-relay   rolled back  the container exited                                            ▐
         Stacks           ▐│  shop         not started  changed since it was selected                                   ▕
        [Changes]         ▐│╭─ mail-relay ──────────────────────────────────────────────────────────────── rolled back ─╮
         Runs             ▐││ /srv/stacks-example                                                                       │
@@ -18,7 +18,7 @@
         Notifications    ▕│  Log of run 20261031T100100Z-mail-relay                                                     
         Webhooks         ▕│  step   run mail-relay at 222222222222 (commit)                                             
 ──────────────────────────│  result rolled-back                                                                         
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │[ Following ]  [ Search ]  [ Wrap lines off ]  [ Timestamps off ]              lines 1-2 of 2
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                       ⠋ Run web-shop 19:00:30  ● Commit 3 changes: failed  ● uncommitted

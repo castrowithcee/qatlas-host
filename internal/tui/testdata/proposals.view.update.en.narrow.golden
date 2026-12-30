@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
-  ◎  │  update to a version                                              p-0030▐
-  ▣  │                                                                         ▐
-  ◈  │  why proposed: The new major version fixes the export we need.          ▐
-  ◷  │                                                                         ▐
-  ▦  │  from       ana (1001)                                                  ▐
-  ◌  │  submitted  10-30 18:00                                                 ▐
- [▤] │  expires    11-13 18:00                                                 ▐
+  ⊞  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
+  ▭  │  update to a version                                              p-0030▐
+  ⌔  │                                                                         ▐
+  ▬  │  why proposed: The new major version fixes the export we need.          ▐
+  ▟  │                                                                         ▐
+  ⬘  │  from       ana (1001)                                                  ▐
+  ◍  │  submitted  10-30 18:00                                                 ▐
+ [➤] │  expires    11-13 18:00                                                 ▐
      │  state      open                                                        ▐
      │                                                                         ▐
      │  Proposed                                                               ▐
@@ -16,7 +16,7 @@
      │    move: 1.4.0 -> 2.1.0                                                 ▐
      │                                                                         ▐
 ─────│  Effect if applied now                                                  ▕
-  ⚙  │    !! This version is above the ceiling of the stack. The update rules  ▕
+  ✲  │    !! This version is above the ceiling of the stack. The update rules  ▕
      │    would not take it on their own.                                      ▕
   »  │    !! Qatlas Host does not detect changes in how the app is built or    ▕
      │    configured, such as new settings, renamed volumes or a changed       ▕

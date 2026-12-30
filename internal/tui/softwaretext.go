@@ -100,10 +100,10 @@ func softwareEnglish() map[kittui.TextID]string {
 
 func recipeActEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyRcpInstall:    "install",
-		textKeyRcpTakeOver:   "take over",
-		textKeyRcpConfigure:  "settings",
-		textKeyRcpRemove:     "remove",
+		textKeyRcpInstall:    "Install",
+		textKeyRcpTakeOver:   "Take over",
+		textKeyRcpConfigure:  "Settings",
+		textKeyRcpRemove:     "Remove",
 		textAskRcpInstall:    "Install %s?",
 		textAskRcpTakeOver:   "Hand %s to Qatlas Host?",
 		textAskRcpConfigure:  "Apply the new settings of %s?",
@@ -165,10 +165,10 @@ func softwareGerman() map[kittui.TextID]string {
 
 func recipeActGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyRcpInstall:    "installieren",
-		textKeyRcpTakeOver:   "übernehmen",
+		textKeyRcpInstall:    "Installieren",
+		textKeyRcpTakeOver:   "Übernehmen",
 		textKeyRcpConfigure:  "Einstellungen",
-		textKeyRcpRemove:     "entfernen",
+		textKeyRcpRemove:     "Entfernen",
 		textAskRcpInstall:    "%s installieren?",
 		textAskRcpTakeOver:   "%s an Qatlas Host übergeben?",
 		textAskRcpConfigure:  "Die neuen Einstellungen von %s anwenden?",

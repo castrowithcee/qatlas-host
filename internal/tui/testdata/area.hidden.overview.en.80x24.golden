@@ -1,12 +1,12 @@
 ◆ Qatlas Host   Overview › Overview                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
- [◉] │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
-  ◎  │  Host ───────────────────────────────────────────────────────────────────
-  ▣  │> Host service  -                                                         
-  ◈  │  Proposals     -                                                         
-  ◷  │  Monitoring ─────────────────────────────────────────────────────────────
-  ▦  │  The load of the host cannot be read.                                    
-  ◌  │                                                                          
+ [⊞] │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
+  ▭  │  Host ───────────────────────────────────────────────────────────────────
+  ⌔  │> Host service  -                                                         
+  ▬  │  Proposals     -                                                         
+  ▟  │  Monitoring ─────────────────────────────────────────────────────────────
+  ⬘  │  The load of the host cannot be read.                                    
+  ◍  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +18,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

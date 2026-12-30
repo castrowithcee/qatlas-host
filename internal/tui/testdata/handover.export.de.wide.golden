@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Weiter                                                   ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  ⚠ Den Stack shop für den Host host-b exportieren? Lies unten die ganze Wirkung.            
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Der Stack steht ab dem Export still, bis er auf dem anderen Host läuft oder die Übergabe   
-  ▸ ◷ Überwachung         │  endet. Alles von ihm kommt ins Archiv, mit Secrets und Daten. Vergleiche zuerst den        
-  ▸ ▦ Software            │  Fingerabdruck des Schlüssels.                                                              
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │  Fingerabdruck des Schlüssels des anderen Hosts                                             
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Weiter                                                   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Den Stack shop für den Host host-b exportieren? Lies unten die ganze Wirkung.            
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Der Stack steht ab dem Export still, bis er auf dem anderen Host läuft oder die Übergabe   
+  ▸ ▟ Überwachung         │  endet. Alles von ihm kommt ins Archiv, mit Secrets und Daten. Vergleiche zuerst den        
+  ▸ ⬘ Software            │  Fingerabdruck des Schlüssels.                                                              
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │  Fingerabdruck des Schlüssels des anderen Hosts                                             
         Stacks            │    SHA256:0+6sm3NzeI16bF9PQEwZWeY3EnfjzschH/5z5dwwfXI                                       
         Änderungen        │    Vergleiche ihn mit dem Fingerabdruck, den der andere Host zeigt. Weichen sie ab, lehne   
         Läufe             │    den Vorschlag ab: Das Archiv wäre für einen anderen Host.                                
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

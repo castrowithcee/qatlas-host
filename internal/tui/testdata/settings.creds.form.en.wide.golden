@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ⇤ Discard                                                                 ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│  Set a credential                                                                           
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Credential                                                                                   
-  ▸ ◷ Monitoring         ▐│ registry login                                                                           ▾  
-  ▸ ▦ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network            ▐│Registry host                                                                                
-  ▾ ▤ Deployment         ▐│ Registry.Example.test:5000                                                                  
+  ▸ ⊞ Overview           ▐│ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Set a credential                                                                           
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Credential                                                                                   
+  ▸ ▟ Monitoring         ▐│ registry login                                                                           ▾  
+  ▸ ⬘ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network            ▐│Registry host                                                                                
+  ▾ ➤ Deployment         ▐│ Registry.Example.test:5000                                                                  
         Stacks           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
         Changes          ▐│Registry user                                                                                
         Runs             ▐│ alice                                                                                       
@@ -18,7 +18,7 @@
         Notifications    ▕│hidden: the registry token, or the GitHub token                                              
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

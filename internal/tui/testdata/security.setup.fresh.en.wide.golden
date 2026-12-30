@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Create administrator  ▯ Setup file  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back      ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Security            ││ Administrator with SSH key: open                                                         │ 
+  ▸ ⊞ Overview            │ Create administrator  ▯ Setup file  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back      ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Security            ││ Administrator with SSH key: open                                                         │ 
         Assessment        ││ Login with the key tested: open                                                          │ 
         SSH               ││ SSH: keys only, no login as root: open                                                   │ 
         Firewall          ││ Password of root locked: open                                                            │ 
@@ -10,11 +10,11 @@
           Blocked addres… │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
         Unusual activity  │                                                                                             
        [First setup]      │  Next step                                                                                  
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  Create the administrator you work as from now on: a user with sudo, a password and your    
-  ▸ ▦ Software            │  SSH key. Leave the password empty and Qatlas Host makes a random one, which it shows once. 
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │  Afterwards you log in as this user with your key in a new session to test it.              
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  Create the administrator you work as from now on: a user with sudo, a password and your    
+  ▸ ⬘ Software            │  SSH key. Leave the password empty and Qatlas Host makes a random one, which it shows once. 
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │  Afterwards you log in as this user with your key in a new session to test it.              
                           │                                                                                             
                           │  Or press p and paste a setup file: Qatlas Host checks it, shows what it does and runs all  
                           │  of it after one confirmation, as far as this login can.                                    
@@ -26,7 +26,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

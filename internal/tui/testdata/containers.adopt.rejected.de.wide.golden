@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Schließen                                                             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Das Projekt legacy-blog kann nicht übernommen werden.                                      
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Es wurde nichts geändert.                                                                  
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │    Ordner: /srv/demo-foreign                                                                
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │  Fremdes Projekt                                                                            
+  ▸ ⊞ Übersicht           │ ⊗ Schließen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Das Projekt legacy-blog kann nicht übernommen werden.                                      
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Es wurde nichts geändert.                                                                  
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │    Ordner: /srv/demo-foreign                                                                
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │  Fremdes Projekt                                                                            
         Stacks            │    Projekt: legacy-blog                                                                     
         Änderungen        │    Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml                                 
         Läufe             │    Env-Dateien (Labels): /srv/elsewhere/blog.env                                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

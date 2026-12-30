@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│ ╔═ Create data directories ════════════════════════════════ × ═╗                            
-  ▸ ▣ Security           ▐│ ║ ⚠ Create the missing data directories of the stack demo-     ║                            
-  ▸ ◈ Backups            ▐│ ║   stack and deploy it?                                       ║                            
-  ▸ ◷ Monitoring         ▐│ ║                                                              ║                            
-  ▸ ▦ Software           ▐│ ║ Only the directories below are created, with this owner and  ║                            
-  ▸ ◌ Network            ▐│ ║ mode. Existing directories stay as they are. Then a run of   ║                            
-  ▾ ▤ Deployment         ▐│O║ the stack is started.                                        ║                            
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ╔═ Create data directories ════════════════════════════════ × ═╗                            
+  ▸ ⌔ Security           ▐│ ║ ⚠ Create the missing data directories of the stack demo-     ║                            
+  ▸ ▬ Backups            ▐│ ║   stack and deploy it?                                       ║                            
+  ▸ ▟ Monitoring         ▐│ ║                                                              ║                            
+  ▸ ⬘ Software           ▐│ ║ Only the directories below are created, with this owner and  ║                            
+  ▸ ◍ Network            ▐│ ║ mode. Existing directories stay as they are. Then a run of   ║                            
+  ▾ ➤ Deployment         ▐│O║ the stack is started.                                        ║                            
         Stacks           ▐│ ║ stack folder: /srv/stacks/demo-stack                         ║                            
          [Overview]      ▐│━║ owner: 1000:1000                                             ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Update rules   ▐│U║ mode: 0750                                                   ║                            
@@ -18,7 +18,7 @@
         Runs             ▕│ ║                                                              ║                            
         Containers       ▕│ ║                               > Cancel <  [ Yes, with sudo ] ║                            
 ──────────────────────────│ ╚══════════════════════════════════════════════════════════════╝                            
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

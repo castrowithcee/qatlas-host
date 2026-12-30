@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ New stacks wait for your decision.       │
-  ◈  ││     300 new stacks are held back since Fri     │
-  ◷  ││     2026-10-30 14:00, none of them runs. Over  │
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │╭────────────────────────────────────────────────╮
+  ⌔  ││   ▾ ⚠ New stacks wait for your decision.       │
+  ▬  ││     300 new stacks are held back since Fri     │
+  ▟  ││     2026-10-30 14:00, none of them runs. Over  │
   ╔═ Let new stacks start ═══════════════════════ × ═╗ │
   ║ ⚠ Let 2 new stacks in past the limit?            ║─╯
  [║                                                  ║  
@@ -18,7 +18,7 @@
   ║                       > Cancel <  [ Yes, do it ] ║…▕
   ╚══════════════════════════════════════════════════╝…▕
 ─────│  [x] new-003  apps/new-003  cannot start: name …▕
-  ⚙  │> [x] new-004  apps/new-004  starts              ▕
+  ✲  │> [x] new-004  apps/new-004  starts              ▕
      │  [ ] new-005  apps/new-005  starts              ▕
   »  │  [ ] new-006  apps/new-006  starts              ▕
      │  [ ] new-007  apps/new-007  starts              ▕

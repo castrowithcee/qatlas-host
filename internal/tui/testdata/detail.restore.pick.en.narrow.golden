@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Choose  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
-  ◎  │ ✕ Quit  ⇤ Back                                   
-  ▣  │  Restore a backup                                
-  ◈  │                                                  
-  ◷  │  BACKUP                     CREATED      SIZE    
-  ▦  │  ─────────────────────────────────────────────── 
-  ◌  │> 20261023T031000Z-4567cdef  10-23 03:10  11.0 M… 
- [▤] │                                                  
+  ⊞  │ Choose  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                   
+  ⌔  │  Restore a backup                                
+  ▬  │                                                  
+  ▟  │  BACKUP                     CREATED      SIZE    
+  ⬘  │  ─────────────────────────────────────────────── 
+  ◍  │> 20261023T031000Z-4567cdef  10-23 03:10  11.0 M… 
+ [➤] │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

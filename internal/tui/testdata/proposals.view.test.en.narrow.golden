@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
-  ◎  │  channel test                                                     p-0031 
-  ▣  │                                                                          
-  ◈  │  from       ana (1001)                                                   
-  ◷  │  submitted  10-30 14:00                                                  
-  ▦  │  expires    11-13 14:00                                                  
-  ◌  │  state      open                                                         
- [▤] │                                                                          
+  ⊞  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
+  ▭  │  channel test                                                     p-0031 
+  ⌔  │                                                                          
+  ▬  │  from       ana (1001)                                                   
+  ▟  │  submitted  10-30 14:00                                                  
+  ⬘  │  expires    11-13 14:00                                                  
+  ◍  │  state      open                                                         
+ [➤] │                                                                          
      │  Proposed                                                                
      │    channel: ops                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │    and without retries. Target: mail to ops@example.test through         
      │    mail.example.test. The message leaves this host. Nothing else         
 ─────│    changes.                                                              
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

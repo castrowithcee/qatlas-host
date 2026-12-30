@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │          STACK                    VERSION  VERFÜG
-  ▣  │          ─────────────────────────────────────── 
-  ◈  │> ▾ [ ] ■ /srv/stacks-example (6)  Klon         … 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │          STACK                    VERSION  VERFÜG
+  ⌔  │          ─────────────────────────────────────── 
+  ▬  │> ▾ [ ] ■ /srv/stacks-example (6)  Klon         … 
   ╔═ Stack-Ordner ═══════════════════════════════ × ═╗… 
   ║ ⚠ Den Stack-Ordner /srv/stacks-example lösen?    ║… 
   ║                                                  ║… 
@@ -16,7 +16,7 @@
   ║                                                  ║  
   ║                  > Abbrechen <  [ Ja, mit sudo ] ║  
 ──╚══════════════════════════════════════════════════╝  
-  ⚙  │╭─ /srv/stacks-example ──────────────────────────╮
+  ✲  │╭─ /srv/stacks-example ──────────────────────────╮
      ││ Adresse: ssh://git.example.test/ops/stacks.git │
   »  ││ letzter Abruf: Fr 2026-10-30 14:30             │
      │╰────────────────────────────────────────────────╯

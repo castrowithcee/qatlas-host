@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Open the vault of the old server                                                           
-  ▸ ▣ Security            │                                                                                             
-  ▾ ◈ Backups             │The vault comes back locked with its old passphrase. Qatlas Host hands it to the command     
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Open the vault of the old server                                                           
+  ▸ ⌔ Security            │                                                                                             
+  ▾ ▬ Backups             │The vault comes back locked with its old passphrase. Qatlas Host hands it to the command     
         Targets           │only and never keeps it.                                                                     
         Regular backup    │                                                                                             
        [Restore a host]   │Open with                                                                                    
-  ▸ ◷ Monitoring          │ passphrase                                                                               ▾  
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network             │the recovery key is the one you saved when the vault was made                                
-  ▸ ▤ Deployment          │Passphrase or key                                                                            
+  ▸ ▟ Monitoring          │ passphrase                                                                               ▾  
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network             │the recovery key is the one you saved when the vault was made                                
+  ▸ ➤ Deployment          │Passphrase or key                                                                            
                           │ empty                                                                                       
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

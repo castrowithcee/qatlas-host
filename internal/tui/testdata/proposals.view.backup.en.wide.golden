@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                     ↯ Actions  ? Help 
-  ▸ ◎ Host                │  stack backup                                                                        p-0030 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  why proposed: before the release                                                           
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │  from       ana (1001)                                                                      
-  ▸ ◌ Network             │  submitted  10-30 15:00                                                                     
-  ▾ ▤ Deployment          │  expires    11-13 15:00                                                                     
+  ▸ ⊞ Overview            │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                     ↯ Actions  ? Help 
+  ▸ ▭ Host                │  stack backup                                                                        p-0030 
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  why proposed: before the release                                                           
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │  from       ana (1001)                                                                      
+  ▸ ◍ Network             │  submitted  10-30 15:00                                                                     
+  ▾ ➤ Deployment          │  expires    11-13 15:00                                                                     
         Stacks            │  state      open                                                                            
         Changes           │                                                                                             
         Runs              │  Proposed                                                                                   
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,7 +1,7 @@
 [90m◆ Qatlas Host  v1.2.3                                                                                                   [m
 [90m──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────[m
-[90m  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe [m
-[90m  ▾ ◎ Host                │  Wurzel / etc                                                                               [m
+[90m  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe [m
+[90m  ▾ ▭ Host                │  Wurzel / etc                                                                               [m
 [90m        Benutzer          │╭───────────────────────────────────────────────────────────────────────────────────────────╮[m
 [90m        Gruppen           ││ ⌕ hosts                                                                                   │[m
 [90m        Ordner            │╰───────────────────────────────────────────────────────────────────────────────────────────╯[m
@@ -12,12 +12,12 @@
 [90m        Leitstellen       │                                                                                             [m
 [90m        Dienste           │                                                                                             [m
 [90m        Profile           │                                                                                             [m
-[90m  ▸ ▣ Sicherheit          │ [m[34m╭─[m[1m Host ändern [m[34m────────────────────────────────────────────[m[90m × [m[34m─╮[m[90m                            [m
-[90m  ▸ ◈ Backups             │ [m[34m│[m [1;33m⚠[m [1mDie bearbeitete Datei /etc/hosts an ihrem Ort[m              [34m│[m[90m                            [m
-[90m  ▸ ◷ Überwachung         │ [m[34m│[m   [1mzurückschreiben.[m                                           [34m│[m[90m                            [m
-[90m  ▸ ▦ Software            │ [m[34m│[m                                                              [34m│[m[90m                            [m
-[90m  ▸ ◌ Netzwerk            │ [m[34m│[m [1;33mDas ist ein Systempfad: Eine falsche Datei hier kann Dienste[m [34m│[m[90m                            [m
-[90m  ▸ ▤ Deployment          │ [m[34m│[m [1;33manhalten oder den Start des Hosts verhindern. Läuft mit[m      [34m│[m[90m                            [m
+[90m  ▸ ⌔ Sicherheit          │ [m[34m╭─[m[1m Host ändern [m[34m────────────────────────────────────────────[m[90m × [m[34m─╮[m[90m                            [m
+[90m  ▸ ▬ Backups             │ [m[34m│[m [1;33m⚠[m [1mDie bearbeitete Datei /etc/hosts an ihrem Ort[m              [34m│[m[90m                            [m
+[90m  ▸ ▟ Überwachung         │ [m[34m│[m   [1mzurückschreiben.[m                                           [34m│[m[90m                            [m
+[90m  ▸ ⬘ Software            │ [m[34m│[m                                                              [34m│[m[90m                            [m
+[90m  ▸ ◍ Netzwerk            │ [m[34m│[m [1;33mDas ist ein Systempfad: Eine falsche Datei hier kann Dienste[m [34m│[m[90m                            [m
+[90m  ▸ ➤ Deployment          │ [m[34m│[m [1;33manhalten oder den Start des Hosts verhindern. Läuft mit[m      [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m [1;33msudo, steht im Journal und lässt sich rückgängig machen.[m     [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m [90m$ [m[90m[builtin] file-write /etc/hosts < <content>[m                [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m                                                              [34m│[m[90m                            [m
@@ -34,7 +34,7 @@
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m
 [90m──────────────────────────│                                                                                             [m
-[90m    ⚙ Einstellungen       │                                                                                             [m
+[90m    ✲ Einstellungen       │                                                                                             [m
 [90m  « Einklappen            │                                                                                             [m
 [90m──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────[m
 [90m                                                                                                    ⠋ Lauf web-shop 0:42[m

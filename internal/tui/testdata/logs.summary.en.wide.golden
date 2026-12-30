@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ▿ Filter  Entries  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Errors: 2, warnings: 1, from 2026-03-01 10:00 to 2026-03-02 10:00, grouped by service.     
-  ▸ ▣ Security            │  enter shows all entries of the marked service.                                             
-  ▸ ◈ Backups             │  Read with: sudo qhost logs --output json                                                   
-  ▾ ◷ Monitoring          │                                                                                             
+  ▸ ⊞ Overview            │ ▿ Filter  Entries  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Errors: 2, warnings: 1, from 2026-03-01 10:00 to 2026-03-02 10:00, grouped by service.     
+  ▸ ⌔ Security            │  enter shows all entries of the marked service.                                             
+  ▸ ▬ Backups             │  Read with: sudo qhost logs --output json                                                   
+  ▾ ▟ Monitoring          │                                                                                             
         Usage             │  SERVICE               ERRORS  WARNINGS  LAST              MEANING                          
        [Logs]             │  ──────────────────────────────────────────────────────────────────────────                 
         Alerts            │> demo-failing.service       2         0  2026-03-02 09:00  A service failed                 
-  ▸ ▦ Software            │  demo-tool                  0         1  2026-03-01 12:00  -                                
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⬘ Software            │  demo-tool                  0         1  2026-03-01 12:00  -                                
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           ││ tells how: exit-code (the program quit with an error), signal (it was killed), timeout    │
                           ││ (it did not answer in time) or start-limit-hit (it failed repeatedly and systemd stopped  │
 ──────────────────────────││ retrying). Read the log of the service for the cause with `journalctl -u <service>`, and  │
-    ⚙ Settings            ││ see `systemctl status <service>`.                                                         │
+    ✲ Settings            ││ see `systemctl status <service>`.                                                         │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

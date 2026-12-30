@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Install or set up a recipe                                                                 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Installs a software recipe or sets up the one on the host. Recipes marked as direct run      
-  ▸ ◷ Monitoring          │without an approval, every other one becomes a proposal.                                     
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │Recipe                                                                                       
-  ▸ ▤ Deployment          │ borg (direct)                                                                            ▾  
-    ⌖[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Install or set up a recipe                                                                 
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Installs a software recipe or sets up the one on the host. Recipes marked as direct run      
+  ▸ ▟ Monitoring          │without an approval, every other one becomes a proposal.                                     
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │Recipe                                                                                       
+  ▸ ➤ Deployment          │ borg (direct)                                                                            ▾  
+    ⊜[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Only recipes that can be installed or set up from here are offered.                          
                           │Action                                                                                       
                           │ install                                                                                  ▾  
@@ -38,7 +38,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

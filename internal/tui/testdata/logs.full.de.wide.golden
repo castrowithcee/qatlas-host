@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▿ Filter  ⇥ Nächste Seite  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇤ Zusammenfassung                                                                           
-  ▸ ▣ Sicherheit          │  Seite 1 von 2, 2 Einträge passen. Dienst: demo-failing.service, Schwere: alle, seit: 24h,  
-  ▸ ◈ Backups             │  bis: jetzt, Text: -.                                                                       
-  ▾ ◷ Überwachung         │  Gelesen mit: sudo qhost logs --full --service=demo-failing.service --page=1 --page-size=100
+  ▸ ⊞ Übersicht           │ ▿ Filter  ⇥ Nächste Seite  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zusammenfassung                                                                           
+  ▸ ⌔ Sicherheit          │  Seite 1 von 2, 2 Einträge passen. Dienst: demo-failing.service, Schwere: alle, seit: 24h,  
+  ▸ ▬ Backups             │  bis: jetzt, Text: -.                                                                       
+  ▾ ▟ Überwachung         │  Gelesen mit: sudo qhost logs --full --service=demo-failing.service --page=1 --page-size=100
         Auslastung        │  --output json                                                                              
        [Logs]             │                                                                                             
         Alarme            │  ZEIT                 STUFE   DIENST                MELDUNG                                 
-  ▸ ▦ Software            │  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Netzwerk            │> 2026-03-02 09:00:00  Fehler  demo-failing.service  demo-failing.service: Failed with resu… 
-  ▸ ▤ Deployment          │  2026-03-02 08:00:00  Fehler  demo-failing.service  demo-failing.service: Main process exi… 
+  ▸ ⬘ Software            │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Netzwerk            │> 2026-03-02 09:00:00  Fehler  demo-failing.service  demo-failing.service: Failed with resu… 
+  ▸ ➤ Deployment          │  2026-03-02 08:00:00  Fehler  demo-failing.service  demo-failing.service: Main process exi… 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           ││ Ergebnis in der Meldung sagt, wie: exit-code (das Programm brach mit Fehler ab), signal   │
                           ││ (es wurde beendet), timeout (es antwortete nicht rechtzeitig) oder start-limit-hit (es    │
 ──────────────────────────││ scheiterte wiederholt, und systemd versucht es nicht mehr). Die Ursache steht im Log des  │
-    ⚙ Einstellungen       ││ Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status <Dienst>`.                     │
+    ✲ Einstellungen       ││ Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status <Dienst>`.                     │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

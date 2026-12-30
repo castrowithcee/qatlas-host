@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Details  ↻ Reload  ⌕ Search    ↯ Actions  ? Help 
-  ◎  │ ✧ Clean up  ⇤ Close                              
-  ▣  │Settings                                        × 
-  ◈  │╭───────────────────────────────────────────────╮ 
-  ◷  ││ ⌕ Search…                                     │ 
-  ▦  │╰───────────────────────────────────────────────╯ 
-  ◌  │  ‹+1 General Schedule Host channels(Storage)Areas
- [▤] │                                                  
+  ⊞  │ Details  ↻ Reload  ⌕ Search    ↯ Actions  ? Help 
+  ▭  │ ⌦ Clean up  ⇤ Close                              
+  ⌔  │Settings                                        × 
+  ▬  │╭───────────────────────────────────────────────╮ 
+  ▟  ││ ⌕ Search…                                     │ 
+  ⬘  │╰───────────────────────────────────────────────╯ 
+  ◍  │  ‹+1 General Schedule Host channels(Storage)Areas
+ [➤] │                                                  
      │[ Clean up ]                                      
      │                                                  
      │╭────────────────────────────────────────────────╮
@@ -16,7 +16,7 @@
      │      NAME              SIZE  RETENTION           
      │      ─────────────────────────────────           
 ─────│  ▾ Host                                          
-  ⚙  │>     Usage history  1.0 KiB  none                
+  ✲  │>     Usage history  1.0 KiB  none                
      │                                                  
   »  │                                                  
      │                                                  

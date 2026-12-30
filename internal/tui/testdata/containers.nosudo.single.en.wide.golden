@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ▯ Log  ► Start  + Adopt  Details  ⌕ Search  ▮ Stop  ⇄ Restart             ↯ Actions  ? Help 
-  ▸ ◎ Host                │ Adopt several  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
-  ▸ ▣ Security            │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
-  ▸ ◈ Backups             │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◷ Monitoring          │  ▾ ■ foreign project legacy-blog (2)                                                        
-  ▸ ▦ Software            │>     legacy-blog-db-1   stopped     example.invalid…  -       0         -                   
-  ▸ ◌ Network             │      legacy-blog-web-1  ok          example.invalid…  5d1h    0         -                   
-  ▾ ▤ Deployment          │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
+  ▸ ⊞ Overview            │ ▯ Log  ► Start  + Adopt  Details  ⌕ Search  ▮ Stop  ⇄ Restart             ↯ Actions  ? Help 
+  ▸ ▭ Host                │ Adopt several  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
+  ▸ ⌔ Security            │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
+  ▸ ▬ Backups             │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Monitoring          │  ▾ ■ foreign project legacy-blog (2)                                                        
+  ▸ ⬘ Software            │>     legacy-blog-db-1   stopped     example.invalid…  -       0         -                   
+  ▸ ◍ Network             │      legacy-blog-web-1  ok          example.invalid…  5d1h    0         -                   
+  ▾ ➤ Deployment          │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
         Stacks            │      wiki-app-1         restarting  example.invalid…  -       14        -                   
         Changes           │  ▾ ■ own stack demo-stack (2)                                                               
         Runs              │      demo-stack-app-1   ok          example.invalid…  3h2m    0         0                   
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │  Engines without a deploy service are shown only with sudo.                                 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

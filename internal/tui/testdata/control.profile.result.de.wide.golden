@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Ergebnis für web-host-traefik                                                              
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Hosts mit dem Vorschlag: 1 von 3.                                                          
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │    web.example.org: hat den Vorschlag hp-7                                                  
-  ▸ ◌ Netzwerk            │    spare.example.org: unklar                                                                
-  ▸ ▤ Deployment          │      Es kam keine gültige Antwort zurück. Die Anfrage kann angekommen sein.                 
-    ⌖[Leitstelle]         │      Nächster Schritt: Sieh in der Liste nach, ob der Vorschlag dort steht, bevor du ihn    
+  ▸ ⊞ Übersicht           │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Ergebnis für web-host-traefik                                                              
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Hosts mit dem Vorschlag: 1 von 3.                                                          
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │    web.example.org: hat den Vorschlag hp-7                                                  
+  ▸ ◍ Netzwerk            │    spare.example.org: unklar                                                                
+  ▸ ➤ Deployment          │      Es kam keine gültige Antwort zurück. Die Anfrage kann angekommen sein.                 
+    ⊜[Leitstelle]         │      Nächster Schritt: Sieh in der Liste nach, ob der Vorschlag dort steht, bevor du ihn    
                           │      noch einmal sendest. Er wird nie von selbst wiederholt.                                
                           │    far.example.org: abgewiesen                                                              
                           │      Der Host hat abgelehnt: an unknown recipe                                              
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

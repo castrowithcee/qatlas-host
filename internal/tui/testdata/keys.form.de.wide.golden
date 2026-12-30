@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Backup eines Stacks                                                                        
-  ▸ ▣ Sicherheit    ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗                    
-  ▸ ◈ Backups       ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║n bleiben           
-  ▸ ◷ Überwachung   ║ ┃ ⌕ _Suchen…                                                               ┃ ║                    
-  ▸ ▦ Software      ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║                    
-  ▸ ◌ Netzwerk      ║                                                                              ║                    
-  ▾ ▤ Deployment    ║ Dieser Bildschirm                                                            ║                 ▾  
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Backup eines Stacks                                                                        
+  ▸ ⌔ Sicherheit    ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗                    
+  ▸ ▬ Backups       ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║n bleiben           
+  ▸ ▟ Überwachung   ║ ┃ ⌕ _Suchen…                                                               ┃ ║                    
+  ▸ ⬘ Software      ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║                    
+  ▸ ◍ Netzwerk      ║                                                                              ║                    
+  ▾ ➤ Deployment    ║ Dieser Bildschirm                                                            ║                 ▾  
         Stacks      ║ >   Öffnen oder bestä…  Öffnet die Auswahl des Feldes oder             enter ║━━━━━━━━━━━━━━━━━━━ 
           Übersicht ║ >                       übernimmt den markierten Eintrag.                    ║isten unten bleiben 
-          Update-Reg║     Nächstes Feld       Wechselt zum nächsten Feld des                   tab ║                    
+          Update-Reg║   ⇥ Nächstes Feld       Wechselt zum nächsten Feld des                   tab ║                    
          [Backup]   ║                         Formulars.                                           ║                    
           Compose   ║     Voriges Feld        Wechselt zum vorigen Feld des              shift+tab ║                    
           Prüfung   ║                         Formulars.                                           ║─────────────────── 
@@ -41,7 +41,7 @@
                     ║ enter ausführen  esc/ctrl+space Schließen                                    ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

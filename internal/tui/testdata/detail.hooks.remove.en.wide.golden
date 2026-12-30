@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │  demo-stack                                                                                ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │  mode      automatic, webhook                                                              ▐
-  ▸ ◷ Monitoring          │  state     deployed                                                                        ▐
-  ▸ ▦ Software            │  findings  1 warning                                                                       ▐
-  ▸ ◌ Network             │                                                                                            ▐
-  ▾ ▤ Deployment          │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  demo-stack                                                                                ▐
+  ▸ ⌔ Security            │                                                                                            ▐
+  ▸ ▬ Backups             │  mode      automatic, webhook                                                              ▐
+  ▸ ▟ Monitoring          │  state     deployed                                                                        ▐
+  ▸ ⬘ Software            │  findings  1 warning                                                                       ▐
+  ▸ ◍ Network             │                                                                                            ▐
+  ▾ ➤ Deployment          │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
         Stacks            ││ APP_VERSION  example/app                                                                 │▐
          [Overview]       ││   1.4.2 -> 1.5.0  update available                                                       │▐
           Update rules    │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
@@ -58,7 +58,7 @@
                           ││ Update  works, automatic                                                                 │▕
                           ││   the maintenance window updates APP_VERSION by itself                                   │▕
 ──────────────────────────││ Rollback with data  works                                                                │▕
-    ⚙ Settings            ││   a failed run goes back to the previous commit and restores the backup it made before   │▕
+    ✲ Settings            ││   a failed run goes back to the previous commit and restores the backup it made before   │▕
   « Collapse              ││   the change                                                                             │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

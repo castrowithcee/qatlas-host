@@ -1,14 +1,14 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                          ↯ Actions  ? Help 
+  ▾ ⊞ Overview            │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                          ↯ Actions  ? Help 
        [Overview]         │  Host ──────────────────────────────────────────────────────────────────────────────────────
         Proposals         │> Host service  -                                                                            
-  ▸ ◎ Host                │  Proposals     -                                                                            
-  ▸ ▣ Security            │  Monitoring ────────────────────────────────────────────────────────────────────────────────
-  ▸ ◈ Backups             │  The load of the host cannot be read.                                                       
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
+  ▸ ▭ Host                │  Proposals     -                                                                            
+  ▸ ⌔ Security            │  Monitoring ────────────────────────────────────────────────────────────────────────────────
+  ▸ ▬ Backups             │  The load of the host cannot be read.                                                       
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -36,5 +36,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             

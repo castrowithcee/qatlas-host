@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
-  ▾ ◎ Host                │ ⇤ Back                                                                                      
+  ▸ ⊞ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ⇤ Back                                                                                      
        [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
         Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
         Fo║ │ ⌕ Search…                                                                                    │ ║          
@@ -12,12 +12,12 @@
         Co║   Host channels    │  Interface colors. The value terminal uses those of your terminal.          ║          
         Se║   Storage          │                                                                             ║          
         Pr║   Areas            │  icons                                            Unicode                ▾  ║          
-  ▸ ▣ Secu║                    │  Nerd Font needs a patched font. A terminal without UTF-8 shows no icons.   ║          
-  ▸ ◈ Back║                    │                                                                             ║          
-  ▸ ◷ Moni║                    │  usage line                                       off                    ▾  ║          
-  ▸ ▦ Soft║                    │  The load of this machine.                                                  ║          
-  ▸ ◌ Netw║                    │                                                                             ║          
-  ▸ ▤ Depl║                    │  status                                           at the bottom          ▾  ║          
+  ▸ ⌔ Secu║                    │  Nerd Font needs a patched font. A terminal without UTF-8 shows no icons.   ║          
+  ▸ ▬ Back║                    │                                                                             ║          
+  ▸ ▟ Moni║                    │  usage line                                       off                    ▾  ║          
+  ▸ ⬘ Soft║                    │  The load of this machine.                                                  ║          
+  ▸ ◍ Netw║                    │                                                                             ║          
+  ▸ ➤ Depl║                    │  status                                           at the bottom          ▾  ║          
           ║                    │  Where states, messages, usage and the note on a release stand. At the      ║          
           ║                    │  bottom they form a status bar.                                             ║          
           ║                    │                                                                             ║          
@@ -34,7 +34,7 @@
           ║                                                                                                  ║         │
           ║ enter choose  / search  esc close                                                                ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
+    ✲ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

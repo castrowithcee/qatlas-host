@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + Add  ✎ Edit  ⌫ Remove  ⇤ Done                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Changelog repositories                                                                     
-  ▸ ▣ Security            │  The releases of this repository are shown as the changelog of the variable.                
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  VARIABLE     REPOSITORY                                                                    
-  ▸ ▦ Software            │  ──────────────────────────────────────                                                     
-  ▸ ◌ Network             │> APP_VERSION  example/app  (suggestion)                                                     
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ + Add  ✎ Edit  ⌫ Remove  ⇤ Done                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Changelog repositories                                                                     
+  ▸ ⌔ Security            │  The releases of this repository are shown as the changelog of the variable.                
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  VARIABLE     REPOSITORY                                                                    
+  ▸ ⬘ Software            │  ──────────────────────────────────────                                                     
+  ▸ ◍ Network             │> APP_VERSION  example/app  (suggestion)                                                     
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
           Overview        │                                                                                             
          [Update rules]   │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │  The repository is named by the image label of the running version. e takes it over as an   
+    ✲ Settings            │  The repository is named by the image label of the running version. e takes it over as an   
   « Collapse              │  entry. It counts only once the form is saved.                                              
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

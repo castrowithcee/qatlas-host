@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─╔═ Host ändern ════════════════════════════════════════════ × ═╗────────────────────────────
-  ▸ ◉ Übersicht           │ ║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║        ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │ ║   gültig für 1h)?                                            ║RWAHRT  LETZTER ZUGRIFF     
+  ▸ ⊞ Übersicht           │ ║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║        ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ║   gültig für 1h)?                                            ║RWAHRT  LETZTER ZUGRIFF     
         Benutzer          │ ║                                                              ║─────────────────────────── 
         Gruppen           │>║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║        2026-10-28 09:30:00 
         Ordner            │ ║ auf diesem Host tun. Dieser Host erzeugt einen Einmal-       ║        nie                 
@@ -12,12 +12,12 @@
        [Leitstellen]      │ ║ Token mit dem privaten Teil erscheint einmal auf dem         ║                            
         Dienste           │ ║ nächsten Bildschirm und wird nirgends gespeichert. Die Seite ║                            
         Profile           │ ║ Änderungen nimmt die Einladung zurück. Die Leitstelle kann   ║                            
-  ▸ ▣ Sicherheit          │ ║ außerdem die Schlüssel der Backups dieses Hosts verwahren,   ║                            
-  ▸ ◈ Backups             │ ║ jeden so verschlüsselt, dass nur sie ihn liest. Koppelt sie  ║                            
-  ▸ ◷ Überwachung         │ ║ ohne dies, bleibt sie ohne die Schlüssel.                    ║                            
-  ▸ ▦ Software            │ ║ profiles: Ein Profil zuweisen und Updates, Rezepte und       ║                            
-  ▸ ◌ Netzwerk            │ ║ Bereiche mit root-Rechten ohne Freigabe daran angleichen,    ║                            
-  ▸ ▤ Deployment          │ ║ auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.    ║                            
+  ▸ ⌔ Sicherheit          │ ║ außerdem die Schlüssel der Backups dieses Hosts verwahren,   ║                            
+  ▸ ▬ Backups             │ ║ jeden so verschlüsselt, dass nur sie ihn liest. Koppelt sie  ║                            
+  ▸ ▟ Überwachung         │ ║ ohne dies, bleibt sie ohne die Schlüssel.                    ║                            
+  ▸ ⬘ Software            │ ║ profiles: Ein Profil zuweisen und Updates, Rezepte und       ║                            
+  ▸ ◍ Netzwerk            │ ║ Bereiche mit root-Rechten ohne Freigabe daran angleichen,    ║                            
+  ▸ ➤ Deployment          │ ║ auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.    ║                            
                           │ ║ recipes: Software aus einer festen Liste mit root-Rechten    ║                            
                           │ ║ installieren und einstellen. Nie mit einem Geheimnis, kein   ║                            
                           │ ║ Port wird geöffnet.                                          ║                            
@@ -34,7 +34,7 @@
                           │ ║   --own-server=profiles,recipes,services,stacks,updates      ║                            
                           │ ║   --keep-backup-keys=true                                    ║                            
 ──────────────────────────│ ║                                                              ║                            
-    ⚙ Einstellungen       │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
+    ✲ Einstellungen       │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
   « Einklappen            │ ╚══════════════════════════════════════════════════════════════╝                            
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

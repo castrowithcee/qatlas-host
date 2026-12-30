@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials        
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇤ Discard                      ↯ Actions  ? Help 
-  ◎  │  Set a credential                                
-  ▣  │                                                  
-  ◈  │Credential                                        
-  ◷  │ registry login                                ▾  
-  ▦  │───────────────────────────────────────────────── 
-  ◌  │Registry host                                     
- [▤] │ _                                                
+  ⊞  │ ⇤ Discard                      ↯ Actions  ? Help 
+  ▭  │  Set a credential                                
+  ⌔  │                                                  
+  ▬  │Credential                                        
+  ▟  │ registry login                                ▾  
+  ⬘  │───────────────────────────────────────────────── 
+  ◍  │Registry host                                     
+ [➤] │ _                                                
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │registry login only. With port as host:port,      
      │Docker Hub as docker.io                           
@@ -22,7 +22,7 @@
      │───────────────────────────────────────────────── 
      │[!] A value of 4 to 8192 characters without       
 ─────│control characters is required. Correct the       
-  ⚙  │field.                                            
+  ✲  │field.                                            
      │                                                  
   »  │                                                  
      │● not saved yet              [ Discard ]  [ Save ]

@@ -1,12 +1,12 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ▣ Sicherheit         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups            ▐││ Backups auf diesem Host sind für alle Stacks aus, ein Rollback stellt darum nur den       │
-  ▸ ◷ Überwachung        ▐││ Commit wieder her.                                                                        │
-  ▸ ▦ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Netzwerk           ▐│ ╔═ Backups auf diesem Host ════════════════════════════════ × ═╗                            
-  ▾ ▤ Deployment         ▐│ ║ ⚠ Die Backups aller Stacks auf diesem Host wieder            ║                            
+  ▸ ▭ Host               ▕│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ⌔ Sicherheit         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups            ▐││ Backups auf diesem Host sind für alle Stacks aus, ein Rollback stellt darum nur den       │
+  ▸ ▟ Überwachung        ▐││ Commit wieder her.                                                                        │
+  ▸ ⬘ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◍ Netzwerk           ▐│ ╔═ Backups auf diesem Host ════════════════════════════════ × ═╗                            
+  ▾ ➤ Deployment         ▐│ ║ ⚠ Die Backups aller Stacks auf diesem Host wieder            ║                            
         Stacks           ▐│ ║   einschalten?                                               ║                            
         Änderungen       ▐│ ║                                                              ║                            
         Läufe            ▐│ ║ Ein Lauf, der einen Stack ändert, sichert seine Daten wieder ║                            
@@ -18,7 +18,7 @@
         Webhooks         ▐│                                                                                             
        [Backups]         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

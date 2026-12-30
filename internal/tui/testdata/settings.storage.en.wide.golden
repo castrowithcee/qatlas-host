@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
-  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║          
-  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◈ Back║   Appearance       │ [ Clean up ]                                                                ║          
-  ▸ ◷ Moni║   General          │                                                                             ║          
-  ▸ ▦ Soft║   Schedule         │       NAME                    SIZE  OLDEST ENTRY      RETENTION             ║          
-  ▸ ◌ Netw║   Host channels    │       ──────────────────────────────────────────────────────────            ║          
-  ▾ ▤ Depl║ > Storage          │   ▾ Host                                                                    ║          
+  ▸ ⊞ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ▭ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ⌔ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Appearance       │ [ Clean up ]                                                                ║          
+  ▸ ▟ Moni║   General          │                                                                             ║          
+  ▸ ⬘ Soft║   Schedule         │       NAME                    SIZE  OLDEST ENTRY      RETENTION             ║          
+  ▸ ◍ Netw║   Host channels    │       ──────────────────────────────────────────────────────────            ║          
+  ▾ ➤ Depl║ > Storage          │   ▾ Host                                                                    ║          
        [St║   Areas            │ >     Usage history        3.0 MiB  2026-10-02 03:04  own rule              ║          
         Ch║                    │       Host change records  4.0 KiB  -                 none                  ║          
         Ru║                    │   ▾ Deploy system                                                           ║          
@@ -18,7 +18,7 @@
         No║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Sett║                                                                                                  ║          
-  « Collap║ enter details  u clean up  R reload  / search  esc close                                         ║          
+    ✲ Sett║                                                                                                  ║          
+  « Collap║ enter Details  u Clean up  R reload  / search  esc close                                         ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

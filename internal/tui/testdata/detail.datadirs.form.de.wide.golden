@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│  Datenordner anlegen                                                                        
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│  Fehlend unter /srv/stacks/demo-stack:                                                      
-  ▸ ◷ Überwachung        ▐│    data/db                                                                                  
-  ▸ ▦ Software           ▐│    data/files                                                                               
-  ▸ ◌ Netzwerk           ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│Besitzer                                                                                     
+  ▸ ⊞ Übersicht          ▐│ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Datenordner anlegen                                                                        
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│  Fehlend unter /srv/stacks/demo-stack:                                                      
+  ▸ ▟ Überwachung        ▐│    data/db                                                                                  
+  ▸ ⬘ Software           ▐│    data/files                                                                               
+  ▸ ◍ Netzwerk           ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│Besitzer                                                                                     
         Stacks           ▐│ 1000:1000_                                                                                  
          [Übersicht]     ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Update-Regeln  ▐│UID:GID des Benutzers, als der der Container läuft, z. B. 1000:1000                          
@@ -18,7 +18,7 @@
         Läufe            ▕│                                                                                             
         Container        ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

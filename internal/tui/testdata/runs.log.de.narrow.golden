@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Läufe              
 ─────┬──────────────────────────────────────────────────
-  ◎ ▕│ ⬕ Log speichern  ⌕ Suchen    ↯ Aktionen  ? Hilfe 
-  ▣ ▐│ ► Mitlaufen  ▿ Zeitraum  ‣  ◷  ≣  ↻  ✕  ⇤ Zurück 
-  ◈ ▐│  demo-stack                                      
-  ◷ ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB▕
-  ▦ ▐│  step deploy                                    ▕
-  ◌ ▐│  info pull example/app:1.4.2                    ▐
- [▤]▐│  info up -d finished                            ▐
+  ▭ ▕│ ⬕ Log speichern  ⌕ Suchen    ↯ Aktionen  ? Hilfe 
+  ⌔ ▐│ ► Mitlaufen  ▿ Zeitraum  ‣  ◷  ≣  ↻  ✕  ⇤ Zurück 
+  ▬ ▐│  demo-stack                                      
+  ▟ ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB▕
+  ⬘ ▐│  step deploy                                    ▕
+  ◍ ▐│  info pull example/app:1.4.2                    ▐
+ [➤]▐│  info up -d finished                            ▐
 ─────│  step verify                                    ▐
-  ⚙  │  info all services healthy                      ▐
+  ✲  │  info all services healthy                      ▐
   »  │[ Mitlaufend ]  [ Suchen ]        Zeilen 4-9 von 9
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals          
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
-  ◎  │  ⚠ Approve proposal p-0013 and add the channel   
-  ▣  │    deploy-hook (webhook)?                        
-  ◈  │                                                  
-  ◷  │  Yes runs the command shown. It marks the        
-  ▦  │  proposal as approved and then adds the channel  
-  ◌  │  with the secret parts you entered, the way      
- [▤] │  qhost notify add adds it. The secret parts go   
+  ⊞  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
+  ▭  │  ⚠ Approve proposal p-0013 and add the channel   
+  ⌔  │    deploy-hook (webhook)?                        
+  ▬  │                                                  
+  ▟  │  Yes runs the command shown. It marks the        
+  ⬘  │  proposal as approved and then adds the channel  
+  ◍  │  with the secret parts you entered, the way      
+ [➤] │  qhost notify add adds it. The secret parts go   
      │  to the command on standard input only, never    
      │  into the command line, and are never kept on    
      │  the proposal. It refuses and applies nothing if 
@@ -32,7 +32,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

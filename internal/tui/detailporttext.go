@@ -22,7 +22,7 @@ func blockedPortEnglish() map[kittui.TextID]string {
 		textBlockedPortLine:    "Port %d/tcp: this stack publishes it, but the firewall does not let it through.",
 		textBlockedPortHint: "The firewall also decides for the ports that containers publish, so these ports stay closed to the internet " +
 			"until they are opened. {openport} opens one in the firewall for everyone, with a reason you give. Nothing changes until you confirm.",
-		textKeyOpenPort:    "open port",
+		textKeyOpenPort:    "Open port",
 		textTitleStackPort: "Open a blocked port",
 		textLeadStackPort: "The firewall also covers the ports that containers publish, so this port is closed to the internet until it is opened. " +
 			"This adds a rule that lets everyone on the internet reach it, whatever the stack runs on it. The reason is stored with the rule, " +

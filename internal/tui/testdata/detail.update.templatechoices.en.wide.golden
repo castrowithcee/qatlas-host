@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose  ⇤ Discard  ⇤ Back                                                 ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Tag filters                                                                                
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Variable                                                                                     
-  ▸ ◷ Monitoring          │ APP_VERSION                                                                              ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network             │Pattern                                                                                      
-  ▾ ▤ Deployment          │ empty                                                                                       
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard  ⇤ Back                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Tag filters                                                                                
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Variable                                                                                     
+  ▸ ▟ Monitoring          │ APP_VERSION                                                                              ▾  
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network             │Pattern                                                                                      
+  ▾ ➤ Deployment          │ empty                                                                                       
         Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
           Overview        │Template                                                                                     
          [Update rules]   │ choose to fill the pattern                                                               ▾  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                      [ Discard ]  [ Apply ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

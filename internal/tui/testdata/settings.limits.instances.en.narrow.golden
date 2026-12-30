@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Limits             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊜ Instance  Zone  ≣ Menu       ↯ Actions  ? Help 
-  ◎  │ ↻ Reload  ✕ Quit                                 
-  ▣  │╭────────────────────────────────────────────────╮
-  ◈  ││   ▾ ⚠ New stacks wait for your decision.       │
-  ◷  ││     12 new stacks are held back. Decide about  │
-  ▦  ││     them in Deployment > Stacks.               │
-  ◌  │╰────────────────────────────────────────────────╯
->[▤] │  Instance: system                                
+  ⊞  │ ⊜ Instance  ⇥ Zone  ≣ Menu     ↯ Actions  ? Help 
+  ▭  │ ↻ Reload  ✕ Quit                                 
+  ⌔  │╭────────────────────────────────────────────────╮
+  ▬  ││   ▾ ⚠ New stacks wait for your decision.       │
+  ▟  ││     12 new stacks are held back. Decide about  │
+  ⬘  ││     them in Deployment > Stacks.               │
+  ◍  │╰────────────────────────────────────────────────╯
+>[➤] │  Instance: system                                
      │╭─ system ───────────────────────────────────────╮
      ││ This version of the deploy service has no      │
      ││ limits to set.                                 │
@@ -24,7 +24,7 @@
      │    keep running.                                 
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

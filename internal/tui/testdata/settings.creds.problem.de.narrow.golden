@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten       
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
-  ◎  │  Zugangsdaten setzen                             
-  ▣  │                                                  
-  ◈  │Zugangsdaten                                      
-  ◷  │ Registry-Login                                ▾  
-  ▦  │───────────────────────────────────────────────── 
-  ◌  │Registry-Host                                     
- [▤] │ _                                                
+  ⊞  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  Zugangsdaten setzen                             
+  ⌔  │                                                  
+  ▬  │Zugangsdaten                                      
+  ▟  │ Registry-Login                                ▾  
+  ⬘  │───────────────────────────────────────────────── 
+  ◍  │Registry-Host                                     
+ [➤] │ _                                                
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │nur beim Registry-Login. Mit Port als host:port,  
      │Docker Hub als docker.io                          
@@ -22,7 +22,7 @@
      │ leer                                             
      │───────────────────────────────────────────────── 
 ─────│[!] Nötig ist ein Wert von 4 bis 8192 Zeichen     
-  ⚙  │ohne Steuerzeichen. Korrigiere das Feld.          
+  ✲  │ohne Steuerzeichen. Korrigiere das Feld.          
      │                                                  
   »  │● noch nicht gespeichert                          
      │                      [ Verwerfen ]  [ Speichern ]

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
- [◎] │  STATION  ROLE     KEY FINGERPRINT        KEYS KEPT  LAST ACCESS         
-  ▣  │  ─────────────────────────────────────────────────────────────────────── 
-  ◈  │> office   read     SHA256:AbCdEf0123456…  no         2026-10-28 09:30:00 
-  ◷  │  ╔═ Host ═══════════════════════════════════════════════════ × ═╗        
-  ▦  │  ║ Paired with 203.0.113.7, port 22                             ║        
-  ◌  │  ║                                                              ║        
-  ▤  │  ║ The other host knows this one as the control station office, ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │  STATION  ROLE     KEY FINGERPRINT        KEYS KEPT  LAST ACCESS         
+  ⌔  │  ─────────────────────────────────────────────────────────────────────── 
+  ▬  │> office   read     SHA256:AbCdEf0123456…  no         2026-10-28 09:30:00 
+  ▟  │  ╔═ Host ═══════════════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ Paired with 203.0.113.7, port 22                             ║        
+  ◍  │  ║                                                              ║        
+  ➤  │  ║ The other host knows this one as the control station office, ║        
      │  ║ role read.                                                   ║        
      │  ║ Host key checked: ssh-ed25519 SHA256:demoDemoDemo            ║        
      │  ║ This host keeps no backup keys of the other host.            ║        
@@ -16,7 +16,7 @@
      │  ║                                                    > Close < ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

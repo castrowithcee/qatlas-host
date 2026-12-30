@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▯ Log  ⇩ Update  Zurück auf Stand davor  ⌫ Einstellungen entfernen      ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⌕ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
-  ▸ ▣ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien           
-  ▸ ◈ Backups             │ ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ◛ Netz beitreten  ⊖ Beitritt beenden                
-  ▸ ◷ Überwachung         │ Alle einklappen  Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                  
-  ▸ ▦ Software            │  demo-stack                                                                                ▐
-  ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │  Modus    automatisch                                                                      ▐
+  ▸ ⊞ Übersicht           │ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor  ⌫ Einstellungen entfernen    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⬚ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ⌔ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien           
+  ▸ ▬ Backups             │ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  + Netz beitreten  ✕ Beitritt beenden                
+  ▸ ▟ Überwachung         │ ⌃ Alle einklappen  ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              
+  ▸ ⬘ Software            │  demo-stack                                                                                ▐
+  ▸ ◍ Netzwerk            │                                                                                            ▐
+  ▾ ➤ Deployment          │  Modus    automatisch                                                                      ▐
         Stacks            │  Zustand  deployt                                                                          ▐
          [Übersicht]      │  Befunde  1 Warnung                                                                        ▐
           Update-Regeln   │                                                                                            ▐
@@ -41,7 +41,7 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────││ API_SIGNING_KEY                                                                          │▕
-    ⚙ Einstellungen       ││ DB_PASSWORD                                                                              │▕
+    ✲ Einstellungen       ││ DB_PASSWORD                                                                              │▕
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

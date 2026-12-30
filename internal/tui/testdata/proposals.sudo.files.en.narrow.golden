@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals          
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⟜ With a remote  ⊗ Cancel      ↯ Actions  ? Help 
-  ◎  │ ✓ Yes, do it                                     
-  ▣  │  ⚠ Why proposed: “The demo stacks live in this  ▐
-  ◈  │    folder and should be deployed from it.”      ▐
-  ◷  │    Approve proposal p-0005 and apply these      ▐
-  ▦  │    changes to /srv/files-example?               ▐
-  ◌  │                                                 ▐
- [▤] │  Yes marks the proposal as approved and then    ▐
+  ⊞  │ ⟜ With a remote  ⊗ Cancel      ↯ Actions  ? Help 
+  ▭  │ ✓ Yes, do it                                     
+  ⌔  │  ⚠ Why proposed: “The demo stacks live in this  ▐
+  ▬  │    folder and should be deployed from it.”      ▐
+  ▟  │    Approve proposal p-0005 and apply these      ▐
+  ⬘  │    changes to /srv/files-example?               ▐
+  ◍  │                                                 ▐
+ [➤] │  Yes marks the proposal as approved and then    ▐
      │  makes the changes shown, the way adding the    ▐
      │  folder by hand makes them. Right before that   ▐
      │  the proposal and its effect are read again, and▐
@@ -32,7 +32,7 @@
      │    demo/data: bind-mount (stack demo)           ▕
      │    demo/notes.txt: not-referenced               ▕
 ─────│                                                 ▕
-  ⚙  │  Stacks (1)                                     ▕
+  ✲  │  Stacks (1)                                     ▕
      │    demo (folder demo)                           ▕
   »  │      works: deploy                              ▕
      │      does not work: backup                      ▕

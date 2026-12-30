@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Einschalten  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                   ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Übersicht           │ Einschalten  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                   ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Benutzer          ││   ▾ ⚠ Einige Freigaben oder Ausführungen dieser Leitstelle fehlen hier.                   │
         Gruppen           ││     rootless:away wurde nicht gefragt: not running. Freigaben und Ausführungen dort       │
         Ordner            ││     fehlen.                                                                               │
@@ -12,12 +12,12 @@
        [Leitstellen]      │  BERECHTIGUNG                        ZUSTAND              BIS                               
         Dienste           │  ──────────────────────────────────────────────────────────────────                         
         Profile           │  profiles                            aus                  -                                 
-  ▸ ▣ Sicherheit          │  recipes                             aus                  -                                 
-  ▸ ◈ Backups             │  services                            aus                  -                                 
-  ▸ ◷ Überwachung         │  stacks                              aus                  -                                 
-  ▸ ▦ Software            │  updates                             aus                  -                                 
-  ▸ ◌ Netzwerk            │  Zugang                              nie                  -                                 
-  ▸ ▤ Deployment          │  shop: Stack neu starten (system)    an                   ohne Ende                         
+  ▸ ⌔ Sicherheit          │  recipes                             aus                  -                                 
+  ▸ ▬ Backups             │  services                            aus                  -                                 
+  ▸ ▟ Überwachung         │  stacks                              aus                  -                                 
+  ▸ ⬘ Software            │  updates                             aus                  -                                 
+  ▸ ◍ Netzwerk            │  Zugang                              nie                  -                                 
+  ▸ ➤ Deployment          │  shop: Stack neu starten (system)    an                   ohne Ende                         
                           │  wiki: Stack aktualisieren (system)  Schlüssel getauscht  ohne Ende                         
                           │  gone: Updates prüfen (system)       Stack fehlt          ohne Ende                         
                           │> alle Stacks von rootless:demo       aus                  -                                 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

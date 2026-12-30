@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▯ Log  ⇩ Update  Zurück auf Stand davor  ⌫ Einstellungen entfernen      ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⌕ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
-  ▸ ▣ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien           
-  ▸ ◈ Backups             │ ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen  Alle ausklappen  ≣ Menü            
-  ▸ ◷ Überwachung         │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ▦ Software            │  demo-stack                                                                                ▐
-  ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │  Modus    automatisch                                                                      ▐
+  ▸ ⊞ Übersicht           │ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor  ⌫ Einstellungen entfernen    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⬚ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
+  ▸ ⌔ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien           
+  ▸ ▬ Backups             │ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen  ⌄ Alle ausklappen  ≣ Menü        
+  ▸ ▟ Überwachung         │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⬘ Software            │  demo-stack                                                                                ▐
+  ▸ ◍ Netzwerk            │                                                                                            ▐
+  ▾ ➤ Deployment          │  Modus    automatisch                                                                      ▐
         Stacks            │  Zustand  deployt                                                                          ▐
          [Übersicht]      │  Befunde  1 Warnung                                                                        ▐
           Update-Regeln   │                                                                                            ▐
@@ -34,7 +34,7 @@
                           ││ DB_PASSWORD                                        │ ● Der Stack demo-stack hat keine    │▕
                           │╰────────────────────────────────────────────────────│   Einstellungen. Er ist schon nur   │▕
 ──────────────────────────│╭─ Webhooks ─────────────────────────────────────────│   Deploy. Es wurde nichts entfernt. │▕
-    ⚙ Einstellungen       ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unt│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+    ✲ Einstellungen       ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unt│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
   « Einklappen            │╰────────────────────────────────────────────────────╰─────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

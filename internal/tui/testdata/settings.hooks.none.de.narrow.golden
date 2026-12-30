@@ -1,22 +1,22 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + Empfänger einrichten       ↯ Aktionen  ? Hilfe 
-  ◎  │ ✎ Adresse  Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden  
-  ▣  │╭─ Webhooks ─────────────────────────────────────╮
-  ◈  ││ Der Webhook-Empfänger ist nicht eingerichtet.  │
-  ◷  ││ Er lässt den Aufruf einer geheimen Adresse     │
-  ▦  ││ Qatlas Host sofort einen Stack prüfen. Eine    │
-  ◌  ││ erste Einrichtung lauscht nur auf diesem Host, │
->[▤] ││ auf 127.0.0.1:8480, wenn unten keine andere    │
+  ⊞  │ + Empfänger einrichten       ↯ Aktionen  ? Hilfe 
+  ▭  │ ✎ Adresse  ⇥ Zone  ≣ Menü  ↻ Neu laden           
+  ⌔  │ ✕ Beenden                                        
+  ▬  │╭─ Webhooks ─────────────────────────────────────╮
+  ▟  ││ Der Webhook-Empfänger ist nicht eingerichtet.  │
+  ⬘  ││ Er lässt den Aufruf einer geheimen Adresse     │
+  ◍  ││ Qatlas Host sofort einen Stack prüfen. Eine    │
+>[➤] ││ erste Einrichtung lauscht nur auf diesem Host, │
+     ││ auf 127.0.0.1:8480, wenn unten keine andere    │
      ││ Adresse steht.                                 │
      │╰────────────────────────────────────────────────╯
      │                                                  
      │ Adresse                                          
      │ leer                                             
      │───────────────────────────────────────────────── 
-     │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                     [ Verwerfen ]  [ Speichern ] 

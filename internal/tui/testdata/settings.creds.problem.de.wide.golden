@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Zugangsdaten setzen                                                                        
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Zugangsdaten                                                                                 
-  ▸ ◷ Überwachung         │ Registry-Login                                                                           ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Netzwerk            │Registry-Host                                                                                
-  ▾ ▤ Deployment          │ _                                                                                           
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Zugangsdaten setzen                                                                        
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Zugangsdaten                                                                                 
+  ▸ ▟ Überwachung         │ Registry-Login                                                                           ▾  
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Netzwerk            │Registry-Host                                                                                
+  ▾ ➤ Deployment          │ _                                                                                           
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Änderungen        │nur beim Registry-Login. Mit Port als host:port, Docker Hub als docker.io                    
         Läufe             │[!] Das ist kein Registry-Host. Korrigiere das Feld.                                         
@@ -24,7 +24,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

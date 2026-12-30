@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update                ↯ Actions  ? Help 
-  ◎  │ Back to before update  ⌫ Clear settings          
-  ▣  │ ⌕ Check registries  ✎ Update rules  ▬ Backup     
-  ◈  │ ▯ Compose  + Set secret  ⌫ Delete secret         
-  ◷  │ Restore backup  Open or close  ⬚ Checks  ◿ Files 
-  ▦  │ ◙ Grant  ⬚ Move check  ⇪ Export  Collapse all    
-  ◌  │ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     
- [▤] │  demo-stack                                     ▐
+  ⊞  │ ▯ Log  ✦ Update                ↯ Actions  ? Help 
+  ▭  │ ↶ Back to before update  ⌫ Clear settings        
+  ⌔  │ ⬚ Check registries  ✎ Update rules  ▬ Backup     
+  ▬  │ ▯ Compose  + Set secret  ⌫ Delete secret         
+  ▟  │ Restore backup  Open or close  ⊡ Checks  ▱ Files 
+  ⬘  │ + Grant  ⬚ Move check  ⇪ Export  ⌃ Collapse all  
+  ◍  │ ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back   
+ [➤] │  demo-stack                                     ▐
      │                                                 ▐
      │  mode      automatic                            ▕
      │  state     deployed                             ▕
@@ -16,7 +16,7 @@
      │╭─ Image versions ──────────────────────────────╮▕
      ││ APP_VERSION  example/app                      │▕
 ─────││   1.4.2╭──────────────────────────────────────╮▕
-  ⚙  │╰────────│ ✓ Backup 20261023T031000Z-4567cdef   │▕
+  ✲  │╰────────│ ✓ Backup 20261023T031000Z-4567cdef   │▕
      │╭─ Contai│   restored for the stack demo-stack. │▕
   »  ││ No cont│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
      ││ creates╰──────────────────────────────────────╯▕

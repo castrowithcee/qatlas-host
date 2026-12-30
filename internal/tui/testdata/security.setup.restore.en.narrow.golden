@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Security › First setup                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Restore from a backup  ⇥ Skip  ▯ Setup file            ↯ Actions  ? Help 
-  ◎  │ ▯ Shipped profile  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                      
- [▣] │╭─ First setup ─────────────────────────────────────────────────────────╮▐
-  ◈  ││ Administrator with SSH key: demo-admin                                │▐
-  ◷  ││ Login with the key tested: done                                       │▐
-  ▦  ││ SSH: keys only, no login as root: done                                │▐
-  ◌  ││ Password of root locked: done                                         │▐
-  ▤  ││ SSH port (optional): 24680                                            │▐
+  ⊞  │ Restore from a backup  ⇥ Skip  ▯ Setup file            ↯ Actions  ? Help 
+  ▭  │ ▞ Shipped profile  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                      
+ [⌔] │╭─ First setup ─────────────────────────────────────────────────────────╮▐
+  ▬  ││ Administrator with SSH key: demo-admin                                │▐
+  ▟  ││ Login with the key tested: done                                       │▐
+  ⬘  ││ SSH: keys only, no login as root: done                                │▐
+  ◍  ││ Password of root locked: done                                         │▐
+  ➤  ││ SSH port (optional): 24680                                            │▐
      ││ Firewall: on (ufw)                                                    │▐
      ││ Restore from a backup: open                                           │▐
      ││ Automatic security updates: switched on                               │▐
@@ -16,7 +16,7 @@
      │╰───────────────────────────────────────────────────────────────────────╯▐
      │                                                                         ▐
 ─────│  Next step                                                              ▐
-  ⚙  │                                                                         ▐
+  ✲  │                                                                         ▐
      │  Does this server replace another one? Then restore its backup first,   ▐
   »  │  else skip this.                                                        ▐
      │                                                                         ▕

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3       ╔═ Commands ═══════════════════════════════════════════════ × ═╗                            
 ──────────────────────────┬─║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║────────────────────────────
-  ▸ ▣ Security           ▕│ ║ ┃ ⌕ _Search…                                               ┃ ║tails     ↯ Actions  ? Help 
-  ▸ ◈ Backups            ▐│ ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║                            
-  ▸ ◷ Monitoring         ▐│ ║                                                              ║E     FINDINGS              
-  ▸ ▦ Software           ▐│ ║ > go overview    Open the area Overview                     ▐║────────────────            
-  ▸ ◌ Network            ▕│>║   go host        Open the area Host                         ▕║oyed  1 warning             
-  ▾ ▤ Deployment         ▕│ ║   go security    Open the area Security                     ▕║ing   none                  
+  ▸ ⌔ Security           ▕│ ║ ┃ ⌕ _Search…                                               ┃ ║tails     ↯ Actions  ? Help 
+  ▸ ▬ Backups            ▐│ ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║                            
+  ▸ ▟ Monitoring         ▐│ ║                                                              ║E     FINDINGS              
+  ▸ ⬘ Software           ▐│ ║ > go overview    Open the area Overview                     ▐║────────────────            
+  ▸ ◍ Network            ▕│>║   go host        Open the area Host                         ▕║oyed  1 warning             
+  ▾ ➤ Deployment         ▕│ ║   go security    Open the area Security                     ▕║ing   none                  
        [Stacks]          ▕│ ║   go backups     Open the area Backups                      ▕║ved   none                  
 ──────────────────────────│ ║   go monitoring  Open the area Monitoring                   ▕║back  1 error               
-    ⚙ Settings            │ ║   go software    Open the area Software                     ▕║ing   none                  
+    ✲ Settings            │ ║   go software    Open the area Software                     ▕║ing   none                  
   « Collapse              │ ║                                                              ║ed    2 warnings            
 ──────────────────────────┴─║ enter open or confirm  esc back                              ║────────────────────────────
                             ╚══════════════════════════════════════════════════════════════╝         ⠋ Run web-shop 0:42

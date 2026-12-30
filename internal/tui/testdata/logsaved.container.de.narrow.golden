@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container          
 ─────┬──────────────────────────────────────────────────
-  ◎ ▕│ ⌕ Suchen  ► Mitlaufen        ↯ Aktionen  ? Hilfe 
-  ▣ ▐│ ▿ Zeitraum  ‣  ◷  ⬕  ≣  ↻  ✕  ⇤ Zurück           
-  ◈ ▐│  legacy-blog-db-1                                
-  ◷ ▐│Noch keine Zeilen.                                
-  ▦ ▐│       ╭────────────────────────────────────────╮ 
-  ◌ ▐│       │ ✓ Log gespeichert unter                │ 
- [▤]▐│       │   /home/demo/qhost/qhost-container-    │ 
+  ▭ ▕│ ⌕ Suchen  ► Mitlaufen        ↯ Aktionen  ? Hilfe 
+  ⌔ ▐│ ▿ Zeitraum  ‣  ◷  ⬕  ≣  ↻  ✕  ⇤ Zurück           
+  ▬ ▐│  legacy-blog-db-1                                
+  ▟ ▐│Noch keine Zeilen.                                
+  ⬘ ▐│       ╭────────────────────────────────────────╮ 
+  ◍ ▐│       │ ✓ Log gespeichert unter                │ 
+ [➤]▐│       │   /home/demo/qhost/qhost-container-    │ 
 ─────│       │   legacy-blog-db-1-20261030-180000.log │ 
-  ⚙  │       │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+  ✲  │       │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   »  │[ Mitla╰────────────────────────────────────────╯ 
 ─────┴──────────────────────────────────────────────────
                                  ⠋ Lauf web-shop 3:00:00

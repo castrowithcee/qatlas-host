@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Close  ✓ Approve                                                        ↯ Actions  ? Help 
-  ▾ ◎ Host                │  ⚠ Why proposed: “Cleo needs to build images for the demo stacks.” Proposal h-0001 from ben 
+  ▸ ⊞ Overview            │ ⊗ Close  ✓ Approve                                                        ↯ Actions  ? Help 
+  ▾ ▭ Host                │  ⚠ Why proposed: “Cleo needs to build images for the demo stacks.” Proposal h-0001 from ben 
         Users             │                                                                                             
         Groups            │  Yes goes on to the question that shows the commands. Nothing is applied before you answer  
         Folders           │  that one.                                                                                  
@@ -12,12 +12,12 @@
         Control stations  │  expires    11-13 16:00                                                                     
         Services          │  state      open                                                                            
         Profiles          │                                                                                             
-  ▸ ▣ Security            │  The change                                                                                 
-  ▸ ◈ Backups             │    Give cleo access to Docker (group docker).                                               
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │    ⚠ The Docker right means full control over this host.                                    
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │  Commands, as typed by hand                                                                 
+  ▸ ⌔ Security            │  The change                                                                                 
+  ▸ ▬ Backups             │    Give cleo access to Docker (group docker).                                               
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │    ⚠ The Docker right means full control over this host.                                    
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │  Commands, as typed by hand                                                                 
                           │    $ usermod -aG docker cleo                                                                
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Invite station  + Pair with a host  ⊸ Replace key    ↯ Actions  ? Help 
- [◎] │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                         
-  ▣  │  No control station is set up. n invites one, and p pairs this host with 
-  ◈  │  another one.                                                            
-  ◷  │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
-  ▤  │                                                                          
+  ⊞  │ + Invite station  + Pair with a host  ⊸ Replace key    ↯ Actions  ? Help 
+ [▭] │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                         
+  ⌔  │  No control station is set up. n invites one, and p pairs this host with 
+  ▬  │  another one.                                                            
+  ▟  │                                                                          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Vorschläge                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ Schließen  ✓ Freigeben                             ↯ Aktionen  ? Hilfe 
- [◎] │  ⚠ Begründung: „disk is filling up“ Vorschlag h-0010 von ana            ▐
-  ▣  │                                                                         ▐
-  ◈  │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als       ▐
-  ◷  │  freigegeben, liest den Vorschlag und das, worauf er wirkt, noch einmal ▐
-  ▦  │  und führt dann denselben Befehl aus wie Qatlas Host von Hand. Weicht   ▐
-  ◌  │  eines von beiden vom Gezeigten ab, geschieht nichts. Das Ergebnis      ▐
-  ▤  │  bleibt am Vorschlag.                                                   ▐
+  ⊞  │ ⊗ Schließen  ✓ Freigeben                             ↯ Aktionen  ? Hilfe 
+ [▭] │  ⚠ Begründung: „disk is filling up“ Vorschlag h-0010 von ana            ▐
+  ⌔  │                                                                         ▐
+  ▬  │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als       ▐
+  ▟  │  freigegeben, liest den Vorschlag und das, worauf er wirkt, noch einmal ▐
+  ⬘  │  und führt dann denselben Befehl aus wie Qatlas Host von Hand. Weicht   ▐
+  ◍  │  eines von beiden vom Gezeigten ab, geschieht nichts. Das Ergebnis      ▐
+  ➤  │  bleibt am Vorschlag.                                                   ▐
      │  Begründung: disk is filling up                                         ▐
      │                                                                         ▐
      │  von          ana (1001)                                                ▐
@@ -16,7 +16,7 @@
      │  Zustand      offen                                                     ▐
      │                                                                         ▐
 ─────│  Vorgeschlagen                                                          ▕
-  ⚙  │    Kein weiterer Inhalt: Der Vorschlag bittet darum, den Webhook-       ▕
+  ✲  │    Kein weiterer Inhalt: Der Vorschlag bittet darum, den Webhook-       ▕
      │    Empfänger mit der Unit dieses Programms neu zu starten.              ▕
   »  │                                                                         ▕
      │  Wirkung bei Anwendung jetzt                                            ▕

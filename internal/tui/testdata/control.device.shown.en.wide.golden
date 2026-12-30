@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Close  ❐ Copy                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │  This device is laptop                                                                      
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Key of the device: SHA256:demoDemoDemo                                                     
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │  Copy the text below, from qhost- to the point at its end, and choose 'add device' on the   
-  ▸ ◌ Network             │  control station that is coupled already. Compare the name and the key there. Then come     
-  ▸ ▤ Deployment          │  back with the list it makes.                                                               
-    ⌖[Control]            │                                                                                             
+  ▸ ⊞ Overview            │ ⊗ Close  ❐ Copy                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  This device is laptop                                                                      
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Key of the device: SHA256:demoDemoDemo                                                     
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │  Copy the text below, from qhost- to the point at its end, and choose 'add device' on the   
+  ▸ ◍ Network             │  control station that is coupled already. Compare the name and the key there. Then come     
+  ▸ ➤ Deployment          │  back with the list it makes.                                                               
+    ⊜[Control]            │                                                                                             
                           │  qhost-device-DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDem               
                           │  oDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDem               
                           │  oDemoDemoDemoDemoDemo.                                                                     
@@ -44,7 +44,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

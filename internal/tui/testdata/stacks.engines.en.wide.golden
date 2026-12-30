@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Check registries  ⌕ Check all  Details     ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit                                   
-  ▸ ▣ Security            │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
-  ▸ ◈ Backups             │║           STACK                    CURRENT  AVAILABLE  MODE    STATE     FINDINGS         ║
-  ▸ ◷ Monitoring          │║           ──────────────────────────────────────────────────────────────────────────────  ║
-  ▸ ▦ Software            │║   ▾ [ ] ■ /srv/stacks-example (2)  clone                                 polled 2026-10…  ║
-  ▸ ◌ Network             │║ >     [ ] mail-relay               -        -          manual  deployed  none             ║
-  ▾ ▤ Deployment          │║       [ ] wiki                     -        -          none    deployed  none             ║
+  ▸ ⊞ Overview            │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Check registries  ⬚ Check all  Details     ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit                                   
+  ▸ ⌔ Security            │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
+  ▸ ▬ Backups             │║           STACK                    CURRENT  AVAILABLE  MODE    STATE     FINDINGS         ║
+  ▸ ▟ Monitoring          │║           ──────────────────────────────────────────────────────────────────────────────  ║
+  ▸ ⬘ Software            │║   ▾ [ ] ■ /srv/stacks-example (2)  clone                                 polled 2026-10…  ║
+  ▸ ◍ Network             │║ >     [ ] mail-relay               -        -          manual  deployed  none             ║
+  ▾ ➤ Deployment          │║       [ ] wiki                     -        -          none    deployed  none             ║
        [Stacks]           │╚═══════════════════════════════════════════════════════════════════════════════════════════╝
         Changes           │╭─ Engine rootless:alice ───────────────────────────────────────────────────────────────────╮
         Runs              ││           STACK                           CURRENT  AVAILABLE  STATE     FINDINGS          │
@@ -22,5 +22,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ▯ Log  ⇄ Restart  ▮ Stop  ► Start  ◉ Stack detail  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ✕ Quit  ⇤ Back                                                                              
-  ▸ ▣ Security            │  demo-stack-app-1                                                                           
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  group                             own stack demo-stack                                     
-  ▸ ▦ Software            │  state                             ok (running)                                             
-  ▸ ◌ Network             │  image                             example.invalid/app:1.4.2                                
-  ▾ ▤ Deployment          │  uptime                            3h2m                                                     
+  ▸ ⊞ Overview            │ ▯ Log  ⇄ Restart  ▮ Stop  ► Start  ◉ Stack detail  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⌔ Security            │  demo-stack-app-1                                                                           
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  group                             own stack demo-stack                                     
+  ▸ ⬘ Software            │  state                             ok (running)                                             
+  ▸ ◍ Network             │  image                             example.invalid/app:1.4.2                                
+  ▾ ➤ Deployment          │  uptime                            3h2m                                                     
         Stacks            │  restarts                          0                                                        
         Changes           │  restarts by Qatlas Host (7 days)  0                                                        
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           ││ DB_PASSWORD                                                                              │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

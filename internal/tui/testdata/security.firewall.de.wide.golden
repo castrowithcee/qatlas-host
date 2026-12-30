@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Port öffnen  Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden                     ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Sicherheit          ││   ▾ ⚠ Die Regeln der Firewall sind noch nicht gelesen.                                   │ 
+  ▸ ⊞ Übersicht           │ + Port öffnen  ⇥ Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden                   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Sicherheit          ││   ▾ ⚠ Die Regeln der Firewall sind noch nicht gelesen.                                   │ 
         Bewertung         ││     Nur root kann sie lesen, darum ist unbekannt, welche Ports die Firewall durchlässt.  │ 
         SSH               ││     Das Lesen läuft über sudo und ändert nichts.                                         │ 
         Firewall          ││     [ Neu laden (R) ]                                                                    │ 
@@ -10,11 +10,11 @@
           Gesperrte Adre… │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
         Auffälligkeiten   ││   ▸ ⚠ Ports von Containern fehlen hier.                                                  │ 
         Ersteinrichtung   │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◈ Backups             │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         ││ Firewall: ufw                                                                            │ 
-  ▸ ▦ Software            ││ Wer sie führt: Qatlas Host kann sie führen                                               │ 
-  ▸ ◌ Netzwerk            ││ Regeln: nicht gelesen, sie brauchen root                                                 │ 
-  ▸ ▤ Deployment          ││ Docker nutzt: iptables                                                                   │ 
+  ▸ ▬ Backups             │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ▟ Überwachung         ││ Firewall: ufw                                                                            │ 
+  ▸ ⬘ Software            ││ Wer sie führt: Qatlas Host kann sie führen                                               │ 
+  ▸ ◍ Netzwerk            ││ Regeln: nicht gelesen, sie brauchen root                                                 │ 
+  ▸ ➤ Deployment          ││ Docker nutzt: iptables                                                                   │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │  Container von Docker-Engines ohne Deploy-Dienst werden nicht gelesen.                      
                           │╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────── 2 ─╮ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,12 +1,12 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ▣ Sicherheit         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups            ▐││ Backups auf diesem Host sind an, und die Daten eines Stacks werden gesichert, bevor ein   │
-  ▸ ◷ Überwachung        ▐││ Lauf ihn ändert.                                                                          │
-  ▸ ▦ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Netzwerk           ▐│ ╔═ Backups auf diesem Host ════════════════════════════════ × ═╗                            
-  ▾ ▤ Deployment         ▐│ ║ ⚠ Die Backups aller Stacks auf diesem Host ausschalten?      ║                            
+  ▸ ▭ Host               ▕│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ⌔ Sicherheit         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups            ▐││ Backups auf diesem Host sind an, und die Daten eines Stacks werden gesichert, bevor ein   │
+  ▸ ▟ Überwachung        ▐││ Lauf ihn ändert.                                                                          │
+  ▸ ⬘ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◍ Netzwerk           ▐│ ╔═ Backups auf diesem Host ════════════════════════════════ × ═╗                            
+  ▾ ➤ Deployment         ▐│ ║ ⚠ Die Backups aller Stacks auf diesem Host ausschalten?      ║                            
         Stacks           ▐│ ║                                                              ║                            
         Änderungen       ▐│ ║ Dann wird vor keinem Lauf eines Stacks auf diesem Host mehr  ║                            
         Läufe            ▐│ ║ gesichert, und ein Rollback nimmt nur den Commit zurück,     ║                            
@@ -18,7 +18,7 @@
         Webhooks         ▐│                                                                                             
        [Backups]         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

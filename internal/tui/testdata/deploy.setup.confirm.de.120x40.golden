@@ -1,13 +1,13 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Der Deploy-Dienst ist noch nicht eingerichtet. O richtet ihn ein.                          
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Der Deploy-Dienst ist noch nicht eingerichtet. O richtet ihn ein.                          
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
        [Stacks]           │                                                                                             
         Änderungen        │                                                                                             
         Läufe             │ ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗                            
@@ -36,5 +36,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             

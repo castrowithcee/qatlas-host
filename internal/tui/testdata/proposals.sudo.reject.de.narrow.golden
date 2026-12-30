@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge         
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │  Vorschlag ablehnen                              
-  ▣  │                                                  
-  ◈  │Grund                                             
-  ◷  │ not this host_                                   
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │optional, höchstens 300 Zeichen. Der Einreicher   
- [▤] │liest ihn mit qhost proposal show                 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Vorschlag ablehnen                              
+  ⌔  │                                                  
+  ▬  │Grund                                             
+  ▟  │ not this host_                                   
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │optional, höchstens 300 Zeichen. Der Einreicher   
+ [➤] │liest ihn mit qhost proposal show                 
      │                                                  
      │                                                  
      │                                                  
@@ -32,7 +32,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                     [ Verwerfen ]  [ Speichern ] 

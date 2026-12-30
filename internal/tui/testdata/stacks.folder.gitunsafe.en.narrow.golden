@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + Add  ⇩ Fetch now             ↯ Actions  ? Help 
-  ◎  │ ✎ Deploy key  ⌫ Release  Details  ⌕ Search  Tick 
-  ▣  │ ✞ Secure  ◷ History  ◿ Files  ⇓ Import  ≣ Menu   
-  ◈  │ ↻ Reload  ✕ Quit                                 
-  ◷  │          STACK                    CURRENT  AVAILA
-  ▦  │          ─────────────────────────────────────── 
-  ◌  │  ▾ [ ] ■ /srv/local-example (0)   local        …▐
- [▤] │> ▾ [ ] ■ /srv/stacks-example (6)  clone        …▐
+  ⊞  │ + Add  ◛ Fetch now             ↯ Actions  ? Help 
+  ▭  │ ✎ Deploy key  ⌫ Release  Details  ⌕ Search  Tick 
+  ⌔  │ ✞ Secure  ◷ History  ▱ Files  ⇓ Import  ≣ Menu   
+  ▬  │ ↻ Reload  ✕ Quit                                 
+  ▟  │          STACK                    CURRENT  AVAILA
+  ⬘  │          ─────────────────────────────────────── 
+  ◍  │  ▾ [ ] ■ /srv/local-example (0)   local        …▐
+ [➤] │> ▾ [ ] ■ /srv/stacks-example (6)  clone        …▐
      │      [ ] demo-stack               1.4.2    1.5.…▐
      │      [ ] mail-relay               3.1      up t…▐
      │      [ ] old-tool                 -        unch…▐
@@ -16,7 +16,7 @@
      ││ address: ssh://git.example.test/ops/stacks.git │
      ││ last poll: Fri 2026-10-30 14:30                │
 ─────││ Git is not run in this folder: .git is owned   │
-  ⚙  ││ by qhost, not by root                          │
+  ✲  ││ by qhost, not by root                          │
      ││ Nothing is fetched or deployed from it until   │
   »  ││ its .git is secured.                           │
      │╰────────────────────────────────────────────────╯

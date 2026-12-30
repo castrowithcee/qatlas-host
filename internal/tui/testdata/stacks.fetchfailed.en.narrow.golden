@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + Add  ⇩ Fetch now             ↯ Actions  ? Help 
-  ◎  │ ✎ Deploy key  ⌫ Release  Details  ⌕ Search  Tick 
-  ▣  │ ◷ History  ◿ Files  ⇓ Import  ≣ Menu  ↻ Reload   
-  ◈  │ ✕ Quit                                           
-  ◷  │          STACK                    CURRENT  AVAILA
-  ▦  │          ─────────────────────────────────────── 
-  ◌  │  ▾ [ ] ■ /srv/local-example (0)   local        … 
- [▤] │> ▾ [ ] ■ /srv/stacks-example (6)  clone        … 
+  ⊞  │ + Add  ◛ Fetch now             ↯ Actions  ? Help 
+  ▭  │ ✎ Deploy key  ⌫ Release  Details  ⌕ Search  Tick 
+  ⌔  │ ◷ History  ▱ Files  ⇓ Import  ≣ Menu  ↻ Reload   
+  ▬  │ ✕ Quit                                           
+  ▟  │          STACK                    CURRENT  AVAILA
+  ⬘  │          ─────────────────────────────────────── 
+  ◍  │  ▾ [ ] ■ /srv/local-example (0)   local        … 
+ [➤] │> ▾ [ ] ■ /srv/stacks-example (6)  clone        … 
      │      [ ] demo-stack               1.4.2    1.5.… 
      │      [ ] mail-relay               3.1      up t… 
      │      [ ] old-tool                 -        unch… 
@@ -16,7 +16,7 @@
      │      [╭────────────────────────────────────────╮ 
      │       │ ✗ error: the fetch of /srv/stacks-     │ 
 ─────│       │   example failed: the service refused  │ 
-  ⚙  │╭─ /srv│   the request: cannot reach            │╮
+  ✲  │╭─ /srv│   the request: cannot reach            │╮
      ││ addre│   git.example.test: connection refused ││
   »  ││ last │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
      │╰──────╰────────────────────────────────────────╯╯

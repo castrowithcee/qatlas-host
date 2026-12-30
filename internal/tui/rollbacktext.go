@@ -27,15 +27,15 @@ const (
 
 func rollbackEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyRollback:         "back to before update",
+		textKeyRollback:         "Back to before update",
 		textTitleRollback:       "Back to the state before",
 		textAskRollback:         "Set %s back to the state before the update run %s?",
 		textAskRollbackRun:      "Return %s to the versions before the update run %s?",
 		textWhatRollback:        "The stack is pinned afterwards, so no update or window moves it on. Choose what happens to its data.",
 		textWhatRollbackRestore: "The stack is stopped, its current data is backed up if it has backup rules, the backup of that update is restored and the stack starts on the old versions. The stack is pinned afterwards.",
 		textWhatRollbackKeep:    "The stack starts on the old versions and keeps its data as it is. The stack is pinned afterwards.",
-		textAnswerRollbackData:  "with data",
-		textAnswerRollbackKeep:  "version only",
+		textAnswerRollbackData:  "With data",
+		textAnswerRollbackKeep:  "Version only",
 		textRollbackData:        "With data: Everything written since this update is lost.",
 		textRollbackKeep:        "Version only: The data stays, the old version may not understand migrated data.",
 		textRollbackNoBackup:    "This run made no backup, so only the version can go back.",
@@ -51,15 +51,15 @@ func rollbackEnglish() map[kittui.TextID]string {
 
 func rollbackGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyRollback:         "zurück auf Stand davor",
+		textKeyRollback:         "Zurück auf Stand davor",
 		textTitleRollback:       "Zurück auf den Stand davor",
 		textAskRollback:         "%s auf den Stand vor dem Update-Lauf %s zurücksetzen?",
 		textAskRollbackRun:      "%s auf die Versionen vor dem Update-Lauf %s zurücksetzen?",
 		textWhatRollback:        "Danach ist der Stack festgehalten, kein Update und kein Fenster bewegt ihn weiter. Wähle, was mit seinen Daten geschieht.",
 		textWhatRollbackRestore: "Der Stack wird gestoppt, seine aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, das Backup dieses Updates wird eingespielt und der Stack startet auf den alten Versionen. Danach ist der Stack festgehalten.",
 		textWhatRollbackKeep:    "Der Stack startet auf den alten Versionen und behält seine Daten, wie sie sind. Danach ist der Stack festgehalten.",
-		textAnswerRollbackData:  "mit Daten",
-		textAnswerRollbackKeep:  "nur Version",
+		textAnswerRollbackData:  "Mit Daten",
+		textAnswerRollbackKeep:  "Nur Version",
 		textRollbackData:        "Mit Daten: Alles seit diesem Update Geschriebene geht verloren.",
 		textRollbackKeep:        "Nur Version: Die Daten bleiben, die alte Version versteht migrierte Daten womöglich nicht.",
 		textRollbackNoBackup:    "Dieser Lauf hat kein Backup gemacht, daher kann nur die Version zurück.",

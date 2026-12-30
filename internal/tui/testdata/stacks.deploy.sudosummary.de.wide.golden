@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Schließen  ▯ Log zeigen                                               ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  deploy beendet: 1 ok, 0 fehlgeschlagen                                                     
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  demo-stack  ok                                                                             
-  ▸ ◷ Überwachung         │    Lauf 20261030T160000Z-0123abcd bei Commit 0123456789ab gestartet                         
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ⊗ Schließen  ▯ Log zeigen                                               ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Deploy beendet: 1 ok, 0 fehlgeschlagen                                                     
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  demo-stack  ok                                                                             
+  ▸ ▟ Überwachung         │    Lauf 20261030T160000Z-0123abcd bei Commit 0123456789ab gestartet                         
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
        [Stacks]           │                                                                                             
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                   ⠋ Lauf web-shop 0:42  ● Deploy demo-stack: erfolgreich

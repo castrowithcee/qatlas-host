@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ⇤ Discard                                                                 ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│  Add a stack folder                                                                         
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Folder                                                                                       
-  ▸ ◷ Monitoring         ▐│ /srv/ex_                                                                                    
-  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network            ▐│> ● /srv/example/blog/                                                                       
-  ▾ ▤ Deployment         ▐│  ● /srv/example/wiki/                                                                       
+  ▸ ⊞ Overview           ▐│ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Add a stack folder                                                                         
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Folder                                                                                       
+  ▸ ▟ Monitoring         ▐│ /srv/ex_                                                                                    
+  ▸ ⬘ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network            ▐│> ● /srv/example/blog/                                                                       
+  ▾ ➤ Deployment         ▐│  ● /srv/example/wiki/                                                                       
        [Stacks]          ▐│absolute path. It is only inspected, nothing changes before the questions                    
         Changes          ▐│Stacks                                                                                       
         Runs             ▐│ start                                                                                    ▾  
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

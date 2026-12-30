@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
-  ▸ ▣ Security           ▐│  ───────────────────────────────────────────────────────────────────────────────────────    
-  ▸ ◈ Backups            ▐│  web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b    
-  ▸ ◷ Monitoring         ▐│>╔═ Done ═══════════════════════════════════════════════════ × ═╗0261030T140200Z-0000000c    
-  ▸ ▦ Software           ▐│ ║ Stack demo-stack is back on the versions before the update   ║0261030T120000Z-0000000d    
-  ▸ ◌ Network            ▐│ ║ run 20261030T140200Z-0000000c.                               ║0261029T031000Z-0000000a    
-  ▾ ▤ Deployment         ▐│ ║                                                              ║0261029T020000Z-00000010    
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
+  ▸ ⌔ Security           ▐│  ───────────────────────────────────────────────────────────────────────────────────────    
+  ▸ ▬ Backups            ▐│  web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b    
+  ▸ ▟ Monitoring         ▐│>╔═ Done ═══════════════════════════════════════════════════ × ═╗0261030T140200Z-0000000c    
+  ▸ ⬘ Software           ▐│ ║ Stack demo-stack is back on the versions before the update   ║0261030T120000Z-0000000d    
+  ▸ ◍ Network            ▐│ ║ run 20261030T140200Z-0000000c.                               ║0261029T031000Z-0000000a    
+  ▾ ➤ Deployment         ▐│ ║                                                              ║0261029T020000Z-00000010    
         Stacks           ▐│ ║ Versions: APP_VERSION 2.0.0 -> 1.9.0                         ║0261028T031000Z-0000000e    
         Changes          ▐│ ║ The stack is pinned on these versions: the maintenance       ║0261027T031000Z-0000000f    
        [Runs]            ▐│ ║ window, the update check and webhooks leave it alone.        ║                            
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                  ↯ Actions  ? Help 
-  ▾ ◎ Host                │  Change cleo                                                                                
+  ▸ ⊞ Overview            │ Choose  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                  ↯ Actions  ? Help 
+  ▾ ▭ Host                │  Change cleo                                                                                
        [Users]            │                                                                                             
         Groups            │  CHANGE                                                                                     
         Folders           │  ─────────────────────                                                                      
@@ -12,12 +12,12 @@
         Control stations  │  Set a new password                                                                         
         Services          │  Add an SSH key                                                                             
         Profiles          │  Remove an SSH key                                                                          
-  ▸ ▣ Security            │  Lock                                                                                       
-  ▸ ◈ Backups             │  Unlock                                                                                     
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │  Lock                                                                                       
+  ▸ ▬ Backups             │  Unlock                                                                                     
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

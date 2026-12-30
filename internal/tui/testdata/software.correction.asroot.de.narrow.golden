@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Software › Rezepte                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✛ Korrigieren  ✎ Einstellungen  ⌫ Entfernen  ≣ Menü  ↯ Aktionen  ? Hilfe 
-  ◎  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
-  ▣  │╭─ Testwerkzeug ────────────────────────────────────────────────────────╮▐
-  ◈  ││ Installiert ein Testpaket. Nur für Tests.                             │▐
-  ◷  ││                                                                       │▐
- [▦] ││ Installiert und von Qatlas Host geführt. Entfernen entfernt nur die   │▐
-  ◌  ││ Pakete, die Qatlas Host installiert hat.                              │▐
-  ▤  ││                                                                       │▐
+  ⊞  │ ✛ Korrigieren  ✎ Einstellungen  ⌫ Entfernen  ≣ Menü  ↯ Aktionen  ? Hilfe 
+  ▭  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
+  ⌔  │╭─ Testwerkzeug ────────────────────────────────────────────────────────╮▐
+  ▬  ││ Installiert ein Testpaket. Nur für Tests.                             │▐
+  ▟  ││                                                                       │▐
+ [⬘] ││ Installiert und von Qatlas Host geführt. Entfernen entfernt nur die   │▐
+  ◍  ││ Pakete, die Qatlas Host installiert hat.                              │▐
+  ➤  ││                                                                       │▐
      ││ Korrektur dieses Release                                              │▐
      ││ Erst root kann prüfen, ob dieses Release hier etwas korrigiert, weil  │▐
      ││ nur root /etc/demo/demo.repo lesen darf. Gibt es nichts zu            │▐
@@ -16,7 +16,7 @@
      ││                                                                       │▐
      ││ Pakete: demo-tool                                                     │▐
 ─────││ Installiert: demo-tool 1.0-1                                          │▐
-  ⚙  ││ Dienste: demo-tool.service                                            │▐
+  ✲  ││ Dienste: demo-tool.service                                            │▐
      ││                                                                       │▕
   »  ││ Einstellungen                                                         │▕
      ││ Begrüßung (greeting): hi                                              │▕

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⟫ Gruppe  ⊤ Weg              ↯ Aktionen  ? Hilfe 
-  ◎  │ ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden          
-  ▣  │ ✕ Beenden  ⇤ Zurück                              
-  ◈  │╭────────────────────────────────────────────────╮
-  ◷  ││   ▾ ✗ Der Host antwortet nicht.                │
-  ▦  ││     Der Host-Key, den der Host gezeigt hat,    │
-  ◌  ││     ist nicht der, der beim Koppeln            │
-  ▤  ││     gespeichert wurde. Es wurde nichts         │
- [⌖] ││     gesendet: Die Verbindung endete, bevor     │
+  ⊞  │ ⟫ Gruppe  ⊤ Weg              ↯ Aktionen  ? Hilfe 
+  ▭  │ ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden          
+  ⌔  │ ✕ Beenden  ⇤ Zurück                              
+  ▬  │╭────────────────────────────────────────────────╮
+  ▟  ││   ▾ ✗ Der Host antwortet nicht.                │
+  ⬘  ││     Der Host-Key, den der Host gezeigt hat,    │
+  ◍  ││     ist nicht der, der beim Koppeln            │
+  ➤  ││     gespeichert wurde. Es wurde nichts         │
+ [⊜] ││     gesendet: Die Verbindung endete, bevor     │
      ││     sich dieser Host angemeldet hat. Der Host  │
      ││     kann neu installiert worden sein, oder     │
      ││     jemand sitzt dazwischen.                   │
@@ -36,7 +36,7 @@
      ││ gibt es keine Messwerte.                      │▕
      │╰───────────────────────────────────────────────╯▕
 ─────│╭─ Stacks ──────────────────────────────────────╮▕
-  ⚙  ││ Der Host hat nicht geantwortet, seine Stacks  │▕
+  ✲  ││ Der Host hat nicht geantwortet, seine Stacks  │▕
      ││ sind daher nicht bekannt.                     │▕
   »  │╰───────────────────────────────────────────────╯▕
      │╭─ Kopplung ────────────────────────────────────╮▕

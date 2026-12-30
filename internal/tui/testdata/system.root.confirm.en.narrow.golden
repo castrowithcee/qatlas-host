@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
- [◎] │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │  ▾ ■ Users (3)                                                           
-  ◷  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Lock root: no login is possible any more, with a password  ║        
-  ◌  │  ║   or an SSH key.                                             ║ media  
-  ▤  │  ║                                                              ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
+  ⌔  │      ─────────────────────────────────────────────────────────────────── 
+  ▬  │  ▾ ■ Users (3)                                                           
+  ▟  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Lock root: no login is possible any more, with a password  ║        
+  ◍  │  ║   or an SSH key.                                             ║ media  
+  ➤  │  ║                                                              ║        
      │> ║ root is the account with all rights on this host. Running    ║        
      │  ║ sessions stay open until they end. Runs with sudo, goes into ║        
      │  ║ the journal and can be undone.                               ║        
@@ -16,7 +16,7 @@
      ││ ║                               > Cancel <  [!Yes, with sudo ] ║       │
      ││ ╚══════════════════════════════════════════════════════════════╝       │
 ─────││ Further groups: -                                                      │
-  ⚙  ││ Access: no administrator                                               │
+  ✲  ││ Access: no administrator                                               │
      ││ Login: unknown                                                         │
   »  ││ Login state and SSH keys are shown to root only.                       │
      │╰────────────────────────────────────────────────────────────────────────╯

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Overview › Proposals (3)                                
 ─────┬──────────────────────────────────────────────────────────────────────────
- [◉] │ ✓ Approve  ⊘ Reject  ▿ Filter  Details  ⌕ Search       ↯ Actions  ? Help 
-  ◎  │ Tick  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                   
-  ▣  │╭────────────────────────────────────────────────────────────────────────╮
-  ◈  ││   ▾ ⚠ Not every service gives its proposals.                           │
-  ◷  ││     The deploy service rootless:alice does not answer, its proposals   │
-  ▦  ││     are missing: no answer                                             │
-  ◌  ││     [ Reload (R) ]                                                     │
-  ▤  │╰────────────────────────────────────────────────────────────────────────╯
+ [⊞] │ ✓ Approve  ⊘ Reject  ▿ Filter  Details  ⌕ Search       ↯ Actions  ? Help 
+  ▭  │ Tick  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                   
+  ⌔  │╭────────────────────────────────────────────────────────────────────────╮
+  ▬  ││   ▾ ⚠ Not every service gives its proposals.                           │
+  ▟  ││     The deploy service rootless:alice does not answer, its proposals   │
+  ⬘  ││     are missing: no answer                                             │
+  ◍  ││     [ Reload (R) ]                                                     │
+  ➤  │╰────────────────────────────────────────────────────────────────────────╯
      │      AREA                 KIND      FROM  REASON        EXPIRES  STATE   
      │      ─────────────────────────────────────────────────────────────────── 
      │> [ ] Host                 host ch…  ada   -             11-13 …  open    
@@ -18,7 +18,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials        
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │  Set a credential                                
-  ▣  │                                                  
-  ◈  │Credential                                        
-  ◷  │ registry login                                ▾  
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  Set a credential                                
+  ⌔  │                                                  
+  ▬  │Credential                                        
+  ▟  │ registry login                                ▾  
   ╔═ Set a credential ═══════════════════════════ × ═╗─ 
   ║ ⚠ Store the credential                           ║  
  [║   registry.registry.example.test-5000?           ║  
@@ -16,7 +16,7 @@
   ╚══════════════════════════════════════════════════╝  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
 ─────│hidden: the registry token, or the GitHub token   
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │● not saved yet              [ Discard ]  [ Save ]

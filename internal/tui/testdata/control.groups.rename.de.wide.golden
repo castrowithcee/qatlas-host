@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Gruppe umbenennen                                                                          
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Der neue Name gilt für jeden Host der Gruppe. Es ändert sich nur die Liste dieser            
-  ▸ ◷ Überwachung         │Leitstelle.                                                                                  
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │Neuer Name                                                                                   
-  ▸ ▤ Deployment          │ Customers_                                                                                  
-    ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Gruppe umbenennen                                                                          
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Der neue Name gilt für jeden Host der Gruppe. Es ändert sich nur die Liste dieser            
+  ▸ ▟ Überwachung         │Leitstelle.                                                                                  
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │Neuer Name                                                                                   
+  ▸ ➤ Deployment          │ Customers_                                                                                  
+    ⊜[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │1 bis 40 Zeichen, keine nicht druckbaren Zeichen.                                            
                           │                                                                                             
                           │                                                                                             
@@ -24,7 +24,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ? Help 
- [◎] │╭─║ ⚠ Install the security updates listed below?                 ║───────╮
-  ▣  ││ ║                                                              ║       │
-  ◈  ││ ║ Only these packages are updated, nothing else. This can take ║old    │
-  ◷  ││ ║ several minutes, and the previous versions are not kept, so  ║re.    │
-  ▦  ││ ║ it cannot be undone. Programs that are updated may restart.  ║       │
-  ◌  │╰─║ Some updates only take effect after the host restarts, and   ║───────╯
-  ▤  │  ║ this page says so afterwards. The output of the package      ║grades. 
+  ⊞  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ? Help 
+ [▭] │╭─║ ⚠ Install the security updates listed below?                 ║───────╮
+  ⌔  ││ ║                                                              ║       │
+  ▬  ││ ║ Only these packages are updated, nothing else. This can take ║old    │
+  ▟  ││ ║ several minutes, and the previous versions are not kept, so  ║re.    │
+  ⬘  ││ ║ it cannot be undone. Programs that are updated may restart.  ║       │
+  ◍  │╰─║ Some updates only take effect after the host restarts, and   ║───────╯
+  ➤  │  ║ this page says so afterwards. The output of the package      ║grades. 
      │  ║ manager shows here while it runs. If another update is       ║        
      │  ║ running, it waits up to 10 minutes for it to finish.         ║        
      │  ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║        
@@ -16,7 +16,7 @@
      │  ║   Dpkg::Options::=--force-confdef -o                         ║        
      │  ║   Dpkg::Options::=--force-confold install --only-upgrade     ║es      
 ─────│  ║   libdemo1                                                   ║        
-  ⚙  │  ║                                                              ║        
+  ✲  │  ║                                                              ║        
      │  ║                               > Cancel <  [!Yes, with sudo ] ║        
   »  │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          

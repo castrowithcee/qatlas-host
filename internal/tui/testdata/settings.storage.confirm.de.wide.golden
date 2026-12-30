@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
-  ▸ ◎ Host║ │ ⌕ Suchen…                                                                                    │ ║          
-  ▸ ▣ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◈ Back║   Aussehen         │ [ Aufräumen ]                                                               ║          
-  ▸ ◷ Über║   Allgemein     ╔═ Gespeicherte Daten aufräumen ═══════════════════════════ × ═╗                 ║          
-  ▸ ▦ Soft║   Zeitplan      ║ ⚠ Alles löschen, was in einem Speicher älter ist als seine   ║WAHRUNG          ║          
-  ▸ ◌ Netz║   Host-Kanäle   ║   Aufbewahrung, und den Platz zurückgeben?                   ║───────          ║          
-  ▾ ▤ Depl║ > Speicher      ║                                                              ║                 ║          
+  ▸ ⊞ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ▭ Host║ │ ⌕ Suchen…                                                                                    │ ║          
+  ▸ ⌔ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Aussehen         │ [ Aufräumen ]                                                               ║          
+  ▸ ▟ Über║   Allgemein     ╔═ Gespeicherte Daten aufräumen ═══════════════════════════ × ═╗                 ║          
+  ▸ ⬘ Soft║   Zeitplan      ║ ⚠ Alles löschen, was in einem Speicher älter ist als seine   ║WAHRUNG          ║          
+  ▸ ◍ Netz║   Host-Kanäle   ║   Aufbewahrung, und den Platz zurückgeben?                   ║───────          ║          
+  ▾ ➤ Depl║ > Speicher      ║                                                              ║                 ║          
        [St║   Bereiche      ║ Nur Abgelaufenes wird gelöscht, und es ist endgültig weg.    ║e Regel          ║          
         Än║                 ║ Ein Speicher ohne Aufbewahrung behält alles. Backups eines   ║                 ║          
         Lä║                 ║ Stacks folgen weiter den Regeln ihres Stacks.                ║                 ║          
@@ -18,7 +18,7 @@
         Be║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Eins║                                                                                                  ║          
-  « Einkla║ enter Details  u aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
+    ✲ Eins║                                                                                                  ║          
+  « Einkla║ enter Details  u Aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

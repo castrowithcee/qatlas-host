@@ -106,10 +106,10 @@ var netShowTexts = map[kittui.TextID][2]string{
 	textNSExplain: {
 		"Qatlas Host checks the DNS records and the certificate of each domain and changes nothing.",
 		"Qatlas Host prüft die DNS-Einträge und das Zertifikat jeder Domain und ändert nichts."},
-	textKeyNSAdd:       {"add domain", "Domain eintragen"},
-	textKeyNSRemove:    {"remove domain", "Domain entfernen"},
-	textKeyNSPublicOn:  {"ask public address", "öffentliche Adresse abfragen"},
-	textKeyNSPublicOff: {"stop asking", "Abfrage beenden"},
+	textKeyNSAdd:       {"Add domain", "Domain eintragen"},
+	textKeyNSRemove:    {"Remove domain", "Domain entfernen"},
+	textKeyNSPublicOn:  {"Ask public address", "Öffentliche Adresse abfragen"},
+	textKeyNSPublicOff: {"Stop asking", "Abfrage beenden"},
 	textTitleNSDomain:  {"Add a domain", "Domain eintragen"},
 	textLeadNSDomain: {
 		"Qatlas Host will check this domain as it checks the domains of your routes: its DNS record and its certificate. Nothing about the domain is changed.",

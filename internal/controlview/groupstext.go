@@ -33,7 +33,7 @@ const (
 
 func controlGroupsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyCtlGroup: "group", textKeyCtlGroupRename: "rename group",
+		textKeyCtlGroup: "Group", textKeyCtlGroupRename: "Rename group",
 		textCtlNoGroup: "Without a group", textCtlFGroup: "Group",
 
 		textTitleCtlGroup: "Group of the host", textTitleCtlGroupRename: "Rename group",

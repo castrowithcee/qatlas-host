@@ -15,7 +15,7 @@ const (
 
 func firewallReasonEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyFwReason:      "port reason",
+		textKeyFwReason:      "Port reason",
 		textTitleFwReason:    "Why is this port open?",
 		textFwReadsOnlyRules: "Qatlas Host does not lead this firewall, so it does not open or close ports. You can still note why a port is open: Qatlas Host keeps the note in its own file.",
 		textLeadFwReason: "This firewall has no place for a note on a rule, so Qatlas Host saves your note in its own file, /etc/qhost/port-reasons.json. " +

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
-  ◎  │  Gruppe des Hosts                                
-  ▣  │                                                  
-  ◈  │Eine Gruppe ordnet nur die Liste dieser           
-  ◷  │Leitstelle. Sie geht nie an den Host und gibt     
-  ▦  │niemandem ein Recht. Eine Gruppe besteht, solange 
-  ◌  │ihr ein Host zugeordnet ist.                      
-  ▤  │                                                  
- [⌖] │Gruppe                                            
+  ⊞  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
+  ▭  │  Gruppe des Hosts                                
+  ⌔  │                                                  
+  ▬  │Eine Gruppe ordnet nur die Liste dieser           
+  ▟  │Leitstelle. Sie geht nie an den Host und gibt     
+  ⬘  │niemandem ein Recht. Eine Gruppe besteht, solange 
+  ◍  │ihr ein Host zugeordnet ist.                      
+  ➤  │                                                  
+ [⊜] │Gruppe                                            
      │ keine Gruppe                                  ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Wähle eine Gruppe, keine Gruppe oder eine neue    
@@ -22,7 +22,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │● noch nicht gespeichert                          
      │                      [ Verwerfen ]  [ Speichern ]

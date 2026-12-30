@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
        [Benutzer]         │      ─────────────────────────────────────────────────────────────────────                  
         Gruppen           │  ▾ ■ Benutzer (3)                                                                           
         Ordner            │      ada           1000   ja                    ja      unbekannt                           
@@ -12,12 +12,12 @@
         Leitstellen       │      daemon        1      nein                  nein    unbekannt                           
         Dienste           │      nobody        65534  nein                  nein    unbekannt                           
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Überwachung         │ ║ ⚠ Den Benutzer cleo mit Home und Mail-Spool löschen.         ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Netzwerk            │ ║ Das lässt sich nicht rückgängig machen: Das Home /home/cleo  ║                            
-  ▸ ▤ Deployment          │ ║ und der Mail-Spool werden mit allen Dateien gelöscht.        ║                            
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ▟ Überwachung         │ ║ ⚠ Den Benutzer cleo mit Home und Mail-Spool löschen.         ║                            
+  ▸ ⬘ Software            │ ║                                                              ║                            
+  ▸ ◍ Netzwerk            │ ║ Das lässt sich nicht rückgängig machen: Das Home /home/cleo  ║                            
+  ▸ ➤ Deployment          │ ║ und der Mail-Spool werden mit allen Dateien gelöscht.        ║                            
                           │ ║ $ userdel -r cleo                                            ║                            
                           │ ║                                                              ║                            
                           │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
@@ -34,7 +34,7 @@
                           ││ Weitere Gruppen: media                                                                    │
                           ││ Zugang: kein Administrator                                                                │
 ──────────────────────────││ Login: unbekannt                                                                          │
-    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+    ✲ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

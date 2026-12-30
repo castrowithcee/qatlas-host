@@ -35,8 +35,8 @@ func firewallBansEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFwSecRules:      "Rules and ports",
 		textFwSecBans:       "Blocked addresses",
-		textKeyBanLift:      "lift ban",
-		textKeyShowBans:     "show bans",
+		textKeyBanLift:      "Lift ban",
+		textKeyShowBans:     "Show bans",
 		textBanColTool:      "tool",
 		textBanColJail:      "jail or scenario",
 		textBanColAddress:   "address",

@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Restore from a backup  ⇥ Skip  ▯ Setup file  ▯ Shipped profile  ≣ Menu    ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
-  ▾ ▣ Security            │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ⊞ Overview            │ Restore from a backup  ⇥ Skip  ▯ Setup file  ▞ Shipped profile  ≣ Menu    ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
+  ▾ ⌔ Security            │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
         Assessment        ││ Administrator with SSH key: demo-admin                                                   │ 
         SSH               ││ Login with the key tested: done                                                          │ 
         Firewall          ││ SSH: keys only, no login as root: done                                                   │ 
@@ -10,11 +10,11 @@
           Blocked addres… ││ SSH port (optional): 24680                                                               │ 
         Unusual activity  ││ Firewall: on (ufw)                                                                       │ 
        [First setup]      ││ Restore from a backup: open                                                              │ 
-  ▸ ◈ Backups             ││ Automatic security updates: switched on                                                  │ 
-  ▸ ◷ Monitoring          ││ Blocking of failed logins: fail2ban                                                      │ 
-  ▸ ▦ Software            ││ Parts of Qatlas Host: chosen                                                             │ 
-  ▸ ◌ Network             │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▬ Backups             ││ Automatic security updates: switched on                                                  │ 
+  ▸ ▟ Monitoring          ││ Blocking of failed logins: fail2ban                                                      │ 
+  ▸ ⬘ Software            ││ Parts of Qatlas Host: chosen                                                             │ 
+  ▸ ◍ Network             │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ➤ Deployment          │                                                                                             
                           │  Next step                                                                                  
                           │                                                                                             
                           │  Does this server replace another one? Then restore its backup first, else skip this.       
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

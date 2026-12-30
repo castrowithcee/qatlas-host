@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Maintenance window 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + Own window  ⊜ Instance       ↯ Actions  ? Help 
-  ◎  │ ⌫ Follow host  Zone  ≣ Menu  ↻ Reload  ✕ Quit    
-  ▣  │╭────────────────────────────────────────────────╮
-  ◈  ││   ▾ ⚠ The maintenance window has a warning.    │
-  ◷  ││     Warning: the host window file is damaged;  │
-  ▦  ││     the default window applies                 │
-  ◌  │╰────────────────────────────────────────────────╯
->[▤] │  Instance: system                                
+  ⊞  │ + Own window  ⊜ Instance       ↯ Actions  ? Help 
+  ▭  │ ⌫ Follow host  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit  
+  ⌔  │╭────────────────────────────────────────────────╮
+  ▬  ││   ▾ ⚠ The maintenance window has a warning.    │
+  ▟  ││     Warning: the host window file is damaged;  │
+  ⬘  ││     the default window applies                 │
+  ◍  │╰────────────────────────────────────────────────╯
+>[➤] │  Instance: system                                
      │╭─ system ───────────────────────── host window ─╮
      ││ days: sun                                      │
      ││ start: 03:00, duration: 2h, time zone: UTC     │
@@ -24,7 +24,7 @@
      │    The host window follows the Deployment place  
      │    of the schedule. Change it in Settings >      
 ─────│    Schedule.                                     
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

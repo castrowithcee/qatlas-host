@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Limits             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │  Limits for new stacks                           
-  ▣  │                                                  
-  ◈  │300 new stacks are held back. Before anything     
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  Limits for new stacks                           
+  ⌔  │                                                  
+  ▬  │300 new stacks are held back. Before anything     
   ╔═ Change limits ══════════════════════════════ × ═╗  
   ║ ⚠ Change the limits for new stacks?              ║  
   ║                                                  ║  
@@ -16,7 +16,7 @@
   ║                   > Cancel <  [ Yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │● 2 unsaved changes          [ Discard ]  [ Save ]

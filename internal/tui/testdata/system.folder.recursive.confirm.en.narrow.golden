@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
- [◎] │╭─ /srv/media ───────────────────────────────────────────────────────────╮
-  ▣  ││ Type: folder                                                           │
-  ◈  ││ ╔═ Change the host ════════════════════════════════════════ × ═╗       │
-  ◷  ││ ║ ⚠ Change /srv/media and everything below it: owner cleo,     ║       │
-  ▦  ││ ║   group media. The owner may read and write, the group read, ║       │
-  ◌  ││ ║   everyone else nothing.                                     ║       │
-  ▤  │╰─║                                                              ║───────╯
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │╭─ /srv/media ───────────────────────────────────────────────────────────╮
+  ⌔  ││ Type: folder                                                           │
+  ▬  ││ ╔═ Change the host ════════════════════════════════════════ × ═╗       │
+  ▟  ││ ║ ⚠ Change /srv/media and everything below it: owner cleo,     ║       │
+  ⬘  ││ ║   group media. The owner may read and write, the group read, ║       │
+  ◍  ││ ║   everyone else nothing.                                     ║       │
+  ➤  │╰─║                                                              ║───────╯
      │  ║ 42 entries change: the folder and everything below it. Runs  ║        
      │  ║ with sudo, goes into the journal and can be undone.          ║        
      │  ║ $ chown -R -h -- cleo:media /srv/media                       ║        
@@ -16,7 +16,7 @@
      │  ║                                                              ║        
      │  ║                               > Cancel <  [ Yes, with sudo ] ║        
 ─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

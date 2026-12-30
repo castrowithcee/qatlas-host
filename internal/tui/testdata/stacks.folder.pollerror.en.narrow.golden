@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + Add  ⟜ Add remote            ↯ Actions  ? Help 
-  ◎  │ ⌫ Release  Details  ⌕ Search  Tick  ◷ History    
-  ▣  │ ◿ Files  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit      
-  ◈  │          STACK                    CURRENT  AVAILA
-  ◷  │          ─────────────────────────────────────── 
-  ▦  │> ▾ [ ] ■ /srv/local-example (0)   local        … 
-  ◌  │  ▾ [ ] ■ /srv/stacks-example (6)  clone        … 
- [▤] │      [ ] demo-stack               1.4.2    1.5.… 
+  ⊞  │ + Add  + Add remote            ↯ Actions  ? Help 
+  ▭  │ ⌫ Release  Details  ⌕ Search  Tick  ◷ History    
+  ⌔  │ ▱ Files  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit      
+  ▬  │          STACK                    CURRENT  AVAILA
+  ▟  │          ─────────────────────────────────────── 
+  ⬘  │> ▾ [ ] ■ /srv/local-example (0)   local        … 
+  ◍  │  ▾ [ ] ■ /srv/stacks-example (6)  clone        … 
+ [➤] │      [ ] demo-stack               1.4.2    1.5.… 
      │      [ ] mail-relay               3.1      up t… 
      │      [ ] old-tool                 -        unch… 
      │      [ ] photo-album              2.0.1    erro… 
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│╭─ /srv/local-example ───────────────────────────╮
-  ⚙  ││ last poll: Fri 2026-10-30 14:25                │
+  ✲  ││ last poll: Fri 2026-10-30 14:25                │
      ││ poll failed: the working copy has uncommitted  │
   »  ││ changes in demo/compose.yaml                   │
      │╰────────────────────────────────────────────────╯

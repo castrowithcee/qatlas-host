@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│  Datenordner anlegen                                                                        
-  ▸ ▣ Sicherheit         ▐│ ╔═ Datenordner anlegen ════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups            ▐│ ║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║                            
-  ▸ ◷ Überwachung        ▐│ ║   und ihn ausrollen?                                         ║                            
-  ▸ ▦ Software           ▐│ ║                                                              ║                            
-  ▸ ◌ Netzwerk           ▐│ ║ Es werden nur die unten genannten Ordner mit diesem Besitzer ║                            
-  ▾ ▤ Deployment         ▐│B║ und Modus angelegt. Vorhandene Ordner bleiben unverändert.   ║                            
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Datenordner anlegen                                                                        
+  ▸ ⌔ Sicherheit         ▐│ ╔═ Datenordner anlegen ════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups            ▐│ ║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║                            
+  ▸ ▟ Überwachung        ▐│ ║   und ihn ausrollen?                                         ║                            
+  ▸ ⬘ Software           ▐│ ║                                                              ║                            
+  ▸ ◍ Netzwerk           ▐│ ║ Es werden nur die unten genannten Ordner mit diesem Besitzer ║                            
+  ▾ ➤ Deployment         ▐│B║ und Modus angelegt. Vorhandene Ordner bleiben unverändert.   ║                            
         Stacks           ▐│ ║ Danach wird ein Lauf des Stacks gestartet.                   ║                            
          [Übersicht]     ▐│━║ Stack-Ordner: /srv/stacks/demo-stack                         ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Update-Regeln  ▐│U║ Besitzer: 1000:1000                                          ║00                          
@@ -18,7 +18,7 @@
         Läufe            ▕│ ║                             > Abbrechen <  [ Ja, ausführen ] ║                            
         Container        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

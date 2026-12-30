@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │          STACK                    CURRENT  AVAILA
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │          STACK                    CURRENT  AVAILA
   ╔═ Add a stack folder ═════════════════════════ × ═╗─ 
   ║ ⚠ Trust this host key for                        ║… 
   ║   ssh://git.example.test/ops/stacks.git?         ║… 

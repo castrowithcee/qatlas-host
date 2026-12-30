@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │  Prüfung eines Stacks                                                    
-  ▣  │                                                                          
-  ◈  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │  ╔═ Prüfung eines Stacks ═══════════════════════════════════ × ═╗        
-  ◌  │●C║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║       ▐
- [▤] │ a║                                                              ║er: an ▐
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  Prüfung eines Stacks                                                    
+  ⌔  │                                                                          
+  ▬  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
+  ▟  │  bleiben unverändert.                                                    
+  ⬘  │  ╔═ Prüfung eines Stacks ═══════════════════════════════════ × ═╗        
+  ◍  │●C║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║       ▐
+ [➤] │ a║                                                              ║er: an ▐
      │━━║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║━━━━━━━▐
      │ A║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║aufen. ▕
      │ H║ Vergleich bei der nächsten Übernahme.                        ║       ▕
@@ -16,7 +16,7 @@
      │ A║                             > Abbrechen <  [ Ja, ausführen ] ║       ▕
      │ h╚══════════════════════════════════════════════════════════════╝       ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                         ▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
   »  │                                                                          
      │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ Speichern ]

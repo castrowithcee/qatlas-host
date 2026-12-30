@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇄ Restart  ▮ Stop  Details  ⌕ Suchen          ↯ Aktionen  ? Hilfe 
-  ◎  │ ► Start  ◉ Stack-Details  Mehrere übernehmen  ≣ Menü  ↻ Neu laden        
-  ▣  │ ✕ Beenden  ⇤ Zurück                                                      
-  ◈  │╔═ Engine system ════════════════════════════════════════════════════════╗
-  ◷  │║       NAME               ZUSTAND   IMAGE          LAUFZEIT  NEUSTARTS  ║
-  ▦  │║       ───────────────────────────────────────────────────────────────  ║
-  ◌  │║ >     demo-stack-app-1   ok        example.inva…  3h2m      0        ▐ ║
- [▤] │╚════════════════════════════════════════════════════════════════════════╝
+  ⊞  │ ▯ Log  ⇄ Restart  ▮ Stop  Details  ⌕ Suchen          ↯ Aktionen  ? Hilfe 
+  ▭  │ ► Start  ◉ Stack-Details  Mehrere übernehmen  ≣ Menü  ↻ Neu laden        
+  ⌔  │ ✕ Beenden  ⇤ Zurück                                                      
+  ▬  │╔═ Engine system ════════════════════════════════════════════════════════╗
+  ▟  │║       NAME               ZUSTAND   IMAGE          LAUFZEIT  NEUSTARTS  ║
+  ⬘  │║       ───────────────────────────────────────────────────────────────  ║
+  ◍  │║ >     demo-stack-app-1   ok        example.inva…  3h2m      0        ▐ ║
+ [➤] │╚════════════════════════════════════════════════════════════════════════╝
      │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
      ││       NAME               ZUSTAND  IMAGE           LAUFZEIT  NEUSTARTS  │
      ││       ───────────────────────────────────────────────────────────────  │
@@ -16,7 +16,7 @@
      │╭─ Engine rootless:carol, nur lesen ─────────────────────────────────────╮
      ││ Diese Engine hat keinen Deploy-Dienst: Ihre Container werden nur       │
 ─────││ gezeigt, keine Taste wirkt auf sie.                                    │
-  ⚙  ││       NAME            ZUSTAND   IMAGE             LAUFZEIT  NEUSTARTS  │
+  ✲  ││       NAME            ZUSTAND   IMAGE             LAUFZEIT  NEUSTARTS  │
      ││       ───────────────────────────────────────────────────────────────  │
   »  ││       ghost           ok        example.invalid…  20s       0        ▐ │
      │╰────────────────────────────────────────────────────────────────────────╯

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
-  ◎  │  RECIPE       STATE             VERSION  DESCRIPTION                     
-  ▣  │  ╔═ Change the host ════════════════════════════════════════ × ═╗─────── 
-  ◈  │  ║ ⚠ Apply the correction of Test tool?                         ║ tests. 
-  ◷  │  ║                                                              ║as a s… 
- [▦] │> ║ Runs with sudo, goes into the journal and can be undone.     ║e. Onl… 
-  ◌  │  ║ Qatlas Host brings the tool to what this release sets up.    ║        
-  ▤  │  ║ The stored settings stay as they are.                        ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  RECIPE       STATE             VERSION  DESCRIPTION                     
+  ⌔  │  ╔═ Change the host ════════════════════════════════════════ × ═╗─────── 
+  ▬  │  ║ ⚠ Apply the correction of Test tool?                         ║ tests. 
+  ▟  │  ║                                                              ║as a s… 
+ [⬘] │> ║ Runs with sudo, goes into the journal and can be undone.     ║e. Onl… 
+  ◍  │  ║ Qatlas Host brings the tool to what this release sets up.    ║        
+  ➤  │  ║ The stored settings stay as they are.                        ║        
      │  ║   The tool keeps its log for a week.                         ║        
      │  ║   Restarts: demo-tool.service                                ║        
      │  ║ $ [builtin] file-write /etc/default/qhost-test-tool <        ║        
@@ -16,7 +16,7 @@
      │  ║ $ [builtin] recipe-state configure test-tool < <recorded     ║        
      │  ║   state>                                                     ║        
 ─────│  ║                                                              ║        
-  ⚙  │  ║                               > Cancel <  [ Yes, with sudo ] ║        
+  ✲  │  ║                               > Cancel <  [ Yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
   »  │                                                                          
      │                                                                          

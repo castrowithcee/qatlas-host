@@ -15,7 +15,7 @@ const (
 
 func mergeEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyMerge:         "merge remote",
+		textKeyMerge:         "Merge remote",
 		textTitleMerge:       "Merge the remote",
 		textAskMergePreview:  "Show what merging the remote into %s would do?",
 		textWhatMergePreview: "The working copy has commits the remote branch lacks. Nothing changes yet.",

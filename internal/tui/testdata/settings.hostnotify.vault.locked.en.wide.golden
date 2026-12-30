@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
-  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║          
-  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◈ Back║   Appearance       │ [ Add ]  [ Edit ]  [ Send test ]  [ Remove ]  [ Vault ]                     ║          
-  ▸ ◷ Moni║   General          │                                                                             ║          
-  ▸ ▦ Soft║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
-  ▸ ◌ Netw║ > Host channels    │ │   ▾ ✗ The vault is locked.                                               │║          
-  ▾ ▤ Depl║   Storage          │ │     only a person opens it. The credentials of the host cannot be used,  │║          
+  ▸ ⊞ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ▭ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ⌔ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Appearance       │ [ Add ]  [ Edit ]  [ Send test ]  [ Remove ]  [ Vault ]                     ║          
+  ▸ ▟ Moni║   General          │                                                                             ║          
+  ▸ ⬘ Soft║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+  ▸ ◍ Netw║ > Host channels    │ │   ▾ ✗ The vault is locked.                                               │║          
+  ▾ ➤ Depl║   Storage          │ │     only a person opens it. The credentials of the host cannot be used,  │║          
        [St║   Areas            │ │     so its channels cannot send. $ opens it with the passphrase or the   │║          
         Ch║                    │ │     recovery key.                                                        │║          
         Ru║                    │ │     [ Vault ($) ]                                                        │║          
@@ -18,7 +18,7 @@
         No║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Sett║                                                                                                  ║          
-  « Collap║ n add  e edit  t send test  delete/d remove  $ vault  R reload  / search  esc close              ║          
+    ✲ Sett║                                                                                                  ║          
+  « Collap║ n Add  e Edit  t Send test  delete/d Remove  $ Vault  R reload  / search  esc close              ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

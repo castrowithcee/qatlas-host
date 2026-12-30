@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✛ Beheben  ✓ Akzeptieren  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück      ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │╭─ Bewertung ──────────────────────────────────────────────────────── Punktzahl 50 von 100 ─╮
-  ▾ ▣ Sicherheit          ││ Offen: 1 kritisch, 1 wichtig, 0 Hinweise                                                  │
+  ▸ ⊞ Übersicht           │ ✛ Beheben  ✓ Akzeptieren  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück      ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │╭─ Bewertung ──────────────────────────────────────────────────────── Punktzahl 50 von 100 ─╮
+  ▾ ⌔ Sicherheit          ││ Offen: 1 kritisch, 1 wichtig, 0 Hinweise                                                  │
        [Bewertung]        ││ Geprüft am 2026-01-02 10:05, mit root                                                     │
         SSH               │╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Firewall          │      BEFUND                      BEHEBUNG ODER GRUND                                        
@@ -10,11 +10,11 @@
           Gesperrte Adre… │  ▾ Kritisch                                                                                 
         Auffälligkeiten   │>     SSH-Anmeldung mit Passwort  hier behebbar                                              
         Ersteinrichtung   │  ▾ Wichtig                                                                                  
-  ▸ ◈ Backups             │      Neustart nötig              hier behebbar                                              
-  ▸ ◷ Überwachung         │  ▾ Akzeptiert                                                                               
-  ▸ ▦ Software            │      nichts sperrt Angreifer     demo host sits behind a VPN                                
-  ▸ ◌ Netzwerk            │      Administrator demo-gone     left the team                                              
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▬ Backups             │      Neustart nötig              hier behebbar                                              
+  ▸ ▟ Überwachung         │  ▾ Akzeptiert                                                                               
+  ▸ ⬘ Software            │      nichts sperrt Angreifer     demo host sits behind a VPN                                
+  ▸ ◍ Netzwerk            │      Administrator demo-gone     left the team                                              
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           ││ Jeder im Internet kann Tag und Nacht Passwörter gegen deine SSH-Anmeldung probieren.      │
                           ││ Schlüssel lassen sich so nicht erraten.                                                   │
 ──────────────────────────││ Behebung: Qatlas Host führt die Host-Änderung ssh.harden mit sudo aus, nach deiner        │
-    ⚙ Einstellungen       ││ Bestätigung. Du kannst sie unter Host > Änderungen rückgängig machen.                     │
+    ✲ Einstellungen       ││ Bestätigung. Du kannst sie unter Host > Änderungen rückgängig machen.                     │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

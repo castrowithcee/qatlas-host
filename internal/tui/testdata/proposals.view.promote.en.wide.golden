@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                     ↯ Actions  ? Help 
-  ▸ ◎ Host                │  stack promote                                                                       p-0020 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  from       ana (1001)                                                                      
-  ▸ ◷ Monitoring          │  submitted  10-30 15:00                                                                     
-  ▸ ▦ Software            │  expires    11-13 15:00                                                                     
-  ▸ ◌ Network             │  state      open                                                                            
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                     ↯ Actions  ? Help 
+  ▸ ▭ Host                │  stack promote                                                                       p-0020 
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  from       ana (1001)                                                                      
+  ▸ ▟ Monitoring          │  submitted  10-30 15:00                                                                     
+  ▸ ⬘ Software            │  expires    11-13 15:00                                                                     
+  ▸ ◍ Network             │  state      open                                                                            
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │  Proposed                                                                                   
         Changes           │    stack: demo                                                                              
         Runs              │    source: mail-relay                                                                       
@@ -36,5 +36,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             

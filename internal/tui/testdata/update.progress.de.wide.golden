@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⌕ Suchen  Log  ► Mitlaufen  ‣ Zeilen umbrechen  ◷ Zeitstempel  ≣ Menü   ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Schließen                                                         
-  ▸ ▣ Sicherheit          │  Update von 2 Stacks                                                               läuft 1/2
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  demo-stack  läuft                                                                          
-  ▸ ▦ Software            │    APP_VERSION 1.4.2 -> 1.5.0  läuft                                                        
-  ▸ ◌ Netzwerk            │      data-dirs  1s                                                                          
-  ▾ ▤ Deployment          │      backup  9s                                                                             
+  ▸ ⊞ Übersicht           │ ⌕ Suchen  Log  ► Mitlaufen  ‣ Zeilen umbrechen  ◷ Zeitstempel  ≣ Menü   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Schließen                                                         
+  ▸ ⌔ Sicherheit          │  Update von 2 Stacks                                                               läuft 1/2
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  demo-stack  läuft                                                                          
+  ▸ ⬘ Software            │    APP_VERSION 1.4.2 -> 1.5.0  läuft                                                        
+  ▸ ◍ Netzwerk            │      data-dirs  1s                                                                          
+  ▾ ➤ Deployment          │      backup  9s                                                                             
        [Stacks]           │      pull  läuft 20s                                                                        
         Änderungen        │  mail-relay  wartet                                                                         
         Läufe             │                                                                                             
@@ -20,7 +20,7 @@
         Backups           │  info pulling example/app:1.5.0                                                             
         Limits            │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │[ Mitlaufend ]  [ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]    Zeilen 1-6 von 6
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                         ⠋ Update 1/2: demo-stack 0:00 +1

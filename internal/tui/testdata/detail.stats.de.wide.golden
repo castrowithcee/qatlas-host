@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▯ Log  ⇩ Update  Zurück auf Stand davor  ⌫ Einstellungen entfernen      ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⌕ Registries prüfen  ▿ Zeitraum  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen   
-  ▸ ▣ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien           
-  ▸ ◈ Backups             │ ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen  Alle ausklappen  ≣ Menü            
-  ▸ ◷ Überwachung         │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ▦ Software            ││   mehr unter https://example.invalid/app/releases                                        │▕
-  ▸ ◌ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  ▾ ▤ Deployment          │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
+  ▸ ⊞ Übersicht           │ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor  ⌫ Einstellungen entfernen    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⬚ Registries prüfen  ▿ Zeitraum  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen   
+  ▸ ⌔ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien           
+  ▸ ▬ Backups             │ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen  ⌄ Alle ausklappen  ≣ Menü        
+  ▸ ▟ Überwachung         │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⬘ Software            ││   mehr unter https://example.invalid/app/releases                                        │▕
+  ▸ ◍ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  ▾ ➤ Deployment          │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
         Stacks            ││ API_SIGNING_KEY                                                                          │▕
          [Übersicht]      ││ DB_PASSWORD                                                                              │▕
           Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
@@ -44,7 +44,7 @@
                           ││   CPU       Spitze 130%, meist höchstens 40%, kein Limit                                 │▕
                           ││   Prozesse  Spitze 30, meist höchstens 22, Limit 100, 30 % genutzt                       │▕
 ──────────────────────────││                                                                                          │▕
-    ⚙ Einstellungen       ││ demo-stack-db-1                                                                          │▕
+    ✲ Einstellungen       ││ demo-stack-db-1                                                                          │▕
   « Einklappen            ││   Speicher  Spitze 300.0 MiB, meist höchstens 250.0 MiB, Limit 512.0 MiB, 59 % genutzt   │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

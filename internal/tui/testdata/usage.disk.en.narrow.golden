@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Monitoring › Usage                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▿ Period  Previous value  Next value  ≣ Menu           ↯ Actions  ? Help 
-  ◎  │ ↻ Reload  ✕ Quit  ⇤ Back                                                 
-  ▣  │  CPU  Load  Memory  Swap [Disk] GPU  Network                             
-  ◈  │  Live [1 hour] 24 hours  7 days                                          
- [◷] │                                                                          
-  ▦  │    /  40.0 GiB / 100.0 GiB  40 %   peak 39.3 GiB                         
-  ◌  │                                                                          
-  ▤  │                                                                          
+  ⊞  │ ▿ Period  Previous value  Next value  ≣ Menu           ↯ Actions  ? Help 
+  ▭  │ ↻ Reload  ✕ Quit  ⇤ Back                                                 
+  ⌔  │  CPU  Load  Memory  Swap [Disk] GPU  Network                             
+  ▬  │  Live [1 hour] 24 hours  7 days                                          
+ [▟] │                                                                          
+  ⬘  │    /  40.0 GiB / 100.0 GiB  40 %   peak 39.3 GiB                         
+  ◍  │                                                                          
+  ➤  │                                                                          
      │                                           ⣀⣀⣀⣀⣀⣀⣀⣀⣀⣠⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣴⣶⣶⣶⣶⣶     
      │    ⣀⣀⣀⣀⣀⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     
      │    -1 h                                                          now     
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                      ⢀⣀⣀⣀⣀⣀⣀⣀⣀⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣶⣶⣶⣶⣶⣶⣶⣶⣶⣾⣿⣿     
-  ⚙  │    ⣀⣀⣀⣀⣀⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣶⣶⣶⣶⣶⣶⣶⣶⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     
+  ✲  │    ⣀⣀⣀⣀⣀⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣶⣶⣶⣶⣶⣶⣶⣶⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     
      │    -1 h                                                          now     
   »  │                                                                          
      │                                                                          

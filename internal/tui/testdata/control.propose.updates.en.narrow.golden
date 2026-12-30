@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
-  ◎  │  Propose to install updates                      
-  ▣  │                                                  
-  ◈  │Proposes to update the host when an administrator 
-  ◷  │there applies it. Security updates alone are not  
-  ▦  │offered, because they only run directly and the   
-  ◌  │host does not permit that.                        
-  ▤  │                                                  
- [⌖] │Updates                                           
+  ⊞  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
+  ▭  │  Propose to install updates                      
+  ⌔  │                                                  
+  ▬  │Proposes to update the host when an administrator 
+  ▟  │there applies it. Security updates alone are not  
+  ⬘  │offered, because they only run directly and the   
+  ◍  │host does not permit that.                        
+  ➤  │                                                  
+ [⊜] │Updates                                           
      │ all updates                                   ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │The host is never restarted.                      
@@ -22,7 +22,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │● not saved yet              [ Discard ]  [ Save ]

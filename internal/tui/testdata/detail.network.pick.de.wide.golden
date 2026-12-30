@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Wählen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                        ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│  Dem Proxy-Netz beitreten                                                                   
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│  DIENST   HINWEIS                                                                           
-  ▸ ◷ Überwachung        ▐│  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software           ▐│> app                                                                                        
-  ▸ ◌ Netzwerk           ▐│  sniffer  Kann nicht beitreten: service sniffer of stack demo-stack uses network_mode: hos… 
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ⊞ Übersicht          ▐│ Wählen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Dem Proxy-Netz beitreten                                                                   
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│  DIENST   HINWEIS                                                                           
+  ▸ ▟ Überwachung        ▐│  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⬘ Software           ▐│> app                                                                                        
+  ▸ ◍ Netzwerk           ▐│  sniffer  Kann nicht beitreten: service sniffer of stack demo-stack uses network_mode: hos… 
+  ▾ ➤ Deployment         ▐│                                                                                             
         Stacks           ▐│                                                                                             
          [Übersicht]     ▐│                                                                                             
           Update-Regeln  ▐│                                                                                             
@@ -18,7 +18,7 @@
         Läufe            ▕│                                                                                             
         Container        ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

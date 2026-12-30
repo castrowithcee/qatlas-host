@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose profile  Tick  ⌕ Search  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
-  ◎  │ ✕ Quit  ⇤ Back                                                           
-  ▣  │  Send a profile                                                          
-  ◈  │                                                                          
-  ◷  │  Tick the hosts that get the profile. A host assigns it directly where it
-  ▦  │  permits that, else it gets a proposal.                                  
-  ◌  │  1 ticked                                                                
-  ▤  │                                                                          
- [⌖] │      HOST                 PROFILE             GROUP                      
+  ⊞  │ Choose profile  Tick  ⌕ Search  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                                           
+  ⌔  │  Send a profile                                                          
+  ▬  │                                                                          
+  ▟  │  Tick the hosts that get the profile. A host assigns it directly where it
+  ⬘  │  permits that, else it gets a proposal.                                  
+  ◍  │  1 ticked                                                                
+  ➤  │                                                                          
+ [⊜] │      HOST                 PROFILE             GROUP                      
      │      ───────────────────────────────────────────────                     
      │  [-] All that take a profile (4)                                         
      │  [ ] Group Family (2)                                                    
@@ -16,7 +16,7 @@
      │  [ ] db.example.org:2222  role read only      -                          
      │  [ ] new.example.org      role read only      -                          
 ─────│  [ ] spare.example.org    possible            Family                     
-  ⚙  │  [ ] far.example.org      possible            Family                     
+  ✲  │  [ ] far.example.org      possible            Family                     
      │  [ ] slow.example.org     possible            -                          
   »  │  [ ] old.example.org      needs v0.13.0-rc.1  -                          
      │                                                                          

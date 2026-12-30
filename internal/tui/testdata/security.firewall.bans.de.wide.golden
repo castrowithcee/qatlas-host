@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊖ Sperre aufheben  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück   ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  fail2ban und CrowdSec laufen beide auf diesem Host. Beide lesen dieselben Anmeldungen und  
-  ▾ ▣ Sicherheit          │  können dieselbe Adresse sperren. Wer die Sperre in einem Werkzeug aufhebt, lässt die Sperre
+  ▸ ⊞ Übersicht           │ ⊖ Sperre aufheben  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  fail2ban und CrowdSec laufen beide auf diesem Host. Beide lesen dieselben Anmeldungen und  
+  ▾ ⌔ Sicherheit          │  können dieselbe Adresse sperren. Wer die Sperre in einem Werkzeug aufhebt, lässt die Sperre
         Bewertung         │  des anderen bestehen.                                                                      
         SSH               │  WERKZEUG  JAIL ODER SZENARIO    ADRESSE         SEIT              ENDET                    
         Firewall          │  ──────────────────────────────────────────────────────────────────────────────────         
@@ -10,11 +10,11 @@
          [Gesperrte Adr…] │  fail2ban  recidive              2001:db8::5     2026-10-30 09:00  ohne Ende                
         Auffälligkeiten   │  CrowdSec  crowdsecurity/ssh-bf  198.51.100.9    -                 ohne Ende                
         Ersteinrichtung   │  CrowdSec  cscli                 203.0.113.0/24  -                 ohne Ende                
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │  Diese Adressen sperren fail2ban oder CrowdSec gerade.                                      
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

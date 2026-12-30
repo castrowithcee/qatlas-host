@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Überwachung        ▕│ ⬕ Log speichern  ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ↯ Aktionen  ? Hilfe 
-  ▸ ▦ Software           ▐│ ◷ Zeitstempel  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                     
-  ▸ ◌ Netzwerk           ▐│  demo-stack                                           erfolgreich  20261030T140200Z-0000000c
-  ▾ ▤ Deployment         ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB  ╭───────────────────────────────────────╮▕
+  ▸ ▟ Überwachung        ▕│ ⬕ Log speichern  ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ↯ Aktionen  ? Hilfe 
+  ▸ ⬘ Software           ▐│ ◷ Zeitstempel  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                     
+  ▸ ◍ Netzwerk           ▐│  demo-stack                                           erfolgreich  20261030T140200Z-0000000c
+  ▾ ➤ Deployment         ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB  ╭───────────────────────────────────────╮▕
         Stacks           ▕│  step deploy                                      │ ✓ Log gespeichert unter               │▕
         Änderungen       ▕│  info pull example/app:1.4.2                      │   /home/demo/qhost/qhost-run-         │▐
        [Läufe]           ▕│  info up -d finished                              │   20261030T140200Z-0000000c-20261030- │▐
 ──────────────────────────│  step verify                                      │   180000.log                          │▐
-    ⚙ Einstellungen       │  info all services healthy                        │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▐
+    ✲ Einstellungen       │  info all services healthy                        │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▐
   « Einklappen            │[ Mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Z╰───────────────────────────────────────╯9
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                  ⠋ Lauf web-shop 3:00:00

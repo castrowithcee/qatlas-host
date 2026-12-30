@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Registries prüfen  ⌕ Alle prüfen         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
-  ▸ ▣ Sich╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-  ▸ ◈ Back║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
-  ▸ ◷ Über║ │ ⌕ Suchen…                                                                                    │ ║          
-  ▸ ▦ Soft║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◌ Netz║   Aussehen         │ [ Hinzufügen ]  [ Ändern ]  [ Test senden ]  [ Entfernen ]  [ Tresor ]      ║          
-  ▾ ▤ Depl║   Allgemein        │                                                                             ║          
+  ▸ ⊞ Übersicht           │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ▸ ⌔ Sich╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
+  ▸ ▬ Back║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+  ▸ ▟ Über║ │ ⌕ Suchen…                                                                                    │ ║          
+  ▸ ⬘ Soft║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◍ Netz║   Aussehen         │ [ Hinzufügen ]  [ Ändern ]  [ Test senden ]  [ Entfernen ]  [ Tresor ]      ║          
+  ▾ ➤ Depl║   Allgemein        │                                                                             ║          
        [St║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
         Än║ > Host-Kanäle      │ │   ▾ ✗ Der Tresor ist gesperrt.                                           │║          
         Lä║   Speicher         │ │     nur ein Mensch öffnet ihn. Die Zugangsdaten des Hosts sind nicht     │║          
@@ -32,9 +32,9 @@
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                                                                                                  ║          
-          ║ n hinzufügen  e ändern  t Test senden  delete/d entfernen  R Neu laden  / Suchen  esc Schließen  ║          
+          ║ n Hinzufügen  e Ändern  t Test senden  delete/d Entfernen  R Neu laden  / Suchen  esc Schließen  ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

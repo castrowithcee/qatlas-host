@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││   ▾ ✗ The host does not answer.                                                           │
-  ▸ ◈ Backups             ││     Both ways failed: there is no direct connection, and qrelay does not let this control │
-  ▸ ◷ Monitoring          ││     station connect: its user lacks the right or the access to the client of qrelay.      │
-  ▸ ▦ Software            ││     qrelay said: no right assigned to this user                                           │
-  ▸ ◌ Network             ││     Next step: The host service connects as the user qhost, which may not use qrelay, and │
-  ▸ ▤ Deployment          ││     Qatlas Host cannot grant that from here. An administrator of this server puts the     │
-    ⌖[Control]            ││     user into the group of qrelay, assigns the right and restarts the host service. Then  │
+  ▸ ⊞ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⌔ Security            ││   ▾ ✗ The host does not answer.                                                           │
+  ▸ ▬ Backups             ││     Both ways failed: there is no direct connection, and qrelay does not let this control │
+  ▸ ▟ Monitoring          ││     station connect: its user lacks the right or the access to the client of qrelay.      │
+  ▸ ⬘ Software            ││     qrelay said: no right assigned to this user                                           │
+  ▸ ◍ Network             ││     Next step: The host service connects as the user qhost, which may not use qrelay, and │
+  ▸ ➤ Deployment          ││     Qatlas Host cannot grant that from here. An administrator of this server puts the     │
+    ⊜[Control]            ││     user into the group of qrelay, assigns the right and restarts the host service. Then  │
                           ││     press R.                                                                              │
                           ││     [ Reload (R) ]                                                                        │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -38,7 +38,7 @@
                           ││ Host key type                   ssh-ed25519                                              │▕
                           ││ ID of this station on the host  office                                                   │▕
 ──────────────────────────││ Role                            read                                                     │▕
-    ⚙ Settings            ││ Paired since                    2026-10-20 08:00:00                                      │▕
+    ✲ Settings            ││ Paired since                    2026-10-20 08:00:00                                      │▕
   « Collapse              ││ Group                           -                                                        │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

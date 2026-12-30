@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
- [◎] │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ The host needs a restart.                                        │
-  ◈  ││     1 package takes effect only after a restart. Until then the old    │
-  ◷  ││ ╔═ Change the host ════════════════════════════════════════ × ═╗re.    │
-  ▦  ││ ║ ⚠ Refresh the list of available packages?                    ║       │
-  ◌  │╰─║                                                              ║───────╯
-  ▤  │  ║ The package manager asks the package sources, over the       ║grades. 
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │╭────────────────────────────────────────────────────────────────────────╮
+  ⌔  ││   ▾ ⚠ The host needs a restart.                                        │
+  ▬  ││     1 package takes effect only after a restart. Until then the old    │
+  ▟  ││ ╔═ Change the host ════════════════════════════════════════ × ═╗re.    │
+  ⬘  ││ ║ ⚠ Refresh the list of available packages?                    ║       │
+  ◍  │╰─║                                                              ║───────╯
+  ➤  │  ║ The package manager asks the package sources, over the       ║grades. 
      │  ║ network, which updates exist. Nothing is installed. Its      ║        
      │  ║ output shows here while it runs. If another update is        ║        
      │  ║ running, it waits up to 10 minutes for it to finish.         ║        
@@ -16,7 +16,7 @@
      │  ║                                                              ║        
      │  ║                               > Cancel <  [!Yes, with sudo ] ║es      
 ─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back               ↯ Actions  ? Help 
- [◎] │  Change cleo                                                             
-  ▣  │                                                                          
-  ◈  │  CHANGE                                                                  
-  ◷  │  ─────────────────────                                                   
-  ▦  │> Make administrator                                                      
-  ◌  │  Give access to Docker                                                   
-  ▤  │  Add to groups                                                           
+  ⊞  │ Choose  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back               ↯ Actions  ? Help 
+ [▭] │  Change cleo                                                             
+  ⌔  │                                                                          
+  ▬  │  CHANGE                                                                  
+  ▟  │  ─────────────────────                                                   
+  ⬘  │> Make administrator                                                      
+  ◍  │  Give access to Docker                                                   
+  ➤  │  Add to groups                                                           
      │  Remove from groups                                                      
      │  Set a new password                                                      
      │  Add an SSH key                                                          
@@ -16,7 +16,7 @@
      │  Unlock                                                                  
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

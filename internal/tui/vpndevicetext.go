@@ -45,7 +45,7 @@ const (
 )
 
 var vpnDeviceTexts = map[kittui.TextID][2]string{
-	textKeyVPNDevice:   {"add device", "Gerät hinzufügen"},
+	textKeyVPNDevice:   {"Add device", "Gerät hinzufügen"},
 	textTitleVPNDevice: {"Add a device", "Gerät hinzufügen"},
 	textLeadVPNDevice: {
 		"A device is your own phone, tablet or laptop. It joins the network with a configuration for its WireGuard app and reaches the hosts of the network through this host. " +
@@ -131,9 +131,9 @@ var vpnDeviceTexts = map[kittui.TextID][2]string{
 		"Saved to %s (readable by you only). Delete the file once the device has the configuration.",
 		"Gespeichert in %s (nur für dich lesbar). Lösche die Datei, sobald das Gerät die Konfiguration hat.",
 	},
-	textAnswerVPNDeviceFile:  {"save as file", "als Datei speichern"},
+	textAnswerVPNDeviceFile:  {"Save as file", "Als Datei speichern"},
 	textTitleVPNDeviceFile:   {"Save the configuration", "Konfiguration speichern"},
-	textAnswerVPNDeviceWrite: {"save", "speichern"},
+	textAnswerVPNDeviceWrite: {"Save", "Speichern"},
 	textVPNDeviceFileAsk: {
 		"Path of the new file. Qatlas Host never writes over an existing file or a link. The file is readable by you only.",
 		"Pfad der neuen Datei. Qatlas Host schreibt nie über eine bestehende Datei oder einen Link. Die Datei ist nur für dich lesbar.",

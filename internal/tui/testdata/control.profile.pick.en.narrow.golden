@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     ↯ Actions  ? Help 
-  ◎  │  Choose the profile. Ticked hosts: 1                                     
-  ▣  │                                                                          
-  ◈  │  You see its text before anything is sent.                               
-  ◷  │                                                                          
-  ▦  │  PROFILE           FROM            LAYER  ABOUT                          
-  ◌  │  ─────────────────────────────────────────────────────────────────────── 
-  ▤  │> secure-base       shipped         Base   Secure base host: hardened SS… 
- [⌖] │  web-host-traefik  shipped         Role   Web host with Docker and Trae… 
+  ⊞  │ Choose  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     ↯ Actions  ? Help 
+  ▭  │  Choose the profile. Ticked hosts: 1                                     
+  ⌔  │                                                                          
+  ▬  │  You see its text before anything is sent.                               
+  ▟  │                                                                          
+  ⬘  │  PROFILE           FROM            LAYER  ABOUT                          
+  ◍  │  ─────────────────────────────────────────────────────────────────────── 
+  ➤  │> secure-base       shipped         Base   Secure base host: hardened SS… 
+ [⊜] │  web-host-traefik  shipped         Role   Web host with Docker and Trae… 
      │  web-host-caddy    shipped         Role   Web host with Docker and Cadd… 
      │  test-server       shipped         Role   Test server: runs the tests o… 
      │  roles/web.yaml    Git repository  -                                     
@@ -16,7 +16,7 @@
      │  Another file      file            -      A file you name by its path    
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

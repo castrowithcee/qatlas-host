@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Weiter                                                   ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  ⚠ Den Stack shop von diesem Host entfernen, nachdem er an host-b übergeben wurde? Lies     
-  ▸ ▣ Sicherheit          │    unten die ganze Wirkung.                                                                 
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Der andere Host hat den ersten Lauf des Stacks gemeldet. Sieh ihn dir dort an, bevor du    
-  ▸ ▦ Software            │  weitermachst. Das Entfernen lässt sich nicht zurücknehmen. Als Nächstes tippst du den      
-  ▸ ◌ Netzwerk            │  Namen und entscheidest je offenem Port.                                                    
-  ▾ ▤ Deployment          │  Proposal p-0032, kind stack-handover-remove, from station office, submitted 2026-10-30     
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Weiter                                                   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Den Stack shop von diesem Host entfernen, nachdem er an host-b übergeben wurde? Lies     
+  ▸ ⌔ Sicherheit          │    unten die ganze Wirkung.                                                                 
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Der andere Host hat den ersten Lauf des Stacks gemeldet. Sieh ihn dir dort an, bevor du    
+  ▸ ⬘ Software            │  weitermachst. Das Entfernen lässt sich nicht zurücknehmen. Als Nächstes tippst du den      
+  ▸ ◍ Netzwerk            │  Namen und entscheidest je offenem Port.                                                    
+  ▾ ➤ Deployment          │  Proposal p-0032, kind stack-handover-remove, from station office, submitted 2026-10-30     
         Stacks            │  13:00, expires 2026-11-06 13:00:                                                           
         Änderungen        │    stack:    shop                                                                           
         Läufe             │    target:   host-b (the name the control station gives it; nothing proves it)              
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

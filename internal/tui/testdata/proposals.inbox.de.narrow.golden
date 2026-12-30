@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Übersicht › Vorschläge (4)                              
 ─────┬──────────────────────────────────────────────────────────────────────────
- [◉] │ ▿ Filtern  Details  ⌕ Suchen  Markieren  ≣ Menü      ↯ Aktionen  ? Hilfe 
-  ◎  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
-  ▣  │      BEREICH                      ART  VON  BEGRÜNDUNG  LÄUFT AB  ZUSTAND
-  ◈  │      ─────────────────────────────────────────────────────────────────── 
-  ◷  │> [ ] Deployment (rootless:alice)  Wa…  ana  -           11-12 1…  offen  
-  ▦  │  [ ] Host                         Ho…  ada  -           11-13 0…  offen  
-  ◌  │  [ ] Deployment (system)          Wa…  ana  -           11-13 1…  offen  
-  ▤  │  [ ] Host                         Ho…  ben  Cleo need…  11-13 1…  offen  
+ [⊞] │ ▿ Filtern  Details  ⌕ Suchen  Markieren  ≣ Menü      ↯ Aktionen  ? Hilfe 
+  ▭  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
+  ⌔  │      BEREICH                      ART  VON  BEGRÜNDUNG  LÄUFT AB  ZUSTAND
+  ▬  │      ─────────────────────────────────────────────────────────────────── 
+  ▟  │> [ ] Deployment (rootless:alice)  Wa…  ana  -           11-12 1…  offen  
+  ⬘  │  [ ] Host                         Ho…  ada  -           11-13 0…  offen  
+  ◍  │  [ ] Deployment (system)          Wa…  ana  -           11-13 1…  offen  
+  ➤  │  [ ] Host                         Ho…  ben  Cleo need…  11-13 1…  offen  
      │  [ ] Host                         Ho…  ada  -           11-12 1…  angew… 
      │  [ ] Host                         Ho…  ben  -           11-11 0…  abgel… 
      │                                                                          
@@ -18,7 +18,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

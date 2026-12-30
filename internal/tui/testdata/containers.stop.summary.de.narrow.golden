@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
-  ◎  │  stop beendet: 1 ok, 0 fehlgeschlagen                                    
-  ▣  │                                                                          
-  ◈  │  demo-stack-app-1  ok                                                    
-  ◷  │    gestoppt                                                              
-  ▦  │    Zustand danach: gestoppt (exited)                                     
-  ◌  │                                                                          
- [▤] │                                                                          
+  ⊞  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
+  ▭  │  Stop beendet: 1 ok, 0 fehlgeschlagen                                    
+  ⌔  │                                                                          
+  ▬  │  demo-stack-app-1  ok                                                    
+  ▟  │    gestoppt                                                              
+  ⬘  │    Zustand danach: gestoppt (exited)                                     
+  ◍  │                                                                          
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │╭─ Webhooks ───────────────────────────── läuft ─╮
-  ▣  ││ Hooks: 2                                       │
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │╭─ Webhooks ───────────────────────────── läuft ─╮
+  ⌔  ││ Hooks: 2                                       │
   ╔═ Webhook-Empfänger ══════════════════════════ × ═╗─╯
   ║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480         ║  
   ║   lauschen lassen?                               ║  
@@ -16,7 +16,7 @@
   ║                                                  ║  
   ║                 > Abbrechen <  [ Ja, ausführen ] ║  
 ──╚══════════════════════════════════════════════════╝  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                     [ Verwerfen ]  [ Speichern ] 

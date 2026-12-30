@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│╭─ Webhooks ──────────────────────────────────────────────────────────────────────── läuft ─╮
-  ▸ ▣ Sicherheit         ▐││ Hooks: 2                                                                                  │
-  ▸ ◈ Backups            ▐│╰╔═ Webhook-Empfänger ══════════════════════════════════════ × ═╗───────────────────────────╯
-  ▸ ◷ Überwachung        ▐│ ║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480 lauschen lassen?    ║                            
-  ▸ ▦ Software           ▐│●║                                                              ║                            
-  ▸ ◌ Netzwerk           ▐│ ║ Der Empfänger startet auf der neuen Adresse neu. Die Hooks   ║    vorher: 127.0.0.1:8480  
-  ▾ ▤ Deployment         ▐│━║ bleiben, wie sie sind. Die Adresse ist nicht lokal und der   ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│╭─ Webhooks ──────────────────────────────────────────────────────────────────────── läuft ─╮
+  ▸ ⌔ Sicherheit         ▐││ Hooks: 2                                                                                  │
+  ▸ ▬ Backups            ▐│╰╔═ Webhook-Empfänger ══════════════════════════════════════ × ═╗───────────────────────────╯
+  ▸ ▟ Überwachung        ▐│ ║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480 lauschen lassen?    ║                            
+  ▸ ⬘ Software           ▐│●║                                                              ║                            
+  ▸ ◍ Netzwerk           ▐│ ║ Der Empfänger startet auf der neuen Adresse neu. Die Hooks   ║    vorher: 127.0.0.1:8480  
+  ▾ ➤ Deployment         ▐│━║ bleiben, wie sie sind. Die Adresse ist nicht lokal und der   ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Stacks           ▐│ ║ Empfänger spricht unverschlüsseltes HTTP: Ein Reverse Proxy  ║n Host.                     
         Änderungen       ▐│ ║ sollte HTTPS bieten.                                         ║                            
         Läufe            ▐│ ║ Adresse: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│ ╚══════════════════════════════════════════════════════════════╝                            
        [Webhooks]        ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

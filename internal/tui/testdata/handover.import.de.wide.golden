@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Weiter                                                   ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  ⚠ Den Stack shop vom Host host-a importieren? Lies unten die ganze Wirkung.                
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Dem Archiv wird nicht vertraut: Es gelten die Vorschau und alle Prüfungen eines Imports    
-  ▸ ◷ Überwachung         │  von Hand. Vergleiche die SHA-256-Prüfsumme mit dem anderen Host, bevor du weitermachst.    
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │  SHA-256-Prüfsumme des Archivs                                                              
-  ▾ ▤ Deployment          │    abababababababababababababababababababababababababababababababab                         
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Weiter                                                   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Den Stack shop vom Host host-a importieren? Lies unten die ganze Wirkung.                
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Dem Archiv wird nicht vertraut: Es gelten die Vorschau und alle Prüfungen eines Imports    
+  ▸ ▟ Überwachung         │  von Hand. Vergleiche die SHA-256-Prüfsumme mit dem anderen Host, bevor du weitermachst.    
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │  SHA-256-Prüfsumme des Archivs                                                              
+  ▾ ➤ Deployment          │    abababababababababababababababababababababababababababababababab                         
         Stacks            │    Vergleiche sie mit der Prüfsumme, die der andere Host zeigt. Weichen sie ab, lehne den   
         Änderungen        │    Vorschlag ab: Das Archiv kommt nicht von dort.                                           
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

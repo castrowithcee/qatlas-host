@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⊞ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
         Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
         Or║ │ ⌕ Suchen…                                                                                    │ ║          
@@ -12,12 +12,12 @@
         Le║   Host-Kanäle      │  Farben der Oberfläche. Der Wert terminal übernimmt die Ihres Terminals.    ║          
         Di║   Speicher         │                                                                             ║          
         Pr║   Bereiche         │  Symbole                                          Unicode                ▾  ║          
-  ▸ ▣ Sich║                    │  Nerd Font braucht eine gepatchte Schrift. Ein Terminal ohne UTF-8 zeigt    ║          
-  ▸ ◈ Back║                    │  keine Symbole.                                                             ║          
-  ▸ ◷ Über║                    │                                                                             ║          
-  ▸ ▦ Soft║                    │  Auslastungszeile                                 aus                    ▾  ║          
-  ▸ ◌ Netz║                    │  Die Auslastung dieses Rechners.                                            ║          
-  ▸ ▤ Depl║                    │                                                                             ║          
+  ▸ ⌔ Sich║                    │  Nerd Font braucht eine gepatchte Schrift. Ein Terminal ohne UTF-8 zeigt    ║          
+  ▸ ▬ Back║                    │  keine Symbole.                                                             ║          
+  ▸ ▟ Über║                    │                                                                             ║          
+  ▸ ⬘ Soft║                    │  Auslastungszeile                                 aus                    ▾  ║          
+  ▸ ◍ Netz║                    │  Die Auslastung dieses Rechners.                                            ║          
+  ▸ ➤ Depl║                    │                                                                             ║          
           ║                    │  Statusangaben                                    unten                  ▾  ║          
           ║                    │  Wo Zustände, Meldungen, Auslastung und der Hinweis auf ein Release stehen. ║          
           ║                    │  Unten bilden sie eine Statusleiste.                                        ║          
@@ -34,7 +34,7 @@
           ║                                                                                                  ║         │
           ║ enter Auswählen  / Suchen  esc Schließen                                                         ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+    ✲ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
-  ◎  │  ✗ error 1 · ⚠ warning 0 · ? unchecked 0 · i info 0 · ✓ ok 1             
-  ▣  │  SEVERITY  SUBJECT                     AREA            REPAIR            
-  ◈  │  ────────────────────────────────────────────────────────────────        
-  ◷  │> ✗ error   unit of the deploy service  deploy service  needs root        
-  ▦  │  ╔═ Repair ═════════════════════════════════════════════════ × ═╗        
-  ◌  │  ║ ⚠ Repair unit of the deploy service?                         ║        
- [▤] │╭─║                                                              ║error ─╮
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  ✗ error 1 · ⚠ warning 0 · ? unchecked 0 · i info 0 · ✓ ok 1             
+  ⌔  │  SEVERITY  SUBJECT                     AREA            REPAIR            
+  ▬  │  ────────────────────────────────────────────────────────────────        
+  ▟  │> ✗ error   unit of the deploy service  deploy service  needs root        
+  ⬘  │  ╔═ Repair ═════════════════════════════════════════════════ × ═╗        
+  ◍  │  ║ ⚠ Repair unit of the deploy service?                         ║        
+ [➤] │╭─║                                                              ║error ─╮
      ││ ║ These changes are made with root rights, then the check runs ║       │
      ││ ║ again.                                                       ║       │
      ││ ║ Write the unit of this release.                              ║       │
@@ -16,7 +16,7 @@
      ││ ║                                       [ Cancel ]  [!Repair ] ║       │
      ││ ╚══════════════════════════════════════════════════════════════╝       │
 ─────││                                                                        │
-  ⚙  ││                                                                        │
+  ✲  ││                                                                        │
      ││                                                                        │
   »  ││                                                                        │
      │╰────────────────────────────────────────────────────────────────────────╯

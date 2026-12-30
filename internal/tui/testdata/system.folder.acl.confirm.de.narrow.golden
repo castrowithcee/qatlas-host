@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Ordner                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
- [◎] │╭─ /srv/media ───────────────────────────────────────────────────────────╮
-  ▣  ││ Art: Ordner                                                            │
-  ◈  ││ ╔═ Host ändern ════════════════════════════════════════════ × ═╗       │
-  ◷  ││ ║ ⚠ Ändern, wer /srv/media nutzen darf: für diesen Ordner,     ║       │
-  ▦  ││ ║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║       │
-  ◌  ││ ║   Danach: nichts (---).                                      ║       │
-  ▤  ││ ║                                                              ║       │
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │╭─ /srv/media ───────────────────────────────────────────────────────────╮
+  ⌔  ││ Art: Ordner                                                            │
+  ▬  ││ ╔═ Host ändern ════════════════════════════════════════════ × ═╗       │
+  ▟  ││ ║ ⚠ Ändern, wer /srv/media nutzen darf: für diesen Ordner,     ║       │
+  ⬘  ││ ║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║       │
+  ◍  ││ ║   Danach: nichts (---).                                      ║       │
+  ➤  ││ ║                                                              ║       │
      ││ ║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║ der   │
      ││ ║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║       │
      ││ ║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║       │
@@ -16,7 +16,7 @@
      ││ ║   access:user:ben=---                                        ║       │
      ││ ║                                                              ║e      │
 ─────││ ║                              > Abbrechen <  [ Ja, mit sudo ] ║       │
-  ⚙  │╰─╚══════════════════════════════════════════════════════════════╝───────╯
+  ✲  │╰─╚══════════════════════════════════════════════════════════════╝───────╯
      │                                                                          
   »  │                                                                          
      │                                                                          

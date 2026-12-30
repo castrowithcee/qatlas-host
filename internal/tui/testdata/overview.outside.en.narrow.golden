@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Overview › Overview             
 ─────┬──────────────────────────────────────────────────
- [◉] │ Open  ≣ Menu  ↻ Reload         ↯ Actions  ? Help 
-  ◎  │ ✕ Quit  ⇤ Back                                   
-  ▣  │  Host ───────────────────────────────────────────
-  ◈  │> Host service    reachable                       
-  ◷  │  Monitoring ─────────────────────────────────────
-  ▦  │╭─ CPU ─────────────────╮ ╭─ Load ───────────────╮
-  ◌  ││         42 %          │ │         1.00         │
-  ▤  ││                       │ │       4 cores        │
+ [⊞] │ Open  ≣ Menu  ↻ Reload         ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                   
+  ⌔  │  Host ───────────────────────────────────────────
+  ▬  │> Host service    reachable                       
+  ▟  │  Monitoring ─────────────────────────────────────
+  ⬘  │╭─ CPU ─────────────────╮ ╭─ Load ───────────────╮
+  ◍  ││         42 %          │ │         1.00         │
+  ➤  ││                       │ │       4 cores        │
      │╰───────────────────────╯ ╰──────────────────────╯
      │╭─ Memory ──────────────╮ ╭─ Swap ───────────────╮
      ││         25 %          │ │          -           │
@@ -32,7 +32,7 @@
      │  Attention                                       
      │  photo-album     rollback                        
 ─────│  demo-stack      ⚠ warnings                      
-  ⚙  │  wiki            ⚠ warnings                      
+  ✲  │  wiki            ⚠ warnings                      
      │  Recent runs                                     
   »  │  web-shop        10-30 15:00  running            
      │                                                  

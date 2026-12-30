@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Firewall übernehmen  ✎ Port-Grund  Zone  ≣ Menü  ↻ Neu laden          ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ✕ Beenden                                                                                   
-  ▾ ▣ Sicherheit          │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ⊞ Übersicht           │ + Firewall übernehmen  ✎ Port-Grund  ⇥ Zone  ≣ Menü  ↻ Neu laden        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ✕ Beenden                                                                                   
+  ▾ ⌔ Sicherheit          │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
         Bewertung         ││   ▾ ⓘ Qatlas Host kann die Firewall von nftables übernehmen.                             │ 
         SSH               ││     Das geht in zwei Schritten, jeder mit eigener Rückfrage. Schritt 1 schaltet ufw mit  │ 
         Firewall          ││     den Regeln unten ein, während nftables an bleibt. Schritt 2 schaltet nftables ab.    │ 
@@ -10,11 +10,11 @@
           Gesperrte Adre… ││     Schritt zurück. Jeden Schritt kannst du auch unter Host > Änderungen rückgängig      │ 
         Auffälligkeiten   ││     machen.                                                                              │ 
         Ersteinrichtung   ││     [ Firewall übernehmen (n) ]                                                          │ 
-  ▸ ◈ Backups             │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◷ Überwachung         │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▦ Software            ││ Firewall: nftables                                                                       │ 
-  ▸ ◌ Netzwerk            ││ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur              │ 
-  ▸ ▤ Deployment          ││ Regeln: gelesen                                                                          │ 
+  ▸ ▬ Backups             │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▟ Überwachung         │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ⬘ Software            ││ Firewall: nftables                                                                       │ 
+  ▸ ◍ Netzwerk            ││ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur              │ 
+  ▸ ➤ Deployment          ││ Regeln: gelesen                                                                          │ 
                           ││ Docker nutzt: Docker ist nicht installiert                                               │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │╭─ Firewall nach ufw übernehmen ──────────────────────── jede Regel lässt sich übernehmen ─╮ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

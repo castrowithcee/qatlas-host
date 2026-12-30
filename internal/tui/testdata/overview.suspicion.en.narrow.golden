@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Overview › Overview             
 ─────┬──────────────────────────────────────────────────
- [◉] │ Open  ≣ Menu  ↻ Reload         ↯ Actions  ? Help 
-  ◎  │ ✕ Quit  ⇤ Back                                   
-  ▣  │  Host ───────────────────────────────────────────
-  ◈  │> Host service      reachable                     
-  ◷  │  Security ───────────────────────────────────────
-  ▦  │  Break-in          ⚠ deploy from 203.0.113.9     
-  ◌  │  suspected                                       
-  ▤  │  Monitoring ─────────────────────────────────────
+ [⊞] │ Open  ≣ Menu  ↻ Reload         ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                   
+  ⌔  │  Host ───────────────────────────────────────────
+  ▬  │> Host service      reachable                     
+  ▟  │  Security ───────────────────────────────────────
+  ⬘  │  Break-in          ⚠ deploy from 203.0.113.9     
+  ◍  │  suspected                                       
+  ➤  │  Monitoring ─────────────────────────────────────
      │╭─ CPU ─────────────────╮ ╭─ Load ───────────────╮
      ││         42 %          │ │         1.00         │
      ││                       │ │       4 cores        │
@@ -32,7 +32,7 @@
      │╰────────────────────────────────────────────────╯
      │  Services                                        
 ─────│  Deploy service    reachable                     
-  ⚙  │  Attention                                       
+  ✲  │  Attention                                       
      │  photo-album       rollback                      
   »  │  Recent runs                                     
      │  web-shop          10-30 15:00  running          

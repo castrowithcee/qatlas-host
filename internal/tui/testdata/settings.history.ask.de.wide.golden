@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
         Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
         Or║ │ ⌕ Suchen…                                                                                    │ ║          
@@ -12,12 +12,12 @@
         Le║   Zeitplan         │  ein kurzer Name für Menschen, etwa Shop production, der in Nachrichten     ║          
         Di║   Host-Kanäle   ╔═ Verlauf der Auslastung ═════════════════════════════════ × ═╗                 ║          
         Pr║   Speicher      ║ ⚠ Die Einstellungen des Verlaufs ändern?                     ║                 ║          
-  ▸ ▣ Sich║   Bereiche      ║                                                              ║              ▾  ║          
-  ▸ ◈ Back║                 ║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║prüft und nicht  ║          
-  ▸ ◷ Über║                 ║ schreibt er nicht mehr, und vorhandene Daten werden          ║                 ║          
-  ▸ ▦ Soft║                 ║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║                 ║          
-  ▸ ◌ Netz║                 ║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║  ▾  vorher: an  ║          
-  ▸ ▤ Depl║                 ║ Stunde. Das läuft mit sudo.                                  ║hnen, vorhandene ║          
+  ▸ ⌔ Sich║   Bereiche      ║                                                              ║              ▾  ║          
+  ▸ ▬ Back║                 ║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║prüft und nicht  ║          
+  ▸ ▟ Über║                 ║ schreibt er nicht mehr, und vorhandene Daten werden          ║                 ║          
+  ▸ ⬘ Soft║                 ║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║                 ║          
+  ▸ ◍ Netz║                 ║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║  ▾  vorher: an  ║          
+  ▸ ➤ Depl║                 ║ Stunde. Das läuft mit sudo.                                  ║hnen, vorhandene ║          
           ║                 ║ Verlauf der Auslastung: an -> aus                            ║                 ║          
           ║                 ║ Stunden behalten: 365d -> 730d                               ║                 ║          
           ║                 ║ $ sudo qhost host usage-history-settings set --enabled=false ║                 ║          
@@ -34,7 +34,7 @@
           ║                                                                                                  ║         │
           ║ esc Schließen                                                                                    ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+    ✲ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

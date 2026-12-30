@@ -85,7 +85,7 @@ func TestPastedKeyIsStoredAndNeverShown(t *testing.T) {
 	noKeyText(t, m.render(), key)
 	contains(t, m, "(hidden, lines: ", "Private key")
 	sendKeyChecked(t, m, key, "ctrl+s")
-	contains(t, m, "Store the private key as the deploy", "deploy key: none -> new key")
+	contains(t, m, "Store the private key as the deploy", "Deploy key: none -> new key")
 	if len(b.actions()) != 0 {
 		t.Fatalf("something was sent before the answer: %v", b.actions())
 	}
@@ -205,7 +205,7 @@ func TestReplacingAKeyAsksFirstAndOnlyYesReplaces(t *testing.T) {
 	sendKeyChecked(t, m, key, "e", "down")
 	paste(m, key)
 	sendKeyChecked(t, m, key, "ctrl+s")
-	contains(t, m, "Replace the existing deploy key?", "stops working at once", "deploy key: "+fingerprint, "-> new key")
+	contains(t, m, "Replace the existing deploy key?", "stops working at once", "Deploy key: "+fingerprint, "-> new key")
 	if len(b.actions()) != 0 {
 		t.Fatalf("something was sent before the answer: %v", b.actions())
 	}
@@ -228,7 +228,7 @@ func TestReplacingAGeneratedKeyAsksToo(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, toKey...)
 	send(m, "e", "pick:next", "ctrl+s")
-	contains(t, m, "Replace the existing deploy key?", "deploy key: "+fingerprint, "-> new key")
+	contains(t, m, "Replace the existing deploy key?", "Deploy key: "+fingerprint, "-> new key")
 	send(m, "y")
 	if len(b.keyArgs) != 1 || !b.keyArgs[0].Replace {
 		t.Fatalf("the service got %+v", b.keyArgs)

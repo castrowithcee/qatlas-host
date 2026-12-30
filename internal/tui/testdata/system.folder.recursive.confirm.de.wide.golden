@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
         Benutzer          ││ Art: Ordner                                                                               │
         Gruppen           ││ Besitzer cleo darf: lesen und schreiben                                                   │
        [Ordner]           ││ Gruppe media darf: lesen                                                                  │
@@ -12,12 +12,12 @@
         Leitstellen       │                                                                                             
         Dienste           │                                                                                             
         Profile           │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ▣ Sicherheit          │ ║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║                            
-  ▸ ◈ Backups             │ ║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║                            
-  ▸ ◷ Überwachung         │ ║   Gruppe lesen, alle anderen nichts.                         ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Netzwerk            │ ║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║                            
-  ▸ ▤ Deployment          │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
+  ▸ ⌔ Sicherheit          │ ║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║                            
+  ▸ ▬ Backups             │ ║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║                            
+  ▸ ▟ Überwachung         │ ║   Gruppe lesen, alle anderen nichts.                         ║                            
+  ▸ ⬘ Software            │ ║                                                              ║                            
+  ▸ ◍ Netzwerk            │ ║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║                            
+  ▸ ➤ Deployment          │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
                           │ ║ machen.                                                      ║                            
                           │ ║ $ chown -R -h -- cleo:media /srv/media                       ║                            
                           │ ║ $ chmod -R -- u=rwX,g=rX,o= /srv/media                       ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

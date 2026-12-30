@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  Inhalt zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇤ Zurück                                                                                    
-  ▸ ▣ Sicherheit          │  Stack-Einstellungen                                                                 p-0011 
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  von          ana (1001)                                                                    
-  ▸ ▦ Software            │  eingereicht  10-30 17:00                                                                   
-  ▸ ◌ Netzwerk            │  läuft ab     11-13 17:00                                                                   
-  ▾ ▤ Deployment          │  Zustand      offen                                                                         
+  ▸ ⊞ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  Inhalt zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
+  ▸ ⌔ Sicherheit          │  Stack-Einstellungen                                                                 p-0011 
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  von          ana (1001)                                                                    
+  ▸ ⬘ Software            │  eingereicht  10-30 17:00                                                                   
+  ▸ ◍ Netzwerk            │  läuft ab     11-13 17:00                                                                   
+  ▾ ➤ Deployment          │  Zustand      offen                                                                         
         Stacks            │                                                                                             
         Änderungen        │  Wirkung bei Anwendung jetzt                                                                
         Läufe             │    Diese Einstellungen würden sich ändern:                                                  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

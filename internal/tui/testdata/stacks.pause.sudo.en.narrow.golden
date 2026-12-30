@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
-  ◎  │      STACK        CURRENT      AVAILABLE      STATE     FINDINGS         
-  ▣  │      ─────────────────────────────────────────────────────────────       
-  ◈  │  [x] demo-stack   1.4.2        1.5.0          deployed  1 warning        
-  ◷  │> ╔═ pause ══════════════════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Pause 2 stacks?                                            ║        
-  ◌  │  ║                                                              ║        
- [▤] │  ║ The maintenance window starts no run of the stack until you  ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │      STACK        CURRENT      AVAILABLE      STATE     FINDINGS         
+  ⌔  │      ─────────────────────────────────────────────────────────────       
+  ▬  │  [x] demo-stack   1.4.2        1.5.0          deployed  1 warning        
+  ▟  │> ╔═ Pause ══════════════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Pause 2 stacks?                                            ║        
+  ◍  │  ║                                                              ║        
+ [➤] │  ║ The maintenance window starts no run of the stack until you  ║        
      │  ║ unpause it. Manual runs are not affected.                    ║s       
      │  ║ demo-stack                                                   ║        
      │  ║ mail-relay                                                   ║        
@@ -16,7 +16,7 @@
      │  ║                                                              ║        
      │  ║                               > Cancel <  [ Yes, with sudo ] ║        
 ─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

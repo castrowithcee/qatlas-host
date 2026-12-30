@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Check                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
-  ◎  │  Check of a stack                                                        
-  ▣  │                                                                          
-  ◈  │  Check of the stack demo-stack. Update rules, backup and compose files   
-  ◷  │  stay as they are.                                                       
-  ▦  │                                                                          
-  ◌  │ Container check                                                         ▐
- [▤] │ on                                                                    ▾ ▐
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+  ▭  │  Check of a stack                                                        
+  ⌔  │                                                                          
+  ▬  │  Check of the stack demo-stack. Update rules, backup and compose files   
+  ▟  │  stay as they are.                                                       
+  ⬘  │                                                                          
+  ◍  │ Container check                                                         ▐
+ [➤] │ on                                                                    ▾ ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │ On: the stack counts as healthy only while all its containers run.      ▕
      │ HTTP check                                                              ▕
@@ -16,7 +16,7 @@
      │ Address (URL)                                                           ▕
      │ http://localhost:8080/health                                            ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                         ▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
   »  │                                                                          
      │                                                                          

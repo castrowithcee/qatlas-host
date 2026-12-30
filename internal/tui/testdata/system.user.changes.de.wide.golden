@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Wählen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                        ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │  cleo ändern                                                                                
+  ▸ ⊞ Übersicht           │ Wählen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                        ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  cleo ändern                                                                                
        [Benutzer]         │                                                                                             
         Gruppen           │  ÄNDERUNG                                                                                   
         Ordner            │  ────────────────────────                                                                   
@@ -12,12 +12,12 @@
         Leitstellen       │  Neues Passwort setzen                                                                      
         Dienste           │  SSH-Schlüssel hinzufügen                                                                   
         Profile           │  SSH-Schlüssel entfernen                                                                    
-  ▸ ▣ Sicherheit          │  Sperren                                                                                    
-  ▸ ◈ Backups             │  Entsperren                                                                                 
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │  Sperren                                                                                    
+  ▸ ▬ Backups             │  Entsperren                                                                                 
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

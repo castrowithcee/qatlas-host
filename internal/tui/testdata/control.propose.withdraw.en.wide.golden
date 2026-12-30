@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Withdraw a proposal                                                                        
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Closes an open proposal of this station on the host. A proposal that an administrator        
-  ▸ ◷ Monitoring          │decided already stays as it is.                                                              
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │Proposal                                                                                     
-  ▸ ▤ Deployment          │ 10-28 10:00  Update the stack web                                                        ▾  
-    ⌖[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Withdraw a proposal                                                                        
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Closes an open proposal of this station on the host. A proposal that an administrator        
+  ▸ ▟ Monitoring          │decided already stays as it is.                                                              
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │Proposal                                                                                     
+  ▸ ➤ Deployment          │ 10-28 10:00  Update the stack web                                                        ▾  
+    ⊜[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Only open proposals can be withdrawn.                                                        
                           │                                                                                             
                           │                                                                                             
@@ -24,7 +24,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

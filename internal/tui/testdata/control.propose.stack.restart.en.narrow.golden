@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
-  ◎  │  Propose to restart a stack                      
-  ▣  │                                                  
-  ◈  │Proposes to restart all containers of a stack.    
-  ◷  │Nothing happens on the host until an              
-  ▦  │administrator there approves the proposal.        
-  ◌  │                                                  
-  ▤  │Stack                                             
- [⌖] │ shop, failing                                 ▾  
+  ⊞  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
+  ▭  │  Propose to restart a stack                      
+  ⌔  │                                                  
+  ▬  │Proposes to restart all containers of a stack.    
+  ▟  │Nothing happens on the host until an              
+  ⬘  │administrator there approves the proposal.        
+  ◍  │                                                  
+  ➤  │Stack                                             
+ [⊜] │ shop, failing                                 ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Stacks the host reported, with their engine when  
      │it is not the system one.                         
@@ -22,7 +22,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │● not saved yet              [ Discard ]  [ Save ]

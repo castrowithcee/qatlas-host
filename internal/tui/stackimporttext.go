@@ -81,7 +81,7 @@ const (
 )
 
 var stackImportTexts = map[kittui.TextID][2]string{
-	textKeyStackImport:   {"import", "Import"},
+	textKeyStackImport:   {"Import", "Import"},
 	textTitleStackImport: {"Import a stack", "Einen Stack importieren"},
 	textTitleImportPlan:  {"Preview of the import", "Vorschau des Imports"},
 	textLeadStackImport: {

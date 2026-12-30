@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials        
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │  NAME                STORED                      
-  ▣  │  ────────────────────────────────────            
-  ◈  │> registry.docker.io  2026-10-30 09:00            
-  ◷  │  github.com          2026-10-29 09:00            
-  ▦  │                                                  
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  NAME                STORED                      
+  ⌔  │  ────────────────────────────────────            
+  ▬  │> registry.docker.io  2026-10-30 09:00            
+  ▟  │  github.com          2026-10-29 09:00            
+  ⬘  │                                                  
   ╔═ Credentials ════════════════════════════════ × ═╗  
  [║ ⚠ Delete the credential registry.docker.io?      ║  
   ║                                                  ║  
@@ -16,7 +16,7 @@
   ╚══════════════════════════════════════════════════╝  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

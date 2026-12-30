@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
-  ◎  │  Backup of a stack                                                       
-  ▣  │                                                                          
-  ◈  │  Backup of the stack demo-stack. Update rules, check and compose files   
-  ◷  │  stay as they are.                                                       
-  ▦  │                                                                          
-  ◌  │ Backups for this stack                                                  ▐
- [▤] │ on                                                                    ▾ ▐
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+  ▭  │  Backup of a stack                                                       
+  ⌔  │                                                                          
+  ▬  │  Backup of the stack demo-stack. Update rules, check and compose files   
+  ▟  │  stay as they are.                                                       
+  ⬘  │                                                                          
+  ◍  │ Backups for this stack                                                  ▐
+ [➤] │ on                                                                    ▾ ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │ off stops the automatic backups of this stack before a run. The lists   ▐
      │ below stay as they are                                                  ▐
@@ -16,7 +16,7 @@
      │─────────────────────────────────────────────────────────────────────────▕
      │ Volumes                                                                 ▕
 ─────│  [x] app-data  [x] old-volume (!)  [ ] db-data                          ▕
-  ⚙  │─────────────────────────────────────────────────────────────────────────▕
+  ✲  │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
   »  │                                                                          
      │                                                                          

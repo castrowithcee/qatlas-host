@@ -205,7 +205,7 @@ func TestFirstSetupDoesNotOfferToConfirmAChangeThatDoesNotStand(t *testing.T) {
 		m, f := setupModel(t, i18n.English, wideWidth, 40, 1001, h)
 		s := flat(m.render())
 		lacks(t, name, s, "The host takes it back at", "Host > Changes")
-		fsHasNot(t, name, s, "host confirm", "confirm firewall", "confirm port change", "waits for confirmation")
+		fsHasNot(t, name, s, "host confirm", "Confirm firewall", "Confirm port change", "waits for confirmation")
 		send(m, "enter")
 		if m.modal != nil || len(f.reqs) != 0 {
 			t.Errorf("%s: modal %v, requests %v", name, m.modal, f.reqs)

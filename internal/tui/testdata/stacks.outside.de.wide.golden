@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Sicherheit         ▕│ ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Registries prüfen  ⌕ Alle prüfen         ↯ Aktionen  ? Hilfe 
-  ▸ ◈ Backups            ▐│ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
-  ▸ ◷ Überwachung        ▐│      STACK        VERSION      VERFÜGBAR      ZUSTAND                      BEFUNDE          
-  ▸ ▦ Software           ▐│      ─────────────────────────────────────────────────────────────────────────────────      
-  ▸ ◌ Netzwerk           ▕│> [ ] demo-stack   1.4.2        1.5.0          deployt                      1 Warnung        
-  ▾ ▤ Deployment         ▕│  [ ] mail-relay   3.1          aktuell        extern gestoppt 10-29 16:40  keine            
+  ▸ ⌔ Sicherheit         ▕│ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
+  ▸ ▬ Backups            ▐│ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ▸ ▟ Überwachung        ▐│      STACK        VERSION      VERFÜGBAR      ZUSTAND                      BEFUNDE          
+  ▸ ⬘ Software           ▐│      ─────────────────────────────────────────────────────────────────────────────────      
+  ▸ ◍ Netzwerk           ▕│> [ ] demo-stack   1.4.2        1.5.0          deployt                      1 Warnung        
+  ▾ ➤ Deployment         ▕│  [ ] mail-relay   3.1          aktuell        extern gestoppt 10-29 16:40  keine            
        [Stacks]          ▕│  [ ] old-tool     -            ungeprüft      entfernt                     keine            
 ──────────────────────────│  [ ] photo-album  2.0.1        Fehler         Rollback                     1 Fehler         
-    ⚙ Einstellungen       │  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  läuft                        keine            
+    ✲ Einstellungen       │  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  läuft                        keine            
   « Einklappen            │  [ ] wiki         1.41.0       ungeprüft      gepinnt                      2 Warnungen      
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

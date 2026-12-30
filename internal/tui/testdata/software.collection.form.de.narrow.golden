@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Software › Rezepte                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
-  ◎  │  Web-Host einrichten                                                     
-  ▣  │                                                                          
-  ◈  │Wähle den Reverse-Proxy und richte ihn ein. Speichern zeigt jeden Schritt 
-  ◷  │und die genauen Befehle, bevor etwas läuft.                               
- [▦] │                                                                          
-  ◌  │Reverse-Proxy                                                             
-  ▤  │ Traefik                                                               ▾  
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+  ▭  │  Web-Host einrichten                                                     
+  ⌔  │                                                                          
+  ▬  │Wähle den Reverse-Proxy und richte ihn ein. Speichern zeigt jeden Schritt 
+  ▟  │und die genauen Befehle, bevor etwas läuft.                               
+ [⬘] │                                                                          
+  ◍  │Reverse-Proxy                                                             
+  ➤  │ Traefik                                                               ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Der Proxy leitet jede Domain per HTTPS zu einer deiner Apps. Traefik und  
      │Caddy leisten dasselbe und brauchen dieselben Ports 80 und 443, deshalb   
@@ -16,7 +16,7 @@
      │ leer                                                                     
      │───────────────────────────────────────────────────────────────────────── 
 ─────│Stack-Labels lesen                                                        
-  ⚙  │ on                                                                       
+  ✲  │ on                                                                       
      │───────────────────────────────────────────────────────────────────────── 
   »  │                                                                          
      │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]

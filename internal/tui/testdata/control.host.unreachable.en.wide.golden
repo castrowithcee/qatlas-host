@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││   ▾ ✗ The host does not answer.                                                           │
-  ▸ ◈ Backups             ││     The host key the host showed is not the one saved when it was paired. Nothing was     │
-  ▸ ◷ Monitoring          ││     sent: the connection ended before this host logged in. The host may have been         │
-  ▸ ▦ Software            ││     reinstalled, or someone sits in between.                                              │
-  ▸ ◌ Network             ││     Next step: Find out why the key changed. If you trust the change, pair the host again │
-  ▸ ▤ Deployment          ││     under Host > Control stations. If not, do not use the host until you know.            │
-    ⌖[Control]            ││     [ Reload (R) ]                                                                        │
+  ▸ ⊞ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⌔ Security            ││   ▾ ✗ The host does not answer.                                                           │
+  ▸ ▬ Backups             ││     The host key the host showed is not the one saved when it was paired. Nothing was     │
+  ▸ ▟ Monitoring          ││     sent: the connection ended before this host logged in. The host may have been         │
+  ▸ ⬘ Software            ││     reinstalled, or someone sits in between.                                              │
+  ▸ ◍ Network             ││     Next step: Find out why the key changed. If you trust the change, pair the host again │
+  ▸ ➤ Deployment          ││     under Host > Control stations. If not, do not use the host until you know.            │
+    ⊜[Control]            ││     [ Reload (R) ]                                                                        │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │  db.example.org:2222                                                                       ▐
                           │                                                                                            ▐
@@ -38,7 +38,7 @@
                           ││ Role                            read                                                     │▕
                           ││ Paired since                    2026-10-20 08:00:00                                      │▕
 ──────────────────────────││ Group                           -                                                        │▕
-    ⚙ Settings            ││ Host key fingerprint                                                                     │▕
+    ✲ Settings            ││ Host key fingerprint                                                                     │▕
   « Collapse              ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

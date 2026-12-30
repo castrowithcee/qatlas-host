@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Änderungen                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             ↯ Aktionen  ? Hilfe 
- [◎] │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⓘ Die Änderungen am Host sind noch nicht gelesen.                  │
-  ◈  ││     Sie stehen in einem Journal, das nur root lesen kann. Das Lesen    │
-  ◷  ││     läuft über sudo und ändert nichts.                                 │
-  ▦  ││     [ Neu laden (R) ]                                                  │
-  ◌  │╰────────────────────────────────────────────────────────────────────────╯
-  ▤  │                                                                          
+  ⊞  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             ↯ Aktionen  ? Hilfe 
+ [▭] │╭────────────────────────────────────────────────────────────────────────╮
+  ⌔  ││   ▾ ⓘ Die Änderungen am Host sind noch nicht gelesen.                  │
+  ▬  ││     Sie stehen in einem Journal, das nur root lesen kann. Das Lesen    │
+  ▟  ││     läuft über sudo und ändert nichts.                                 │
+  ⬘  ││     [ Neu laden (R) ]                                                  │
+  ◍  │╰────────────────────────────────────────────────────────────────────────╯
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

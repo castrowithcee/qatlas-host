@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Gruppe des Hosts                                                                           
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Eine Gruppe ordnet nur die Liste dieser Leitstelle. Sie geht nie an den Host und gibt        
-  ▸ ◷ Überwachung         │niemandem ein Recht. Eine Gruppe besteht, solange ihr ein Host zugeordnet ist.               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │Gruppe                                                                                       
-  ▸ ▤ Deployment          │ keine Gruppe                                                                             ▾  
-    ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Gruppe des Hosts                                                                           
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Eine Gruppe ordnet nur die Liste dieser Leitstelle. Sie geht nie an den Host und gibt        
+  ▸ ▟ Überwachung         │niemandem ein Recht. Eine Gruppe besteht, solange ihr ein Host zugeordnet ist.               
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │Gruppe                                                                                       
+  ▸ ➤ Deployment          │ keine Gruppe                                                                             ▾  
+    ⊜[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Wähle eine Gruppe, keine Gruppe oder eine neue Gruppe.                                       
                           │Name der neuen Gruppe                                                                        
                           │ leer                                                                                        
@@ -24,7 +24,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

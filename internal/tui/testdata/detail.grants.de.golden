@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update  Zurück auf Stand davor              ↯ Aktionen  ? Hilfe 
-  ◎  │ ⌫ Einstellungen entfernen  ⌕ Registries prüfen  ✎ Update-Regeln          
-  ▣  │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen             
-  ◈  │ Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien             
-  ◷  │ ◙ Freigeben  ⊖ Freigabe entziehen  ⬚ Umzugsprüfung  ⇪ Export             
-  ▦  │ Alle einklappen  Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden         
-  ◌  │ ⇤ Zurück                                                                 
- [▤] │  demo-stack                                                             ▐
+  ⊞  │ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor            ↯ Aktionen  ? Hilfe 
+  ▭  │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen  ✎ Update-Regeln          
+  ⌔  │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen             
+  ▬  │ Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien             
+  ▟  │ + Freigeben  ⌫ Freigabe entziehen  ⬚ Umzugsprüfung  ⇪ Export             
+  ⬘  │ ⌃ Alle einklappen  ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden     
+  ◍  │ ⇤ Zurück                                                                 
+ [➤] │  demo-stack                                                             ▐
      │                                                                         ▐
      │  Modus    automatisch                                                   ▐
      │  Zustand  deployt                                                       ▐
@@ -40,7 +40,7 @@
      ││ Webhooks ein.                                                         │▕
      │╰───────────────────────────────────────────────────────────────────────╯▕
 ─────│╭─ Freigaben ───────────────────────────────────────────────────────────╮▕
-  ⚙  ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter  │▕
+  ✲  ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter  │▕
      ││ seinem Konto arbeitet.                                                │▕
   »  ││ ada   Stack neu starten    bis 2027-03-31  gültig                     │▕
      ││ cleo  Stack aktualisieren  ohne Ablauf     ungültig: Konto geändert   │▕

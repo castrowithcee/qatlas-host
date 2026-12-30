@@ -1,8 +1,8 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Zone  ≣ Menu  ↻ Reload  ✕ Quit                                            ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▾ ▣ Security            ││     ✗ The blocked addresses cannot be read.                                               │
+  ▸ ⊞ Overview            │ ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit                                          ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▾ ⌔ Security            ││     ✗ The blocked addresses cannot be read.                                               │
         Assessment        ││     This interface has no way to reach the host service.                                  │
         SSH               ││     [ Reload (R) ]                                                                        │
         Firewall          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -10,15 +10,15 @@
 >        [Blocked addre…] │                                                                                             
         Unusual activity  │                                                                                             
         First setup       │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

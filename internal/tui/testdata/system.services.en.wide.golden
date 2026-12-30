@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ► Start  ⇄ Restart  Open  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back      ↯ Actions  ? Help 
-  ▾ ◎ Host                │  SERVICE             STATE    AT BOOT      DESCRIPTION                                      
+  ▸ ⊞ Overview            │ ► Start  ⇄ Restart  Open  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back      ↯ Actions  ? Help 
+  ▾ ▭ Host                │  SERVICE             STATE    AT BOOT      DESCRIPTION                                      
         Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │> demo-batch.service  failed   when needed  Demo nightly batch job                           
         Folders           │  demo-web.service    running  yes          Demo web server                                  
@@ -12,12 +12,12 @@
         Control stations  │                                                                                             
        [Services]         │                                                                                             
         Profiles          │                                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

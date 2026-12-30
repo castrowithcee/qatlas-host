@@ -1,12 +1,12 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │      HOST                 STATE         KEY SWAP 
-  ▣  │      ─────────────────────────────────────────── 
-  ◈  │  ▾ ■ Customers (1)                               
-  ◷  │>     web.example.org      reachable     -        
-  ▦  │  ▾ ■ Family (1)                                  
-  ◌  │      db.example.org:2222  unreachable…  -        
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │      HOST                 STATE         KEY SWAP 
+  ⌔  │      ─────────────────────────────────────────── 
+  ▬  │  ▾ ■ Customers (1)                               
+  ▟  │>     web.example.org      reachable     -        
+  ⬘  │  ▾ ■ Family (1)                                  
+  ◍  │      db.example.org:2222  unreachable…  -        
   ╔═ Take over the hosts ════════════════════════ × ═╗  
  [║ ⚠ Take over the hosts of this list? New ones: 2. ║  
   ║                                                  ║  
@@ -42,7 +42,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │  This host asks every host in the list over SSH  
   »  │  every 5 minutes only fixed read questions and   
      │  changes nothing on its own.                     

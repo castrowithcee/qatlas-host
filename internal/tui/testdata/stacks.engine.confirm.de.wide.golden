@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⟜ Mit Remote  ⊗ Abbrechen  ✓ Ja, ausführen                              ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                        ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn ▐
-  ▸ ◷ Überwachung         │  seine Liste unverändert ist. Der Ordner gehört zur Engine rootless:alice. Container dieser▐
-  ▸ ▦ Software            │  Stacks laufen bereits, ein Deploy würde daher doppelte Container erzeugen und deren Ports ▐
-  ▸ ◌ Netzwerk            │  doppelt belegen. Qatlas Host warnt nur.                                                   ▐
-  ▾ ▤ Deployment          │                                                                                            ▐
+  ▸ ⊞ Übersicht           │ ⟜ Mit Remote  ⊗ Abbrechen  ✓ Ja, ausführen                              ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                        ▐
+  ▸ ⌔ Sicherheit          │                                                                                            ▐
+  ▸ ▬ Backups             │  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn ▐
+  ▸ ▟ Überwachung         │  seine Liste unverändert ist. Der Ordner gehört zur Engine rootless:alice. Container dieser▐
+  ▸ ⬘ Software            │  Stacks laufen bereits, ein Deploy würde daher doppelte Container erzeugen und deren Ports ▐
+  ▸ ◍ Netzwerk            │  doppelt belegen. Qatlas Host warnt nur.                                                   ▐
+  ▾ ➤ Deployment          │                                                                                            ▐
        [Stacks]           │    Ordner: /srv/files-example                                                              ▐
         Änderungen        │    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien) ▐
         Läufe             │    Engine: rootless:alice                                                                  ▐
@@ -34,7 +34,7 @@
                           │      Engine system                                                                         ▐
                           │                                                                                            ▕
 ──────────────────────────│  Änderungen nach Ja                                                                        ▕
-    ⚙ Einstellungen       │    Ein Git-Repository wird mit Branch main und einem ersten Commit der aufgeführten Dateien▕
+    ✲ Einstellungen       │    Ein Git-Repository wird mit Branch main und einem ersten Commit der aufgeführten Dateien▕
   « Einklappen            │    als qhost angelegt. Es wird als lokaler Stack-Ordner übernommen.                        ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

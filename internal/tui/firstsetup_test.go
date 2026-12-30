@@ -134,7 +134,7 @@ func TestFirstSetupCreatesTheAdministratorAndWaitsForItsLogin(t *testing.T) {
 	send(m, "esc")
 	screen = shown(m)
 	lacks(t, "wait", screen, "Administrator with SSH key: demo-admin", "Test the login now", "admin@<this host>")
-	fsHasNot(t, "the wait", screen, password[1], "harden SSH")
+	fsHasNot(t, "the wait", screen, password[1], "Harden SSH")
 	timersOf[m].fire(t, m)
 	if len(h.asked) != 1 || !h.asked[0].Equal(testNow) || h.uids[0] != 1001 {
 		t.Fatalf("asked for a login of %v since %v", h.uids, h.asked)

@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Ziel hinzufügen  ⊸ Schlüssel verwahren  ⨀ Prüfen  ⇈ Stände            ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ◉ Schlüssel zeigen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                   
-  ▸ ▣ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▾ ◈ Backups             ││     ⚠ Kopien von Schlüsseln fehlen.                                                       │
+  ▸ ⊞ Übersicht           │ + Ziel hinzufügen  ⊸ Schlüssel verwahren  ⬚ Prüfen  ⇈ Stände            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ◉ Schlüssel zeigen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                   
+  ▸ ⌔ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▾ ▬ Backups             ││     ⚠ Kopien von Schlüsseln fehlen.                                                       │
        [Ziele]            ││     Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels.                    │
         Regelmäßiges Bac… ││     [ Schlüssel verwahren (v) ]                                                           │
         Host wiederherst… │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  NAME     ART     WERKZEUG  REPOSITORY        ANMELDUNG  VERWAHRT VON                       
-  ▸ ◌ Netzwerk            │  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▤ Deployment          │> disk     Ordner  restic    /mnt/backup/res…  keine      verwahrt von office, offen für lab 
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  NAME     ART     WERKZEUG  REPOSITORY        ANMELDUNG  VERWAHRT VON                       
+  ▸ ◍ Netzwerk            │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ➤ Deployment          │> disk     Ordner  restic    /mnt/backup/res…  keine      verwahrt von office, offen für lab 
                           │  offsite  SFTP    restic    sftp:u100@192.0…  Passwort   verwahrt von office, lab           
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

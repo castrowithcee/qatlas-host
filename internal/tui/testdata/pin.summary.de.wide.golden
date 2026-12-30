@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ⊗ Schließen                                                             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│  pin beendet: 2 ok, 1 fehlgeschlagen                                                        
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│  demo-stack  ok                                                                             
-  ▸ ◷ Überwachung        ▐│    gepinnt                                                                                  
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Netzwerk           ▐│  mail-relay  fehlgeschlagen                                                                 
-  ▾ ▤ Deployment         ▐│    der Dienst hat die Anfrage abgelehnt: the stack has local changes                        
+  ▸ ⊞ Übersicht          ▐│ ⊗ Schließen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Pin beendet: 2 ok, 1 fehlgeschlagen                                                        
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│  demo-stack  ok                                                                             
+  ▸ ▟ Überwachung        ▐│    gepinnt                                                                                  
+  ▸ ⬘ Software           ▐│                                                                                             
+  ▸ ◍ Netzwerk           ▐│  mail-relay  fehlgeschlagen                                                                 
+  ▾ ➤ Deployment         ▐│    der Dienst hat die Anfrage abgelehnt: the stack has local changes                        
        [Stacks]          ▐│                                                                                             
         Änderungen       ▐│  wiki  ok                                                                                   
         Läufe            ▐│    gepinnt                                                                                  
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                        ⠋ Lauf web-shop 0:42  ● Pin 3 Stacks: gescheitert

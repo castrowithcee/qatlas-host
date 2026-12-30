@@ -27,7 +27,7 @@ var keptKeysTexts = map[kittui.TextID][2]string{
 		"Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels.",
 	},
 	textBkKeepKeysNothing: {"Every station that keeps the backup keys has a copy of each key.", "Jede Leitstelle, die die Backup-Schlüssel verwahrt, hat von jedem Schlüssel eine Kopie."},
-	textKeyBkKeepKeys:     {"keep keys", "Schlüssel verwahren"},
+	textKeyBkKeepKeys:     {"Keep keys", "Schlüssel verwahren"},
 	textAskBkKeepKeys: {
 		"Encrypt the keys of all backup targets for the control stations that keep them?",
 		"Die Schlüssel aller Backup-Ziele für die Leitstellen verschlüsseln, die sie verwahren?",

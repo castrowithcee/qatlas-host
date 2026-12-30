@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ▴ Nach oben  ⇅ Nach unten          ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇤ Fertig                                                                                    
-  ▸ ▣ Sicherheit          │  Backup-Befehl                                                                              
-  ▸ ◈ Backups             │  Das Programm und seine Argumente, der Reihe nach. K und J verschieben den Eintrag.         
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  ARGUMENT                                                                                   
-  ▸ ◌ Netzwerk            │  ────────                                                                                   
-  ▾ ▤ Deployment          │> pg_dump                                                                                    
+  ▸ ⊞ Übersicht           │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ⇡ Nach oben  ⇣ Nach unten          ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Fertig                                                                                    
+  ▸ ⌔ Sicherheit          │  Backup-Befehl                                                                              
+  ▸ ▬ Backups             │  Das Programm und seine Argumente, der Reihe nach. K und J verschieben den Eintrag.         
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  ARGUMENT                                                                                   
+  ▸ ◍ Netzwerk            │  ────────                                                                                   
+  ▾ ➤ Deployment          │> pg_dump                                                                                    
         Stacks            │  --clean                                                                                    
           Übersicht       │                                                                                             
           Update-Regeln   │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

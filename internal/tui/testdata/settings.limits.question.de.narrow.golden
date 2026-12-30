@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Limits             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │  Grenzen für neue Stacks                         
-  ▣  │                                                  
-  ◈  │300 neue Stacks sind angehalten. Bevor sich etwas 
-  ◷  │ändert, siehst du, wie viele davon starten.       
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Grenzen für neue Stacks                         
+  ⌔  │                                                  
+  ▬  │300 neue Stacks sind angehalten. Bevor sich etwas 
+  ▟  │ändert, siehst du, wie viele davon starten.       
   ╔═ Grenzen ändern ═════════════════════════════ × ═╗  
   ║ ⚠ Die Grenzen für neue Stacks ändern?            ║  
  [║                                                  ║  
@@ -16,7 +16,7 @@
   ╚══════════════════════════════════════════════════╝  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │● 2 ungespeicherte Änderungen                     
      │                      [ Verwerfen ]  [ Speichern ]

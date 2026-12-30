@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⟜ With a remote  ⊗ Cancel  ✓ Yes, do it                ↯ Actions  ? Help 
-  ◎  │  ⚠ Why proposed: “The demo stacks live in this folder and should be     ▐
-  ▣  │    deployed from it.” Approve proposal p-0005 and apply these changes to▐
-  ◈  │    /srv/files-example?                                                  ▐
-  ◷  │                                                                         ▐
-  ▦  │  Yes marks the proposal as approved and then makes the changes shown,   ▐
-  ◌  │  the way adding the folder by hand makes them. Right before that the    ▐
- [▤] │  proposal and its effect are read again, and nothing is applied if      ▐
+  ⊞  │ ⟜ With a remote  ⊗ Cancel  ✓ Yes, do it                ↯ Actions  ? Help 
+  ▭  │  ⚠ Why proposed: “The demo stacks live in this folder and should be     ▐
+  ⌔  │    deployed from it.” Approve proposal p-0005 and apply these changes to▐
+  ▬  │    /srv/files-example?                                                  ▐
+  ▟  │                                                                         ▐
+  ⬘  │  Yes marks the proposal as approved and then makes the changes shown,   ▐
+  ◍  │  the way adding the folder by hand makes them. Right before that the    ▐
+ [➤] │  proposal and its effect are read again, and nothing is applied if      ▐
      │  either differs from what you saw. The result is kept on the proposal.  ▕
      │  The folder belongs to the engine rootless:alice. Containers of these   ▕
      │  stacks already run, so deploying would create duplicate containers and ▕
@@ -16,7 +16,7 @@
      │    folder: /srv/files-example                                           ▕
      │    case: files (files without a repository: a first commit takes the    ▕
 ─────│    listed files)                                                        ▕
-  ⚙  │    engine: rootless:alice                                               ▕
+  ✲  │    engine: rootless:alice                                               ▕
      │    Containers of the folder run in the engine system, not in            ▕
   »  │    rootless:alice. Deploying would start a second set in rootless:alice ▕
      │    and leave the others running. Nothing moves them.                    ▕

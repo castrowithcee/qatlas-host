@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
-  ▸ ◎ Host║ │ ⌕ Suchen…                                                                                    │ ║          
-  ▸ ▣ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║═════════╗
-  ▸ ◈ Back║   Aussehen         │ [ Aufräumen ]                                                               ║         ║
-  ▸ ◷ Über║   Allgemein        │                                                                             ║         ║
-  ▸ ▦ Soft║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║═════════╝
-  ▸ ◌ Netz║   Host-Kanäle      │ │   ▾ ⚠ Ein Dienst ließ sich nicht lesen.                                  │║─────────╮
-  ▾ ▤ Depl║ > Speicher         │ │     Deploy rootless:alice: keine Verbindung zum Dienst: not running.     │║         │
+  ▸ ⊞ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ▭ Host║ │ ⌕ Suchen…                                                                                    │ ║          
+  ▸ ⌔ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║═════════╗
+  ▸ ▬ Back║   Aussehen         │ [ Aufräumen ]                                                               ║         ║
+  ▸ ▟ Über║   Allgemein        │                                                                             ║         ║
+  ▸ ⬘ Soft║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║═════════╝
+  ▸ ◍ Netz║   Host-Kanäle      │ │   ▾ ⚠ Ein Dienst ließ sich nicht lesen.                                  │║─────────╮
+  ▾ ➤ Depl║ > Speicher         │ │     Deploy rootless:alice: keine Verbindung zum Dienst: not running.     │║         │
        [St║   Bereiche         │ │     Seine Speicher werden nicht gezeigt.                                 │║         │
         Än║                    │ │     [ Neu laden (R) ]                                                    │║─────────╯
         Lä║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
@@ -18,7 +18,7 @@
         Be║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Eins║                                                                                                  ║          
-  « Einkla║ enter Details  u aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
+    ✲ Eins║                                                                                                  ║          
+  « Einkla║ enter Details  u Aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

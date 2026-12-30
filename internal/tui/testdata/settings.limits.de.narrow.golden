@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Limits             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ✎ Grenzen ändern  Zone       ↯ Aktionen  ? Hilfe 
-  ◎  │ ≣ Menü  ↻ Neu laden  ✕ Beenden                   
-  ▣  │╭────────────────────────────────────────────────╮
-  ◈  ││   ▾ ⚠ Neue Stacks warten auf deine             │
-  ◷  ││       Entscheidung.                            │
-  ▦  ││     300 neue Stacks sind angehalten.           │
-  ◌  ││     Entscheide darüber in Deployment > Stacks. │
->[▤] │╰────────────────────────────────────────────────╯
+  ⊞  │ ✎ Grenzen ändern  ⇥ Zone     ↯ Aktionen  ? Hilfe 
+  ▭  │ ≣ Menü  ↻ Neu laden  ✕ Beenden                   
+  ⌔  │╭────────────────────────────────────────────────╮
+  ▬  ││   ▾ ⚠ Neue Stacks warten auf deine             │
+  ▟  ││       Entscheidung.                            │
+  ⬘  ││     300 neue Stacks sind angehalten.           │
+  ◍  ││     Entscheide darüber in Deployment > Stacks. │
+>[➤] │╰────────────────────────────────────────────────╯
      │╭─ system ───────────────────────────────────────╮
      ││ Stacks insgesamt: höchstens 256                │
      ││ (Voreinstellung 256, höchster Wert 2000)       │
@@ -16,7 +16,7 @@
      ││ bekannte Stacks: 20                            │
      │╰────────────────────────────────────────────────╯
 ─────│    Überschreiten neue Stacks aus Git eine Grenze,
-  ⚙  │    startet keiner davon, bis du entscheidest.    
+  ✲  │    startet keiner davon, bis du entscheidest.    
      │    Bekannte Stacks laufen weiter.                
   »  │                                                  
      │                                                  

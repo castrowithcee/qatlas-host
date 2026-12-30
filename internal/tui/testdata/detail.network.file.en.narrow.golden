@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update                ↯ Actions  ? Help 
-  ◎  │ Back to before update  ⌫ Clear settings          
-  ▣  │ ⌕ Check registries  ✎ Update rules  ▬ Backup     
-  ◈  │ ▯ Compose  + Set secret  ⌫ Delete secret         
-  ◷  │ Restore backup  Open or close  ⬚ Checks  ◿ Files 
-  ▦  │ ◙ Grant  ⬚ Move check  ⇪ Export  ◛ Join network  
-  ◌  │ ⊖ End join  Collapse all  Expand all  ≣ Menu     
- [▤] │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ⊞  │ ▯ Log  ✦ Update                ↯ Actions  ? Help 
+  ▭  │ ↶ Back to before update  ⌫ Clear settings        
+  ⌔  │ ⬚ Check registries  ✎ Update rules  ▬ Backup     
+  ▬  │ ▯ Compose  + Set secret  ⌫ Delete secret         
+  ▟  │ Restore backup  Open or close  ⊡ Checks  ▱ Files 
+  ⬘  │ + Grant  ⬚ Move check  ⇪ Export  + Join network  
+  ◍  │ ✕ End join  ⌃ Collapse all  ⌄ Expand all  ≣ Menu 
+ [➤] │ ↻ Reload  ✕ Quit  ⇤ Back                         
      │  demo-stack                                     ▐
      │                                                 ▐
      │  mode      automatic                            ▐
@@ -39,7 +39,7 @@
      ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
      ││     Adds a dark theme.                        │▕
 ─────││                                               │▕
-  ⚙  ││     - faster start                            │▕
+  ✲  ││     - faster start                            │▕
      ││     - fixes the upload limit                  │▕
   »  ││   ▸ 1.4.3  2026-10-20                         │▕
      ││   more at                                     │▕

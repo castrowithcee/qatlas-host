@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✎ Change  ☻ Access list  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
- [◎] │ ⇤ Back                                                                   
-  ▣  │╭─ /srv/media ───────────────────────────────────────────────────────────╮
-  ◈  ││ Type: folder                                                           │
-  ◷  ││ Owner cleo may: read and write                                         │
-  ▦  ││ Group media may: read                                                  │
-  ◌  ││ Everyone else may: nothing                                             │
-  ▤  ││ Mode: 0750                                                             │
+  ⊞  │ ✎ Change  ☻ Access list  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+ [▭] │ ⇤ Back                                                                   
+  ⌔  │╭─ /srv/media ───────────────────────────────────────────────────────────╮
+  ▬  ││ Type: folder                                                           │
+  ▟  ││ Owner cleo may: read and write                                         │
+  ⬘  ││ Group media may: read                                                  │
+  ◍  ││ Everyone else may: nothing                                             │
+  ➤  ││ Mode: 0750                                                             │
      ││ Extra rights (ACL) for single users and groups:                        │
      ││ User ben is given read, write, execute (rwx), but the group level      │
      ││ limits this to: read, execute (r-x)                                    │
@@ -16,7 +16,7 @@
      ││ User ada may: read, execute (r-x)                                      │
      ││ With an ACL, the group level above is the upper limit: no entry here   │
 ─────││ can grant more than the group level, and the group itself is held to   │
-  ⚙  ││ it too.                                                                │
+  ✲  ││ it too.                                                                │
      │╰────────────────────────────────────────────────────────────────────────╯
   »  │                                                                          
      │                                                                          

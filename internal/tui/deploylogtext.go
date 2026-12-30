@@ -31,7 +31,7 @@ func deployLogEnglish() map[kittui.TextID]string {
 		textCallerNoTerminal: "no terminal",
 		textCallerAgent:      "agent",
 		textLogLocal:         "local: %s",
-		textKeyLogService:    "service",
+		textKeyLogService:    "Service",
 		textLogServiceHost:   "Service: host",
 		textLogServiceDepl:   "Service: deploy, engine %s",
 		textDeployLogEmpty:   "The action log of this deploy service holds no entry yet.",

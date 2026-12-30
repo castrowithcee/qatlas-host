@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│  This instance sends through its own channels below, not through those of the host.         
-  ▸ ▣ Security           ▐│  NAME      TYPE     EVENTS              REPORT  TARGET                                      
-  ▸ ◈ Backups            ▐│  ────────────────────────────────────────────────────────────────────────────────────────   
-  ▸ ◷ Monitoring         ▐│> ops-hook  webhook  failed,rolled-back          -                                           
-  ▸ ▦ Software           ▐│  ops-mail  smtp     all                         mail.example.test:587 -> ops@example.test   
-  ▸ ◌ Network            ▐│ ╔═ Notifications ══════════════════════════════════════════ × ═╗                            
-  ▾ ▤ Deployment         ▐│ ║ ⚠ Send a test message through ops-hook?                      ║                            
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  This instance sends through its own channels below, not through those of the host.         
+  ▸ ⌔ Security           ▐│  NAME      TYPE     EVENTS              REPORT  TARGET                                      
+  ▸ ▬ Backups            ▐│  ────────────────────────────────────────────────────────────────────────────────────────   
+  ▸ ▟ Monitoring         ▐│> ops-hook  webhook  failed,rolled-back          -                                           
+  ▸ ⬘ Software           ▐│  ops-mail  smtp     all                         mail.example.test:587 -> ops@example.test   
+  ▸ ◍ Network            ▐│ ╔═ Notifications ══════════════════════════════════════════ × ═╗                            
+  ▾ ➤ Deployment         ▐│ ║ ⚠ Send a test message through ops-hook?                      ║                            
         Stacks           ▐│ ║                                                              ║                            
         Changes          ▐│ ║ One short message is sent to the channel, without retries.   ║                            
         Runs             ▐│ ║ $ sudo qhost notify test --output json -- ops-hook           ║                            
@@ -18,7 +18,7 @@
        [Notifications]   ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

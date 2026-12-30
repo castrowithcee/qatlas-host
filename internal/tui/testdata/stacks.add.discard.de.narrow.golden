@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │  Stack-Ordner hinzufügen                         
-  ▣  │                                                  
-  ◈  │Ordner                                            
-  ◷  │ /srv/stacks-example_                             
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Stack-Ordner hinzufügen                         
+  ⌔  │                                                  
+  ▬  │Ordner                                            
+  ▟  │ /srv/stacks-example_                             
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
   ╔═ Änderungen verwerfen ═══════════════════════ × ═╗  
  [║ ⚠ Die Änderungen an diesem Formular verwerfen?   ║  
   ║                                                  ║  
@@ -16,7 +16,7 @@
   ╚══════════════════════════════════════════════════╝  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │● noch nicht gespeichert                          
      │                      [ Verwerfen ]  [ Speichern ]

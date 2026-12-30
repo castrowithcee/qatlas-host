@@ -22,8 +22,8 @@ const (
 func hostBackupsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageBackups:        "Backups",
-		textKeyHostBackupsOff:  "switch off",
-		textKeyHostBackupsOn:   "switch on",
+		textKeyHostBackupsOff:  "Switch off",
+		textKeyHostBackupsOn:   "Switch on",
 		textHostBackupsOnBody:  "Backups on this host are on, and a stack's data is saved before a run changes it.",
 		textHostBackupsOffBody: "Backups on this host are off for all stacks, so a rollback restores only the commit.",
 		textHostBackupsProblem: "The backup switch of this host cannot be used: %s. The file is left as it is. Fix it or move it aside.",
@@ -41,8 +41,8 @@ func hostBackupsEnglish() map[kittui.TextID]string {
 func hostBackupsGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageBackups:        "Backups",
-		textKeyHostBackupsOff:  "ausschalten",
-		textKeyHostBackupsOn:   "einschalten",
+		textKeyHostBackupsOff:  "Ausschalten",
+		textKeyHostBackupsOn:   "Einschalten",
 		textHostBackupsOnBody:  "Backups auf diesem Host sind an, und die Daten eines Stacks werden gesichert, bevor ein Lauf ihn ändert.",
 		textHostBackupsOffBody: "Backups auf diesem Host sind für alle Stacks aus, ein Rollback stellt darum nur den Commit wieder her.",
 		textHostBackupsProblem: "Der Backup-Schalter dieses Hosts ist nicht nutzbar: %s. Die Datei bleibt, wie sie ist. Behebe das oder lege sie beiseite.",

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▦ Software           ▕│ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ◷ Zeitstempel    ↯ Aktionen  ? Hilfe 
-  ▸ ◌ Netzwerk           ▕│ ⬕ Log speichern  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                   
-  ▾ ▤ Deployment         ▐│  legacy-blog-db-1                                                                           
+  ▸ ⬘ Software           ▕│ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ◷ Zeitstempel    ↯ Aktionen  ? Hilfe 
+  ▸ ◍ Netzwerk           ▕│ ⬕ Log speichern  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                   
+  ▾ ➤ Deployment         ▐│  legacy-blog-db-1                                                                           
         Stacks           ▐│Noch keine Zeilen.                                                                           
         Änderungen       ▐│                                                  ╭────────────────────────────────────────╮ 
         Läufe            ▕│                                                  │ ✓ Log gespeichert unter                │ 
        [Container]       ▕│                                                  │   /home/demo/qhost/qhost-container-    │ 
 ──────────────────────────│                                                  │   legacy-blog-db-1-20261030-180000.log │ 
-    ⚙ Einstellungen       │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+    ✲ Einstellungen       │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Einklappen            │[ Mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ ╰────────────────────────────────────────╯]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                  ⠋ Lauf web-shop 3:00:00

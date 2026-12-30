@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Einstellungen von Qatlas Argus                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Qatlas Argus wird mit diesen Einstellungen eingerichtet. Speichern zeigt, was sich ändert,   
-  ▸ ◷ Überwachung         │und die genauen Befehle, bevor etwas läuft.                                                  
-  ▾ ▦ Software            │                                                                                             
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Einstellungen von Qatlas Argus                                                             
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Qatlas Argus wird mit diesen Einstellungen eingerichtet. Speichern zeigt, was sich ändert,   
+  ▸ ▟ Überwachung         │und die genauen Befehle, bevor etwas läuft.                                                  
+  ▾ ⬘ Software            │                                                                                             
        [Rezepte]          │Benutzer                                                                                     
         Routen            │ der Administrator, der bestätigt                                                         ▾  
-  ▸ ◌ Netzwerk            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ▤ Deployment          │Das Programm kommt nach ~/.local/bin dieses Benutzers und läuft mit dessen Rechten, nie mit  
+  ▸ ◍ Netzwerk            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ➤ Deployment          │Das Programm kommt nach ~/.local/bin dieses Benutzers und läuft mit dessen Rechten, nie mit  
                           │denen von root.                                                                              
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

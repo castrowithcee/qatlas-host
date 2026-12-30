@@ -752,7 +752,7 @@ scenario_tui_remote() {
 	tui_started
 	tui_area deployment/stacks
 	tui_folder_to "$tr_a"
-	tui_wait 'add remote' 10
+	tui_wait 'Add remote' 10
 	tui_send A
 	tui_wait 'Add a remote' 10
 	tui_type "$tr_url6"

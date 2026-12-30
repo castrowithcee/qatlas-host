@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Gruppen                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Umschalten  ⇤ Verwerfen                              ↯ Aktionen  ? Hilfe 
- [◎] │  Mitglieder von media                                                    
-  ▣  │                                                                          
-  ◈  │Eine Rückfrage deckt alle Änderungen ab. Wessen primäre Gruppe dies ist,  
-  ◷  │kann weder hinzugefügt noch entfernt werden.                              
-  ▦  │                                                                          
-  ◌  │●Hinzufügen                                                               
-  ▤  │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root       vorher: keine  
+  ⊞  │ Umschalten  ⇤ Verwerfen                              ↯ Aktionen  ? Hilfe 
+ [▭] │  Mitglieder von media                                                    
+  ⌔  │                                                                          
+  ▬  │Eine Rückfrage deckt alle Änderungen ab. Wessen primäre Gruppe dies ist,  
+  ▟  │kann weder hinzugefügt noch entfernt werden.                              
+  ⬘  │                                                                          
+  ◍  │●Hinzufügen                                                               
+  ➤  │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root       vorher: keine  
      │───────────────────────────────────────────────────────────────────────── 
      │●Entfernen                                                                
      │ >[x] cleo                                                 vorher: keine  
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │● 2 ungespeicherte Änderungen                 [ Verwerfen ]  [ Speichern ]

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Schließen                  ↯ Aktionen  ? Hilfe 
-  ◎  │  Der Stack demo-stack lässt sich noch nicht     ▐
-  ▣  │  importieren.                                   ▐
-  ◈  │                                                 ▐
-  ◷  │  Nichts wurde geändert. Räume aus dem Weg, was  ▐
-  ▦  │  gegen den Import steht, und starte ihn dann    ▐
-  ◌  │  erneut.                                        ▐
- [▤] │                                                 ▐
+  ⊞  │ ⊗ Schließen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  Der Stack demo-stack lässt sich noch nicht     ▐
+  ⌔  │  importieren.                                   ▐
+  ▬  │                                                 ▐
+  ▟  │  Nichts wurde geändert. Räume aus dem Weg, was  ▐
+  ⬘  │  gegen den Import steht, und starte ihn dann    ▐
+  ◍  │  erneut.                                        ▐
+ [➤] │                                                 ▐
      │    Stack demo-stack, Ordner /srv/demo-stack     ▐
      │    Der Ordner wird eine lokale Quelle für sich  ▐
      │    ohne Remote.                                 ▐
@@ -34,7 +34,7 @@
      │    Zeile, bevor du bestätigst.                  ▕
      │    !! web: privileged true (volle Kontrolle über▕
 ─────│    diesen Host)                                 ▕
-  ⚙  │    !! web bindet /var/run/docker.sock ein, das  ▕
+  ✲  │    !! web bindet /var/run/docker.sock ein, das  ▕
      │    den Socket der Container-Engine erreicht     ▕
   »  │    (volle Kontrolle über diesen Host)           ▕
      │    ! db bindet den Ordner /etc/hosts dieses     ▕

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen      ↯ Aktionen  ? Hilfe 
- [◎] │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                 
-  ▣  │      NAME          UID    ADMIN                 DOCKER  LOGIN            
-  ◈  │      ────────────────────────────────────────────────────────────        
-  ◷  │  ▾ ■ Benutzer (3)                                                        
-  ▦  │>     ada           1000   ja                    ja      unbekannt        
-  ◌  │      ben           1001   ja, ohne Qatlas Host  nein    unbekannt        
-  ▤  │      cleo          1002   nein                  nein    unbekannt        
+  ⊞  │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen      ↯ Aktionen  ? Hilfe 
+ [▭] │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                 
+  ⌔  │      NAME          UID    ADMIN                 DOCKER  LOGIN            
+  ▬  │      ────────────────────────────────────────────────────────────        
+  ▟  │  ▾ ■ Benutzer (3)                                                        
+  ⬘  │>     ada           1000   ja                    ja      unbekannt        
+  ◍  │      ben           1001   ja, ohne Qatlas Host  nein    unbekannt        
+  ➤  │      cleo          1002   nein                  nein    unbekannt        
      │  ▾ ■ Systemkonten (3)                                                    
      │      root          0      nein                  nein    unbekannt        
      │      daemon        1      nein                  nein    unbekannt        
@@ -16,7 +16,7 @@
      ││ Home: /home/ada                                                        │
      ││ Primäre Gruppe: ada                                                    │
 ─────││ Weitere Gruppen: -                                                     │
-  ⚙  ││ Zugang: Administrator mit Zugang zu Qatlas Host                        │
+  ✲  ││ Zugang: Administrator mit Zugang zu Qatlas Host                        │
      ││ Login: unbekannt                                                       │
   »  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
      │╰────────────────────────────────────────────────────────────────────────╯

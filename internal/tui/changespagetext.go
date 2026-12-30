@@ -52,9 +52,9 @@ const (
 
 var changesPageTexts = map[kittui.TextID][2]string{
 	textAreaChanges:   {"Changes", "Änderungen"},
-	textKeyTickReady:  {"all ready", "alle bereiten"},
-	textKeyChgFolder:  {"folder", "Ordner"},
-	textKeyChgFiles:   {"files", "Dateien"},
+	textKeyTickReady:  {"All ready", "Alle bereiten"},
+	textKeyChgFolder:  {"Folder", "Ordner"},
+	textKeyChgFiles:   {"Files", "Dateien"},
 	textColChgFiles:   {"files", "Dateien"},
 	textChgOther:      {"Other files", "Andere Dateien"},
 	textChgReady:      {"ready", "bereit"},
@@ -98,7 +98,7 @@ var changesPageTexts = map[kittui.TextID][2]string{
 	textRollGroups:       {"%d changes", "%d Änderungen"},
 	textRollNotice:       {"The commit has ended: %d succeeded, %d not.", "Das Committen ist beendet: %d erfolgreich, %d nicht."},
 	textTitleRolloutDone: {"Commit finished", "Committen beendet"},
-	textAnswerResult:     {"show result", "Ergebnis zeigen"},
+	textAnswerResult:     {"Show result", "Ergebnis zeigen"},
 	textQuitRollout: {"Under way: %s. Quitting ends the command. A commit already made is still rolled out by the deploy service.",
 		"Im Gang: %s. Das Beenden bricht den Befehl ab. Einen schon erstellten Commit rollt der Deploy-Dienst trotzdem aus."},
 	textQuitRolloutNote: {"Under way at the end: %s. qhost source changes shows what is still not committed, and qhost stack runs what was rolled out.",

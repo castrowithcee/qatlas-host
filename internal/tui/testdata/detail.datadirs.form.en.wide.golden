@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ⇤ Discard                                                                 ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│  Create data directories                                                                    
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│  Missing below /srv/stacks/demo-stack:                                                      
-  ▸ ◷ Monitoring         ▐│    data/db                                                                                  
-  ▸ ▦ Software           ▐│    data/files                                                                               
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│Owner                                                                                        
+  ▸ ⊞ Overview           ▐│ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Create data directories                                                                    
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│  Missing below /srv/stacks/demo-stack:                                                      
+  ▸ ▟ Monitoring         ▐│    data/db                                                                                  
+  ▸ ⬘ Software           ▐│    data/files                                                                               
+  ▸ ◍ Network            ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│Owner                                                                                        
         Stacks           ▐│ 1000:1000_                                                                                  
          [Overview]      ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Update rules   ▐│UID:GID of the user the container runs as, for example 1000:1000                             
@@ -18,7 +18,7 @@
         Runs             ▕│                                                                                             
         Containers       ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

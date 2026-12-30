@@ -77,12 +77,12 @@ func TestFolderKeysActOnTheMarkedFolderAndNotOnAStack(t *testing.T) {
 	if m.modal != nil || m.set.keyOpen || len(b.actions()) != 0 {
 		t.Fatalf("a folder key acted on a stack: calls %v", b.actions())
 	}
-	if hints := hintLabels(m); slices.ContainsFunc(hints, func(h string) bool { return strings.HasPrefix(h, "fetch") || h == "release" || h == "deploy key" }) {
+	if hints := hintLabels(m); slices.ContainsFunc(hints, func(h string) bool { return strings.HasPrefix(h, "Fetch") || h == "Release" || h == "Deploy key" }) {
 		t.Fatalf("the key line offers folder keys on a stack: %v", hints)
 	}
 	onFolder(t, m, stackDir)
 	hints := hintLabels(m)
-	for _, want := range []string{"fetch now", "deploy key", "release", "add"} {
+	for _, want := range []string{"Fetch now", "Deploy key", "Release", "Add"} {
 		if !slices.Contains(hints, want) {
 			t.Fatalf("the key line lacks %q on a folder: %v", want, hints)
 		}
@@ -100,7 +100,7 @@ func TestALocalFolderOffersNeitherFetchNorKey(t *testing.T) {
 	m := folderModel(t, b)
 	onFolder(t, m, localDir)
 	hints := hintLabels(m)
-	if slices.Contains(hints, "fetch now") || slices.Contains(hints, "deploy key") || !slices.Contains(hints, "release") {
+	if slices.Contains(hints, "Fetch now") || slices.Contains(hints, "Deploy key") || !slices.Contains(hints, "Release") {
 		t.Fatalf("hints %v", hints)
 	}
 	send(m, "e")

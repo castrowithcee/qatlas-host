@@ -1,22 +1,22 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
-  ▣  │      ─────────────────────────────────────────── 
-  ◈  │  [x] demo-stack   1.4.2    1.5.0      depl…  1 … 
-  ◷  │> [x] mail-relay   3.1      up to da…  pend…  no… 
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │      STACK        CURRENT  AVAILABLE  STATE  FIND
+  ⌔  │      ─────────────────────────────────────────── 
+  ▬  │  [x] demo-stack   1.4.2    1.5.0      depl…  1 … 
+  ▟  │> [x] mail-relay   3.1      up to da…  pend…  no… 
   ╔═ Quit ═══════════════════════════════════════ × ═╗… 
   ║ ⚠ Quit anyway?                                   ║… 
  [║                                                  ║… 
   ║ Quitting now loses or breaks off what is listed. ║… 
-  ║ Stacks the action deploy has not started yet: 1. ║  
+  ║ Stacks the action Deploy has not started yet: 1. ║  
   ║ Without the interface they do not start.         ║  
   ║                                                  ║  
   ║                               > Stay <  [!Quit ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

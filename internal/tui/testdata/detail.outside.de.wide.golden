@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▯ Log  ⌫ Einstellungen entfernen  ⌕ Registries prüfen  ✎ Update-Regeln  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen             
-  ▸ ▣ Sicherheit          │ Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien  ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü   
-  ▸ ◈ Backups             │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ◷ Überwachung         │  mail-relay                                                                                ▐
-  ▸ ▦ Software            │                                                                                            ▐
-  ▸ ◌ Netzwerk            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-  ▾ ▤ Deployment          ││   ▾ ⚠ Außerhalb von Qatlas Host gestoppt                                                 │▐
+  ▸ ⊞ Übersicht           │ ▯ Log  ⌫ Einstellungen entfernen  ⬚ Registries prüfen  ✎ Update-Regeln  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen             
+  ▸ ⌔ Sicherheit          │ Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien  + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü   
+  ▸ ▬ Backups             │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ▟ Überwachung         │  mail-relay                                                                                ▐
+  ▸ ⬘ Software            │                                                                                            ▐
+  ▸ ◍ Netzwerk            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▾ ➤ Deployment          ││   ▾ ⚠ Außerhalb von Qatlas Host gestoppt                                                 │▐
         Stacks            ││     außerhalb von Qatlas Host gestoppt seit 10-29 16:40                                  │▐
          [Übersicht]      ││     mail-relay-relay-1                                                                   │▐
           Update-Regeln   ││     spool (gelöscht)                                                                     │▐
@@ -41,7 +41,7 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────││ Keine Backups.                                                                           │▕
-    ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+    ✲ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
   « Einklappen            │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

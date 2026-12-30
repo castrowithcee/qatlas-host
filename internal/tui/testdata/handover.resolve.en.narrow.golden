@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
-  ◎  │  End a handover                                                          
-  ▣  │                                                                          
-  ◈  │An import broke off or nobody reported its end. Look at the stack on this 
-  ◷  │host first, then say how it ended.                                        
-  ▦  │                                                                          
-  ◌  │Outcome                                                                   
- [▤] │ the stack runs rightly on this host                                   ▾  
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+  ▭  │  End a handover                                                          
+  ⌔  │                                                                          
+  ▬  │An import broke off or nobody reported its end. Look at the stack on this 
+  ▟  │host first, then say how it ended.                                        
+  ⬘  │                                                                          
+  ◍  │Outcome                                                                   
+ [➤] │ the stack runs rightly on this host                                   ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Choose what you found out by looking at the stack on this host.           
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                    [ Discard ]  [ Save ] 

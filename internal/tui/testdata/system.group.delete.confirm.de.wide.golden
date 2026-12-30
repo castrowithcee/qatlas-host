@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │      NAME         GID    MITGLIEDER                                                         
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │      NAME         GID    MITGLIEDER                                                         
         Benutzer          │      ──────────────────────────────                                                         
        [Gruppen]          │  ▾ ■ Gruppen (5)                                                                            
         Ordner            │      ada          1000   ada                                                                
@@ -12,12 +12,12 @@
         Leitstellen       │  ▾ ■ Systemgruppen (8)                                                                      
         Dienste           │      root         0      root                                                               
         Profile           │      daemon       1      daemon                                                             
-  ▸ ▣ Sicherheit          │      adm          4                                                                         
-  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Überwachung         │ ║ ⚠ Die Gruppe backup-ops löschen.                             ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Netzwerk            │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
-  ▸ ▤ Deployment          │ ║ machen.                                                      ║                            
+  ▸ ⌔ Sicherheit          │      adm          4                                                                         
+  ▸ ▬ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ▟ Überwachung         │ ║ ⚠ Die Gruppe backup-ops löschen.                             ║                            
+  ▸ ⬘ Software            │ ║                                                              ║                            
+  ▸ ◍ Netzwerk            │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
+  ▸ ➤ Deployment          │ ║ machen.                                                      ║                            
                           │ ║ $ groupdel backup-ops                                        ║                            
                           │ ║                                                              ║                            
                           │ ║                              > Abbrechen <  [!Ja, mit sudo ] ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ❚ Angehaltene Stacks  ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Registries prüfen  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⌕ Alle prüfen  Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden    
-  ▸ ▣ Sicherheit          │ ✕ Beenden                                                                                   
-  ▸ ◈ Backups             │  ⚠ 300 neue Stacks in /srv/stacks-example sind angehalten und warten auf deine Entscheidung.
-  ▸ ◷ Überwachung         │  Über der Grenze: 10 neue Stacks auf einmal.                                                
-  ▸ ▦ Software            │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ◌ Netzwerk            │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▾ ▤ Deployment          │  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
+  ▸ ⊞ Übersicht           │ ⊠ Angehaltene Stacks  ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⬚ Alle prüfen  Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden    
+  ▸ ⌔ Sicherheit          │ ✕ Beenden                                                                                   
+  ▸ ▬ Backups             │  ⚠ 300 neue Stacks in /srv/stacks-example sind angehalten und warten auf deine Entscheidung.
+  ▸ ▟ Überwachung         │  Über der Grenze: 10 neue Stacks auf einmal.                                                
+  ▸ ⬘ Software            │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ◍ Netzwerk            │          ────────────────────────────────────────────────────────────────────────────────── 
+  ▾ ➤ Deployment          │  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
        [Stacks]           │  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
         Änderungen        │>     [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
         Läufe             │      [ ] mail-relay               3.1          aktuell        offen     keine               
@@ -20,7 +20,7 @@
         Backups           │                                                                                             
         Limits            │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

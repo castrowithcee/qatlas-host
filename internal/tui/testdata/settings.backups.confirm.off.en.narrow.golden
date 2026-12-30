@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Backups            
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │╭─ Backups ──────────────────────────────────────╮
-  ▣  ││ Backups on this host are on, and a stack's     │
-  ◈  ││ data is saved before a run changes it.         │
-  ◷  │╰────────────────────────────────────────────────╯
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │╭─ Backups ──────────────────────────────────────╮
+  ⌔  ││ Backups on this host are on, and a stack's     │
+  ▬  ││ data is saved before a run changes it.         │
+  ▟  │╰────────────────────────────────────────────────╯
   ╔═ Backups on this host ═══════════════════════ × ═╗  
   ║ ⚠ Switch the backups of all stacks on this host  ║  
  [║   off?                                           ║  
@@ -16,7 +16,7 @@
   ║                       > Cancel <  [!Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

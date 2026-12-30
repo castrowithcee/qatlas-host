@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
-  ◎  │  stack handover: out                  m-00000000000000000000000000000004 
-  ▣  │                                                                          
-  ◈  │  stack       blog                                                        
-  ◷  │  other host  host-c                                                      
-  ▦  │  station     office                                                      
-  ◌  │  state       needs-admin                                                 
- [▤] │  created     10-30 07:00                                                 
+  ⊞  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
+  ▭  │  stack handover: out                  m-00000000000000000000000000000004 
+  ⌔  │                                                                          
+  ▬  │  stack       blog                                                        
+  ▟  │  other host  host-c                                                      
+  ⬘  │  station     office                                                      
+  ◍  │  state       needs-admin                                                 
+ [➤] │  created     10-30 07:00                                                 
      │  expires     10-31 07:00                                                 
      │                                                                          
      │  Waits for an administrator                                              
@@ -16,7 +16,7 @@
      │    with: sudo qhost stack remove blog. The handover then ends by itself. 
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

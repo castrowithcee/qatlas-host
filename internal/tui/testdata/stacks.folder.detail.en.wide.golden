@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ + Add  ⇩ Fetch now  ✎ Deploy key  ⌫ Release  Details  ⌕ Search  Tick      ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│ ◷ History  ◿ Files  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit                                      
-  ▸ ▣ Security           ▐│          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
-  ▸ ◈ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◷ Monitoring         ▐│  ▾ [ ] ■ /srv/local-example (0)   local                                 poll failed: the w… 
-  ▸ ▦ Software           ▐│> ▾ [ ] ■ /srv/stacks-example (6)  clone                                 polled 2026-10-30 … 
-  ▸ ◌ Network            ▐│      [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
-  ▾ ▤ Deployment         ▐│      [ ] mail-relay               3.1          up to date     pending   none                
+  ▸ ⊞ Overview           ▐│ + Add  ◛ Fetch now  ✎ Deploy key  ⌫ Release  Details  ⌕ Search  Tick      ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ◷ History  ▱ Files  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit                                      
+  ▸ ⌔ Security           ▐│          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
+  ▸ ▬ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Monitoring         ▐│  ▾ [ ] ■ /srv/local-example (0)   local                                 poll failed: the w… 
+  ▸ ⬘ Software           ▐│> ▾ [ ] ■ /srv/stacks-example (6)  clone                                 polled 2026-10-30 … 
+  ▸ ◍ Network            ▐│      [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
+  ▾ ➤ Deployment         ▐│      [ ] mail-relay               3.1          up to date     pending   none                
        [Stacks]          ▐│      [ ] old-tool                 -            unchecked      removed   none                
         Changes          ▐│      [ ] photo-album              2.0.1        error          rollback  1 error             
         Runs             ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  running   none                
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
         Webhooks         ▕│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
 ──────────────────────────││ address: ssh://git.example.test/ops/stacks.git                                            │
-    ⚙ Settings            ││ last poll: Fri 2026-10-30 14:30                                                           │
+    ✲ Settings            ││ last poll: Fri 2026-10-30 14:30                                                           │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

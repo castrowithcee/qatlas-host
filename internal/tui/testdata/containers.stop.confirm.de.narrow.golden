@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │  ╔═ stop ═══════════════════════════════════════════════════ × ═╗        
-  ◷  │> ║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║        
-  ▦  │  ║   stoppen (stop)?                                            ║        
-  ◌  │  ║                                                              ║        
- [▤] │  ║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
+  ⌔  │      ─────────────────────────────────────────────────────────────────── 
+  ▬  │  ╔═ Stop ═══════════════════════════════════════════════════ × ═╗        
+  ▟  │> ║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║        
+  ⬘  │  ║   stoppen (stop)?                                            ║        
+  ◍  │  ║                                                              ║        
+ [➤] │  ║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
      │  ║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║        
      │  ║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
      │  ║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║        
@@ -16,7 +16,7 @@
      │  ║ Zustand: ok (running)                                        ║        
      │  ║                                                              ║        
 ─────│  ║                             > Abbrechen <  [ Ja, ausführen ] ║        
-  ⚙  │  ╚══════════════════════════════════════════════════════════════╝        
+  ✲  │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
   »  │                                                                          
      │                                                                          

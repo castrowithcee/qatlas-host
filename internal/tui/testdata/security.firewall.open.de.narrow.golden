@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
-  ◎  │  Port öffnen                                                             
- [▣] │                                                                          
-  ◈  │Das fügt der Firewall (ufw) eine Regel hinzu, die jedem im Internet den   
-  ◷  │Zugriff auf den Port erlaubt. Was dort lauscht, wird erreichbar. Der      
-  ▦  │Grund wird als Kommentar der Regel gespeichert, so sieht jeder, der die   
-  ◌  │Firewall später liest, warum der Port offen ist.                          
-  ▤  │                                                                          
+  ⊞  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
+  ▭  │  Port öffnen                                                             
+ [⌔] │                                                                          
+  ▬  │Das fügt der Firewall (ufw) eine Regel hinzu, die jedem im Internet den   
+  ▟  │Zugriff auf den Port erlaubt. Was dort lauscht, wird erreichbar. Der      
+  ⬘  │Grund wird als Kommentar der Regel gespeichert, so sieht jeder, der die   
+  ◍  │Firewall später liest, warum der Port offen ist.                          
+  ➤  │                                                                          
      │Protokoll                                                                ▕
      │ tcp                                                                   ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
@@ -16,7 +16,7 @@
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │Pflicht: eine Zeile, höchstens 120 Zeichen, zum Beispiel: Webserver des  ▐
 ─────│Demo-Shops.                                                              ▐
-  ⚙  │                                                                         ▐
+  ✲  │                                                                         ▐
      │                                                                         ▐
   »  │                                                                          
      │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]

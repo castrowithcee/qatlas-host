@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
-  ◎  │  ⚠ Does the stack demo-stack go on, into the    ▐
-  ▣  │    folder /srv/demo-stack, once you have read   ▐
-  ◈  │    what it may do on this host?                 ▐
-  ◷  │                                                 ▐
-  ▦  │  Nothing was changed so far. Anyone can make an ▐
-  ◌  │  archive, and its stack runs with the rights its▐
- [▤] │  files ask for. Read every line, above all the  ▐
+  ⊞  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
+  ▭  │  ⚠ Does the stack demo-stack go on, into the    ▐
+  ⌔  │    folder /srv/demo-stack, once you have read   ▐
+  ▬  │    what it may do on this host?                 ▐
+  ▟  │                                                 ▐
+  ⬘  │  Nothing was changed so far. Anyone can make an ▐
+  ◍  │  archive, and its stack runs with the rights its▐
+ [➤] │  files ask for. Read every line, above all the  ▐
      │  warnings. Scroll with the arrow keys.          ▐
      │                                                 ▐
      │    Stack demo-stack, folder /srv/demo-stack     ▐
@@ -34,7 +34,7 @@
      │    ! The setting backup.command runs this       ▕
      │    command: "sh" "-c" "echo hi"                 ▕
 ─────│    ! web: cap_add NET_ADMIN                     ▕
-  ⚙  │                                                 ▕
+  ✲  │                                                 ▕
      │  Images (2)                                     ▕
   »  │    demo/web:1.2: here already                   ▕
      │    demo/db:9: NOT for this architecture         ▕

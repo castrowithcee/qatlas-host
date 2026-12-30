@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
-  ◎  │  Way to the host                                 
-  ▣  │                                                  
-  ◈  │How this control station reaches the host:        
-  ◷  │directly at its address, over qrelay, or both.    
-  ▦  │With both, the direct way is tried first and      
-  ◌  │qrelay when no connection comes about. The host   
-  ▤  │key is checked on each way, and a wrong key never 
- [⌖] │leads to the other way. Nothing is sent to the    
+  ⊞  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
+  ▭  │  Way to the host                                 
+  ⌔  │                                                  
+  ▬  │How this control station reaches the host:        
+  ▟  │directly at its address, over qrelay, or both.    
+  ⬘  │With both, the direct way is tried first and      
+  ◍  │qrelay when no connection comes about. The host   
+  ➤  │key is checked on each way, and a wrong key never 
+ [⊜] │leads to the other way. Nothing is sent to the    
      │host.                                             
      │                                                  
      │Change                                           ▐
@@ -26,7 +26,7 @@
      │ ssh                                             ▐
      │─────────────────────────────────────────────────▐
 ─────│Only over qrelay                                 ▕
-  ⚙  │ no                                            ▾ ▕
+  ✲  │ no                                            ▾ ▕
      │─────────────────────────────────────────────────▕
   »  │                                                  
      │● not saved yet              [ Discard ]  [ Save ]

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⬚ Bewegliche markieren  Vorschau  ⌕ Suchen           ↯ Aktionen  ? Hilfe 
-  ◎  │ Markieren  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                      
-  ▣  │  Zielquelle: /srv/stacks-example                                         
-  ◈  │      ORDNER                 ENGINE  LAUFEND  ZUSTAND                     
-  ◷  │      ─────────────────────────────────────────────────────────────────── 
-  ▦  │> [ ] /srv/demo-foreign      system        1  beweglich                   
-  ◌  │  [ ] -                      system        1  nicht möglich: die Contain… 
- [▤] │  [ ] /srv/old-shop-example  system        1  beweglich, Ausfallzeit      
+  ⊞  │ ☐ Bewegliche markieren  Vorschau  ⌕ Suchen           ↯ Aktionen  ? Hilfe 
+  ▭  │ Markieren  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                      
+  ⌔  │  Zielquelle: /srv/stacks-example                                         
+  ▬  │      ORDNER                 ENGINE  LAUFEND  ZUSTAND                     
+  ▟  │      ─────────────────────────────────────────────────────────────────── 
+  ⬘  │> [ ] /srv/demo-foreign      system        1  beweglich                   
+  ◍  │  [ ] -                      system        1  nicht möglich: die Contain… 
+ [➤] │  [ ] /srv/old-shop-example  system        1  beweglich, Ausfallzeit      
      │  [ ] /srv/tidy-app-example  system        0  other-filesystem: differen… 
      │                                                                          
      │                                                                          
@@ -32,7 +32,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

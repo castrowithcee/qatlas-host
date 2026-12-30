@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │  STACK        STARTED      RESULT                
-  ▣  │  ─────────────────────────────────────────       
-  ◈  │  web-shop     10-30 15:00  running               
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  STACK        STARTED      RESULT                
+  ⌔  │  ─────────────────────────────────────────       
+  ▬  │  web-shop     10-30 15:00  running               
   ╔═ Done ═══════════════════════════════════════ × ═╗  
   ║ Stack demo-stack is back on the versions before  ║  
   ║ the update run 20261030T140200Z-0000000c.        ║  
@@ -16,7 +16,7 @@
   ║                                                  ║  
   ║                                        > Close < ║  
 ──╚══════════════════════════════════════════════════╝  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

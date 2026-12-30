@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ✓ Commit  ⌫ Discard  Diff  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│  Uncommitted changes of /srv/stacks-example                                                 
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│  FILE                     KIND      STACK                                                   
-  ▸ ◷ Monitoring         ▐│  ─────────────────────────────────────────────                                              
-  ▸ ▦ Software           ▐│> demo-stack/.env          modified  demo-stack                                              
-  ▸ ◌ Network            ▐│  demo-stack/compose.yaml  modified  demo-stack                                              
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ⊞ Overview           ▐│ ✓ Commit  ⌫ Discard  Diff  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Uncommitted changes of /srv/stacks-example                                                 
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│  FILE                     KIND      STACK                                                   
+  ▸ ▟ Monitoring         ▐│  ─────────────────────────────────────────────                                              
+  ▸ ⬘ Software           ▐│> demo-stack/.env          modified  demo-stack                                              
+  ▸ ◍ Network            ▐│  demo-stack/compose.yaml  modified  demo-stack                                              
+  ▾ ➤ Deployment         ▐│                                                                                             
        [Stacks]          ▐│                                                                                             
         Changes          ▐│                                                                                             
         Runs             ▐│                                                                                             
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│  A commit takes all files of the list. secrets.env, data folders and new files below a bind 
-    ⚙ Settings            │  mount that holds data belong to the host and are never part of it. New files in a read-only
+    ✲ Settings            │  mount that holds data belong to the host and are never part of it. New files in a read-only
   « Collapse              │  mounted configuration folder are part of it.                                               
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                       ⠋ Run web-shop 0:42  ● uncommitted

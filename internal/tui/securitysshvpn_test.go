@@ -70,7 +70,7 @@ func TestSSHVPNIsNotOfferedWithoutAVPNOrWithUnknownState(t *testing.T) {
 	for name, read := range map[string]string{"no VPN": sshPortJSON(`"22"`, true, 0), "unknown": sshVPNJSON("", "")} {
 		m, _ := sshPortModel(t, i18n.English, read, nil)
 		s := flat(m.render())
-		if strings.Contains(s, "SSH via VPN only") || strings.Contains(s, "open SSH to everyone") {
+		if strings.Contains(s, "SSH via VPN only") || strings.Contains(s, "Open SSH to everyone") {
 			t.Errorf("%s: the key is offered:\n%s", name, s)
 		}
 		send(m, "O")

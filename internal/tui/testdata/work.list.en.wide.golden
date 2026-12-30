@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│ ╔═ Running work ═══════════════════════════════════════════ × ═╗          ↯ Actions  ? Help 
-  ▸ ◈ Backups            ▐│ ║ 3 running                                                    ║E     FINDINGS              
-  ▸ ◷ Monitoring         ▐│ ║                                                              ║────────────────            
-  ▸ ▦ Software           ▐│>║ Run mail-relay 1:42                                          ║oyed  1 warning             
-  ▸ ◌ Network            ▕│ ║ Run web-shop 0:42                                            ║ing   none                  
-  ▾ ▤ Deployment         ▕│ ║ Maintenance window 5:00                                      ║ved   none                  
+  ▸ ⌔ Security           ▕│ ╔═ Running work ═══════════════════════════════════════════ × ═╗          ↯ Actions  ? Help 
+  ▸ ▬ Backups            ▐│ ║ 3 running                                                    ║E     FINDINGS              
+  ▸ ▟ Monitoring         ▐│ ║                                                              ║────────────────            
+  ▸ ⬘ Software           ▐│>║ Run mail-relay 1:42                                          ║oyed  1 warning             
+  ▸ ◍ Network            ▕│ ║ Run web-shop 0:42                                            ║ing   none                  
+  ▾ ➤ Deployment         ▕│ ║ Maintenance window 5:00                                      ║ved   none                  
        [Stacks]          ▕│ ║                                                              ║back  1 error               
 ──────────────────────────│ ║                                                    > Close < ║ing   none                  
-    ⚙ Settings            │ ╚══════════════════════════════════════════════════════════════╝ed    2 warnings            
+    ✲ Settings            │ ╚══════════════════════════════════════════════════════════════╝ed    2 warnings            
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                           ⠋ Run mail-relay 1:42 +2  ● Maintenance active

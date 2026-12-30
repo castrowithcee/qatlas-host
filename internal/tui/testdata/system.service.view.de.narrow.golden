@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Dienste                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▮ Stop  ⇄ Restart  ⊖ Autostart aus  ≣ Menü           ↯ Aktionen  ? Hilfe 
- [◎] │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
-  ▣  │╭─ demo-web.service ─────────────────────────────────────────────────────╮
-  ◈  ││ Beschreibung: Demo web server                                          │
-  ◷  ││ Zustand: läuft (systemd: active, running)                              │
-  ▦  ││ Seit: 2023-11-14 22:13                                                 │
-  ◌  ││ Startet beim Hochfahren: ja                                            │
-  ▤  ││                                                                        │
+  ⊞  │ ▮ Stop  ⇄ Restart  ⊖ Autostart aus  ≣ Menü           ↯ Aktionen  ? Hilfe 
+ [▭] │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
+  ⌔  │╭─ demo-web.service ─────────────────────────────────────────────────────╮
+  ▬  ││ Beschreibung: Demo web server                                          │
+  ▟  ││ Zustand: läuft (systemd: active, running)                              │
+  ⬘  ││ Seit: 2023-11-14 22:13                                                 │
+  ◍  ││ Startet beim Hochfahren: ja                                            │
+  ➤  ││                                                                        │
      ││ Letzte Logzeilen                                                       │
      ││ 2026-01-02T10:00:00+0000 host demo[1]: started                         │
      ││ 2026-01-02T10:00:05+0000 host demo[1]: ready                           │
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

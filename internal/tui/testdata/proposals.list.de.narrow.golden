@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Details  ⌕ Suchen  Markieren  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
-  ◎  │ ✕ Beenden  ⇤ Zurück                                                      
-  ▣  │      ART           VON  BEGRÜNDUNG              EINGEREICHT  ZUSTAND     
-  ◈  │      ─────────────────────────────────────────────────────────────────── 
-  ◷  │> [ ] Stack-Ordner  ana  The demo stacks live …  10-30 16:00  offen       
-  ▦  │  [ ] Stack-Ordner  ben  Clone the shared demo…  10-30 09:00  offen       
-  ◌  │  [ ] network-rule  ana  -                       10-29 12:00  offen       
- [▤] │  [ ] Stack-Ordner  ben  -                       10-28 08:00  abgelehnt   
+  ⊞  │ Details  ⌕ Suchen  Markieren  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                                                      
+  ⌔  │      ART           VON  BEGRÜNDUNG              EINGEREICHT  ZUSTAND     
+  ▬  │      ─────────────────────────────────────────────────────────────────── 
+  ▟  │> [ ] Stack-Ordner  ana  The demo stacks live …  10-30 16:00  offen       
+  ⬘  │  [ ] Stack-Ordner  ben  Clone the shared demo…  10-30 09:00  offen       
+  ◍  │  [ ] network-rule  ana  -                       10-29 12:00  offen       
+ [➤] │  [ ] Stack-Ordner  ben  -                       10-28 08:00  abgelehnt   
      │  [ ] Stack-Ordner  ana  -                       10-27 15:00  gescheitert 
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

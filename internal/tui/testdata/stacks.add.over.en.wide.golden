@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
-  ▸ ◎ Host                │  ⚠ Take over the clone /srv/clone-example with the address                                  
-  ▸ ▣ Security            │    ssh://git.example.test/ops/stacks.git?                                                   
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  Only now the host key is stored and the changes listed below are made. This goes over the  
-  ▸ ▦ Software            │  limit of stacks in total (21, at most 20). You can confirm it anyway.                      
-  ▸ ◌ Network             │    host: example.test                                                                       
-  ▾ ▤ Deployment          │    key type: ssh-ed25519                                                                    
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Take over the clone /srv/clone-example with the address                                  
+  ▸ ⌔ Security            │    ssh://git.example.test/ops/stacks.git?                                                   
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  Only now the host key is stored and the changes listed below are made. This goes over the  
+  ▸ ⬘ Software            │  limit of stacks in total (21, at most 20). You can confirm it anyway.                      
+  ▸ ◍ Network             │    host: example.test                                                                       
+  ▾ ➤ Deployment          │    key type: ssh-ed25519                                                                    
        [Stacks]           │    fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000                             
         Changes           │    folder: /srv/clone-example                                                               
         Runs              │                                                                                             
@@ -24,7 +24,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

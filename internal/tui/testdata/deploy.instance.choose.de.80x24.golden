@@ -1,13 +1,13 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │      STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE          
-  ▣  │      ──────────────────────────────────────────────────────────────      
-  ◈  │> [ ] demo-stack   1.4.2        1.5.0          deployt   1 Warnung        
-  ◷  │  [ ] mail-relay   3.1          aktuell        offen     keine            
-  ▦  │  ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗        
-  ◌  │  ║ ⚠ Welchen Deploy-Dienst möchtest du einrichten?              ║        
- [▤] │  ║                                                              ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │      STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE          
+  ⌔  │      ──────────────────────────────────────────────────────────────      
+  ▬  │> [ ] demo-stack   1.4.2        1.5.0          deployt   1 Warnung        
+  ▟  │  [ ] mail-relay   3.1          aktuell        offen     keine            
+  ⬘  │  ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗        
+  ◍  │  ║ ⚠ Welchen Deploy-Dienst möchtest du einrichten?              ║        
+ [➤] │  ║                                                              ║        
      │  ║ Die System-Engine bekommt einen Dienst mit eigenem           ║en      
      │  ║ Systembenutzer. Eine rootless Engine bekommt einen Dienst,   ║        
      │  ║ der als der Benutzer läuft, dem die Engine gehört.           ║        
@@ -16,7 +16,7 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Öffnen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                          
+  ▸ ⊞ Übersicht           │ Öffnen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                          
         Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Gruppen           │  demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job                
         Ordner            │  demo-web.service    läuft           ja               Demo web server                       
@@ -12,12 +12,12 @@
         Leitstellen       │                                                                                             
        [Dienste]          │                                                                                             
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │  qhost-hook.service ist ein Dienst von Qatlas Host, den es selbst verwaltet, deshalb bietet 
+    ✲ Einstellungen       │  qhost-hook.service ist ein Dienst von Qatlas Host, den es selbst verwaltet, deshalb bietet 
   « Einklappen            │  diese Seite dafür keine Aktion.                                                            
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

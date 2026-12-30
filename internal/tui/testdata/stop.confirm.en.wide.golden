@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
-  ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
-  ▸ ◈ Backups            ▐│>╔═ stop ═══════════════════════════════════════════════════ × ═╗oyed  1 warning             
-  ▸ ◷ Monitoring         ▐│ ║ ⚠ Stop demo-stack and keep it stopped until it is started?   ║ped   none                  
-  ▸ ▦ Software           ▐│ ║                                                              ║ved   none                  
-  ▸ ◌ Network            ▐│ ║ Stops the containers of the stack without removing them. The ║back  1 error               
-  ▾ ▤ Deployment         ▐│ ║ stack stays stopped until it is started: commits, the        ║ing   none                  
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ⌔ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ▬ Backups            ▐│>╔═ Stop ═══════════════════════════════════════════════════ × ═╗oyed  1 warning             
+  ▸ ▟ Monitoring         ▐│ ║ ⚠ Stop demo-stack and keep it stopped until it is started?   ║ped   none                  
+  ▸ ⬘ Software           ▐│ ║                                                              ║ved   none                  
+  ▸ ◍ Network            ▐│ ║ Stops the containers of the stack without removing them. The ║back  1 error               
+  ▾ ➤ Deployment         ▐│ ║ stack stays stopped until it is started: commits, the        ║ing   none                  
        [Stacks]          ▐│ ║ maintenance window and updates leave it out.                 ║ed    2 warnings            
         Changes          ▕│ ║                                                              ║                            
         Runs             ▕│ ║                                   > Cancel <  [ Yes, do it ] ║                            
         Containers       ▕│ ╚══════════════════════════════════════════════════════════════╝                            
         Proposals        ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

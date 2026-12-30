@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
-  ▸ ◎ Host║ │ ⌕ Suchen…                                                                                    │ ║          
-  ▸ ▣ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◈ Back║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
-  ▸ ◷ Über║   Allgemein        │                                                                             ║          
-  ▸ ▦ Soft║ > Zeitplan      ╔═ Zeitplan ändern ════════════════════════════════════════ × ═╗                ▐║          
-  ▸ ◌ Netz║   Host-Kanäle   ║ ⚠ Den Zeitplan des Hosts ändern?                             ║1:00            ▐║          
-  ▾ ▤ Depl║   Speicher      ║                                                              ║                ▐║          
+  ▸ ⊞ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ▭ Host║ │ ⌕ Suchen…                                                                                    │ ║          
+  ▸ ⌔ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+  ▸ ▟ Über║   Allgemein        │                                                                             ║          
+  ▸ ⬘ Soft║ > Zeitplan      ╔═ Zeitplan ändern ════════════════════════════════════════ × ═╗                ▐║          
+  ▸ ◍ Netz║   Host-Kanäle   ║ ⚠ Den Zeitplan des Hosts ändern?                             ║1:00            ▐║          
+  ▾ ➤ Depl║   Speicher      ║                                                              ║                ▐║          
        [St║   Bereiche      ║ Das Wartungsfenster folgt dem Platz des Deployments          ║                ▐║          
         Än║                 ║ innerhalb von Sekunden.                                      ║                ▐║          
         Lä║                 ║ Anker: 01:00 -> 02:30                                        ║                ▕║          
@@ -18,7 +18,7 @@
         Be║                    │                                                                            ▕║          
         We║                                                                                                  ║          
 ──────────║ ● 1 ungespeicherte Änderung                                         [ Verwerfen ]  [ Speichern ] ║          
-    ⚙ Eins║                                                                                                  ║          
+    ✲ Eins║                                                                                                  ║          
   « Einkla║ esc Schließen                                                                                    ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

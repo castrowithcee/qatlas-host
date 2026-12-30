@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
-  ◎  │  Changelog repositories                                                  
-  ▣  │                                                                          
-  ◈  │Variable                                                                  
-  ◷  │ APP_VERSION                                                           ▾  
-  ▦  │───────────────────────────────────────────────────────────────────────── 
-  ◌  │Repository                                                                
- [▤] │ nowhere_                                                                 
+  ⊞  │ ⇤ Discard                                              ↯ Actions  ? Help 
+  ▭  │  Changelog repositories                                                  
+  ⌔  │                                                                          
+  ▬  │Variable                                                                  
+  ▟  │ APP_VERSION                                                           ▾  
+  ⬘  │───────────────────────────────────────────────────────────────────────── 
+  ◍  │Repository                                                                
+ [➤] │ nowhere_                                                                 
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │owner/name on GitHub                                                      
      │[!] Use a GitHub repository as owner/name. Correct the field.             
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                   [ Discard ]  [ Apply ] 

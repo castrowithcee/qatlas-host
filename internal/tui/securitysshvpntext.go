@@ -29,7 +29,7 @@ const (
 func securitySSHVPNEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeySSHVPNClose:   "SSH via VPN only",
-		textKeySSHVPNOpen:    "open SSH to everyone",
+		textKeySSHVPNOpen:    "Open SSH to everyone",
 		textSecVPNTitle:      "SSH from outside",
 		textSecVPNNetwork:    "Network of your VPN: %s",
 		textSecVPNStEveryone: "open to everyone",

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
-  ▾ ◎ Host                │ ⇤ Back                                                                                      
+  ▸ ⊞ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ⇤ Back                                                                                      
        [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
         Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
         Fo║ │ ⌕ Search…                                                                                    │ ║          
@@ -12,12 +12,12 @@
         Co║   Schedule         │  10-second values, 1h to 7d, such as 24h or 1d                             ▕║          
         Se║   Host channels    │                                                                            ▕║          
         Pr║   Storage          │  Keep minutes                                     7d                       ▕║          
-  ▸ ▣ Secu║   Areas            │  values per minute, 1d to 90d, at least as long as raw values              ▕║          
-  ▸ ◈ Back║                    │                                                                            ▕║          
-  ▸ ◷ Moni║                    │  Keep hours                                     > 365d_                    ▕║          
-  ▸ ▦ Soft║                    │  values per hour, 7d to 1825d, at least as long as minutes                 ▕║          
-  ▸ ◌ Netw║                    │                                                                            ▐║          
-  ▸ ▤ Depl║                    │  Keep container metrics                           the settings file        ▐║          
+  ▸ ⌔ Secu║   Areas            │  values per minute, 1d to 90d, at least as long as raw values              ▕║          
+  ▸ ▬ Back║                    │                                                                            ▕║          
+  ▸ ▟ Moni║                    │  Keep hours                                     > 365d_                    ▕║          
+  ▸ ⬘ Soft║                    │  values per hour, 7d to 1825d, at least as long as minutes                 ▕║          
+  ▸ ◍ Netw║                    │                                                                            ▐║          
+  ▸ ➤ Depl║                    │  Keep container metrics                           the settings file        ▐║          
           ║                    │                                                   /var/lib/qhost/container ▐║          
           ║                    │                                                   -metrics.json of the     ▐║          
           ║                    │                                                   container metrics cannot ▐║          
@@ -34,7 +34,7 @@
           ║                                                                                                  ║         │
           ║ esc close                                                                                        ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
+    ✲ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

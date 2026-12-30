@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Details  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
-  ◎  │ ⌕ Suchen  ✧ Aufräumen  ⇤ Schließen               
-  ▣  │Einstellungen                                   × 
+  ⊞  │ Details  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▭  │ ⌕ Suchen  ⌦ Aufräumen  ⇤ Schließen               
+  ⌔  │Einstellungen                                   × 
   ╔═ Gespeicherte Daten aufräumen ═══════════════ × ═╗╮ 
   ║ ⚠ Alles löschen, was in einem Speicher älter ist ║│ 
   ║   als seine Aufbewahrung, und den Platz          ║╯ 
@@ -16,7 +16,7 @@
   ║                                                  ║  
   ║                  > Abbrechen <  [!Ja, mit sudo ] ║  
 ──╚══════════════════════════════════════════════════╝  
-  ⚙  │      Action log           2.0 KiB  90d           
+  ✲  │      Action log           2.0 KiB  90d           
      │      Run history             10 B  50 Einträge   
   »  │                                                  
      │                                                  

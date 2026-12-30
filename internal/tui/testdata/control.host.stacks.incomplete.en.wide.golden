@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ⇰ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ⇤ Back                                                                                      
-  ▸ ▣ Security            │  web.example.org                                                                           ▐
-  ▸ ◈ Backups             │                                                                                            ▐
-  ▸ ◷ Monitoring          │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ▦ Software            ││ State         reachable                                                                  │▐
-  ▸ ◌ Network             ││ Last checked  2026-10-28 09:30:00                                                        │▐
-  ▸ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-    ⌖[Control]            │╭─ Readings ───────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⊞ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ➜ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⇤ Back                                                                                      
+  ▸ ⌔ Security            │  web.example.org                                                                           ▐
+  ▸ ▬ Backups             │                                                                                            ▐
+  ▸ ▟ Monitoring          │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⬘ Software            ││ State         reachable                                                                  │▐
+  ▸ ◍ Network             ││ Last checked  2026-10-28 09:30:00                                                        │▐
+  ▸ ➤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+    ⊜[Control]            │╭─ Readings ───────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Version               v1.4.0                                                             │▐
                           ││ CPU                   12 %                                                               │▐
                           ││ Cores                 4                                                                  │▐
@@ -54,7 +54,7 @@
                           ││ ID of this station on the host  office                                                   │▕
                           ││ Role                            read                                                     │▕
 ──────────────────────────││ Paired since                    2026-10-20 08:00:00                                      │▕
-    ⚙ Settings            ││ Group                           -                                                        │▕
+    ✲ Settings            ││ Group                           -                                                        │▕
   « Collapse              ││ Host key fingerprint                                                                     │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

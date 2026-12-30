@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│  Geheimnis setzen                                                                           
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Name                                                                                         
-  ▸ ◷ Überwachung        ▐│ SERVICE_TOKEN_                                                                              
-  ▸ ▦ Software           ▐│━╔═ Beenden ════════════════════════════════════════════════ × ═╗━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Netzwerk           ▐│B║ ⚠ Trotzdem beenden?                                          ║                            
-  ▾ ▤ Deployment         ▐│W║                                                              ║                            
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Geheimnis setzen                                                                           
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Name                                                                                         
+  ▸ ▟ Überwachung        ▐│ SERVICE_TOKEN_                                                                              
+  ▸ ⬘ Software           ▐│━╔═ Beenden ════════════════════════════════════════════════ × ═╗━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk           ▐│B║ ⚠ Trotzdem beenden?                                          ║                            
+  ▾ ➤ Deployment         ▐│W║                                                              ║                            
         Stacks           ▐│ ║ Das Beenden verliert oder bricht ab, was hier steht.         ║                            
          [Übersicht]     ▐│─║ Das offene Formular hat Änderungen, die nicht gespeichert    ║─────────────────────────── 
           Update-Regeln  ▐│ ║ sind. Sie gehen verloren.                                    ║                            
@@ -18,7 +18,7 @@
         Läufe            ▕│                                                                                             
         Container        ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⟫ Gruppe  ⊤ Weg  ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇤ Zurück                                                                                    
-  ▸ ▣ Sicherheit          │                                                                                            ▕
-  ▸ ◈ Backups             │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ◷ Überwachung         ││ Zustand            erreichbar                                                            │▐
-  ▸ ▦ Software            ││ Zuletzt abgefragt  2026-10-28 09:30:00                                                   │▐
-  ▸ ◌ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-  ▸ ▤ Deployment          │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮▐
-    ⌖[Leitstelle]         ││ Version                  v1.4.0                                                          │▐
+  ▸ ⊞ Übersicht           │ ⟫ Gruppe  ⊤ Weg  ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
+  ▸ ⌔ Sicherheit          │                                                                                            ▕
+  ▸ ▬ Backups             │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ▟ Überwachung         ││ Zustand            erreichbar                                                            │▐
+  ▸ ⬘ Software            ││ Zuletzt abgefragt  2026-10-28 09:30:00                                                   │▐
+  ▸ ◍ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+  ▸ ➤ Deployment          │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮▐
+    ⊜[Leitstelle]         ││ Version                  v1.4.0                                                          │▐
                           ││ CPU                      12 %                                                            │▐
                           ││ Kerne                    4                                                               │▐
                           ││ Last 1/5/15 min          0.50 / 0.40 / 0.30                                              │▐
@@ -54,7 +54,7 @@
                           │╭─ Vorschläge ─────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Diese Leitstelle hat auf dem Host die Rolle lesen und kann nur zusehen. Für Vorschläge   │▐
 ──────────────────────────││ entfernt ein Admin des Hosts diese Leitstelle unter Host > Leitstellen und lädt sie mit  │▐
-    ⚙ Einstellungen       ││ der Rolle anfragen neu ein, danach koppelst du unter Host > Leitstellen neu.             │▐
+    ✲ Einstellungen       ││ der Rolle anfragen neu ein, danach koppelst du unter Host > Leitstellen neu.             │▐
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

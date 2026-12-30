@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
-  ◎  │ ✕ Beenden  ⇤ Zurück                                                      
-  ▣  │  Stack-Aktion                                                     p-0024▐
-  ◈  │                                                                         ▐
-  ◷  │  von          ana (1001)                                                ▐
-  ▦  │  eingereicht  10-30 11:00                                               ▐
-  ◌  │  läuft ab     11-13 11:00                                               ▐
- [▤] │  Zustand      offen                                                     ▐
+  ⊞  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                                                      
+  ⌔  │  Stack-Aktion                                                     p-0024▐
+  ▬  │                                                                         ▐
+  ▟  │  von          ana (1001)                                                ▐
+  ⬘  │  eingereicht  10-30 11:00                                               ▐
+  ◍  │  läuft ab     11-13 11:00                                               ▐
+ [➤] │  Zustand      offen                                                     ▐
      │                                                                         ▐
      │  Vorgeschlagen                                                          ▐
      │    Stack: demo                                                          ▐
@@ -18,7 +18,7 @@
      │    Achtung, Stack demo: Der laufende Lauf wird beendet. Ein Lauf, der   ▐
      │    noch wartet oder Images lädt, endet als gescheitert und der Stack    ▐
 ─────│    läuft unverändert weiter. Ein Lauf, der den Stack schon gestoppt hat ▐
-  ⚙  │    oder weiter ist, wird ZURÜCKGEROLLT: Seine Daten werden aus dem      ▐
+  ✲  │    oder weiter ist, wird ZURÜCKGEROLLT: Seine Daten werden aus dem      ▐
      │    Backup des Laufs wiederhergestellt, und ein Commit, der den Stack-   ▐
   »  │    Ordner zurücksetzt, wird in den Branch gepusht. Dieser Commit gilt   ▐
      │    als gescheitert, darum startet dafür kein automatischer Lauf, bis    ▕

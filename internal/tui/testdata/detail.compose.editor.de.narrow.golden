@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ▴ Nach oben     ↯ Aktionen  ? Hilfe 
-  ◎  │ ⇅ Nach unten  ⇤ Fertig                                                   
-  ▣  │  Compose-Dateien                                                         
-  ◈  │  Eine spätere Datei überschreibt eine frühere, und K und J ändern die    
-  ◷  │  Reihenfolge.                                                            
-  ▦  │                                                                          
-  ◌  │  DATEI                                                                   
- [▤] │  ─────────────────                                                       
+  ⊞  │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ⇡ Nach oben     ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇣ Nach unten  ⇤ Fertig                                                   
+  ⌔  │  Compose-Dateien                                                         
+  ▬  │  Eine spätere Datei überschreibt eine frühere, und K und J ändern die    
+  ▟  │  Reihenfolge.                                                            
+  ⬘  │                                                                          
+  ◍  │  DATEI                                                                   
+ [➤] │  ─────────────────                                                       
      │> compose.yaml                                                            
      │  compose.prod.yaml                                                       
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

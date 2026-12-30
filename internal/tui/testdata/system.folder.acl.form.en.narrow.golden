@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
- [◎] │  Access list of /srv/media                                               
-  ▣  │                                                                          
-  ◈  │Give one more user or group rights to this folder, change what they may   
-  ◷  │do, or remove their entry. These come on top of owner, group and everyone 
-  ▦  │else.                                                                     
-  ◌  │                                                                          
-  ▤  │Applies to                                                               ▐
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+ [▭] │  Access list of /srv/media                                               
+  ⌔  │                                                                          
+  ▬  │Give one more user or group rights to this folder, change what they may   
+  ▟  │do, or remove their entry. These come on top of owner, group and everyone 
+  ⬘  │else.                                                                     
+  ◍  │                                                                          
+  ➤  │Applies to                                                               ▐
      │ this folder                                                           ▾ ▐
      │─────────────────────────────────────────────────────────────────────────▐
      │User or group                                                            ▐
@@ -16,7 +16,7 @@
      │One entry at a time. Run the form again for more.                        ▐
      │May                                                                      ▐
 ─────│ read                                                                  ▾ ▕
-  ⚙  │─────────────────────────────────────────────────────────────────────────▕
+  ✲  │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
   »  │                                                                          
      │● not saved yet                                      [ Discard ]  [ Save ]

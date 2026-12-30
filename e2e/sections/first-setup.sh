@@ -165,7 +165,7 @@ scenario_tui_setup() {
 
 	step 'Deployment > Credentials: a registry credential is set after a question'
 	tui_area deployment/creds
-	tui_wait_action remove 10
+	tui_wait_action Remove 10
 	tui_send n
 	tui_wait 'Set a credential' 10
 	tui_send Tab
@@ -183,7 +183,7 @@ scenario_tui_setup() {
 	tui_send Tab
 	tui_type "$tui_login_value"
 	sleep 0.5
-	tui_click_last save
+	tui_click_last Save
 	tui_wait 'Store the credential' 10
 	tui_send y
 	tui_wait 'is stored' 20
@@ -224,7 +224,7 @@ scenario_tui_setup() {
 	step 'Deployment > Notifications: a webhook channel is added and its test message is sent'
 	own_channels
 	tui_area deployment/notify
-	tui_wait_action 'send test' 10
+	tui_wait_action 'Send test' 10
 	tui_send n
 	tui_wait 'Add a notification channel' 10
 	tui_type tui-hook
@@ -372,7 +372,7 @@ scenario_tui_setup() {
 	tui_send a
 	tui_wait 'Deploy demo-echo?' 10
 	tui_send y
-	tui_wait 'deploy finished: 1 ok, 0 failed' 60
+	tui_wait 'Deploy finished: 1 ok, 0 failed' 60
 	tui_send l
 	tui_wait 'result succeeded' 240
 	run=$(next_run demo-echo "$prev") || fail 'no run of demo-echo'
@@ -430,7 +430,7 @@ scenario_tui_setup() {
 	tui_send Escape
 	tui_area deployment/stacks
 	tui_folder_to "$local_dir"
-	tui_wait_action release 10
+	tui_wait_action Release 10
 	tui_send d
 	tui_wait "Release the stack folder $local_dir" 10
 	list_has_path "$local_dir" || fail "the question already released $local_dir"

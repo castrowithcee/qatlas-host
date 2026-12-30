@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Change  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                        ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││   ▾ ✗ The resources cannot be read.                                                       │
-  ▸ ◈ Backups             ││     the settings file /var/lib/qhost/resource-alerts.json of the resource alerts cannot   │
-  ▾ ◷ Monitoring          ││     be used (invalid). Fix or remove the file; until then the watch for scarce resources  │
+  ▸ ⊞ Overview            │ Change  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                        ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⌔ Security            ││   ▾ ✗ The resources cannot be read.                                                       │
+  ▸ ▬ Backups             ││     the settings file /var/lib/qhost/resource-alerts.json of the resource alerts cannot   │
+  ▾ ▟ Monitoring          ││     be used (invalid). Fix or remove the file; until then the watch for scarce resources  │
         Usage             ││     does not run                                                                          │
         Logs              ││     [ Reload (R) ]                                                                        │
        [Alerts]           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

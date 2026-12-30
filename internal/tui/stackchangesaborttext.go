@@ -26,7 +26,7 @@ const (
 
 func stackChangesAbortEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyAbort:       "abort conflict",
+		textKeyAbort:       "Abort conflict",
 		textChangeConflict: "conflict",
 		textConflictOpen: "%s. The paths marked ! are not merged. Commit and discard are refused until it is aborted: %s aborts it " +
 			"and takes the folder back to before it.",

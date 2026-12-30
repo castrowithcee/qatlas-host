@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
-  ◎  │  demo-stack                                                             ▐
-  ▣  │                                                                         ▐
-  ◈  │  mode      automatic                                                    ▐
-  ◷  │  ╔═ Withdraw a grant ═══════════════════════════════════════ × ═╗       ▐
-  ▦  │  ║ ⚠ Withdraw the grant of ada to restart the stack (demo-      ║       ▐
-  ◌  │  ║   stack)?                                                    ║       ▕
- [▤] │╭─║                                                              ║──────╮▕
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  demo-stack                                                             ▐
+  ⌔  │                                                                         ▐
+  ▬  │  mode      automatic                                                    ▐
+  ▟  │  ╔═ Withdraw a grant ═══════════════════════════════════════ × ═╗       ▐
+  ⬘  │  ║ ⚠ Withdraw the grant of ada to restart the stack (demo-      ║       ▐
+  ◍  │  ║   stack)?                                                    ║       ▕
+ [➤] │╭─║                                                              ║──────╮▕
      ││ ║ The user and every agent under the account need sudo for     ║      │▕
      ││ ║ this again.                                                  ║      │▕
      │╰─║ $ sudo qhost grant remove --confirm --output json --         ║──────╯▕
@@ -16,7 +16,7 @@
      │╰─║                               > Cancel <  [!Yes, with sudo ] ║──────╯▕
      │╭─╚══════════════════════════════════════════════════════════════╝──────╮▕
 ─────││ APP_VERSION  1.4.2 -> 1.5.0                                           │▕
-  ⚙  ││   source example/app                                                  │▕
+  ✲  ││   source example/app                                                  │▕
      ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
   »  ││     Adds a dark theme.                                                │▕
      ││                                                                       │▕

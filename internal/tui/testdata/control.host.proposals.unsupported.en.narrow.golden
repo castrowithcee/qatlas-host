@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇩ Install updates  ⬘ Recipe    ↯ Actions  ? Help 
-  ◎  │ ⇄ Restart a service  ⇄ Restart stack             
-  ▣  │ ⇩ Update stack  ➤ Deploy stack  ⟫ Group  ⊤ Way   
-  ◈  │ ➤ Send a profile  ◉ Show keys  ⇰ Move stacks     
-  ◷  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
-  ▦  │╭────────────────────────────────────────────────╮
-  ◌  ││   ▾ ✗ The proposals of the host cannot be      │
-  ▤  ││       read.                                    │
- [⌖] ││     The version of Qatlas Host on that host    │
+  ⊞  │ ⇩ Install updates  ⬘ Recipe    ↯ Actions  ? Help 
+  ▭  │ ⇄ Restart a service  ⇄ Restart stack             
+  ⌔  │ ✦ Update stack  ➤ Deploy stack  ⟫ Group  ⊤ Way   
+  ▬  │ ➤ Send a profile  ◉ Show keys  ➜ Move stacks     
+  ▟  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+  ⬘  │╭────────────────────────────────────────────────╮
+  ◍  ││   ▾ ✗ The proposals of the host cannot be      │
+  ➤  ││       read.                                    │
+ [⊜] ││     The version of Qatlas Host on that host    │
      ││     does not know proposals from a control     │
      ││     station.                                   │
      ││     Next step: Update Qatlas Host on that      │
@@ -36,7 +36,7 @@
      ││ update, remove this station on that host and  │▐
      ││ invite it again.                              │▐
 ─────│╰───────────────────────────────────────────────╯▐
-  ⚙  │╭─ Proposals ───────────────────────────────────╮▐
+  ✲  │╭─ Proposals ───────────────────────────────────╮▐
      ││ Nothing changes on the host until an          │▐
   »  ││ administrator there applies a proposal.       │▐
      │╰───────────────────────────────────────────────╯▐

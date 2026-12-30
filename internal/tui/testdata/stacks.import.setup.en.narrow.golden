@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
-  ◎  │    bababababababababab                          ▕
-  ▣  │                                                 ▕
-  ◈  │  WARNING: What the stack may do on this host    ▕
-  ◷  │    Anyone can make an archive. Read every line  ▕
-  ▦  │    before you confirm.                          ▕
-  ◌  │    Nothing beyond a plain container was found.  ▕
- [▤] │                                                 ▕
+  ⊞  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
+  ▭  │    bababababababababab                          ▕
+  ⌔  │                                                 ▕
+  ▬  │  WARNING: What the stack may do on this host    ▕
+  ▟  │    Anyone can make an archive. Read every line  ▕
+  ⬘  │    before you confirm.                          ▕
+  ◍  │    Nothing beyond a plain container was found.  ▕
+ [➤] │                                                 ▕
      │  Data                                           ▕
      │    12.0 MiB in all                              ▕
      │    Folder data                                  ▕
@@ -54,7 +54,7 @@
      │      The ports the firewall has open cannot be  ▐
      │      read. The import looks again as root before▐
 ─────│      it opens the port.                         ▐
-  ⚙  │      Detail: permission denied                  ▐
+  ✲  │      Detail: permission denied                  ▐
      │    Port 9090 of web: stays closed               ▐
   »  │      The firewall of the old host did not have  ▐
      │      it open.                                   ▐

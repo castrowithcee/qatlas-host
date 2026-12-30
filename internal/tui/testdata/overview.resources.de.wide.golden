@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht           │ Öffnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                        ↯ Aktionen  ? Hilfe 
+  ▾ ⊞ Übersicht           │ Öffnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                        ↯ Aktionen  ? Hilfe 
        [Übersicht]        │  Host ──────────────────────────────────────────────────────────────────────────────────────
         Vorschläge        │> Host-Dienst    erreichbar                                                                  
-  ▸ ◎ Host                │  Vorschläge     -                                                                           
-  ▸ ▣ Sicherheit          │  Hinweise                                                                                   
-  ▸ ◈ Backups             │  kritisch       ⚠ Plattenplatz /srv bei 96.5 % (Grenze 95 %), seit 03-04 09:30              
-  ▸ ◷ Überwachung         │  Warnung        ⚠ Platte /var voll in 3.2 Tagen (Grenze 7), seit 03-04 10:30                
-  ▸ ▦ Software            │  Warnung        ⚠ CPU-Last bei 1.7x (Grenze 1.5x), seit 03-04 11:30                         
-  ▸ ◌ Netzwerk            │  Überwachung ───────────────────────────────────────────────────────────────────────────────
-  ▸ ▤ Deployment          │╭─ CPU ───────────────────────╮ ╭─ Last ─────────────────────╮ ╭─ Arbeitsspeicher ──────────╮
+  ▸ ▭ Host                │  Vorschläge     -                                                                           
+  ▸ ⌔ Sicherheit          │  Hinweise                                                                                   
+  ▸ ▬ Backups             │  kritisch       ⚠ Plattenplatz /srv bei 96.5 % (Grenze 95 %), seit 03-04 09:30              
+  ▸ ▟ Überwachung         │  Warnung        ⚠ Platte /var voll in 3.2 Tagen (Grenze 7), seit 03-04 10:30                
+  ▸ ⬘ Software            │  Warnung        ⚠ CPU-Last bei 1.7x (Grenze 1.5x), seit 03-04 11:30                         
+  ▸ ◍ Netzwerk            │  Überwachung ───────────────────────────────────────────────────────────────────────────────
+  ▸ ➤ Deployment          │╭─ CPU ───────────────────────╮ ╭─ Last ─────────────────────╮ ╭─ Arbeitsspeicher ──────────╮
                           ││            42 %             │ │            1.00            │ │            25 %            │
                           ││                             │ │          4 Kerne           │ │        2.0/8.0 GiB         │
                           │╰─────────────────────────────╯ ╰────────────────────────────╯ ╰────────────────────────────╯
@@ -34,7 +34,7 @@
                           │  web-shop       10-30 15:00  läuft                                                          
                           │  demo-stack     10-30 14:02  erfolgreich                                                    
 ──────────────────────────│  web-shop       10-30 12:00  zurückgerollt                                                  
-    ⚙ Einstellungen       │  photo-album    10-29 03:10  Rollback fehlgeschlagen                                        
+    ✲ Einstellungen       │  photo-album    10-29 03:10  Rollback fehlgeschlagen                                        
   « Einklappen            │  demo-stack     10-29 02:00  fehlgeschlagen                                                 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

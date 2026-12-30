@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇄ Liste auffrischen  ✎ Automatische Updates          ↯ Aktionen  ? Hilfe 
- [◎] │ ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                       
-  ▣  │╭────────────────────────────────────────────────────────────────────────╮
-  ◈  ││   ▾ ⚠ Die Paketliste der Quelle demo-baseos ist noch nicht geladen.    │
-  ◷  ││     Ohne sie ist nicht bekannt, welche Updates es gibt. Das            │
-  ▦  ││     Auffrischen fragt die Paketquellen über das Netzwerk und           │
-  ◌  ││     installiert nichts.                                                │
-  ▤  ││     [ Liste auffrischen (l) ]                                          │
+  ⊞  │ ↻ Liste auffrischen  ✎ Automatische Updates          ↯ Aktionen  ? Hilfe 
+ [▭] │ ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                       
+  ⌔  │╭────────────────────────────────────────────────────────────────────────╮
+  ▬  ││   ▾ ⚠ Die Paketliste der Quelle demo-baseos ist noch nicht geladen.    │
+  ▟  ││     Ohne sie ist nicht bekannt, welche Updates es gibt. Das            │
+  ⬘  ││     Auffrischen fragt die Paketquellen über das Netzwerk und           │
+  ◍  ││     installiert nichts.                                                │
+  ➤  ││     [ Liste auffrischen (l) ]                                          │
      │╰────────────────────────────────────────────────────────────────────────╯
      │  Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades. 
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

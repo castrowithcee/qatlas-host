@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▾ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
         Overview          │  ⚠ Approve 2 proposals, one after another?                                                  
        [Proposals (4)]    │                                                                                             
-  ▸ ◎ Host                │  Each one is applied as root in the order shown. The first failure stops the rest, which    
-  ▸ ▣ Security            │  stays open.                                                                                
-  ▸ ◈ Backups             │  Deployment (rootless:alice) · maintenance window · p-0001                                  
-  ▸ ◷ Monitoring          │    From ana                                                                                 
-  ▸ ▦ Software            │  Host · host change · h-0002: not included, approving it needs your input                   
-  ▸ ◌ Network             │  Deployment (system) · maintenance window · p-0001                                          
-  ▸ ▤ Deployment          │    From ana                                                                                 
+  ▸ ▭ Host                │  Each one is applied as root in the order shown. The first failure stops the rest, which    
+  ▸ ⌔ Security            │  stays open.                                                                                
+  ▸ ▬ Backups             │  Deployment (rootless:alice) · maintenance window · p-0001                                  
+  ▸ ▟ Monitoring          │    From ana                                                                                 
+  ▸ ⬘ Software            │  Host · host change · h-0002: not included, approving it needs your input                   
+  ▸ ◍ Network             │  Deployment (system) · maintenance window · p-0001                                          
+  ▸ ➤ Deployment          │    From ana                                                                                 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -36,5 +36,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             

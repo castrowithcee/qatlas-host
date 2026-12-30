@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⇄ Refresh list  ⇩ Install all  ⇩ Install security  ‣ Restart packages     ↯ Actions  ? Help 
-  ▾ ◎ Host                │ ⇄ Restart host  ✎ Automatic updates  Open or close  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit      
+  ▸ ⊞ Overview            │ ↻ Refresh list  ⇩ Install all  ⇩ Install security  ‣ Restart packages     ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ⇄ Restart host  ✎ Automatic updates  Open or close  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit      
         Users             │ ⇤ Back                                                                                      
         Groups            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Folders           ││   ▾ ⚠ The host needs a restart.                                                           │
@@ -12,12 +12,12 @@
         Control stations  │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Services          ││   ▸ ⚠ The package list was last refreshed 9 days ago.                                     │
         Profiles          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▣ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups             ││ > ▸ ⚠ Automatic updates are set up by Qatlas Host, but not running.                       │
-  ▸ ◷ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │  PACKAGE      INSTALLED  AVAILABLE  STATUS                                                  
-  ▸ ▤ Deployment          │  ──────────────────────────────────────────────────────────────────                         
+  ▸ ⌔ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││ > ▸ ⚠ Automatic updates are set up by Qatlas Host, but not running.                       │
+  ▸ ▟ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │  PACKAGE      INSTALLED  AVAILABLE  STATUS                                                  
+  ▸ ➤ Deployment          │  ──────────────────────────────────────────────────────────────────                         
                           │  libdemo1     1.2.3-1    1.2.4-1    security                                                
                           │  demo-tools   2.0-1      2.1-1      update                                                  
                           │  demo-server  3.1-2      3.2-1      held back: rolled out in stages                         
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

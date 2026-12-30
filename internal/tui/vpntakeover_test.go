@@ -87,7 +87,7 @@ func TestVPNTakenOverMemberShowsNoAnswer(t *testing.T) {
 	mb := &vpnhub.Membership{Interface: vpnhub.Interface, HubDNSName: "vpn.example.org", HubPort: 51820, Address: "10.8.0.5"}
 	m, _ := vpnModel(t, i18n.English, vpnRead{membership: mb})
 	s := flat(m.render())
-	if !strings.Contains(s, "took over its WireGuard") || strings.Contains(s, "qhost-vpn-answer") || strings.Contains(s, "copy answer") {
+	if !strings.Contains(s, "took over its WireGuard") || strings.Contains(s, "qhost-vpn-answer") || strings.Contains(s, "Copy answer") {
 		t.Fatalf("a taken over membership shows an answer:\n%s", s)
 	}
 	if _, ok := m.vpnCopy(); ok {

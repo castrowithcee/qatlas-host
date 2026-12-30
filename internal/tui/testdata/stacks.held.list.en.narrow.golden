@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ❚ Held back stacks  ➤ Deploy   ↯ Actions  ? Help 
-  ◎  │ ⇩ Update  ❚ Pause  ⌕ Check registries            
-  ▣  │ ⌕ Check all  Details  ⌕ Search  Tick  + Add      
-  ◈  │ ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit               
-  ◷  │  ⚠ 300 new stacks in /srv/stacks-example are held
-  ▦  │  back and wait for your decision. Over the limit:
-  ◌  │  10 new stacks at once.                          
- [▤] │          STACK                    CURRENT  AVAILA
+  ⊞  │ ⊠ Held back stacks  ➤ Deploy   ↯ Actions  ? Help 
+  ▭  │ ✦ Update  ❚ Pause  ⬚ Check registries            
+  ⌔  │ ⬚ Check all  Details  ⌕ Search  Tick  + Add      
+  ▬  │ ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit               
+  ▟  │  ⚠ 300 new stacks in /srv/stacks-example are held
+  ⬘  │  back and wait for your decision. Over the limit:
+  ◍  │  10 new stacks at once.                          
+ [➤] │          STACK                    CURRENT  AVAILA
      │          ─────────────────────────────────────── 
      │  ▾ [ ] ■ /srv/local-example (0)   local        … 
      │  ▾ [ ] ■ /srv/stacks-example (6)  clone        … 
@@ -18,7 +18,7 @@
      │      [ ] web-shop                 5.2.0,…  6.0.… 
      │      [ ] wiki                     1.41.0   unch… 
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

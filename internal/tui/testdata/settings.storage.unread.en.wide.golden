@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
-  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║          
-  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║═════════╗
-  ▸ ◈ Back║   Appearance       │ [ Clean up ]                                                                ║         ║
-  ▸ ◷ Moni║   General          │                                                                             ║         ║
-  ▸ ▦ Soft║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║═════════╝
-  ▸ ◌ Netw║   Host channels    │ │   ▾ ⚠ A service could not be read.                                       │║─────────╮
-  ▾ ▤ Depl║ > Storage          │ │     Deploy rootless:alice: cannot talk to the service: not running. Its  │║         │
+  ▸ ⊞ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ▭ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ⌔ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║═════════╗
+  ▸ ▬ Back║   Appearance       │ [ Clean up ]                                                                ║         ║
+  ▸ ▟ Moni║   General          │                                                                             ║         ║
+  ▸ ⬘ Soft║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║═════════╝
+  ▸ ◍ Netw║   Host channels    │ │   ▾ ⚠ A service could not be read.                                       │║─────────╮
+  ▾ ➤ Depl║ > Storage          │ │     Deploy rootless:alice: cannot talk to the service: not running. Its  │║         │
        [St║   Areas            │ │     stores are not shown.                                                │║         │
         Ch║                    │ │     [ Reload (R) ]                                                       │║─────────╯
         Ru║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
@@ -18,7 +18,7 @@
         No║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Sett║                                                                                                  ║          
-  « Collap║ enter details  u clean up  R reload  / search  esc close                                         ║          
+    ✲ Sett║                                                                                                  ║          
+  « Collap║ enter Details  u Clean up  R reload  / search  esc close                                         ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

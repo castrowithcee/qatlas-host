@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen  ⇤ Zurück                                        ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Tag-Filter                                                                                 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Variable                                                                                     
-  ▸ ◷ Überwachung         │ APP_VERSION                                                                              ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Netzwerk            │Muster                                                                                       
-  ▾ ▤ Deployment          │ leer                                                                                        
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen  ⇤ Zurück                                        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Tag-Filter                                                                                 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Variable                                                                                     
+  ▸ ▟ Überwachung         │ APP_VERSION                                                                              ▾  
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Netzwerk            │Muster                                                                                       
+  ▾ ➤ Deployment          │ leer                                                                                        
         Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
           Übersicht       │Vorlage                                                                                      
          [Update-Regeln]  │ wählen, um das Muster zu füllen                                                          ▾  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                               [ Verwerfen ]  [ Übernehmen ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

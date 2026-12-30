@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
-  ◎  │  Update-Regeln eines Stacks                                              
-  ▣  │                                                                          
-  ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │ Höchstdauer eines Laufs                                                 ▕
- [▤] │ 30m                                                                     ▕
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+  ▭  │  Update-Regeln eines Stacks                                              
+  ⌔  │                                                                          
+  ▬  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
+  ▟  │  bleiben unverändert.                                                    
+  ⬘  │                                                                          
+  ◍  │ Höchstdauer eines Laufs                                                 ▕
+ [➤] │ 30m                                                                     ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │ Auslöser                                                                ▕
      │ Wartungsfenster                                                       ▾ ▐
@@ -16,7 +16,7 @@
      │ regelmäßige Abfrage oder nur ein Webhook                                ▐
      │ Abstand (Sekunden)                                                      ▕
 ─────│ 60                                                                      ▕
-  ⚙  │─────────────────────────────────────────────────────────────────────────▕
+  ✲  │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
   »  │                                                                          
      │                                                                          

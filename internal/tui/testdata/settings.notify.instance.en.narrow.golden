@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials        
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + Add  ⌫ Remove  ⊜ Instance    ↯ Actions  ? Help 
-  ◎  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
-  ▣  │  Instance: rootless:alice                        
-  ◈  │  NAME     STORED                                 
-  ◷  │  ─────────────────────────                       
-  ▦  │> ghcr.io  2026-10-29 09:00                       
-  ◌  │                                                  
- [▤] │                                                  
+  ⊞  │ + Add  ⌫ Remove  ⊜ Instance    ↯ Actions  ? Help 
+  ▭  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+  ⌔  │  Instance: rootless:alice                        
+  ▬  │  NAME     STORED                                 
+  ▟  │  ─────────────────────────                       
+  ⬘  │> ghcr.io  2026-10-29 09:00                       
+  ◍  │                                                  
+ [➤] │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -18,7 +18,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

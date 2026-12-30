@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Nächster Schritt  ⇄ Noch einmal  ≣ Menü              ↯ Aktionen  ? Hilfe 
-  ◎  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
-  ▣  │  Schritt 5 von 18: Paketquellen und Pakete                               
- [◈] │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit
-  ◷  │  ihren eigenen Quellen.                                                  
-  ▦  │                                                                          
-  ◌  │  Erledigt, aber nicht alles Angehakte kam zurück (es fehlen: 1). Es steht
-  ▤  │  oben.                                                                   
+  ⊞  │ Nächster Schritt  ⇄ Noch einmal  ≣ Menü              ↯ Aktionen  ? Hilfe 
+  ▭  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
+  ⌔  │  Schritt 5 von 18: Paketquellen und Pakete                               
+ [▬] │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit
+  ▟  │  ihren eigenen Quellen.                                                  
+  ⬘  │                                                                          
+  ◍  │  Erledigt, aber nicht alles Angehakte kam zurück (es fehlen: 1). Es steht
+  ➤  │  oben.                                                                   
      │                                                                          
      │  EINTRAG            ERGEBNIS             GUT ZU WISSEN                   
      │  ─────────────────────────────────────────────────────────────────────── 
@@ -16,7 +16,7 @@
      │  package:restic       war schon da       dieser Server hat es schon      
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │  keine Paketquelle dieses Servers bietet es an                           

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ❚ Held back stacks  ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Check registries       ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ⌕ Check all  Details  ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit             
-  ▸ ▣ Security            │  ⚠ 1 new stack in /srv/stacks-example (system) is held back and waits for your decision.    
-  ▸ ◈ Backups             │  Over the limit: 256 stacks in total.                                                       
-  ▸ ◷ Monitoring          │  ⚠ 12 new stacks in /home/alice/stacks-example (rootless:alice) are held back and wait for  
-  ▸ ▦ Software            │  your decision. Over the limit: 256 stacks in total, 10 new stacks at once.                 
-  ▸ ◌ Network             │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
-  ▾ ▤ Deployment          │║           STACK                    CURRENT  AVAILABLE  MODE    STATE     FINDINGS         ║
+  ▸ ⊞ Overview            │ ⊠ Held back stacks  ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Check registries       ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⬚ Check all  Details  ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit             
+  ▸ ⌔ Security            │  ⚠ 1 new stack in /srv/stacks-example (system) is held back and waits for your decision.    
+  ▸ ▬ Backups             │  Over the limit: 256 stacks in total.                                                       
+  ▸ ▟ Monitoring          │  ⚠ 12 new stacks in /home/alice/stacks-example (rootless:alice) are held back and wait for  
+  ▸ ⬘ Software            │  your decision. Over the limit: 256 stacks in total, 10 new stacks at once.                 
+  ▸ ◍ Network             │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
+  ▾ ➤ Deployment          │║           STACK                    CURRENT  AVAILABLE  MODE    STATE     FINDINGS         ║
        [Stacks]           │║           ──────────────────────────────────────────────────────────────────────────────  ║
         Changes           │║   ▾ [ ] ■ /srv/stacks-example (2)  clone                                 polled 2026-10…  ║
         Runs              │║ >     [ ] mail-relay               -        -          manual  deployed  none             ║
@@ -22,5 +22,5 @@
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             

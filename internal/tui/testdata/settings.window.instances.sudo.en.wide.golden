@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Own window of rootless:alice                                                               
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Days                                                                                         
-  ▸ ◷ Monitoring          │ ╔═ Set the own window ═════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │─║ ⚠ Set the own window of rootless:alice?                      ║─────────────────────────── 
-  ▸ ◌ Network             │S║                                                              ║                            
-  ▾ ▤ Deployment          │ ║ Only this instance changes. It follows the host window again ║                            
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Own window of rootless:alice                                                               
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Days                                                                                         
+  ▸ ▟ Monitoring          │ ╔═ Set the own window ═════════════════════════════════════ × ═╗                            
+  ▸ ⬘ Software            │─║ ⚠ Set the own window of rootless:alice?                      ║─────────────────────────── 
+  ▸ ◍ Network             │S║                                                              ║                            
+  ▾ ➤ Deployment          │ ║ Only this instance changes. It follows the host window again ║                            
         Stacks            │━║ only after it is reset.                                      ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Changes           │H║ Start: 04:30 -> 04:45                                        ║                            
         Runs              │D║ $ sudo qhost window set --start 04:45 --output json --engine ║                            
@@ -20,5 +20,5 @@
         Backups           │                                                                                             
         Limits            │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]

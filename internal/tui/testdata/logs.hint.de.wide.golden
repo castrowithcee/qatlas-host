@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Das Systemprotokoll ist noch nicht gelesen. R liest es mit sudo.                           
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▾ ◷ Überwachung         │                                                                                             
+  ▸ ⊞ Übersicht           │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Das Systemprotokoll ist noch nicht gelesen. R liest es mit sudo.                           
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▾ ▟ Überwachung         │                                                                                             
         Auslastung        │                                                                                             
        [Logs]             │                                                                                             
         Alarme            │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

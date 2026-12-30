@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ► Let ticked start             ↯ Actions  ? Help 
-  ◎  │ ► Let all start  ✎ Raise limit  Tick  ⌕ Search   
-  ▣  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Leave as it is       
-  ◈  │╭────────────────────────────────────────────────╮
-  ◷  ││   ▾ ⚠ New stacks wait for your decision.       │
-  ▦  ││     300 new stacks are held back since Fri     │
-  ◌  ││     2026-10-30 14:00, none of them runs. Over  │
- [▤] ││     the limit: 10 new stacks at once.          │
+  ⊞  │ ✓ Let ticked start             ↯ Actions  ? Help 
+  ▭  │ ✓ Let all start  ✎ Raise limit  Tick  ⌕ Search   
+  ⌔  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Leave as it is       
+  ▬  │╭────────────────────────────────────────────────╮
+  ▟  ││   ▾ ⚠ New stacks wait for your decision.       │
+  ⬘  ││     300 new stacks are held back since Fri     │
+  ◍  ││     2026-10-30 14:00, none of them runs. Over  │
+ [➤] ││     the limit: 10 new stacks at once.          │
      │╰────────────────────────────────────────────────╯
      │  New stacks held back in /srv/stacks-example     
      │  Let them start once, raise the limit or leave   
@@ -18,7 +18,7 @@
      │      ─────────────────────────────────────────── 
      │  [-] all (300)                                  ▐
 ─────│  [ ] new-001  apps/new-001  cannot start: not r…▕
-  ⚙  │  [ ] new-002  apps/new-002  cannot start: uncom…▕
+  ✲  │  [ ] new-002  apps/new-002  cannot start: uncom…▕
      │> [x] new-003  apps/new-003  cannot start: name …▕
   »  │  [ ] new-004  apps/new-004  starts              ▕
      │  [ ] new-005  apps/new-005  starts              ▕

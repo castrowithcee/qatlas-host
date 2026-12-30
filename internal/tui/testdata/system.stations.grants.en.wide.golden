@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Turn on  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                 ↯ Actions  ? Help 
-  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Overview            │ Turn on  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                 ↯ Actions  ? Help 
+  ▾ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Users             ││     ⚠ Some grants or runs of this control station are missing here.                       │
         Groups            ││     rootless:away was not asked: not running. Its grants and runs are not shown.          │
         Folders           ││     [ Reload (R) ]                                                                        │
@@ -12,12 +12,12 @@
        [Control stations] │  ─────────────────────────────────────────────────────                                      
         Services          │  profiles                          off          -                                           
         Profiles          │  recipes                           off          -                                           
-  ▸ ▣ Security            │  services                          off          -                                           
-  ▸ ◈ Backups             │  stacks                            off          -                                           
-  ▸ ◷ Monitoring          │  updates                           off          -                                           
-  ▸ ▦ Software            │  Access                            never        -                                           
-  ▸ ◌ Network             │  shop: restart the stack (system)  on           no end                                      
-  ▸ ▤ Deployment          │  wiki: update the stack (system)   key changed  no end                                      
+  ▸ ⌔ Security            │  services                          off          -                                           
+  ▸ ▬ Backups             │  stacks                            off          -                                           
+  ▸ ▟ Monitoring          │  updates                           off          -                                           
+  ▸ ⬘ Software            │  Access                            never        -                                           
+  ▸ ◍ Network             │  shop: restart the stack (system)  on           no end                                      
+  ▸ ➤ Deployment          │  wiki: update the stack (system)   key changed  no end                                      
                           │  gone: check for updates (system)  stack gone   no end                                      
                           │> all stacks of rootless:demo       off          -                                           
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

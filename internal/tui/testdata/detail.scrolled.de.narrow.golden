@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯  ⇩  Zurück auf Stand davor  ⌫    ↯ Aktionen  ? 
-  ◎  │ ⌕  ✎  ▬  ▯  +  ⌫  Backup einspielen              
-  ▣  │ Auf- oder zuklappen  ⬚  ◿  ◙  ⬚  ⇪               
-  ◈  │ Alle einklappen  Alle ausklappen  ≣  ↻  ✕  ⇤     
-  ◷  ││ APP_VERSION  example/app                      │▕
-  ▦  ││   1.4.2 -> 1.5.0  Update verfügbar            │▐
-  ◌  │╰───────────────────────────────────────────────╯▕
- [▤] │╭─ Container ───────────────────────────────────╮▕
+  ⊞  │ ▯ Log  ✦ Update              ↯ Aktionen  ? Hilfe 
+  ▭  │ ↶ Zurück auf Stand davor  ⌫  ⬚  ✎  ▬  ▯  +  ⌫    
+  ⌔  │ Backup einspielen  Auf- oder zuklappen  ⊡  ▱  +  
+  ▬  │ ⬚  ⇪  ⌃  ⌄  ≣  ↻  ✕  ⇤ Zurück                    
+  ▟  ││ APP_VERSION  example/app                      │▕
+  ⬘  ││   1.4.2 -> 1.5.0  Update verfügbar            │▐
+  ◍  │╰───────────────────────────────────────────────╯▕
+ [➤] │╭─ Container ───────────────────────────────────╮▕
 ─────││ Keine Container dieses Stacks. Sein Deploy    │▕
-  ⚙  ││ legt sie an.                                  │▕
+  ✲  ││ legt sie an.                                  │▕
   »  │╰───────────────────────────────────────────────╯▕
      │╭─ Changelog ───────────────────────────────────╮▕
 ─────┴──────────────────────────────────────────────────

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
-  ▸ ◎ Host║ │ ⌕ Suchen…                                                                                    │ ║en        
-  ▸ ▣ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◈ Back║   Aussehen         │ [ Hinzufügen ]  [ Ändern ]  [ Test senden ]  [ Entfernen ]  [ Tresor ]      ║          
-  ▸ ◷ Über║   Allgemein        │                                                                             ║          
-  ▸ ▦ Soft║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
-  ▸ ◌ Netz║ > Host-Kanäle      │ │   ▾ ✗ Der Tresor ist gesperrt.                                           │║          
-  ▾ ▤ Depl║   Speicher         │ │     nur ein Mensch öffnet ihn. Die Zugangsdaten des Hosts sind nicht     │║          
+  ▸ ⊞ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ▭ Host║ │ ⌕ Suchen…                                                                                    │ ║en        
+  ▸ ⌔ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Aussehen         │ [ Hinzufügen ]  [ Ändern ]  [ Test senden ]  [ Entfernen ]  [ Tresor ]      ║          
+  ▸ ▟ Über║   Allgemein        │                                                                             ║          
+  ▸ ⬘ Soft║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+  ▸ ◍ Netz║ > Host-Kanäle      │ │   ▾ ✗ Der Tresor ist gesperrt.                                           │║          
+  ▾ ➤ Depl║   Speicher         │ │     nur ein Mensch öffnet ihn. Die Zugangsdaten des Hosts sind nicht     │║          
        [St║   Bereiche         │ │     nutzbar, seine Kanäle können nicht senden. $ öffnet ihn mit          │║          
         Än║                    │ │     Passphrase oder Wiederherstellungsschlüssel.                         │║          
         Lä║                    │ │     [ Tresor ($) ]                                                       │║          
@@ -18,7 +18,7 @@
         Be║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Eins║                                                                                                  ║          
-  « Einkla║ n hinzufügen  e ändern  t Test senden  delete/d entfernen  R Neu laden  / Suchen  esc Schließen  ║          
+    ✲ Eins║                                                                                                  ║          
+  « Einkla║ n Hinzufügen  e Ändern  t Test senden  delete/d Entfernen  R Neu laden  / Suchen  esc Schließen  ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

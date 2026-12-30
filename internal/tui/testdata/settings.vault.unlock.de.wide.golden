@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
-  ▸ ◎ Host║ │ ⌕ Suchen…                                                                                    │ ║en        
-  ▸ ▣ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◈ Back║   Aussehen         │ [ Hinzufügen ]  [ Ändern ]  [ Test senden ]  [ Entfernen ]  [ Tresor ]      ║          
-  ▸ ◷ Über║   Allgemein     ╔═ Tresor öffnen ══════════════════════════════════════════ × ═╗                 ║          
-  ▸ ▦ Soft║   Zeitplan      ║ Öffnen mit                                                   ║────────────────╮║          
-  ▸ ◌ Netz║ > Host-Kanäle   ║  Wiederherstellungsschlüssel                              ▾  ║                │║          
-  ▾ ▤ Depl║   Speicher      ║ ──────────────────────────────────────────────────────────── ║ sind nicht     │║          
+  ▸ ⊞ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ▭ Host║ │ ⌕ Suchen…                                                                                    │ ║en        
+  ▸ ⌔ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Aussehen         │ [ Hinzufügen ]  [ Ändern ]  [ Test senden ]  [ Entfernen ]  [ Tresor ]      ║          
+  ▸ ▟ Über║   Allgemein     ╔═ Tresor öffnen ══════════════════════════════════════════ × ═╗                 ║          
+  ▸ ⬘ Soft║   Zeitplan      ║ Öffnen mit                                                   ║────────────────╮║          
+  ▸ ◍ Netz║ > Host-Kanäle   ║  Wiederherstellungsschlüssel                              ▾  ║                │║          
+  ▾ ➤ Depl║   Speicher      ║ ──────────────────────────────────────────────────────────── ║ sind nicht     │║          
        [St║   Bereiche      ║ Passphrase oder Wiederherstellungsschlüssel                  ║hn mit          │║          
         Än║                 ║  ••••••••••••••••••••••••_                                   ║                │║          
         Lä║                 ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                │║          
@@ -18,7 +18,7 @@
         Be║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Eins║                                                                                                  ║          
-  « Einkla║ n hinzufügen  e ändern  t Test senden  delete/d entfernen  R Neu laden  / Suchen  esc Schließen  ║          
+    ✲ Eins║                                                                                                  ║          
+  « Einkla║ n Hinzufügen  e Ändern  t Test senden  delete/d Entfernen  R Neu laden  / Suchen  esc Schließen  ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

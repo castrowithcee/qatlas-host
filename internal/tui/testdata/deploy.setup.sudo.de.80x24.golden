@@ -1,13 +1,13 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │  ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗.       
-  ▣  │  ║ ⚠ Den Deploy-Dienst jetzt einrichten?                        ║        
-  ◈  │  ║                                                              ║        
-  ◷  │  ║ Das legt seinen Kanal und seine Unit an und startet den      ║        
-  ▦  │  ║ Dienst als root, von systemd auf die Stack-Ordner und den    ║        
-  ◌  │  ║ eigenen Zustand begrenzt. Der Host-Dienst bekommt keinen     ║        
- [▤] │  ║ Zugriff auf Docker. Diese Schritte laufen als root:          ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗.       
+  ⌔  │  ║ ⚠ Den Deploy-Dienst jetzt einrichten?                        ║        
+  ▬  │  ║                                                              ║        
+  ▟  │  ║ Das legt seinen Kanal und seine Unit an und startet den      ║        
+  ⬘  │  ║ Dienst als root, von systemd auf die Stack-Ordner und den    ║        
+  ◍  │  ║ eigenen Zustand begrenzt. Der Host-Dienst bekommt keinen     ║        
+ [➤] │  ║ Zugriff auf Docker. Diese Schritte laufen als root:          ║        
      │  ║ $ write /etc/tmpfiles.d/qhost-deploy.conf (mode 0644): d     ║        
      │  ║   /run/qhost-deploy 2750 root qhost -                        ║        
      │  ║ $ systemd-tmpfiles --create                                  ║        
@@ -18,7 +18,7 @@
      │  ║                                                              ║        
      │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
 ─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

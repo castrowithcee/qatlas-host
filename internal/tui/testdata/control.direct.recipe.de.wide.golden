@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Rezept installieren oder einstellen                                                        
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Installiert ein Software-Rezept oder stellt das auf dem Host ein. Als direkt markierte       
-  ▸ ◷ Überwachung         │Rezepte laufen ohne Genehmigung, jedes andere wird ein Vorschlag.                            
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │Rezept                                                                                       
-  ▸ ▤ Deployment          │ borg (direkt)                                                                            ▾  
-    ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Rezept installieren oder einstellen                                                        
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Installiert ein Software-Rezept oder stellt das auf dem Host ein. Als direkt markierte       
+  ▸ ▟ Überwachung         │Rezepte laufen ohne Genehmigung, jedes andere wird ein Vorschlag.                            
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │Rezept                                                                                       
+  ▸ ➤ Deployment          │ borg (direkt)                                                                            ▾  
+    ⊜[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Angeboten werden nur Rezepte, die sich von hier installieren oder einstellen lassen.         
                           │Aktion                                                                                       
                           │ installieren                                                                             ▾  
@@ -38,7 +38,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

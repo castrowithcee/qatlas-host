@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Regular backup                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
-  ◎  │╭─ Regular backup ───────────────────────────────────────── switched on ─╮
-  ▣  ││ Target: disk (restic)                                                  │
- [◈] ││ ╔═ Change the host ════════════════════════════════════════ × ═╗       │
-  ◷  ││ ║ ⚠ Start a backup to the target disk now, out of the          ║ GiB,  │
-  ▦  ││ ║   schedule?                                                  ║       │
-  ◌  ││ ║                                                              ║d 5%   │
-  ▤  ││ ║ The system starts the backup unit in the background. It      ║       │
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │╭─ Regular backup ───────────────────────────────────────── switched on ─╮
+  ⌔  ││ Target: disk (restic)                                                  │
+ [▬] ││ ╔═ Change the host ════════════════════════════════════════ × ═╗       │
+  ▟  ││ ║ ⚠ Start a backup to the target disk now, out of the          ║ GiB,  │
+  ⬘  ││ ║   schedule?                                                  ║       │
+  ◍  ││ ║                                                              ║d 5%   │
+  ➤  ││ ║ The system starts the backup unit in the background. It      ║       │
      ││ ║ waits for its turn among the heavy tasks of the host, so it  ║       │
      ││ ║ may begin later. It adds a snapshot and removes the          ║       │
      ││ ║ snapshots beyond the retention. Its result shows on this     ║       │
@@ -16,7 +16,7 @@
      ││ ║                                                              ║e      │
      ││ ║                               > Cancel <  [!Yes, with sudo ] ║       │
 ─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │  ───────────────────────────────────────────────                         
+  ✲  │  ───────────────────────────────────────────────                         
      │> a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                         
   »  │  e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                           
      │  c9d0e1f2  2026-03-02 01:00  -         -                                 

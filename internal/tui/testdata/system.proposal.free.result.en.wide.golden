@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Close                                                                   ↯ Actions  ? Help 
-  ▾ ◎ Host                │  Proposal h-0005: command 2 of 3 did not succeed, 1 did not run.                            
+  ▸ ⊞ Overview            │ ⊗ Close                                                                   ↯ Actions  ? Help 
+  ▾ ▭ Host                │  Proposal h-0005: command 2 of 3 did not succeed, 1 did not run.                            
         Users             │                                                                                             
         Groups            │  Nothing was undone and the commands after the failed one did not run. Journal entry        
         Folders           │  20261102T090000-0007.                                                                      
@@ -12,12 +12,12 @@
         Control stations  │                                                                                             
         Services          │     2. echo cleanup done                                                                    
         Profiles          │        exit code 3                                                                          
-  ▸ ▣ Security            │        cleanup failed: demo-cache busy                                                      
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │     3. rm -f /var/tmp/demo-cache.tmp                                                        
-  ▸ ▦ Software            │        did not run                                                                          
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │        cleanup failed: demo-cache busy                                                      
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │     3. rm -f /var/tmp/demo-cache.tmp                                                        
+  ▸ ⬘ Software            │        did not run                                                                          
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

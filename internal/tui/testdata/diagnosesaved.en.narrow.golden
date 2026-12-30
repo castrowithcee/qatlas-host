@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◎ ▕│ ⌕ Search  ► Follow  ▿ Period   ↯ Actions  ? Help 
-  ▣ ▐│ ‣ Wrap lines  ◷  ⬕  ▿  ⬘  ≣  ↻  ✕  ⇤ Back        
-  ◈ ▐│  Serv╭─────────────────────────────────────────╮s
-  ◷ ▐│  INFO│ ✓ Diagnostic package saved to           │ 
-  ▦ ▐│  DEBU│   /home/demo/qhost/qhost-diagnose-demo- │ 
-  ◌ ▐│  WARN│   20261030-170000.tar.gz. It holds the  │ 
- [▤]▐│  ERRO│   host name and paths: check it before  │ 
+  ▭ ▕│ ⌕ Search  ► Follow  ▿ Period   ↯ Actions  ? Help 
+  ⌔ ▐│ ‣ Wrap lines  ◷  ⬕  ▿  ⬘  ≣  ↻  ✕  ⇤ Back        
+  ▬ ▐│  Serv╭─────────────────────────────────────────╮s
+  ▟ ▐│  INFO│ ✓ Diagnostic package saved to           │ 
+  ⬘ ▐│  DEBU│   /home/demo/qhost/qhost-diagnose-demo- │ 
+  ◍ ▐│  WARN│   20261030-170000.tar.gz. It holds the  │ 
+ [➤]▐│  ERRO│   host name and paths: check it before  │ 
 ─────│      │   you pass it on.                       │ 
-  ⚙  │      │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+  ✲  │      │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   »  │[ Foll╰─────────────────────────────────────────╯4
 ─────┴──────────────────────────────────────────────────
                                   ⠋ Run web-shop 3:00:00

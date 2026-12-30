@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⇩ Install updates  ⬘ Recipe  ⇄ Restart a service  ⇄ Restart stack         ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ⇩ Update stack  ➤ Deploy stack  ⊗ Withdraw  ⟫ Group  ⊤ Way  ➤ Send a profile  ◉ Show keys   
-  ▸ ▣ Security            │ ⇰ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
-  ▸ ◈ Backups             ││   APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2, last run: failed 10-28 03:05           │▕
-  ▸ ◷ Monitoring          ││ web  running                                                                             │▕
-  ▸ ▦ Software            ││   1.2.3, update to 1.3.0, last run: ok 10-28 03:05                                       │▕
-  ▸ ◌ Network             ││ blog  rootless:alice  paused                                                             │▕
-  ▸ ▤ Deployment          ││ mail  rootless:alice  blocked                                                            │▕
-    ⌖[Control]            ││   4.1                                                                                    │▕
+  ▸ ⊞ Overview            │ ⇩ Install updates  ⬘ Recipe  ⇄ Restart a service  ⇄ Restart stack         ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ✦ Update stack  ➤ Deploy stack  ⊗ Withdraw  ⟫ Group  ⊤ Way  ➤ Send a profile  ◉ Show keys   
+  ▸ ⌔ Security            │ ➜ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
+  ▸ ▬ Backups             ││   APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2, last run: failed 10-28 03:05           │▕
+  ▸ ▟ Monitoring          ││ web  running                                                                             │▕
+  ▸ ⬘ Software            ││   1.2.3, update to 1.3.0, last run: ok 10-28 03:05                                       │▕
+  ▸ ◍ Network             ││ blog  rootless:alice  paused                                                             │▕
+  ▸ ➤ Deployment          ││ mail  rootless:alice  blocked                                                            │▕
+    ⊜[Control]            ││   4.1                                                                                    │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Pairing ────────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Address                         web.example.org                                          │▕
@@ -38,7 +38,7 @@
                           ││   Reason of the administrator: Not before the maintenance window.                        │▐
                           ││ 10-25 09:00  withdrawn: Install all available updates                                    │▐
 ──────────────────────────││ 10-24 09:00  failed: Restart the service worker.service                                  │▐
-    ⚙ Settings            ││ Why a change failed is shown on that host only.                                          │▐
+    ✲ Settings            ││ Why a change failed is shown on that host only.                                          │▐
   « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

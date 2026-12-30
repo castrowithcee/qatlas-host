@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✚ Einschalten  ⇓ Datei einspielen  ≣ Menü  ↻ Neu laden  ✕ Beenden       ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇤ Zurück                                                                                    
-  ▸ ▣ Sicherheit          │╭─ Regelmäßiges Backup ───────────────────────────────────────────────────── ausgeschaltet ─╮
-  ▾ ◈ Backups             ││ Ziel: noch keines gewählt                                                                 │
+  ▸ ⊞ Übersicht           │ ✚ Einschalten  ⇓ Datei einspielen  ≣ Menü  ↻ Neu laden  ✕ Beenden       ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
+  ▸ ⌔ Sicherheit          │╭─ Regelmäßiges Backup ───────────────────────────────────────────────────── ausgeschaltet ─╮
+  ▾ ▬ Backups             ││ Ziel: noch keines gewählt                                                                 │
         Ziele             ││ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                                    │
        [Regelmäßiges Ba…] ││ Letzter Lauf: noch keiner                                                                 │
         Host wiederherst… ││ Jedes Backup sichert: /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes,            │
-  ▸ ◷ Überwachung         ││ /var/lib/qhost, /var/lib/qhost-deploy*, /var/lib/qhost-host/journal, /usr/local,          │
-  ▸ ▦ Software            ││ /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys, /var/lib/qhost-control-     │
-  ▸ ◌ Netzwerk            ││ propose/.ssh/authorized_keys. Dazu kommen eine Beschreibung des Hosts (host.json: System, │
-  ▸ ▤ Deployment          ││ Hardware, Software, Konten, Netz und Einrichtung von Qatlas Host, nie ein Geheimnis) und  │
+  ▸ ▟ Überwachung         ││ /var/lib/qhost, /var/lib/qhost-deploy*, /var/lib/qhost-host/journal, /usr/local,          │
+  ▸ ⬘ Software            ││ /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys, /var/lib/qhost-control-     │
+  ▸ ◍ Netzwerk            ││ propose/.ssh/authorized_keys. Dazu kommen eine Beschreibung des Hosts (host.json: System, │
+  ▸ ➤ Deployment          ││ Hardware, Software, Konten, Netz und Einrichtung von Qatlas Host, nie ein Geheimnis) und  │
                           ││ die Liste der installierten Pakete. Von /usr/local fehlen die Dateien von Qatlas Host.    │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

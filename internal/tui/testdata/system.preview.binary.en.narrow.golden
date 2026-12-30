@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
- [◎] │  /etc/demo-app/logo.bin                                                  
-  ▣  │                                                                          
-  ◈  │  /etc/demo-app/logo.bin is a binary file. It is not shown.               
-  ◷  │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
-  ▤  │                                                                          
+  ⊞  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
+ [▭] │  /etc/demo-app/logo.bin                                                  
+  ⌔  │                                                                          
+  ▬  │  /etc/demo-app/logo.bin is a binary file. It is not shown.               
+  ▟  │                                                                          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

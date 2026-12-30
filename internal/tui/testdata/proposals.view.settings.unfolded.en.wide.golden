@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✓ Approve  ⊘ Reject  Hide content  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
-  ▸ ◎ Host                │  stack settings                                                                      p-0011▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │  from       ana (1001)                                                                     ▐
-  ▸ ◷ Monitoring          │  submitted  10-30 17:00                                                                    ▐
-  ▸ ▦ Software            │  expires    11-13 17:00                                                                    ▐
-  ▸ ◌ Network             │  state      open                                                                           ▐
-  ▾ ▤ Deployment          │                                                                                            ▐
+  ▸ ⊞ Overview            │ ✓ Approve  ⊘ Reject  Hide content  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
+  ▸ ▭ Host                │  stack settings                                                                      p-0011▐
+  ▸ ⌔ Security            │                                                                                            ▐
+  ▸ ▬ Backups             │  from       ana (1001)                                                                     ▐
+  ▸ ▟ Monitoring          │  submitted  10-30 17:00                                                                    ▐
+  ▸ ⬘ Software            │  expires    11-13 17:00                                                                    ▐
+  ▸ ◍ Network             │  state      open                                                                           ▐
+  ▾ ➤ Deployment          │                                                                                            ▐
         Stacks            │  Effect if applied now                                                                     ▐
         Changes           │    These settings would change:                                                            ▐
         Runs              │    !! backup.command[0]                                                                    ▐
@@ -34,7 +34,7 @@
                           │    !! backup.command[0]: "sh"                                                              ▐
                           │    !! backup.command[1]: "-c"                                                              ▕
 ──────────────────────────│    !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz   ▕
-    ⚙ Settings            │    https://backup.example.test/upload/end-of-the-command"                                  ▕
+    ✲ Settings            │    https://backup.example.test/upload/end-of-the-command"                                  ▕
   « Collapse              │    backup.paths[0]: "data"                                                                 ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

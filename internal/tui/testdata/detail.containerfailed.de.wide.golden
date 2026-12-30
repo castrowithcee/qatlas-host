@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▯ Log  ⌫ Einstellungen entfernen  ⌕ Registries prüfen  ✎ Update-Regeln  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen             
-  ▸ ▣ Sicherheit          │ Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien  ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü   
-  ▸ ◈ Backups             │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ◷ Überwachung         │  mail-relay                                                                                ▐
-  ▸ ▦ Software            │                                                                                            ▐
-  ▸ ◌ Netzwerk            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-  ▾ ▤ Deployment          ││   ▾ ✗ Ein Container des Stacks ist ausgefallen.                                          │▐
+  ▸ ⊞ Übersicht           │ ▯ Log  ⌫ Einstellungen entfernen  ⬚ Registries prüfen  ✎ Update-Regeln  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen             
+  ▸ ⌔ Sicherheit          │ Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien  + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ≣ Menü   
+  ▸ ▬ Backups             │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ▟ Überwachung         │  mail-relay                                                                                ▐
+  ▸ ⬘ Software            │                                                                                            ▐
+  ▸ ◍ Netzwerk            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▾ ➤ Deployment          ││   ▾ ✗ Ein Container des Stacks ist ausgefallen.                                          │▐
         Stacks            ││     nicht gesund: mail-relay-relay-1, seit 10-30 11:05                                   │▐
          [Übersicht]      ││     Sieh dir das Log des Containers an und behebe die Ursache.                           │▐
           Update-Regeln   ││     [ Log (l) ]                                                                          │▐
@@ -41,7 +41,7 @@
                           │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Keine Backups.                                                                           │▕
 ──────────────────────────│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-    ⚙ Einstellungen       │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▕
+    ✲ Einstellungen       │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▕
   « Einklappen            ││ erfolgreich  10-28 03:10  poll  31s                                                      │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -153,7 +153,7 @@ scenario_control_stack_orders() {
 	tui_wait "Permissions of the control station $cp_prop" 15
 	tui_wait 'demo-stack: restart the stack' 30
 	tui_walk_down 'the grant of demo-stack' order_row 'demo-stack: restart the stack'
-	tui_wait_action 'turn off' 10
+	tui_wait_action 'Turn off' 10
 	tui_send d
 	tui_wait 'Withdraw the grant' 10
 	tui_send y

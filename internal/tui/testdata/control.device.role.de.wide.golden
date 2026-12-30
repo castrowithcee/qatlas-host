@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Rolle des neuen Geräts                                                                     
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Vergleiche Namen und Schlüssel mit dem, was das neue Gerät selbst zeigt. Als Nächstes fragt  
-  ▸ ◷ Überwachung         │diese Leitstelle ihre Hosts, wie das Gerät dort steht, dafür kann sudo dein Passwort         
-  ▸ ▦ Software            │verlangen. Vorgeschlagen wird erst, wenn du bestätigst.                                      
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │Neues Gerät                                                                                  
-    ⌖[Leitstelle]         │ laptop                                                                                      
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Rolle des neuen Geräts                                                                     
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Vergleiche Namen und Schlüssel mit dem, was das neue Gerät selbst zeigt. Als Nächstes fragt  
+  ▸ ▟ Überwachung         │diese Leitstelle ihre Hosts, wie das Gerät dort steht, dafür kann sudo dein Passwort         
+  ▸ ⬘ Software            │verlangen. Vorgeschlagen wird erst, wenn du bestätigst.                                      
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │Neues Gerät                                                                                  
+    ⊜[Leitstelle]         │ laptop                                                                                      
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │Sein Schlüssel                                                                               
                           │ SHA256:doxiASlJnKSD9j+JpVoWpfEFHjUrsF9ZYr+cir4FYjo                                          
@@ -44,7 +44,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

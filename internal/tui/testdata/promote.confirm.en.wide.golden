@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
-  ▸ ▣ Security           ▐│ ╔═ Take over versions ═════════════════════════════════════ × ═╗                           ▐
-  ▸ ◈ Backups            ▐│ ║ ⚠ Set the image versions of demo-stack to those mail-relay   ║                           ▐
-  ▸ ◷ Monitoring         ▐│ ║   runs?                                                      ║                           ▐
-  ▸ ▦ Software           ▐│ ║                                                              ║                           ▐
-  ▸ ◌ Network            ▐│ ║ The stack is stopped, backed up if it has backup rules, its  ║                           ▕
-  ▾ ▤ Deployment         ▐│╭║ .env gets the new versions in one commit, which is pushed,   ║──────────────────────────╮▕
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  demo-stack                                                                                ▐
+  ▸ ⌔ Security           ▐│ ╔═ Take over versions ═════════════════════════════════════ × ═╗                           ▐
+  ▸ ▬ Backups            ▐│ ║ ⚠ Set the image versions of demo-stack to those mail-relay   ║                           ▐
+  ▸ ▟ Monitoring         ▐│ ║   runs?                                                      ║                           ▐
+  ▸ ⬘ Software           ▐│ ║                                                              ║                           ▐
+  ▸ ◍ Network            ▐│ ║ The stack is stopped, backed up if it has backup rules, its  ║                           ▕
+  ▾ ➤ Deployment         ▐│╭║ .env gets the new versions in one commit, which is pushed,   ║──────────────────────────╮▕
         Stacks           ▐││║ and the stack starts and is checked. A failing run is rolled ║                          │▕
          [Overview]      ▐││║ back. Only the images both stacks run are set.               ║                          │▕
           Update rules   ▐│╰║ Source mail-relay at commit 89abcdef0123: last run           ║──────────────────────────╯▕
@@ -18,7 +18,7 @@
         Runs             ▕││║                                                              ║                          │▕
         Containers       ▕││║                                   > Cancel <  [ Yes, do it ] ║                          │▕
 ──────────────────────────││╚══════════════════════════════════════════════════════════════╝                          │▕
-    ⚙ Settings            ││     Adds a dark theme.                                                                   │▕
+    ✲ Settings            ││     Adds a dark theme.                                                                   │▕
   « Collapse              ││                                                                                          │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

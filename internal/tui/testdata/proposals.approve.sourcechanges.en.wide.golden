@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
-  ▸ ◎ Host                │  ⚠ Why proposed: “Our bot changed the version of the demo stack.” Approve proposal p-0030   
-  ▸ ▣ Security            │    and DELETE the local changes of these files?                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  Yes runs the command shown. It marks the proposal as approved, then deletes the local      
-  ▸ ▦ Software            │  changes of exactly these files, as qhost source discard does. They cannot be brought back. 
-  ▸ ◌ Network             │  It refuses and changes nothing if the head or a file is not as it was when the proposal    
-  ▾ ▤ Deployment          │  was submitted.                                                                             
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Why proposed: “Our bot changed the version of the demo stack.” Approve proposal p-0030   
+  ▸ ⌔ Security            │    and DELETE the local changes of these files?                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  Yes runs the command shown. It marks the proposal as approved, then deletes the local      
+  ▸ ⬘ Software            │  changes of exactly these files, as qhost source discard does. They cannot be brought back. 
+  ▸ ◍ Network             │  It refuses and changes nothing if the head or a file is not as it was when the proposal    
+  ▾ ➤ Deployment          │  was submitted.                                                                             
         Stacks            │    folder: /srv/stacks-example                                                              
         Changes           │    action: DISCARD the local changes of these files                                         
         Runs              │    files (2):                                                                               
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                       ⠋ Run web-shop 0:42  ● uncommitted

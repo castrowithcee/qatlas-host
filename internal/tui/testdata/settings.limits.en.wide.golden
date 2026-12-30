@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│ ✎ Change limits  Zone  ≣ Menu  ↻ Reload  ✕ Quit                           ↯ Actions  ? Help 
-  ▸ ◈ Backups            ▕│╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◷ Monitoring         ▐││     ⚠ New stacks wait for your decision.                                                  │
-  ▸ ▦ Software           ▐││     300 new stacks are held back. Decide about them in Deployment > Stacks.               │
-  ▸ ◌ Network            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment         ▐│╭─ system ──────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⌔ Security           ▕│ ✎ Change limits  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit                         ↯ Actions  ? Help 
+  ▸ ▬ Backups            ▕│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▟ Monitoring         ▐││     ⚠ New stacks wait for your decision.                                                  │
+  ▸ ⬘ Software           ▐││     300 new stacks are held back. Decide about them in Deployment > Stacks.               │
+  ▸ ◍ Network            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ➤ Deployment         ▐│╭─ system ──────────────────────────────────────────────────────────────────────────────────╮
         Stacks           ▐││ Stacks in total: at most 256 (default 256, highest 2000)                                  │
         Changes          ▐││ New stacks at once: at most 10 (default 10, highest 2000)                                 │
         Runs             ▐││ known stacks: 20                                                                          │
@@ -18,7 +18,7 @@
         Backups          ▐│                                                                                             
 >      [Limits]          ▐│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

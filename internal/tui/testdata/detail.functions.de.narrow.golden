@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update              ↯ Aktionen  ? Hilfe 
-  ◎  │ Zurück auf Stand davor                           
-  ▣  │ ⌫ Einstellungen entfernen  ⌕ Registries prüfen   
-  ◈  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
-  ◷  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
-  ▦  │ Backup einspielen  Auf- oder zuklappen           
-  ◌  │ ⬚ Prüfung  ◿ Dateien  ◙ Freigeben                
- [▤] │ ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen       
-     │ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  
-     │ ⇤ Zurück                                         
+  ⊞  │ ▯ Log  ✦ Update              ↯ Aktionen  ? Hilfe 
+  ▭  │ ↶ Zurück auf Stand davor                         
+  ⌔  │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen   
+  ▬  │ ✎ Update-Regeln  ▬ Backup  ▯ Compose             
+  ▟  │ + Geheimnis setzen  ⌫ Geheimnis löschen          
+  ⬘  │ Backup einspielen  Auf- oder zuklappen           
+  ◍  │ ⊡ Prüfung  ▱ Dateien  + Freigeben                
+ [➤] │ ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen     
+     │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden           
+     │ ✕ Beenden  ⇤ Zurück                              
      ││ Rollback mit Daten  geht                      │▕
      ││   a failed run goes back to the previous      │▕
      ││   commit and restores the backup it made      │▕
@@ -20,7 +20,7 @@
      ││   the values of secrets.env (2 key(s)) are    │▕
      ││   redacted in logs and messages               │▕
 ─────││ secrets-env-not-ignored  Warnung              │▕
-  ⚙  ││   secrets.env is not listed in .gitignore     │▕
+  ✲  ││   secrets.env is not listed in .gitignore     │▕
      ││   Zu tun: Add the line 'secrets.env' to the   │▐
   »  ││   .gitignore.                                 │▐
      │╰───────────────────────────────────────────────╯▐

@@ -24,7 +24,7 @@ func securityEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textAreaSecurity: "Security",
 		textPageSSH:      "SSH",
-		textKeySSHHarden: "harden SSH",
+		textKeySSHHarden: "Harden SSH",
 		textSecNotRead:   "not read yet",
 		textSecReading:   "reading",
 		textSecPassword:  "Login with a password",

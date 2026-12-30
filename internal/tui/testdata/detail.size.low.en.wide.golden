@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ▯ Log  ⇩ Update  Back to before update  ⌫ Clear settings                  ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│ ⌕ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
-  ▸ ▣ Security           ▐│ Restore backup  Open or close  ⬚ Checks  ◿ Files  ◙ Grant  ⬚ Move check  ⇪ Export           
-  ▸ ◈ Backups            ▐│ Collapse all  Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                  
-  ▸ ◷ Monitoring         ▐││ 20261016T031000Z-89abcdef                                                                │▕
-  ▸ ▦ Software           ▐││   0 B  incomplete                                                                        │▕
-  ▸ ◌ Network            ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  ▾ ▤ Deployment         ▐│╭─ Size ───────────────────────────────────────────────────────────────────────────────────╮▕
+  ▸ ⊞ Overview           ▐│ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
+  ▸ ⌔ Security           ▐│ Restore backup  Open or close  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export           
+  ▸ ▬ Backups            ▐│ ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                              
+  ▸ ▟ Monitoring         ▐││ 20261016T031000Z-89abcdef                                                                │▕
+  ▸ ⬘ Software           ▐││   0 B  incomplete                                                                        │▕
+  ▸ ◍ Network            ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  ▾ ➤ Deployment         ▐│╭─ Size ───────────────────────────────────────────────────────────────────────────────────╮▕
         Stacks           ▐││ Data (data/): 12.0 MiB                                                                   │▕
          [Overview]      ▐││ Volume db: at least 2.0 GiB                                                              │▕
           Update rules   ▐││ Images (1): 180.0 MiB, layers that images share count once per image                     │▕
@@ -18,7 +18,7 @@
         Runs             ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
         Containers       ▕│╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────││ succeeded  10-30 14:02  update  48s                                                      │▕
-    ⚙ Settings            ││   20261030T140200Z-0000000c                                                              │▕
+    ✲ Settings            ││   20261030T140200Z-0000000c                                                              │▕
   « Collapse              ││ failed  10-29 02:00  poll  850ms                                                         │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

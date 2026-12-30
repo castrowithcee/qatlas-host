@@ -42,8 +42,8 @@ func init() {
 }
 
 var backupArchiveTexts = map[kittui.TextID][2]string{
-	textKeyBkExport:       {"export", "exportieren"},
-	textKeyBkImport:       {"import file", "Datei einspielen"},
+	textKeyBkExport:       {"Export", "Exportieren"},
+	textKeyBkImport:       {"Import file", "Datei einspielen"},
 	textTitleBkExport:     {"Export the snapshot %s as an archive file", "Den Stand %s als Archivdatei exportieren"},
 	textTitleBkImport:     {"Restore from an archive file", "Aus einer Archivdatei wiederherstellen"},
 	textTitleBkImportPick: {"Restore from %s", "Wiederherstellen aus %s"},

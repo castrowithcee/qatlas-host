@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✛ Korrigieren  ✎ Einstellungen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden        ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
-  ▸ ▣ Sicherheit          │╭─ Testwerkzeug ───────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◈ Backups             ││ Installiert ein Testpaket. Nur für Tests.                                                │ 
-  ▸ ◷ Überwachung         ││                                                                                          │ 
-  ▾ ▦ Software            ││ Installiert und von Qatlas Host geführt. Entfernen entfernt nur die Pakete, die Qatlas   │ 
+  ▸ ⊞ Übersicht           │ ✛ Korrigieren  ✎ Einstellungen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⌔ Sicherheit          │╭─ Testwerkzeug ───────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ▬ Backups             ││ Installiert ein Testpaket. Nur für Tests.                                                │ 
+  ▸ ▟ Überwachung         ││                                                                                          │ 
+  ▾ ⬘ Software            ││ Installiert und von Qatlas Host geführt. Entfernen entfernt nur die Pakete, die Qatlas   │ 
        [Rezepte]          ││ Host installiert hat.                                                                    │ 
         Routen            ││                                                                                          │ 
-  ▸ ◌ Netzwerk            ││ Korrektur dieses Release                                                                 │ 
-  ▸ ▤ Deployment          ││ Erst root kann prüfen, ob dieses Release hier etwas korrigiert, weil nur root            │ 
+  ▸ ◍ Netzwerk            ││ Korrektur dieses Release                                                                 │ 
+  ▸ ➤ Deployment          ││ Erst root kann prüfen, ob dieses Release hier etwas korrigiert, weil nur root            │ 
                           ││ /etc/demo/demo.repo lesen darf. Gibt es nichts zu korrigieren, ändert sich nichts.       │ 
                           ││ Startet neu: demo-tool.service                                                           │ 
                           ││                                                                                          │ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

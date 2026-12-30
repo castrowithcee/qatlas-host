@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⊞ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
         Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
         Or║ │ ⌕ Suchen…                                                                                    │ ║          
@@ -12,12 +12,12 @@
         Le║   Zeitplan         │  zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene▕║          
         Di║   Host-Kanäle      │  Daten altern aus                                                          ▕║          
         Pr║   Speicher         │                                                                            ▕║          
-  ▸ ▣ Sich║   Bereiche         │  Rohwerte behalten                                1d                       ▕║          
-  ▸ ◈ Back║                    │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                       ▕║          
-  ▸ ◷ Über║                    │                                                                            ▐║          
-  ▸ ▦ Soft║                    │  Minuten behalten                                 7d                       ▐║          
-  ▸ ◌ Netz║                    │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte             ▐║          
-  ▸ ▤ Depl║                    │                                                                            ▐║          
+  ▸ ⌔ Sich║   Bereiche         │  Rohwerte behalten                                1d                       ▕║          
+  ▸ ▬ Back║                    │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                       ▕║          
+  ▸ ▟ Über║                    │                                                                            ▐║          
+  ▸ ⬘ Soft║                    │  Minuten behalten                                 7d                       ▐║          
+  ▸ ◍ Netz║                    │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte             ▐║          
+  ▸ ➤ Depl║                    │                                                                            ▐║          
           ║                    │  Stunden behalten                                 365d                     ▐║          
           ║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten            ▐║          
           ║                    │                                                                            ▐║          
@@ -34,7 +34,7 @@
           ║                                                                                                  ║         │
           ║ esc Schließen                                                                                    ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+    ✲ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

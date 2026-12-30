@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Schritt 18 von 18: Server zur Probe neu starten                                            
-  ▸ ▣ Sicherheit          │  Erst ein Neustart zeigt, dass alles von selbst hochkommt. Er beendet deine Sitzung. Melde  
-  ▾ ◈ Backups             │  dich danach neu an und öffne diese Seite: Hier geht es weiter.                             
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Schritt 18 von 18: Server zur Probe neu starten                                            
+  ▸ ⌔ Sicherheit          │  Erst ein Neustart zeigt, dass alles von selbst hochkommt. Er beendet deine Sitzung. Melde  
+  ▾ ▬ Backups             │  dich danach neu an und öffne diese Seite: Hier geht es weiter.                             
         Ziele             │                                                                                             
         Regelmäßiges Bac… │  Mache besser zuerst diese Schritte:                                                        
        [Host wiederhers…] │    Host mit dem Doctor prüfen                                                               
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
                           │ ║ ⚠ Den Host neu starten? Alle Dienste und alle Stacks stoppen ║                            
                           │ ║   kurz, solange er neu startet, und alle angemeldeten        ║                            
                           │ ║   Personen werden getrennt. Sie starten von allein wieder,   ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

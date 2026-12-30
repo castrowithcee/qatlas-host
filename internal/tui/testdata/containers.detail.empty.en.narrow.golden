@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▯ Log  ► Start  + Adopt  ▮ Stop  ⇄ Restart  ≣ Menu     ↯ Actions  ? Help 
-  ◎  │ ↻ Reload  ✕ Quit  ⇤ Back                                                 
-  ▣  │  legacy-blog-db-1                                                       ▐
-  ◈  │                                                                         ▐
-  ◷  │  group                             foreign project legacy-blog          ▐
-  ▦  │  state                             stopped (exited)                     ▐
-  ◌  │  image                             example.invalid/db:15                ▐
- [▤] │  uptime                            -                                    ▐
+  ⊞  │ ▯ Log  ► Start  + Adopt  ▮ Stop  ⇄ Restart  ≣ Menu     ↯ Actions  ? Help 
+  ▭  │ ↻ Reload  ✕ Quit  ⇤ Back                                                 
+  ⌔  │  legacy-blog-db-1                                                       ▐
+  ▬  │                                                                         ▐
+  ▟  │  group                             foreign project legacy-blog          ▐
+  ⬘  │  state                             stopped (exited)                     ▐
+  ◍  │  image                             example.invalid/db:15                ▐
+ [➤] │  uptime                            -                                    ▐
      │  restarts                          0                                    ▐
      │  restarts by Qatlas Host (7 days)  -                                    ▐
      │                                                                         ▐
@@ -16,7 +16,7 @@
      │╰───────────────────────────────────────────────────────────────────────╯▐
      │╭─ Ports ───────────────────────────────────────────────────────────────╮▕
 ─────││ none                                                                  │▕
-  ⚙  │╰───────────────────────────────────────────────────────────────────────╯▕
+  ✲  │╰───────────────────────────────────────────────────────────────────────╯▕
      │╭─ Mounts ──────────────────────────────────────────────────────────────╮▕
   »  ││ none                                                                  │▕
      │╰───────────────────────────────────────────────────────────────────────╯▕

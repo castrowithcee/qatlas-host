@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ✓ Committen  ⬚ Alle bereiten  ∓ Ordner  Dateien  ⌕ Suchen  Markieren    ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                    
-  ▸ ▣ Sicherheit         ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups            ▐││     ✗ Nicht jeder Ordner liefert seine Änderungen.                                        │
-  ▸ ◷ Überwachung        ▐││     Die Änderungen von /srv/local-example waren nicht lesbar: cannot open the repository  │
-  ▸ ▦ Software           ▐││     [ Neu laden (R) ]                                                                     │
-  ▸ ◌ Netzwerk           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment         ▐│      STACK                        ORDNER               DATEIEN  ZUSTAND                     
+  ▸ ⊞ Übersicht          ▐│ ✓ Committen  ☐ Alle bereiten  ∓ Ordner  Dateien  ⌕ Suchen  Markieren    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                    
+  ▸ ⌔ Sicherheit         ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups            ▐││     ✗ Nicht jeder Ordner liefert seine Änderungen.                                        │
+  ▸ ▟ Überwachung        ▐││     Die Änderungen von /srv/local-example waren nicht lesbar: cannot open the repository  │
+  ▸ ⬘ Software           ▐││     [ Neu laden (R) ]                                                                     │
+  ▸ ◍ Netzwerk           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ➤ Deployment         ▐│      STACK                        ORDNER               DATEIEN  ZUSTAND                     
         Stacks           ▐│      ───────────────────────────────────────────────────────────────────────                
        [Änderungen]      ▐│> [x] ▾ demo-stack                 /srv/stacks-example  2        bereit                     ▐
         Läufe            ▐│  [x]     demo-stack/.env                                        geändert                   ▐
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│╭─ demo-stack ───────────────────────────────────────────────────────────────────── bereit ─╮
         Webhooks         ▕││ /srv/stacks-example                                                                       │
 ──────────────────────────││ + committet diese Dateien als einen Commit, pusht ihn bei einem Ordner mit Remote und     │
-    ⚙ Einstellungen       ││ rollt den Stack aus.                                                                      │
+    ✲ Einstellungen       ││ rollt den Stack aus.                                                                      │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                              ⠋ Lauf web-shop 19:00:30  ● nicht committet

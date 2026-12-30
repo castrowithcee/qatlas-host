@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ➤ Deploy  ⇩ Update  ❚ Pause    ↯ Actions  ? Help 
-  ◎  │ ⌕ Check registries  ⌕ Check all  Details         
-  ▣  │ ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu          
-  ◈  │ ↻ Reload  ✕ Quit                                 
-  ◷  │╔═ Engine system ════════════════════════════════╗
-  ▦  │║           STACK                    CURRENT  AV ║
-  ◌  │║           ───────────────────────────────────  ║
- [▤] │║   ▾ [ ] ■ /srv/stacks-example (2)  clone    …  ║
+  ⊞  │ ➤ Deploy  ✦ Update  ❚ Pause    ↯ Actions  ? Help 
+  ▭  │ ⬚ Check registries  ⬚ Check all  Details         
+  ⌔  │ ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu          
+  ▬  │ ↻ Reload  ✕ Quit                                 
+  ▟  │╔═ Engine system ════════════════════════════════╗
+  ⬘  │║           STACK                    CURRENT  AV ║
+  ◍  │║           ───────────────────────────────────  ║
+ [➤] │║   ▾ [ ] ■ /srv/stacks-example (2)  clone    …  ║
      │║ >     [ ] mail-relay               -        …  ║
      │║       [ ] wiki                     -        …  ║
      │╚════════════════════════════════════════════════╝
@@ -20,7 +20,7 @@
      │╰────────────────────────────────────────────────╯
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

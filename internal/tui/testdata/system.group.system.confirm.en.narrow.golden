@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Groups                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
- [◎] │      NAME        GID    MEMBERS                                          
-  ▣  │      ──────────────────────────                                          
-  ◈  │  ▾ ■ Groups (5)                                                          
-  ◷  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Add ben to the group docker.                               ║        
-  ◌  │  ║                                                              ║        
-  ▤  │  ║ Members of the group docker use Docker, which is practically ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │      NAME        GID    MEMBERS                                          
+  ⌔  │      ──────────────────────────                                          
+  ▬  │  ▾ ■ Groups (5)                                                          
+  ▟  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Add ben to the group docker.                               ║        
+  ◍  │  ║                                                              ║        
+  ➤  │  ║ Members of the group docker use Docker, which is practically ║        
      │  ║ root. Packages or services may depend on a system group of   ║        
      │  ║ this change. Runs with sudo, goes into the journal and can   ║        
      │  ║ be undone.                                                   ║        
@@ -16,7 +16,7 @@
      │  ║                               > Cancel <  [!Yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
 ─────│      qhost       998    ada                                              
-  ⚙  │>     docker      999    ada                                              
+  ✲  │>     docker      999    ada                                              
      │      nogroup     65534  nobody                                           
   »  │                                                                          
      │                                                                          

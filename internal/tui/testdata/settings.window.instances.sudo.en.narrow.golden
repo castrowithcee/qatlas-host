@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Maintenance window 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │  Own window of rootless:alice                    
-  ▣  │                                                  
-  ◈  │Days                                              
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  Own window of rootless:alice                    
+  ⌔  │                                                  
+  ▬  │Days                                              
   ╔═ Set the own window ═════════════════════════ × ═╗  
   ║ ⚠ Set the own window of rootless:alice?          ║─ 
   ║                                                  ║  
@@ -18,7 +18,7 @@
      │───────────────────────────────────────────────── 
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │● not saved yet              [ Discard ]  [ Save ]

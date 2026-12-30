@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
-  ▸ ▣ Security            │  demo-stack-app-1                                                                           
-  ▸ ◈ Backups             │  app started on port 8080                                                                   
-  ▸ ◷ Monitoring          │  GET /health 200                                                                            
-  ▸ ▦ Software            │  token is ***                                                                               
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▸ ⌔ Security            │  demo-stack-app-1                                                                           
+  ▸ ▬ Backups             │  app started on port 8080                                                                   
+  ▸ ▟ Monitoring          │  GET /health 200                                                                            
+  ▸ ⬘ Software            │  token is ***                                                                               
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │[ Following ]  [ Search ]  [ Period: all ]  [ Wrap lines off ]                 lines 1-3 of 3
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

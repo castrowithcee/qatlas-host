@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Backups            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ✎ Ausschalten  ≣ Menü        ↯ Aktionen  ? Hilfe 
-  ◎  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
-  ▣  │╭─ Backups ──────────────────────────────────────╮
-  ◈  ││ Backups auf diesem Host sind an, und die Daten │
-  ◷  ││ eines Stacks werden gesichert, bevor ein Lauf  │
-  ▦  ││ ihn ändert.                                    │
-  ◌  │╰────────────────────────────────────────────────╯
- [▤] │                                                  
+  ⊞  │ ✎ Ausschalten  ≣ Menü        ↯ Aktionen  ? Hilfe 
+  ▭  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
+  ⌔  │╭─ Backups ──────────────────────────────────────╮
+  ▬  ││ Backups auf diesem Host sind an, und die Daten │
+  ▟  ││ eines Stacks werden gesichert, bevor ein Lauf  │
+  ⬘  ││ ihn ändert.                                    │
+  ◍  │╰────────────────────────────────────────────────╯
+ [➤] │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

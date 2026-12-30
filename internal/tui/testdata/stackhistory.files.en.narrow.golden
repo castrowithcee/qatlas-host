@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⌕ Search  ∓ Diff  ≣ Menu       ↯ Actions  ? Help 
-  ◎  │ ↻ Reload  ✕ Quit  ⇤ Back                         
-  ▣  │╭────────────────────────────────────────────────╮
-  ◈  ││     ⚠ The list is not complete.                │
-  ◷  ││     More files changed than are listed.        │
-  ▦  │╰────────────────────────────────────────────────╯
-  ◌  │  Files of commit 111111111111: Add the demo stack
- [▤] │                                                  
+  ⊞  │ ⌕ Search  ∓ Diff  ≣ Menu       ↯ Actions  ? Help 
+  ▭  │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ⌔  │╭────────────────────────────────────────────────╮
+  ▬  ││     ⚠ The list is not complete.                │
+  ▟  ││     More files changed than are listed.        │
+  ⬘  │╰────────────────────────────────────────────────╯
+  ◍  │  Files of commit 111111111111: Add the demo stack
+ [➤] │                                                  
      │  FILE                     KIND                   
      │  ────────────────────────────────                
      │> demo-stack/compose.yaml  new                    
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

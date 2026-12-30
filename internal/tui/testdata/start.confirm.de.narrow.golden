@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
-  ╔═ start ══════════════════════════════════════ × ═╗─ 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
+  ╔═ Start ══════════════════════════════════════ × ═╗─ 
   ║ ⚠ mail-relay starten (start)?                    ║… 
   ║                                                  ║… 
   ║ Startet die Container des Stacks, hebt die       ║… 

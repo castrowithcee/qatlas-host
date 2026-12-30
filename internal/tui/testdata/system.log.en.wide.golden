@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⬕ Save log  ⊜ Service  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back         ↯ Actions  ? Help 
-  ▾ ◎ Host                │  Service: host                                                                              
+  ▸ ⊞ Overview            │ ⬕ Save log  ⊜ Service  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back         ↯ Actions  ? Help 
+  ▾ ▭ Host                │  Service: host                                                                              
         Users             │  Chain of hashes intact: 2 days with 42 entries checked.                                    
         Groups            │                                                                                             
         Folders           │  TIME                 USER  ACTION          RESULT              CHANGE                      
@@ -12,12 +12,12 @@
         Control stations  │                                                                                             
         Services          │                                                                                             
         Profiles          │                                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

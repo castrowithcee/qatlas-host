@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Schließen                  ↯ Aktionen  ? Hilfe 
-  ◎  │  pin beendet: 2 ok, 1 fehlgeschlagen             
-  ▣  │                                                  
-  ◈  │  demo-stack  ok                                  
-  ◷  │    gepinnt                                       
-  ▦  │                                                  
-  ◌  │  mail-relay  fehlgeschlagen                      
- [▤] │    der Dienst hat die Anfrage abgelehnt: the     
+  ⊞  │ ⊗ Schließen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  Pin beendet: 2 ok, 1 fehlgeschlagen             
+  ⌔  │                                                  
+  ▬  │  demo-stack  ok                                  
+  ▟  │    gepinnt                                       
+  ⬘  │                                                  
+  ◍  │  mail-relay  fehlgeschlagen                      
+ [➤] │    der Dienst hat die Anfrage abgelehnt: the     
      │    stack has local changes                       
      │                                                  
      │  wiki  ok                                        
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

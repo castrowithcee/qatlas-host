@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › SSH                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Portwechsel bestätigen  Zone  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
-  ◎  │ ✕ Beenden                                                                
->[▣] │╭───────────────────────────────────────────────────────────────────────╮▐
-  ◈  ││   ▾ ⚠ Der Wechsel von SSH auf Port 40222 wartet auf deine             │▐
-  ◷  ││       Bestätigung.                                                    │▐
-  ▦  ││     Frist: noch 7 Min..                                               │▐
-  ◌  ││     Öffne eine neue SSH-Anmeldung über Port 40222, starte dort Qatlas │▐
-  ▤  ││     Host und bestätige auf dieser Seite. Nur eine Anmeldung über den  │▐
+  ⊞  │ + Portwechsel bestätigen  ⇥ Zone  ≣ Menü             ↯ Aktionen  ? Hilfe 
+  ▭  │ ↻ Neu laden  ✕ Beenden                                                   
+>[⌔] │╭───────────────────────────────────────────────────────────────────────╮▐
+  ▬  ││   ▾ ⚠ Der Wechsel von SSH auf Port 40222 wartet auf deine             │▐
+  ▟  ││       Bestätigung.                                                    │▐
+  ⬘  ││     Frist: noch 7 Min..                                               │▐
+  ◍  ││     Öffne eine neue SSH-Anmeldung über Port 40222, starte dort Qatlas │▐
+  ➤  ││     Host und bestätige auf dieser Seite. Nur eine Anmeldung über den  │▐
      ││     neuen Port kann bestätigen. Ohne sie nimmt der Host die Änderung  │▐
      ││     von selbst zurück, und SSH behält den alten Port.                 │▐
      ││     Kommt diese Anmeldung nicht durch, sperrt womöglich eine Firewall │▐
@@ -16,7 +16,7 @@
      ││     dort selbst frei.       │   wird um 10-30 15:07 zurückgenommen,   │▐
      ││     [ Portwechsel bestätigen│   wenn du sie nicht in einer neuen SSH- │▕
 ─────│╰─────────────────────────────│   Anmeldung bestätigst (nicht in tmux   │▕
-  ⚙  │╭─ SSH ───────────────────────│   oder screen). Öffne die Übersicht im  │▕
+  ✲  │╭─ SSH ───────────────────────│   oder screen). Öffne die Übersicht im  │▕
      ││ Anmeldung mit Passwort: no  │   Menü (m), um sie zu sehen.            │▕
   »  ││ Anmeldung mit getippter Antw│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
      ││ Anmeldung als root: no      ╰─────────────────────────────────────────╯▕

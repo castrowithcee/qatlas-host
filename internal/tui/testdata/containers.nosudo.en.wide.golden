@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ▯ Log  ► Start  + Adopt  Details  ⌕ Search  ▮ Stop  ⇄ Restart             ↯ Actions  ? Help 
-  ▸ ◎ Host                │ Adopt several  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
-  ▸ ▣ Security            │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
-  ▸ ◈ Backups             │║       NAME               STATE       IMAGE         UPTIME  RESTARTS  BY QATLAS HOST, 7 D  ║
-  ▸ ◷ Monitoring          │║       ──────────────────────────────────────────────────────────────────────────────────  ║
-  ▸ ▦ Software            │║   ▾ ■ foreign project legacy-blog (2)                                                     ║
-  ▸ ◌ Network             │║ >     legacy-blog-db-1   stopped     example.inv…  -       0         -                    ║
-  ▾ ▤ Deployment          │║       legacy-blog-web-1  ok          example.inv…  5d1h    0         -                    ║
+  ▸ ⊞ Overview            │ ▯ Log  ► Start  + Adopt  Details  ⌕ Search  ▮ Stop  ⇄ Restart             ↯ Actions  ? Help 
+  ▸ ▭ Host                │ Adopt several  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
+  ▸ ⌔ Security            │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
+  ▸ ▬ Backups             │║       NAME               STATE       IMAGE         UPTIME  RESTARTS  BY QATLAS HOST, 7 D  ║
+  ▸ ▟ Monitoring          │║       ──────────────────────────────────────────────────────────────────────────────────  ║
+  ▸ ⬘ Software            │║   ▾ ■ foreign project legacy-blog (2)                                                     ║
+  ▸ ◍ Network             │║ >     legacy-blog-db-1   stopped     example.inv…  -       0         -                    ║
+  ▾ ➤ Deployment          │║       legacy-blog-web-1  ok          example.inv…  5d1h    0         -                    ║
         Stacks            │║   ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                  ║
         Changes           │║       wiki-app-1         restarting  example.inv…  -       14        -                    ║
         Runs              │║   ▾ ■ own stack demo-stack (2)                                                            ║
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

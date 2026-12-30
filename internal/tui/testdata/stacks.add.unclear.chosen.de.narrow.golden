@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⟜ Mit Remote                 ↯ Aktionen  ? Hilfe 
-  ◎  │ Dateien wählen  ⊗ Abbrechen  ✓ Ja, ausführen     
-  ▣  │  ⚠ In /srv/files-example ein Git-Repository     ▐
-  ◈  │    anlegen und übernehmen?                      ▐
-  ◷  │                                                 ▐
-  ▦  │  Ja prüft den Ordner noch einmal und nimmt die  ▐
-  ◌  │  unten aufgeführten Änderungen nur vor, wenn    ▐
- [▤] │  seine Liste unverändert ist. Container dieser  ▕
+  ⊞  │ ⟜ Mit Remote                 ↯ Aktionen  ? Hilfe 
+  ▭  │ ☐ Dateien wählen  ⊗ Abbrechen  ✓ Ja, ausführen   
+  ⌔  │  ⚠ In /srv/files-example ein Git-Repository     ▐
+  ▬  │    anlegen und übernehmen?                      ▐
+  ▟  │                                                 ▐
+  ⬘  │  Ja prüft den Ordner noch einmal und nimmt die  ▐
+  ◍  │  unten aufgeführten Änderungen nur vor, wenn    ▐
+ [➤] │  seine Liste unverändert ist. Container dieser  ▕
      │  Stacks laufen bereits, ein Deploy würde daher  ▕
      │  doppelte Container erzeugen und deren Ports    ▕
      │  doppelt belegen. Qatlas Host warnt nur.        ▕
@@ -16,7 +16,7 @@
      │    Fall: files (Dateien ohne Repository: ein    ▕
      │    erster Commit nimmt die aufgeführten Dateien)▕
 ─────│    Eigentümer: root, Gruppe: root, Modus: 0755  ▕
-  ⚙  │    der Dienst kann ihn schreiben: nein          ▕
+  ✲  │    der Dienst kann ihn schreiben: nein          ▕
      │    Rechte werden gesetzt: ja                    ▕
   »  │                                                 ▕
      │  Dateien des ersten Commits (3)                 ▕

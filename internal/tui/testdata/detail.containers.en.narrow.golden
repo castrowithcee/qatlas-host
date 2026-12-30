@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update  Back to before update                 ↯ Actions  ? Help 
-  ◎  │ ⌫ Clear settings  ⌕ Check registries  ✎ Update rules  ▬ Backup           
-  ▣  │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  Open or close  
-  ◈  │ ⬚ Checks  ◿ Files  ◙ Grant  ⬚ Move check  ⇪ Export  Collapse all         
-  ◷  │ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                             
-  ▦  │  demo-stack                                                             ▐
-  ◌  │                                                                         ▐
- [▤] │  mode      automatic                                                    ▐
+  ⊞  │ ▯ Log  ✦ Update  ↶ Back to before update               ↯ Actions  ? Help 
+  ▭  │ ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup           
+  ⌔  │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  Open or close  
+  ▬  │ ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export  ⌃ Collapse all       
+  ▟  │ ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                           
+  ⬘  │  demo-stack                                                             ▐
+  ◍  │                                                                         ▐
+ [➤] │  mode      automatic                                                    ▐
      │  state     deployed                                                     ▕
      │  findings  1 warning                                                    ▕
      │                                                                         ▕
@@ -16,7 +16,7 @@
      ││   1.4.2 -> 1.5.0  update available                                    │▕
      │╰───────────────────────────────────────────────────────────────────────╯▕
 ─────│╭─ Containers ──────────────────────────────────────────────────────────╮▕
-  ⚙  ││ demo-stack-app-1  ok                                                  │▕
+  ✲  ││ demo-stack-app-1  ok                                                  │▕
      ││   example.invalid/app:1.4.2  3h2m                                     │▕
   »  ││   no health check                                                     │▕
      ││ demo-stack-db-1  unhealthy                                            │▕

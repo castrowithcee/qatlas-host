@@ -1,7 +1,7 @@
 [90m◆ Qatlas Host  v1.2.3                                                                                                   [m
 [90m──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────[m
-[90m  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help [m
-[90m  ▾ ◎ Host                │  root / etc                                                                                 [m
+[90m  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help [m
+[90m  ▾ ▭ Host                │  root / etc                                                                                 [m
 [90m        Users             │╭───────────────────────────────────────────────────────────────────────────────────────────╮[m
 [90m        Groups            ││ ⌕ hosts                                                                                   │[m
 [90m        Folders           │╰───────────────────────────────────────────────────────────────────────────────────────────╯[m
@@ -12,12 +12,12 @@
 [90m        Control stations  │                                                                                             [m
 [90m        Services          │                                                                                             [m
 [90m        Profiles          │                                                                                             [m
-[90m  ▸ ▣ Security            │                                                                                             [m
-[90m  ▸ ◈ Backups             │ [m[34m╭─[m[1m Change the host [m[34m────────────────────────────────────────[m[90m × [m[34m─╮[m[90m                            [m
-[90m  ▸ ◷ Monitoring          │ [m[34m│[m [1;33m⚠[m [1mWrite the edited file /etc/hosts back in place.[m            [34m│[m[90m                            [m
-[90m  ▸ ▦ Software            │ [m[34m│[m                                                              [34m│[m[90m                            [m
-[90m  ▸ ◌ Network             │ [m[34m│[m [1;33mThis is a system path: a wrong file here can stop services[m   [34m│[m[90m                            [m
-[90m  ▸ ▤ Deployment          │ [m[34m│[m [1;33mor keep the host from starting. Runs with sudo, goes into[m    [34m│[m[90m                            [m
+[90m  ▸ ⌔ Security            │                                                                                             [m
+[90m  ▸ ▬ Backups             │ [m[34m╭─[m[1m Change the host [m[34m────────────────────────────────────────[m[90m × [m[34m─╮[m[90m                            [m
+[90m  ▸ ▟ Monitoring          │ [m[34m│[m [1;33m⚠[m [1mWrite the edited file /etc/hosts back in place.[m            [34m│[m[90m                            [m
+[90m  ▸ ⬘ Software            │ [m[34m│[m                                                              [34m│[m[90m                            [m
+[90m  ▸ ◍ Network             │ [m[34m│[m [1;33mThis is a system path: a wrong file here can stop services[m   [34m│[m[90m                            [m
+[90m  ▸ ➤ Deployment          │ [m[34m│[m [1;33mor keep the host from starting. Runs with sudo, goes into[m    [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m [1;33mthe journal and can be undone.[m                               [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m [90m$ [m[90m[builtin] file-write /etc/hosts < <content>[m                [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m                                                              [34m│[m[90m                            [m
@@ -34,7 +34,7 @@
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m
 [90m──────────────────────────│                                                                                             [m
-[90m    ⚙ Settings            │                                                                                             [m
+[90m    ✲ Settings            │                                                                                             [m
 [90m  « Collapse              │                                                                                             [m
 [90m──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────[m
 [90m                                                                                                     ⠋ Run web-shop 0:42[m

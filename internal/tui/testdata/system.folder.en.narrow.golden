@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✎ Change  ☻ Access list  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
- [◎] │ ⇤ Back                                                                   
-  ▣  │╭─ /srv/media ───────────────────────────────────────────────────────────╮
-  ◈  ││ Type: folder                                                           │
-  ◷  ││ Owner cleo may: read and write                                         │
-  ▦  ││ Group media may: read                                                  │
-  ◌  ││ Everyone else may: nothing                                             │
-  ▤  ││ Mode: 0750                                                             │
+  ⊞  │ ✎ Change  ☻ Access list  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+ [▭] │ ⇤ Back                                                                   
+  ⌔  │╭─ /srv/media ───────────────────────────────────────────────────────────╮
+  ▬  ││ Type: folder                                                           │
+  ▟  ││ Owner cleo may: read and write                                         │
+  ⬘  ││ Group media may: read                                                  │
+  ◍  ││ Everyone else may: nothing                                             │
+  ➤  ││ Mode: 0750                                                             │
      │╰────────────────────────────────────────────────────────────────────────╯
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

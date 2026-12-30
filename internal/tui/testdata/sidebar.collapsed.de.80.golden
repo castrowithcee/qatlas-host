@@ -1,7 +1,7 @@
 ◆ Qatlas Host   Host › Gruppen                                                  
 ────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│en  ⇤ Zurück                     ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host               ▐│D    MITGLIEDER                                      
+  ▸ ⊞ Übersicht          ▐│en  ⇤ Zurück                     ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host               ▐│D    MITGLIEDER                                      
         Benutzer         ▐│───────────────                                      
 >      [Gruppen]         ▐│                                                     
         Ordner           ▐│00   ada                                             
@@ -12,13 +12,13 @@
         Leitstellen      ▐│8)                                                   
         Dienste          ▐│     root                                            
         Profile          ▐│     daemon                                          
-  ▸ ▣ Sicherheit         ▐│                                                     
-  ▸ ◈ Backups            ▐│     ada,ben                                         
-  ▸ ◷ Überwachung        ▐│0                                                    
-  ▸ ▦ Software           ▐│8    ada                                             
-  ▸ ◌ Netzwerk           ▕│9    ada                                             
+  ▸ ⌔ Sicherheit         ▐│                                                     
+  ▸ ▬ Backups            ▐│     ada,ben                                         
+  ▸ ▟ Überwachung        ▐│0                                                    
+  ▸ ⬘ Software           ▐│8    ada                                             
+  ▸ ◍ Netzwerk           ▕│9    ada                                             
 ──────────────────────────│534  nobody                                          
-    ⚙ Einstellungen       │                                                     
+    ✲ Einstellungen       │                                                     
   « Einklappen            │                                                     
 ────────────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

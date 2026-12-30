@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ✎ Address  Zone  ≣ Menu  ↻ Reload  ✕ Quit                                 ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────── running ─╮
-  ▸ ▣ Security           ▐││ Hooks: 1                                                                                  │
-  ▸ ◈ Backups            ▐││ The address is not local and the receiver speaks plain HTTP: a reverse proxy should       │
-  ▸ ◷ Monitoring         ▐││ provide HTTPS.                                                                            │
-  ▸ ▦ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│ Address                                                                                     
+  ▸ ⊞ Overview           ▐│ ✎ Address  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit                               ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────── running ─╮
+  ▸ ⌔ Security           ▐││ Hooks: 1                                                                                  │
+  ▸ ▬ Backups            ▐││ The address is not local and the receiver speaks plain HTTP: a reverse proxy should       │
+  ▸ ▟ Monitoring         ▐││ provide HTTPS.                                                                            │
+  ▸ ⬘ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◍ Network            ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│ Address                                                                                     
         Stacks           ▐│ 0.0.0.0:8480                                                                                
         Changes          ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
         Runs             ▐│                                                                                             
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
 >      [Webhooks]        ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

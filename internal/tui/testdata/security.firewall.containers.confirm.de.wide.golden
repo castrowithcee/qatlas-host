@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Sicherheit          ││ Firewall: ufw                                                                            │ 
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Sicherheit          ││ Firewall: ufw                                                                            │ 
         Bewertung         ││ Wer sie führt: Qatlas Host kann sie führen                                               │ 
         SSH               ││ Regeln: gelesen                                                                          │ 
         Firewall          ││ Docker nutzt: iptables                                                                   │ 
@@ -10,11 +10,11 @@
           Gesperrte Adre… │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
         Auffälligkeiten   │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗n ufw vorbei, darum schützt 
         Ersteinrichtung   │ ║ ⚠ ufw auch für die Ports von Containern entscheiden lassen?  ║ainer jetzt                 
-  ▸ ◈ Backups             │ ║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║" geöffnet, damit nichts    
-  ▸ ◷ Überwachung         │ ║   mit dem Grund "published by Docker" geöffnet, und Qatlas   ║indungen nur zu einem Port  
-  ▸ ▦ Software            │ ║   Host schreibt Regeln für die Kette DOCKER-USER in die      ║ainer später                
-  ▸ ◌ Netzwerk            │ ║   Dateien von ufw und lädt ufw neu. Ports, die Container     ║achst du das wieder         
-  ▸ ▤ Deployment          │ ║   später veröffentlichen, bleiben zu, bis du sie öffnest.    ║                            
+  ▸ ▬ Backups             │ ║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║" geöffnet, damit nichts    
+  ▸ ▟ Überwachung         │ ║   mit dem Grund "published by Docker" geöffnet, und Qatlas   ║indungen nur zu einem Port  
+  ▸ ⬘ Software            │ ║   Host schreibt Regeln für die Kette DOCKER-USER in die      ║ainer später                
+  ▸ ◍ Netzwerk            │ ║   Dateien von ufw und lädt ufw neu. Ports, die Container     ║achst du das wieder         
+  ▸ ➤ Deployment          │ ║   später veröffentlichen, bleiben zu, bis du sie öffnest.    ║                            
                           │╭║                                                              ║────────────────────── 2 ─╮ 
                           ││║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                          │ 
                           ││║ machen.                                                      ║                          │ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

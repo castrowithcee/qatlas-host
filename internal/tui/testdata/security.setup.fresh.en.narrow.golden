@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Security › First setup          
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Create administrator           ↯ Actions  ? Help 
-  ◎  │ ▯ Setup file  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back   
- [▣] │╭─ First setup ─────────────────────────────────╮ 
-  ◈  ││ Administrator with SSH key: open              │ 
-  ◷  ││ Login with the key tested: open               │ 
-  ▦  ││ SSH: keys only, no login as root: open        │ 
-  ◌  ││ Password of root locked: open                 │ 
-  ▤  ││ SSH port (optional): 22                       │ 
+  ⊞  │ Create administrator           ↯ Actions  ? Help 
+  ▭  │ ▯ Setup file  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back   
+ [⌔] │╭─ First setup ─────────────────────────────────╮ 
+  ▬  ││ Administrator with SSH key: open              │ 
+  ▟  ││ Login with the key tested: open               │ 
+  ⬘  ││ SSH: keys only, no login as root: open        │ 
+  ◍  ││ Password of root locked: open                 │ 
+  ➤  ││ SSH port (optional): 22                       │ 
      │╰───────────────────────────────────────────────╯ 
      │                                                  
      │  Next step                                       
@@ -24,7 +24,7 @@
      │  checks it, shows what it does and runs all of   
      │  it after one confirmation, as far as this login 
 ─────│  can.                                            
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

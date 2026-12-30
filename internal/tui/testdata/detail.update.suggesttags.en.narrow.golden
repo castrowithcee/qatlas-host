@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Add  ✎ Edit  ⌫ Remove  ⇤ Done                        ↯ Actions  ? Help 
-  ◎  │  Tag filters                                                             
-  ▣  │  Only tags that match the pattern are offered as updates of the variable.
-  ◈  │                                                                          
-  ◷  │  VARIABLE     PATTERN                                                    
-  ▦  │  ───────────────────────────────────────────────────                     
-  ◌  │> APP_VERSION  ^[0-9]+\.[0-9]+\.[0-9]+$  (suggestion)                     
- [▤] │                                                                          
+  ⊞  │ + Add  ✎ Edit  ⌫ Remove  ⇤ Done                        ↯ Actions  ? Help 
+  ▭  │  Tag filters                                                             
+  ⌔  │  Only tags that match the pattern are offered as updates of the variable.
+  ▬  │                                                                          
+  ▟  │  VARIABLE     PATTERN                                                    
+  ⬘  │  ───────────────────────────────────────────────────                     
+  ◍  │> APP_VERSION  ^[0-9]+\.[0-9]+\.[0-9]+$  (suggestion)                     
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │  Allows tags like 1.4.2: three numbers and nothing else. e takes it over 
      │  as an entry. It counts only once the form is saved.                     

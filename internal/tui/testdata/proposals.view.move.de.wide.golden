@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Umzug in eine Quelle                                                                p-0015 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  von          ana (1001)                                                                    
-  ▸ ◷ Überwachung         │  eingereicht  10-30 15:00                                                                   
-  ▸ ▦ Software            │  läuft ab     11-13 15:00                                                                   
-  ▸ ◌ Netzwerk            │  Zustand      offen                                                                         
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Umzug in eine Quelle                                                                p-0015 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  von          ana (1001)                                                                    
+  ▸ ▟ Überwachung         │  eingereicht  10-30 15:00                                                                   
+  ▸ ⬘ Software            │  läuft ab     11-13 15:00                                                                   
+  ▸ ◍ Netzwerk            │  Zustand      offen                                                                         
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │  Vorgeschlagen                                                                              
         Änderungen        │    Stack: web                                                                               
         Läufe             │    Ordner: /srv/example/web                                                                 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

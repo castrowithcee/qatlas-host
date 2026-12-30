@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
-  ◎  │  Port schließen                                                          
- [▣] │                                                                          
-  ◈  │Das löscht die ufw-Regel, die jedem den Zugriff auf den Port erlaubt. Der 
-  ◷  │Port des SSH-Servers wird nie geschlossen.                                
-  ▦  │                                                                          
-  ◌  │Port zum Schließen                                                        
-  ▤  │ 8443/tcp: web server of the demo shop                                 ▾  
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+  ▭  │  Port schließen                                                          
+ [⌔] │                                                                          
+  ▬  │Das löscht die ufw-Regel, die jedem den Zugriff auf den Port erlaubt. Der 
+  ▟  │Port des SSH-Servers wird nie geschlossen.                                
+  ⬘  │                                                                          
+  ◍  │Port zum Schließen                                                        
+  ➤  │ 8443/tcp: web server of the demo shop                                 ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Ports, die die Firewall durchlässt, mit ihrem Grund.                      
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                             [ Verwerfen ]  [ Speichern ] 

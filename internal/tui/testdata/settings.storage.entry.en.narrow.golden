@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Details  ↻ Reload  ⌕ Search    ↯ Actions  ? Help 
-  ◎  │ ✧ Clean up  ⇤ Close                              
-  ▣  │Settings                                        × 
+  ⊞  │ Details  ↻ Reload  ⌕ Search    ↯ Actions  ? Help 
+  ▭  │ ⌦ Clean up  ⇤ Close                              
+  ⌔  │Settings                                        × 
   ╔═ Stored data ════════════════════════════════ × ═╗╮ 
   ║ What this store holds and how long it keeps it.  ║│ 
   ║                                                  ║╯ 
@@ -16,7 +16,7 @@
   ║                                                  ║  
   ║                          > Close <  [ Clean up ] ║  
 ──╚══════════════════════════════════════════════════╝… 
-  ⚙  │      Stack handovers             10 B  own rule  
+  ✲  │      Stack handovers             10 B  own rule  
      │                                                  
   »  │                                                  
      │                                                  

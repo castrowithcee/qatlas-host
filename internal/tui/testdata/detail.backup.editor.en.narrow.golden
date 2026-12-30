@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Add  ✎ Edit  ⌫ Remove  ▴ Move up  ⇅ Move down        ↯ Actions  ? Help 
-  ◎  │ ⇤ Done                                                                   
-  ▣  │  Backup command                                                          
-  ◈  │  The program and its arguments, in order. K and J move the entry.        
-  ◷  │                                                                          
-  ▦  │  ARGUMENT                                                                
-  ◌  │  ────────                                                                
- [▤] │> pg_dump                                                                 
+  ⊞  │ + Add  ✎ Edit  ⌫ Remove  ⇡ Move up  ⇣ Move down        ↯ Actions  ? Help 
+  ▭  │ ⇤ Done                                                                   
+  ⌔  │  Backup command                                                          
+  ▬  │  The program and its arguments, in order. K and J move the entry.        
+  ▟  │                                                                          
+  ⬘  │  ARGUMENT                                                                
+  ◍  │  ────────                                                                
+ [➤] │> pg_dump                                                                 
      │  --clean                                                                 
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

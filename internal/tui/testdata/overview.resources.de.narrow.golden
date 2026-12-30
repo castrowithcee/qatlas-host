@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Übersicht › Übersicht           
 ─────┬──────────────────────────────────────────────────
- [◉] │ Öffnen  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
-  ◎  │ ✕ Beenden  ⇤ Zurück                              
-  ▣  │  Host ───────────────────────────────────────────
-  ◈  │> Host-Dienst    erreichbar                       
-  ◷  │  Hinweise                                        
-  ▦  │  kritisch       ⚠ Plattenplatz /srv bei 96.5 %   
-  ◌  │                 (Grenze 95 %), seit 03-04 09:30  
-  ▤  │  Überwachung ────────────────────────────────────
+ [⊞] │ Öffnen  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                              
+  ⌔  │  Host ───────────────────────────────────────────
+  ▬  │> Host-Dienst    erreichbar                       
+  ▟  │  Hinweise                                        
+  ⬘  │  kritisch       ⚠ Plattenplatz /srv bei 96.5 %   
+  ◍  │                 (Grenze 95 %), seit 03-04 09:30  
+  ➤  │  Überwachung ────────────────────────────────────
      │╭─ CPU ─────────────────╮ ╭─ Last ───────────────╮
      ││         42 %          │ │         1.00         │
      ││                       │ │       4 Kerne        │
@@ -32,7 +32,7 @@
      │╰───────────────────────╯ ╰──────────────────────╯
      │╭─ Vorschläge ───────────────────────────────────╮
 ─────││                       0                        │
-  ⚙  │╰────────────────────────────────────────────────╯
+  ✲  │╰────────────────────────────────────────────────╯
      │  Hinweise                                        
   »  │  photo-album    Rollback                         
      │                                                  

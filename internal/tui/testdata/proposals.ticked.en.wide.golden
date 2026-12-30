@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ ✓ Approve  ⊘ Reject  ▿ Filter  Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ↯ Actions  ? Help 
+  ▾ ⊞ Overview            │ ✓ Approve  ⊘ Reject  ▿ Filter  Details  ⌕ Search  Tick  ≣ Menu  ↻ Reload  ↯ Actions  ? Help 
         Overview          │ ✕ Quit  ⇤ Back                                                                              
        [Proposals (4)]    │  3 selected · open a proposal to see its full effect                                        
-  ▸ ◎ Host                │      AREA                         KIND            FROM  REASON        EXPIRES      STATE    
-  ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │  [x] Deployment (rootless:alice)  maintenance w…  ana   -             11-12 12:00  open     
-  ▸ ◷ Monitoring          │  [x] Host                         host change     ada   -             11-13 09:00  open     
-  ▸ ▦ Software            │> [x] Deployment (system)          maintenance w…  ana   -             11-13 12:00  open     
-  ▸ ◌ Network             │  [ ] Host                         host change     ben   Cleo needs …  11-13 16:00  open     
-  ▸ ▤ Deployment          │  [ ] Host                         host change     ada   -             11-12 12:00  applied  
+  ▸ ▭ Host                │      AREA                         KIND            FROM  REASON        EXPIRES      STATE    
+  ▸ ⌔ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups             │  [x] Deployment (rootless:alice)  maintenance w…  ana   -             11-12 12:00  open     
+  ▸ ▟ Monitoring          │  [x] Host                         host change     ada   -             11-13 09:00  open     
+  ▸ ⬘ Software            │> [x] Deployment (system)          maintenance w…  ana   -             11-13 12:00  open     
+  ▸ ◍ Network             │  [ ] Host                         host change     ben   Cleo needs …  11-13 16:00  open     
+  ▸ ➤ Deployment          │  [ ] Host                         host change     ada   -             11-12 12:00  applied  
                           │  [ ] Host                         host change     ben   -             11-11 08:00  rejected 
                           │                                                                                             
                           │                                                                                             
@@ -36,5 +36,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             

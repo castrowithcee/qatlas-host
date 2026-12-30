@@ -71,7 +71,7 @@ const (
 
 func stationPermsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyPermissions: "permissions", textKeyPermOn: "turn on", textKeyPermOff: "turn off",
+		textKeyPermissions: "Permissions", textKeyPermOn: "Turn on", textKeyPermOff: "Turn off",
 		textColPermGroup: "permission", textColPermUntil: "until",
 		textPermEmpty: "No permission.",
 		textPermTitle: "Permissions of the control station %s", textPermOn: "on", textPermOff: "off", textPermExpired: "expired",
@@ -124,7 +124,7 @@ func stationPermsEnglish() map[kittui.TextID]string {
 
 func stationPermsGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyPermissions: "Berechtigungen", textKeyPermOn: "einschalten", textKeyPermOff: "ausschalten",
+		textKeyPermissions: "Berechtigungen", textKeyPermOn: "Einschalten", textKeyPermOff: "Ausschalten",
 		textColPermGroup: "Berechtigung", textColPermUntil: "bis",
 		textPermEmpty: "Keine Berechtigung.",
 		textPermTitle: "Berechtigungen der Leitstelle %s", textPermOn: "an", textPermOff: "aus", textPermExpired: "abgelaufen",

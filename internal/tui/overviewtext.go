@@ -69,7 +69,7 @@ func overviewEnglish() map[kittui.TextID]string {
 		textUsageStale:       "The values are not current. %s",
 		textUsageNoSource:    "The load of the host cannot be read.",
 
-		textOvKeyOpen:           "open",
+		textOvKeyOpen:           "Open",
 		textOvRestore:           "A restore of this host is not finished",
 		textOvRestoreGo:         "continue",
 		textOvCardRunning:       "Running",
@@ -123,7 +123,7 @@ func overviewGerman() map[kittui.TextID]string {
 		textUsageStale:       "Die Werte sind nicht aktuell. %s",
 		textUsageNoSource:    "Die Auslastung des Hosts kann nicht gelesen werden.",
 
-		textOvKeyOpen:           "öffnen",
+		textOvKeyOpen:           "Öffnen",
 		textOvRestore:           "Wiederherstellung dieses Hosts ist nicht fertig",
 		textOvRestoreGo:         "weitermachen",
 		textOvCardRunning:       "Laufend",

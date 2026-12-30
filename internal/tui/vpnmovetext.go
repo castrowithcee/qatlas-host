@@ -45,9 +45,9 @@ const (
 )
 
 var vpnMoveTexts = map[kittui.TextID][2]string{
-	textKeyVPNMove:   {"move hub", "Zentrale umziehen"},
-	textKeyVPNImport: {"import hub package", "Umzugspaket einspielen"},
-	textKeyVPNDNS:    {"check DNS name", "DNS-Namen prüfen"},
+	textKeyVPNMove:   {"Move hub", "Zentrale umziehen"},
+	textKeyVPNImport: {"Import hub package", "Umzugspaket einspielen"},
+	textKeyVPNDNS:    {"Check DNS name", "DNS-Namen prüfen"},
 	textVPNMove:      {"Moving the hub to another host", "Umzug der Zentrale auf einen anderen Host"},
 	textVPNMoveText: {
 		"The hub can move to another host without touching a single member or device, because they all find it by its DNS name. The steps:\n" +

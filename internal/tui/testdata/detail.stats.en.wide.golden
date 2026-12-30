@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ▯ Log  ⇩ Update  Back to before update  ⌫ Clear settings                  ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ⌕ Check registries  ▿ Period  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret             
-  ▸ ▣ Security            │ ⌫ Delete secret  Restore backup  Open or close  ⬚ Checks  ◿ Files  ◙ Grant  ⬚ Move check    
-  ▸ ◈ Backups             │ ⇪ Export  Collapse all  Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                        
-  ▸ ◷ Monitoring          ││     - fixes the upload limit                                                             │▕
-  ▸ ▦ Software            ││ > ▸ 1.4.3  2026-10-20                                                                    │▕
-  ▸ ◌ Network             ││   more at https://example.invalid/app/releases                                           │▕
-  ▾ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  ▸ ⊞ Overview            │ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⬚ Check registries  ▿ Period  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret             
+  ▸ ⌔ Security            │ ⌫ Delete secret  Restore backup  Open or close  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check    
+  ▸ ▬ Backups             │ ⇪ Export  ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                    
+  ▸ ▟ Monitoring          ││     - fixes the upload limit                                                             │▕
+  ▸ ⬘ Software            ││ > ▸ 1.4.3  2026-10-20                                                                    │▕
+  ▸ ◍ Network             ││   more at https://example.invalid/app/releases                                           │▕
+  ▾ ➤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
         Stacks            │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▕
          [Overview]       ││ API_SIGNING_KEY                                                                          │▕
           Update rules    ││ DB_PASSWORD                                                                              │▕
@@ -44,7 +44,7 @@
                           ││   CPU        peak 130%, usually at most 40%, no limit                                    │▕
                           ││   Processes  peak 30, usually at most 22, limit 100, 30% used                            │▕
 ──────────────────────────││                                                                                          │▕
-    ⚙ Settings            ││ demo-stack-db-1                                                                          │▕
+    ✲ Settings            ││ demo-stack-db-1                                                                          │▕
   « Collapse              ││   Memory     peak 300.0 MiB, usually at most 250.0 MiB, limit 512.0 MiB, 59% used        │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

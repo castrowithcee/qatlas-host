@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
-  ◎  │  stack hold                                                       p-0021 
-  ▣  │                                                                          
-  ◈  │  from       ana (1001)                                                   
-  ◷  │  submitted  10-30 14:00                                                  
-  ▦  │  expires    11-13 14:00                                                  
-  ◌  │  state      open                                                         
- [▤] │                                                                          
+  ⊞  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
+  ▭  │  stack hold                                                       p-0021 
+  ⌔  │                                                                          
+  ▬  │  from       ana (1001)                                                   
+  ▟  │  submitted  10-30 14:00                                                  
+  ⬘  │  expires    11-13 14:00                                                  
+  ◍  │  state      open                                                         
+ [➤] │                                                                          
      │  Proposed                                                                
      │    stack: demo                                                           
      │    action: resume                                                        
@@ -18,7 +18,7 @@
      │    automatic repair are cleared. Nothing is started. The failed commit   
      │    stays marked.                                                         
 ─────│    The pause was set because: rollback of demo failed (run               
-  ⚙  │    20261029T031000Z-0000000a)                                            
+  ✲  │    20261029T031000Z-0000000a)                                            
      │                                                                          
   »  │                                                                          
      │                                                                          

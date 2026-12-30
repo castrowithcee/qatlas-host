@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⊞ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
         Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
         Or║ │ ⌕ Suchen…                                                                                    │ ║          
@@ -12,12 +12,12 @@
         Le║   Zeitplan         │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                       ▕║          
         Di║   Host-Kanäle      │                                                                            ▕║          
         Pr║   Speicher         │  Minuten behalten                                 7d                       ▕║          
-  ▸ ▣ Sich║   Bereiche         │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte             ▕║          
-  ▸ ◈ Back║                    │                                                                            ▕║          
-  ▸ ◷ Über║                    │  Stunden behalten                               > 365d_                    ▕║          
-  ▸ ▦ Soft║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten            ▕║          
-  ▸ ◌ Netz║                    │                                                                            ▐║          
-  ▸ ▤ Depl║                    │  Container-Metriken behalten                      the settings file        ▐║          
+  ▸ ⌔ Sich║   Bereiche         │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte             ▕║          
+  ▸ ▬ Back║                    │                                                                            ▕║          
+  ▸ ▟ Über║                    │  Stunden behalten                               > 365d_                    ▕║          
+  ▸ ⬘ Soft║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten            ▕║          
+  ▸ ◍ Netz║                    │                                                                            ▐║          
+  ▸ ➤ Depl║                    │  Container-Metriken behalten                      the settings file        ▐║          
           ║                    │                                                   /var/lib/qhost/container ▐║          
           ║                    │                                                   -metrics.json of the     ▐║          
           ║                    │                                                   container metrics cannot ▐║          
@@ -34,7 +34,7 @@
           ║                                                                                                  ║         │
           ║ esc Schließen                                                                                    ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+    ✲ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

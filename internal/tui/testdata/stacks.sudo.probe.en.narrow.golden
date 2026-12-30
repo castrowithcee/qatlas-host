@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │  Address of the repository to clone              
-  ▣  │                                                  
-  ◈  │SSH URL                                           
-  ◷  │ ssh://git.example.test/ops/stacks.git_           
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │user@host:path or ssh://[user@]host[:port]/path   
- [▤] │                                                  
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  Address of the repository to clone              
+  ⌔  │                                                  
+  ▬  │SSH URL                                           
+  ▟  │ ssh://git.example.test/ops/stacks.git_           
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │user@host:path or ssh://[user@]host[:port]/path   
+ [➤] │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -32,7 +32,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                            [ Discard ]  [ Save ] 

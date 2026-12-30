@@ -226,7 +226,7 @@ func TestAListFollowsTheLanguage(t *testing.T) {
 	toGeneralField(t, m, uiprefs.FieldLanguage)
 	send(m, "pick:next")
 	drain(m, m.openSettings(sectionStorage))
-	contains(t, m, "aufräumen", "AUFBEWAHRUNG", "Usage history")
+	contains(t, m, "Aufräumen", "AUFBEWAHRUNG", "Usage history")
 }
 
 func TestAFailedReadOfAListShowsWhyAndReadsAgain(t *testing.T) {

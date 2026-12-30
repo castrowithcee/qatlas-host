@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │ Major-Sprung                                                                               ▕
-  ▸ ◌ Netzwerk            │ direct                                                                                   ▾ ▕
-  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▕
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Update-Regeln eines Stacks                                                                 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │ Major-Sprung                                                                               ▕
+  ▸ ◍ Netzwerk            │ direct                                                                                   ▾ ▕
+  ▾ ➤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▕
         Stacks            │ Beobachtung (Minuten)                                                                      ▕
           Übersicht       │ 15                                                                                         ▕
          [Update-Regeln]  │────────────────────────────────────────────────────────────────────────────────────────────▐
@@ -34,7 +34,7 @@
                           │ Übernahme-Quelle                                                                           ▐
                           │ mail-relay                                                                                 ▐
 ──────────────────────────│────────────────────────────────────────────────────────────────────────────────────────────▐
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

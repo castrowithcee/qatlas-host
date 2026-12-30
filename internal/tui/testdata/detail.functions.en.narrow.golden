@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update                ↯ Actions  ? Help 
-  ◎  │ Back to before update  ⌫ Clear settings          
-  ▣  │ ⌕ Check registries  ✎ Update rules  ▬ Backup     
-  ◈  │ ▯ Compose  + Set secret  ⌫ Delete secret         
-  ◷  │ Restore backup  Open or close  ⬚ Checks  ◿ Files 
-  ▦  │ ◙ Grant  ⬚ Move check  ⇪ Export  Collapse all    
-  ◌  │ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     
- [▤] ││ Update  works, automatic                      │▕
+  ⊞  │ ▯ Log  ✦ Update                ↯ Actions  ? Help 
+  ▭  │ ↶ Back to before update  ⌫ Clear settings        
+  ⌔  │ ⬚ Check registries  ✎ Update rules  ▬ Backup     
+  ▬  │ ▯ Compose  + Set secret  ⌫ Delete secret         
+  ▟  │ Restore backup  Open or close  ⊡ Checks  ▱ Files 
+  ⬘  │ + Grant  ⬚ Move check  ⇪ Export  ⌃ Collapse all  
+  ◍  │ ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back   
+ [➤] ││ Update  works, automatic                      │▕
      ││   the maintenance window updates APP_VERSION  │▕
      ││   by itself                                   │▕
      ││ Rollback with data  works                     │▕
@@ -20,7 +20,7 @@
      ││   the values of secrets.env (2 key(s)) are    │▕
      ││   redacted in logs and messages               │▕
 ─────││ secrets-env-not-ignored  warning              │▕
-  ⚙  ││   secrets.env is not listed in .gitignore     │▐
+  ✲  ││   secrets.env is not listed in .gitignore     │▐
      ││   To do: Add the line 'secrets.env' to the    │▐
   »  ││   .gitignore.                                 │▐
      │╰───────────────────────────────────────────────╯▐

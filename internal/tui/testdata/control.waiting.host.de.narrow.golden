@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⟫ Gruppe  ⊤ Weg  ≣ Menü      ↯ Aktionen  ? Hilfe 
-  ◎  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
-  ▣  │╭────────────────────────────────────────────────╮
-  ◈  ││   ▾ ⚠ Diese Leitstelle wartet auf die          │
-  ◷  ││       Zulassung.                               │
-  ▦  ││     Dieser Host kam mit der Liste einer        │
-  ◌  ││     anderen Leitstelle und hat diese noch      │
-  ▤  ││     nicht zugelassen. Der Zustand oben ist der │
- [⌖] ││     letzte, den die Liste nannte. Es           │
+  ⊞  │ ⟫ Gruppe  ⊤ Weg  ≣ Menü      ↯ Aktionen  ? Hilfe 
+  ▭  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
+  ⌔  │╭────────────────────────────────────────────────╮
+  ▬  ││   ▾ ⚠ Diese Leitstelle wartet auf die          │
+  ▟  ││       Zulassung.                               │
+  ⬘  ││     Dieser Host kam mit der Liste einer        │
+  ◍  ││     anderen Leitstelle und hat diese noch      │
+  ➤  ││     nicht zugelassen. Der Zustand oben ist der │
+ [⊜] ││     letzte, den die Liste nannte. Es           │
      ││     entscheidet nur der Host.                  │
      ││     Nächster Schritt: Ein Admin des Hosts      │
      ││     vergleicht den Schlüssel dieser Leitstelle │
@@ -26,7 +26,7 @@
      │╭─ Kopplung ────────────────────────────────────╮▐
      ││ Adresse                                 db.e… │▐
 ─────││ Port                                    2222  │▕
-  ⚙  ││ Über qrelay                             -     │▕
+  ✲  ││ Über qrelay                             -     │▕
      ││ Zuletzt genutzter Weg                   -     │▕
   »  ││ Typ des Host-Keys                       ssh-… │▕
      ││ Kennung dieser Leitstelle auf dem Host  offi… │▕

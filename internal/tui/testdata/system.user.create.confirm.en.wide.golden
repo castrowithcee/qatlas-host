@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
        [Users]            │      ───────────────────────────────────────────────────────────────────                    
         Groups            │  ▾ ■ Users (3)                                                                              
         Folders           │>     ada        1000   yes                       yes     unknown                            
@@ -12,12 +12,12 @@
         Control stations  │      daemon     1      no                        no      unknown                            
         Services          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
         Profiles          │ ║ ⚠ Create the user dora with an initial password that must be ║                            
-  ▸ ▣ Security            │ ║   changed at the first login.                                ║                            
-  ▸ ◈ Backups             │ ║                                                              ║                            
-  ▸ ◷ Monitoring          │ ║ Admin and Docker rights allow practically everything on this ║                            
-  ▸ ▦ Software            │ ║ host. Runs with sudo, goes into the journal and can be       ║                            
-  ▸ ◌ Network             │ ║ undone.                                                      ║                            
-  ▸ ▤ Deployment          │ ║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║                            
+  ▸ ⌔ Security            │ ║   changed at the first login.                                ║                            
+  ▸ ▬ Backups             │ ║                                                              ║                            
+  ▸ ▟ Monitoring          │ ║ Admin and Docker rights allow practically everything on this ║                            
+  ▸ ⬘ Software            │ ║ host. Runs with sudo, goes into the journal and can be       ║                            
+  ▸ ◍ Network             │ ║ undone.                                                      ║                            
+  ▸ ➤ Deployment          │ ║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║                            
                           │ ║   dora                                                       ║                            
                           │ ║ $ chpasswd < <password>                                      ║                            
                           │ ║ $ chage -d 0 dora                                            ║                            
@@ -34,7 +34,7 @@
                           ││ Further groups: -                                                                         │
                           ││ Access: administrator with access to Qatlas Host                                          │
 ──────────────────────────││ Login: unknown                                                                            │
-    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
+    ✲ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

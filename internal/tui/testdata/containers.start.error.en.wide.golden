@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Close                                                                   ↯ Actions  ? Help 
-  ▸ ◎ Host                │  start finished: 0 ok, 1 failed                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  demo-stack-app-1  failed                                                                   
-  ▸ ◷ Monitoring          │    a run of the stack is active: try again when it has finished                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ ⊗ Close                                                                   ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Start finished: 0 ok, 1 failed                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  demo-stack-app-1  failed                                                                   
+  ▸ ▟ Monitoring          │    a run of the stack is active: try again when it has finished                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                    ⠋ Run web-shop 0:42  ● Start demo-stack-app-1: failed

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
-  ◎  │  Fremdes Projekt übernehmen                                              
-  ▣  │                                                                          
-  ◈  │Übernehmen als                                                            
-  ◷  │ eigene Quelle                                                         ▾  
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │eigene Quelle. Kein Stack-Ordner dieser Engine kann es aufnehmen, weil es 
- [▤] │keinen gibt oder jeder selbst ein Stack im Wurzelordner ist: lege unter   
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+  ▭  │  Fremdes Projekt übernehmen                                              
+  ⌔  │                                                                          
+  ▬  │Übernehmen als                                                            
+  ▟  │ eigene Quelle                                                         ▾  
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │eigene Quelle. Kein Stack-Ordner dieser Engine kann es aufnehmen, weil es 
+ [➤] │keinen gibt oder jeder selbst ein Stack im Wurzelordner ist: lege unter   
      │Stacks > Stack-Ordner hinzufügen einen leeren an                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                             [ Verwerfen ]  [ Speichern ] 

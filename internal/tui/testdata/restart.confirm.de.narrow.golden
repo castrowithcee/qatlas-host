@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
-  ▣  │      ─────────────────────────────────────────── 
-  ╔═ restart ════════════════════════════════════ × ═╗… 
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
+  ⌔  │      ─────────────────────────────────────────── 
+  ╔═ Restart ════════════════════════════════════ × ═╗… 
   ║ ⚠ demo-stack neu starten (restart)?              ║… 
   ║                                                  ║… 
   ║ Startet die Container des Stacks neu und prüft   ║… 
@@ -12,7 +12,7 @@
   ║                                                  ║  
   ║                 > Abbrechen <  [ Ja, ausführen ] ║  
 ──╚══════════════════════════════════════════════════╝  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

@@ -1,7 +1,7 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ + Hinzufügen  ⌫ Entfernen  Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden         ↯ Aktionen  ? Hilfe 
-> ▾ ◎ Host               ▐│  Keine Zugangsdaten gespeichert, darum werden Registries und GitHub ohne Anmeldung          
+  ▸ ⊞ Übersicht          ▐│ + Hinzufügen  ⌫ Entfernen  ⇥ Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden       ↯ Aktionen  ? Hilfe 
+> ▾ ▭ Host               ▐│  Keine Zugangsdaten gespeichert, darum werden Registries und GitHub ohne Anmeldung          
         Benutzer         ▐│  abgefragt. n legt eine an.                                                                 
         Gruppen          ▐│                                                                                             
         Ordner           ▐│                                                                                             
@@ -12,13 +12,13 @@
         Leitstellen      ▐│                                                                                             
         Dienste          ▕│                                                                                             
         Profile          ▕│                                                                                             
-  ▸ ▣ Sicherheit         ▕│                                                                                             
-  ▸ ◈ Backups            ▕│                                                                                             
-  ▸ ◷ Überwachung        ▕│                                                                                             
-  ▸ ▦ Software           ▕│                                                                                             
-  ▸ ◌ Netzwerk           ▕│                                                                                             
+  ▸ ⌔ Sicherheit         ▕│                                                                                             
+  ▸ ▬ Backups            ▕│                                                                                             
+  ▸ ▟ Überwachung        ▕│                                                                                             
+  ▸ ⬘ Software           ▕│                                                                                             
+  ▸ ◍ Netzwerk           ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

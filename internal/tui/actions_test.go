@@ -240,7 +240,7 @@ func TestMultiSelectionRunsInListOrderAndContinuesAfterAFailure(t *testing.T) {
 		t.Fatalf("calls = %v", got)
 	}
 	screen = m.render()
-	for _, want := range []string{"pin finished: 2 ok, 1 failed", "demo-stack", "pinned", "mail-relay", "failed",
+	for _, want := range []string{"Pin finished: 2 ok, 1 failed", "demo-stack", "pinned", "mail-relay", "failed",
 		"the service refused the request: the stack has local changes", "pinned (it already was, nothing changed)"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("summary misses %q:\n%s", want, screen)
@@ -618,7 +618,7 @@ func TestStackActionEndsAtTheFirstFailure(t *testing.T) {
 		t.Fatalf("calls = %v", got)
 	}
 	screen := m.render()
-	for _, want := range []string{"stop finished: 1 ok, 1 failed", "the stack action failed: compose stop failed", "wiki", "not run"} {
+	for _, want := range []string{"Stop finished: 1 ok, 1 failed", "the stack action failed: compose stop failed", "wiki", "not run"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("summary misses %q:\n%s", want, screen)
 		}

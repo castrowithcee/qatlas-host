@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Schritt öffnen  ⌫ Fortschritt verwerfen  ≣ Menü      ↯ Aktionen  ? Hilfe 
-  ◎  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
-  ▣  │  Aus dem Stand 89abcdef des Ziels disk.                                  
- [◈] │                                                                          
-  ◷  │  SCHRITT                                     ZUSTAND        ERGEBNIS     
-  ▦  │  ─────────────────────────────────────────────────────────────────────── 
-  ◌  │   1  Backup-Ziel mit Schlüssel anbinden      ✓ erledigt                 ▐
-  ▤  │   2  Stand wählen                            ✓ erledigt                 ▐
+  ⊞  │ Schritt öffnen  ⌫ Fortschritt verwerfen  ≣ Menü      ↯ Aktionen  ? Hilfe 
+  ▭  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
+  ⌔  │  Aus dem Stand 89abcdef des Ziels disk.                                  
+ [▬] │                                                                          
+  ▟  │  SCHRITT                                     ZUSTAND        ERGEBNIS     
+  ⬘  │  ─────────────────────────────────────────────────────────────────────── 
+  ◍  │   1  Backup-Ziel mit Schlüssel anbinden      ✓ erledigt                 ▐
+  ➤  │   2  Stand wählen                            ✓ erledigt                 ▐
      │   3  Alten Server mit diesem vergleichen     ✓ erledigt                 ▐
      │   4  Alter Server ist aus                    ✓ erledigt                 ▐
      │   5  Paketquellen und Pakete                 ✓ erledigt     1 ansehen   ▐
@@ -16,7 +16,7 @@
      │   8  Dateien der Konten und Dienste            offen                    ▐
      │   9  Aufträge, eigene Units und Systemwerte    offen                    ▐
 ─────│  10  Qatlas Host mit seinem Vault              offen                    ▐
-  ⚙  │  11  Deploy-Dienste und Quellen                offen                    ▐
+  ✲  │  11  Deploy-Dienste und Quellen                offen                    ▐
      │  12  Stacks mit ihren Daten                    offen                    ▕
   »  │> 13  Offene Ports der Firewall               ⚠ wartet       bis 12:08 b…▕
      │  14  SSH-Schlüssel und SSH-Einstellungen       offen                    ▕

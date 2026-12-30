@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▾ ◎ Host                │╭─ demo-web.service ────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │╭─ demo-web.service ────────────────────────────────────────────────────────────────────────╮
         Users             ││ Description: Demo web server                                                              │
         Groups            ││ State: running (systemd: active, running)                                                 │
         Folders           ││ Since: 2023-11-14 22:13                                                                   │
@@ -12,12 +12,12 @@
         Control stations  │╰───────────────────────────────────────────────────────────────────────────────────────────╯
        [Services]         │                                                                                             
         Profiles          │                                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │ ╔═ Read as root ═══════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Monitoring          │ ║ ⚠ Only root may read the log of demo-web.service. Read it    ║                            
-  ▸ ▦ Software            │ ║   with sudo?                                                 ║                            
-  ▸ ◌ Network             │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ sudo asks for your password. Nothing is changed.             ║                            
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │ ╔═ Read as root ═══════════════════════════════════════════ × ═╗                            
+  ▸ ▟ Monitoring          │ ║ ⚠ Only root may read the log of demo-web.service. Read it    ║                            
+  ▸ ⬘ Software            │ ║   with sudo?                                                 ║                            
+  ▸ ◍ Network             │ ║                                                              ║                            
+  ▸ ➤ Deployment          │ ║ sudo asks for your password. Nothing is changed.             ║                            
                           │ ║ $ sudo qhost host service --output json --lines 20 --        ║                            
                           │ ║   demo-web.service                                           ║                            
                           │ ║                                                              ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

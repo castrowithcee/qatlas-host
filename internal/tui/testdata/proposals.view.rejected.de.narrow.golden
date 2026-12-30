@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             ↯ Aktionen  ? Hilfe 
-  ◎  │  Stack-Ordner                                                     p-0002 
-  ▣  │                                                                          
-  ◈  │  von          ben (1002)                                                 
-  ◷  │  eingereicht  10-28 08:00                                                
-  ▦  │  läuft ab     11-11 08:00                                                
-  ◌  │  Zustand      abgelehnt                                                  
- [▤] │    Grund: the folder holds another project                               
+  ⊞  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             ↯ Aktionen  ? Hilfe 
+  ▭  │  Stack-Ordner                                                     p-0002 
+  ⌔  │                                                                          
+  ▬  │  von          ben (1002)                                                 
+  ▟  │  eingereicht  10-28 08:00                                                
+  ⬘  │  läuft ab     11-11 08:00                                                
+  ◍  │  Zustand      abgelehnt                                                  
+ [➤] │    Grund: the folder holds another project                               
      │                                                                          
      │  Vorgeschlagen                                                           
      │    Pfad: /srv/repo-example                                               
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │  demo-stack                                                             ▐
-  ▣  │                                                                         ▐
-  ◈  │  ╔═ Backup einspielen ══════════════════════════════════════ × ═╗       ▐
-  ◷  │  ║ ⚠ Das Backup 20261023T031000Z-4567cdef des Stacks demo-stack ║       ▐
-  ▦  │  ║   einspielen?                                                ║       ▐
-  ◌  │  ║                                                              ║       ▕
- [▤] │╭─║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║──────╮▕
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  demo-stack                                                             ▐
+  ⌔  │                                                                         ▐
+  ▬  │  ╔═ Backup einspielen ══════════════════════════════════════ × ═╗       ▐
+  ▟  │  ║ ⚠ Das Backup 20261023T031000Z-4567cdef des Stacks demo-stack ║       ▐
+  ⬘  │  ║   einspielen?                                                ║       ▐
+  ◍  │  ║                                                              ║       ▕
+ [➤] │╭─║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║──────╮▕
      ││ ║ dem Backup überschrieben. Danach wird der Stack wieder       ║      │▕
      ││ ║ gestartet. Das lässt sich nicht rückgängig machen.           ║      │▕
      │╰─║ 10-23 03:10                                                  ║──────╯▕
@@ -16,7 +16,7 @@
      │╰─║   demo-stack 20261023T031000Z-4567cdef                       ║──────╯▕
      │╭─║                                                              ║──────╮▕
 ─────││ ║                              > Abbrechen <  [!Ja, mit sudo ] ║      │▕
-  ⚙  ││ ╚══════════════════════════════════════════════════════════════╝      │▕
+  ✲  ││ ╚══════════════════════════════════════════════════════════════╝      │▕
      ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
   »  ││     Adds a dark theme.                                                │▕
      ││                                                                       │▕

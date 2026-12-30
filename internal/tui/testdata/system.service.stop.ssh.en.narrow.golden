@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Services                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
- [◎] │  SERVICE             STATE    AT BOOT      DESCRIPTION                   
-  ▣  │  ─────────────────────────────────────────────────────────────────────── 
-  ◈  │  demo-batch.service  failed   when needed  Demo nightly batch job        
-  ◷  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Stop ssh.service now?                                      ║, Webh… 
-  ◌  │> ║                                                              ║erver   
-  ▤  │  ║ Stopping SSH can end your own connection if you are          ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │  SERVICE             STATE    AT BOOT      DESCRIPTION                   
+  ⌔  │  ─────────────────────────────────────────────────────────────────────── 
+  ▬  │  demo-batch.service  failed   when needed  Demo nightly batch job        
+  ▟  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Stop ssh.service now?                                      ║, Webh… 
+  ◍  │> ║                                                              ║erver   
+  ➤  │  ║ Stopping SSH can end your own connection if you are          ║        
      │  ║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║        
      │  ║ starts SSH again at the next connection, so nobody is locked ║        
      │  ║ out for long. Runs with sudo, goes into the journal and can  ║        
@@ -16,7 +16,7 @@
      │  ║                                                              ║        
      │  ║                               > Cancel <  [!Yes, with sudo ] ║        
 ─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

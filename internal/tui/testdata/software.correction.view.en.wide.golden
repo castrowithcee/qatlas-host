@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✛ Correct  ✎ Settings  ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back         ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭─ Test tool ──────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▣ Security            ││ Installs one test package. Only for tests.                                               │ 
-  ▸ ◈ Backups             ││                                                                                          │ 
-  ▸ ◷ Monitoring          ││ Installed and led by Qatlas Host. Removing it removes only the packages Qatlas Host      │ 
-  ▾ ▦ Software            ││ installed.                                                                               │ 
+  ▸ ⊞ Overview            │ ✛ Correct  ✎ Settings  ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back         ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭─ Test tool ──────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ⌔ Security            ││ Installs one test package. Only for tests.                                               │ 
+  ▸ ▬ Backups             ││                                                                                          │ 
+  ▸ ▟ Monitoring          ││ Installed and led by Qatlas Host. Removing it removes only the packages Qatlas Host      │ 
+  ▾ ⬘ Software            ││ installed.                                                                               │ 
        [Recipes]          ││                                                                                          │ 
         Routes            ││ Correction of this release                                                               │ 
-  ▸ ◌ Network             ││ The tool keeps its log for a week.                                                       │ 
-  ▸ ▤ Deployment          ││ Restarts: demo-tool.service                                                              │ 
+  ▸ ◍ Network             ││ The tool keeps its log for a week.                                                       │ 
+  ▸ ➤ Deployment          ││ Restarts: demo-tool.service                                                              │ 
                           ││                                                                                          │ 
                           ││ Packages: demo-tool                                                                      │ 
                           ││ Installed: demo-tool 1.0-1                                                               │ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

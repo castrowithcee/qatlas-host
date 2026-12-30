@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Notifications      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇤ Discard                      ↯ Actions  ? Help 
-  ◎  │  Settings of the channel                         
-  ▣  │                                                  
-  ◈  │Webhook URL                                       
-  ◷  │ (entered, hidden)                                
-  ▦  │───────────────────────────────────────────────── 
-  ◌  │Signing key                                       
- [▤] │ ••••••••••••••••••••••••_                        
+  ⊞  │ ⇤ Discard                      ↯ Actions  ? Help 
+  ▭  │  Settings of the channel                         
+  ⌔  │                                                  
+  ▬  │Webhook URL                                       
+  ▟  │ (entered, hidden)                                
+  ⬘  │───────────────────────────────────────────────── 
+  ◍  │Signing key                                       
+ [➤] │ ••••••••••••••••••••••••_                        
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │hidden, signs every message                       
      │Send logs                                         
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │● not saved yet              [ Discard ]  [ Save ]

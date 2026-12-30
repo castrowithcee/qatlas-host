@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Notifications      
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │  Settings of the channel                         
-  ▣  │                                                  
-  ◈  │Webhook URL                                       
-  ◷  │ (entered, hidden)                                
-  ▦  │───────────────────────────────────────────────── 
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │  Settings of the channel                         
+  ⌔  │                                                  
+  ▬  │Webhook URL                                       
+  ▟  │ (entered, hidden)                                
+  ⬘  │───────────────────────────────────────────────── 
   ╔═ Add a notification channel ═════════════════ × ═╗  
  [║ ⚠ Add the channel deploy-hook (webhook)?         ║  
   ║                                                  ║━ 
@@ -16,7 +16,7 @@
   ╚══════════════════════════════════════════════════╝  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │● not saved yet              [ Discard ]  [ Save ]

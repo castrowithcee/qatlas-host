@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ⌕ Suchen  ‣ Zeilen umbrechen  ≔ Zeilennummern  ≣ Menü  ↻ Neu laden      ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│ ✕ Beenden  ⇤ Zurück                                                                         
-  ▸ ▣ Sicherheit         ▐│  demo-stack/.env                                                                            
-  ▸ ◈ Backups            ▐│  diff --git a/demo-stack/.env b/demo-stack/.env                                             
-  ▸ ◷ Überwachung        ▐│  index 1111111..2222222 100644                                                              
-  ▸ ▦ Software           ▐│  --- a/demo-stack/.env                                                                      
-  ▸ ◌ Netzwerk           ▐│  +++ b/demo-stack/.env                                                                      
-  ▾ ▤ Deployment         ▐│  @@ -1 +1 @@                                                                                
+  ▸ ⊞ Übersicht          ▐│ ⌕ Suchen  ‣ Zeilen umbrechen  ≔ Zeilennummern  ≣ Menü  ↻ Neu laden      ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⌔ Sicherheit         ▐│  demo-stack/.env                                                                            
+  ▸ ▬ Backups            ▐│  diff --git a/demo-stack/.env b/demo-stack/.env                                             
+  ▸ ▟ Überwachung        ▐│  index 1111111..2222222 100644                                                              
+  ▸ ⬘ Software           ▐│  --- a/demo-stack/.env                                                                      
+  ▸ ◍ Netzwerk           ▐│  +++ b/demo-stack/.env                                                                      
+  ▾ ➤ Deployment         ▐│  @@ -1 +1 @@                                                                                
        [Stacks]          ▐│  -APP_VERSION=1.4.2                                                                         
         Änderungen       ▐│  +APP_VERSION=1.5.0                                                                         
         Läufe            ▐│                                                                                             
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │[ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeilennummern aus ]                  Zeilen 1-7 von 7
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  ⠋ Lauf web-shop 0:42  ● nicht committet

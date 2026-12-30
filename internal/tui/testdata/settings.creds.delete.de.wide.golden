@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│  NAME                GESPEICHERT                                                            
-  ▸ ▣ Sicherheit         ▐│  ────────────────────────────────────                                                       
-  ▸ ◈ Backups            ▐│> registry.docker.io  2026-10-30 09:00                                                       
-  ▸ ◷ Überwachung        ▐│  github.com          2026-10-29 09:00                                                       
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Netzwerk           ▐│ ╔═ Zugangsdaten ═══════════════════════════════════════════ × ═╗                            
-  ▾ ▤ Deployment         ▐│ ║ ⚠ Die Zugangsdaten registry.docker.io löschen?               ║                            
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  NAME                GESPEICHERT                                                            
+  ▸ ⌔ Sicherheit         ▐│  ────────────────────────────────────                                                       
+  ▸ ▬ Backups            ▐│> registry.docker.io  2026-10-30 09:00                                                       
+  ▸ ▟ Überwachung        ▐│  github.com          2026-10-29 09:00                                                       
+  ▸ ⬘ Software           ▐│                                                                                             
+  ▸ ◍ Netzwerk           ▐│ ╔═ Zugangsdaten ═══════════════════════════════════════════ × ═╗                            
+  ▾ ➤ Deployment         ▐│ ║ ⚠ Die Zugangsdaten registry.docker.io löschen?               ║                            
         Stacks           ▐│ ║                                                              ║                            
         Änderungen       ▐│ ║ Ohne sie fragt Qatlas Host diesen Dienst ohne Anmeldung ab.  ║                            
         Läufe            ▐│ ║ Der Wert ist nicht wiederherstellbar.                        ║                            
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

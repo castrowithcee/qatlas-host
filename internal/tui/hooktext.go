@@ -30,8 +30,8 @@ const (
 func hookEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageHooks:     "Webhooks",
-		textKeyHookSetup:  "set up receiver",
-		textKeyHookListen: "address",
+		textKeyHookSetup:  "Set up receiver",
+		textKeyHookListen: "Address",
 		textHookNotSetUp:  "not set up",
 		textHookRunning:   "running",
 		textHookStopped:   "not running",

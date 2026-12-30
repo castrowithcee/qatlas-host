@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Security            ││   ▾ ⓘ Qatlas Host can take over the firewall of nftables.                                │ 
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Security            ││   ▾ ⓘ Qatlas Host can take over the firewall of nftables.                                │ 
         Assessment        ││     It takes two steps, each with its own question. Step 1 turns ufw on with the rules   │ 
         SSH               ││     below while nftables stays on. Step 2 turns nftables off. If you do not log in anew  │ 
         Firewall          ││     and confirm within 10m, Qatlas Host takes the step back. Each step can also be       │ 
@@ -10,11 +10,11 @@
           Blocked addres… ││     [ Take over firewall (n) ]                                                           │ 
         Unusual activity  │╰╔═ Change the host ════════════════════════════════════════ × ═╗──────────────────────────╯ 
         First setup       │╭║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║──────────────────────────╮ 
-  ▸ ◈ Backups             ││║   ufw on with the rules shown?                               ║                          │ 
-  ▸ ◷ Monitoring          ││║                                                              ║it                        │ 
-  ▸ ▦ Software            ││║ Runs with sudo, goes into the journal and can be undone.     ║                          │ 
-  ▸ ◌ Network             ││║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║                          │ 
-  ▸ ▤ Deployment          │╰║ rules, each for everyone, over IPv4 and IPv6, with the       ║──────────────────────────╯ 
+  ▸ ▬ Backups             ││║   ufw on with the rules shown?                               ║                          │ 
+  ▸ ▟ Monitoring          ││║                                                              ║it                        │ 
+  ▸ ⬘ Software            ││║ Runs with sudo, goes into the journal and can be undone.     ║                          │ 
+  ▸ ◍ Network             ││║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║                          │ 
+  ▸ ➤ Deployment          │╰║ rules, each for everyone, over IPv4 and IPv6, with the       ║──────────────────────────╯ 
                           │╭║ comment "taken over from ...". nftables stays on, so for now ║y rule can be taken over ─╮ 
                           ││║ a connection must pass both firewalls. Nothing is turned off ║                          │ 
                           ││║ yet.                                                         ║                          │ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

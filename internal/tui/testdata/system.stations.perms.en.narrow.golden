@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Turn on  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back              ↯ Actions  ? Help 
- [◎] │  Permissions of the control station lab                                  
-  ▣  │                                                                          
-  ◈  │  PERMISSION  STATE  UNTIL                                                
-  ◷  │  ────────────────────────                                                
-  ▦  │> profiles    off    -                                                    
-  ◌  │  recipes     off    -                                                    
-  ▤  │  services    off    -                                                    
+  ⊞  │ Turn on  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back              ↯ Actions  ? Help 
+ [▭] │  Permissions of the control station lab                                  
+  ⌔  │                                                                          
+  ▬  │  PERMISSION  STATE  UNTIL                                                
+  ▟  │  ────────────────────────                                                
+  ⬘  │> profiles    off    -                                                    
+  ◍  │  recipes     off    -                                                    
+  ➤  │  services    off    -                                                    
      │  stacks      off    -                                                    
      │  updates     off    -                                                    
      │  Access      never  -                                                    
@@ -16,7 +16,7 @@
      │    without an approval, also with recipes off. Never admins, SSH or the  
      │    firewall.                                                             
 ─────│                                                                          
-  ⚙  │  Run without an approval                                                 
+  ✲  │  Run without an approval                                                 
      │    2026-10-27 08:15  service.restart  done                               
   »  │    2026-10-26 08:15  service.restart  unclear                            
      │                                                                          

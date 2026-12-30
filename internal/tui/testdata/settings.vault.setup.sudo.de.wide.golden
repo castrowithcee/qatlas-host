@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
-  ▸ ▣ Sich╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
-  ▸ ◈ Back║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
-  ▸ ◷ Über║ │ ⌕ Suchen…                                                                                    │ ║          
-  ▸ ▦ Soft║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◌ Netz║   Aussehen         │ [ Hinzufügen ]  [ Ändern ]  [ Test senden ]  [ Entfernen ]  [ Tresor ]      ║          
-  ▾ ▤ Depl║   Allgemein        │                                                                             ║          
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ⌔ Sich╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
+  ▸ ▬ Back║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+  ▸ ▟ Über║ │ ⌕ Suchen…                                                                                    │ ║          
+  ▸ ⬘ Soft║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ◍ Netz║   Aussehen         │ [ Hinzufügen ]  [ Ändern ]  [ Test senden ]  [ Entfernen ]  [ Tresor ]      ║          
+  ▾ ➤ Depl║   Allgemein        │                                                                             ║          
        [St║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
         Än║ > Host-Kanäle      │ │   ▾ ⚠ Zugangsdaten des Hosts liegen unverschlüsselt.                     │║          
         Lä║   Speicher      ╔═ Tresor einrichten ══════════════════════════════════════ × ═╗in, der sie     │║          
@@ -32,9 +32,9 @@
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                                                                                                  ║          
-          ║ n hinzufügen  e ändern  t Test senden  delete/d entfernen  R Neu laden  / Suchen  esc Schließen  ║          
+          ║ n Hinzufügen  e Ändern  t Test senden  delete/d Entfernen  R Neu laden  / Suchen  esc Schließen  ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

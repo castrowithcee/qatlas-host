@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇄ Liste auffrischen  ⇩ Alle einspielen  ⇩ Sicherheit einspielen         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │ ‣ Neustart-Pakete  ⇄ Host neu starten  ✎ Automatische Updates  ⌕ Suchen  ≣ Menü             
+  ▸ ⊞ Übersicht           │ ↻ Liste auffrischen  ⇩ Alle einspielen  ⇩ Sicherheit einspielen         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ‣ Neustart-Pakete  ⇄ Host neu starten  ✎ Automatische Updates  ⌕ Suchen  ≣ Menü             
         Benutzer          │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
         Gruppen           │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Ordner            ││   ▾ ⚠ Der Host braucht einen Neustart.                                                    │
@@ -12,12 +12,12 @@
         Leitstellen       │  Automatische Updates sind nicht eingerichtet.                                              
         Dienste           │  Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.                           
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                
-  ▸ ◈ Backups             │  ──────────────────────────────────────────────────────────────────────────                 
-  ▸ ◷ Überwachung         │> libdemo1     1.2.3-1      1.2.4-1    Sicherheit                                            
-  ▸ ▦ Software            │  demo-tools   2.0-1        2.1-1      Update                                                
-  ▸ ◌ Netzwerk            │  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt                 
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                
+  ▸ ▬ Backups             │  ──────────────────────────────────────────────────────────────────────────                 
+  ▸ ▟ Überwachung         │> libdemo1     1.2.3-1      1.2.4-1    Sicherheit                                            
+  ▸ ⬘ Software            │  demo-tools   2.0-1        2.1-1      Update                                                
+  ▸ ◍ Netzwerk            │  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt                 
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

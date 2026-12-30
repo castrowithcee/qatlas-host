@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇩ Updates einspielen         ↯ Aktionen  ? Hilfe 
-  ◎  │ ⬘ Rezept  ⇄ Einen Dienst neu starten             
-  ▣  │ ⇄ Stack neu starten  ⇩ Stack aktualisieren       
-  ◈  │ ➤ Stack ausrollen  ⟫ Gruppe  ⊤ Weg               
-  ◷  │ ➤ Profil senden  ◉ Schlüssel zeigen              
-  ▦  │ ⇰ Stacks umziehen  ≣ Menü  ↻ Neu laden           
-  ◌  │ ✕ Beenden  ⇤ Zurück                              
-  ▤  │╭────────────────────────────────────────────────╮
- [⌖] ││   ▾ ✗ Die Vorschläge des Hosts lassen sich     │
+  ⊞  │ ⇩ Updates einspielen         ↯ Aktionen  ? Hilfe 
+  ▭  │ ⬘ Rezept  ⇄ Einen Dienst neu starten             
+  ⌔  │ ⇄ Stack neu starten  ✦ Stack aktualisieren       
+  ▬  │ ➤ Stack ausrollen  ⟫ Gruppe  ⊤ Weg               
+  ▟  │ ➤ Profil senden  ◉ Schlüssel zeigen              
+  ⬘  │ ➜ Stacks umziehen  ≣ Menü  ↻ Neu laden           
+  ◍  │ ✕ Beenden  ⇤ Zurück                              
+  ➤  │╭────────────────────────────────────────────────╮
+ [⊜] ││   ▾ ✗ Die Vorschläge des Hosts lassen sich     │
      ││       nicht lesen.                             │
      ││     Die Version von Qatlas Host auf dem Host   │
      ││     kennt keine Vorschläge einer Leitstelle.   │
@@ -36,7 +36,7 @@
      ││ Update auf jenem Host und lade sie dort neu   │▐
      ││ ein.                                          │▐
 ─────│╰───────────────────────────────────────────────╯▐
-  ⚙  │╭─ Vorschläge ──────────────────────────────────╮▐
+  ✲  │╭─ Vorschläge ──────────────────────────────────╮▐
      ││ Auf dem Host ändert sich nichts, bis dort ein │▐
   »  ││ Admin einen Vorschlag übernimmt.              │▐
      │╰───────────────────────────────────────────────╯▐

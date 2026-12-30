@@ -2,7 +2,10 @@ package tui
 
 import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+	"github.com/castrowithcee/qatlas-kit/tui/icons"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // iconSet holds the glyphs of one value of the icons preference. The frame itself leaves them out in an ASCII
@@ -12,15 +15,25 @@ type iconSet struct {
 	areas map[kittui.AreaID]string
 }
 
+// areaIcons name the icons of the areas after the icon table of the kit where it knows the place.
+var areaIcons = map[kittui.AreaID]kittui.IconName{
+	areaOverview: icons.LayoutGrid, areaHost: icons.Desktop, areaSecurity: icons.Shield, areaBackups: icons.Archive,
+	areaMonitoring: icons.ChartArea, areaSoftware: icons.Package, areaNetwork: icons.Globe,
+	areaDeployment: icons.Send, areaControl: icons.Server, areaPlatform: icons.Settings,
+}
+
 var (
-	unicodeIcons = iconSet{logo: "◆", areas: map[kittui.AreaID]string{
-		areaOverview: "◉", areaHost: "◎", areaSecurity: "▣", areaBackups: "◈", areaMonitoring: "◷", areaSoftware: "▦", areaNetwork: "◌", areaDeployment: "▤", areaControl: "⌖", areaPlatform: "⚙",
-	}}
-	// The nerd font glyphs are Font Awesome code points of the patched fonts.
-	nerdFontIcons = iconSet{logo: "", areas: map[kittui.AreaID]string{
-		areaOverview: "\uf0e4", areaHost: "\uf0c0", areaSecurity: "\uf132", areaBackups: "\uf187", areaMonitoring: "\uf201", areaSoftware: "\uf1b2", areaNetwork: "\uf0ac", areaDeployment: "", areaControl: "\uf233", areaPlatform: "",
-	}}
+	unicodeIcons  = areaGlyphs("◆", uiprefs.IconsUnicode)
+	nerdFontIcons = areaGlyphs("\uf135", uiprefs.IconsNerdFont)
 )
+
+func areaGlyphs(logo, value string) iconSet {
+	set := iconSet{logo: logo, areas: map[kittui.AreaID]string{}}
+	for id, name := range areaIcons {
+		set.areas[id] = tuiparts.Glyph(name, value)
+	}
+	return set
+}
 
 // iconsFor returns the glyphs of the preference value; unknown values fall back to unicode, only none gives
 // no icons.

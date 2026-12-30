@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
-  ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
-  ▸ ◈ Backups            ▐│>╔═ restart ════════════════════════════════════════════════ × ═╗oyed  1 warning             
-  ▸ ◷ Monitoring         ▐│ ║ ⚠ Restart demo-stack?                                        ║ped   none                  
-  ▸ ▦ Software           ▐│ ║                                                              ║ved   none                  
-  ▸ ◌ Network            ▐│ ║ Restarts the containers of the stack and checks the stack. A ║back  1 error               
-  ▾ ▤ Deployment         ▐│ ║ stack stopped through Qatlas Host is refused. Start it       ║ing   none                  
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ⌔ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ▬ Backups            ▐│>╔═ Restart ════════════════════════════════════════════════ × ═╗oyed  1 warning             
+  ▸ ▟ Monitoring         ▐│ ║ ⚠ Restart demo-stack?                                        ║ped   none                  
+  ▸ ⬘ Software           ▐│ ║                                                              ║ved   none                  
+  ▸ ◍ Network            ▐│ ║ Restarts the containers of the stack and checks the stack. A ║back  1 error               
+  ▾ ➤ Deployment         ▐│ ║ stack stopped through Qatlas Host is refused. Start it       ║ing   none                  
        [Stacks]          ▐│ ║ instead.                                                     ║ed    2 warnings            
         Changes          ▕│ ║                                                              ║                            
         Runs             ▕│ ║                                   > Cancel <  [ Yes, do it ] ║                            
         Containers       ▕│ ╚══════════════════════════════════════════════════════════════╝                            
         Proposals        ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

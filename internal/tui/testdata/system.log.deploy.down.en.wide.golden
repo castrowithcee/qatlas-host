@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊜ Service  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                               ↯ Actions  ? Help 
-  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Overview            │ ⊜ Service  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                               ↯ Actions  ? Help 
+  ▾ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Users             ││     ✗ The action log of this deploy service cannot be read.                               │
         Groups            ││     The deploy service of engine rootless:alice is not set up or not running.             │
         Folders           ││     [ Reload (R) ]                                                                        │
@@ -12,12 +12,12 @@
         Control stations  │                                                                                             
         Services          │                                                                                             
         Profiles          │                                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

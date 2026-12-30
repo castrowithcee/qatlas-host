@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Übergabe: Stack entfernen                                                                  
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Der Stack geht endgültig, mit seinen Daten. Tippe seinen Namen und entscheide je offenem     
-  ▸ ◷ Überwachung         │Port, ob er geschlossen wird.                                                                
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │Name des Stacks                                                                              
-  ▾ ▤ Deployment          │ _                                                                                           
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Übergabe: Stack entfernen                                                                  
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Der Stack geht endgültig, mit seinen Daten. Tippe seinen Namen und entscheide je offenem     
+  ▸ ▟ Überwachung         │Port, ob er geschlossen wird.                                                                
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │Name des Stacks                                                                              
+  ▾ ➤ Deployment          │ _                                                                                           
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Änderungen        │den Namen vollständig tippen                                                                 
         Läufe             │8080/tcp                                                                                     
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

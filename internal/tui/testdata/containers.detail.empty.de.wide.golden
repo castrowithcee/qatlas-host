@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▯ Log  ⇄ Restart  ▮ Stop  ► Start  ◉ Stack-Details  ≣ Menü              ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ▣ Sicherheit          │  demo-stack-app-1                                                                           
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Gruppe                                eigener Stack demo-stack                             
-  ▸ ▦ Software            │  Zustand                               ok (running)                                         
-  ▸ ◌ Netzwerk            │  Image                                 example.invalid/app:1.4.2                            
-  ▾ ▤ Deployment          │  Laufzeit                              3h2m                                                 
+  ▸ ⊞ Übersicht           │ ▯ Log  ⇄ Restart  ▮ Stop  ► Start  ◉ Stack-Details  ≣ Menü              ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⌔ Sicherheit          │  demo-stack-app-1                                                                           
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Gruppe                                eigener Stack demo-stack                             
+  ▸ ⬘ Software            │  Zustand                               ok (running)                                         
+  ▸ ◍ Netzwerk            │  Image                                 example.invalid/app:1.4.2                            
+  ▾ ➤ Deployment          │  Laufzeit                              3h2m                                                 
         Stacks            │  Neustarts                             0                                                    
         Änderungen        │  Neustarts durch Qatlas Host (7 Tage)  0                                                    
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           ││ DB_PASSWORD                                                                              │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

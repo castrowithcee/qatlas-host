@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Step 13 of 18: Open ports of the firewall                                                  
-  ▸ ▣ Security            │  Opens the ports that everyone could reach on the old server. No port is closed, and your   
-  ▾ ◈ Backups             │  SSH access stays.                                                                          
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Step 13 of 18: Open ports of the firewall                                                  
+  ▸ ⌔ Security            │  Opens the ports that everyone could reach on the old server. No port is closed, and your   
+  ▾ ▬ Backups             │  SSH access stays.                                                                          
         Targets           │                                                                                             
         Regular backup    │  Better do these steps first:                                                               
        [Restore a host]   │    Jobs, own units and system settings                                                      
-  ▸ ◷ Monitoring          │    Stacks with their data                                                                   
-  ▸ ▦ Software            │  Compare again (step 3) to see possible conflicts here.                                     
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │          ENTRY                          WHAT TO KNOW                                        
+  ▸ ▟ Monitoring          │    Stacks with their data                                                                   
+  ▸ ⬘ Software            │  Compare again (step 3) to see possible conflicts here.                                     
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │          ENTRY                          WHAT TO KNOW                                        
                           │          ─────────────────────────────────────────────────────                              
                           │ ╔═ Restore this step ══════════════════════════════════════ × ═╗                            
                           │>║ ⚠ Open ports of the firewall: restore the ticked entries     ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │  open on the old server                                                                     
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

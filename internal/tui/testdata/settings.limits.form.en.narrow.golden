@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Limits             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇤ Discard                      ↯ Actions  ? Help 
-  ◎  │  Limits for new stacks                           
-  ▣  │                                                  
-  ◈  │300 new stacks are held back. Before anything     
-  ◷  │changes you see how many of them start.           
-  ▦  │                                                  
-  ◌  │ Stacks in total                                  
- [▤] │ 256_                                             
+  ⊞  │ ⇤ Discard                      ↯ Actions  ? Help 
+  ▭  │  Limits for new stacks                           
+  ⌔  │                                                  
+  ▬  │300 new stacks are held back. Before anything     
+  ▟  │changes you see how many of them start.           
+  ⬘  │                                                  
+  ◍  │ Stacks in total                                  
+ [➤] │ 256_                                             
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │ all stacks of the service over all its sources,  
      │ 1 to 2000, default 256                           
@@ -16,7 +16,7 @@
      │───────────────────────────────────────────────── 
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

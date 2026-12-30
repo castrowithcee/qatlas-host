@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Einstellungen des Kanals                                                                   
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Port                                                                                        ▕
-  ▸ ◷ Überwachung         │ leer                                                                                       ▕
-  ▸ ▦ Software            │────────────────────────────────────────────────────────────────────────────────────────────▐
-  ▸ ◌ Netzwerk            │Verschlüsselung                                                                             ▐
-  ▾ ▤ Deployment          │ starttls                                                                                 ▾ ▐
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Einstellungen des Kanals                                                                   
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Port                                                                                        ▕
+  ▸ ▟ Überwachung         │ leer                                                                                       ▕
+  ▸ ⬘ Software            │────────────────────────────────────────────────────────────────────────────────────────────▐
+  ▸ ◍ Netzwerk            │Verschlüsselung                                                                             ▐
+  ▾ ➤ Deployment          │ starttls                                                                                 ▾ ▐
         Stacks            │────────────────────────────────────────────────────────────────────────────────────────────▐
         Änderungen        │Benutzer                                                                                    ▐
         Läufe             │ leer                                                                                       ▐
@@ -26,7 +26,7 @@
                           │ leer                                                                                       ▕
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

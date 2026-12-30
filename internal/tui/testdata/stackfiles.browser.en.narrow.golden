@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ✎ Edit  + New  ✐ Rename        ↯ Actions  ? Help 
-  ◎  │ ❐ Copy  ⌫ Delete  Open  ⌕ Search  ◷ History      
-  ▣  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
-  ◈  │  /srv/stacks-example                             
-  ◷  │    NAME         SIZE  MODIFIED                   
-  ▦  │    ───────────────────────────────────           
-  ◌  │> ▱ .git/              2026-11-02 09:00           
- [▤] │  ▱ .qatlas/           2026-11-02 09:00           
+  ⊞  │ ✎ Edit  + New  ✐ Rename        ↯ Actions  ? Help 
+  ▭  │ ❐ Copy  ⌫ Delete  Open  ⌕ Search  ◷ History      
+  ⌔  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+  ▬  │  /srv/stacks-example                             
+  ▟  │    NAME         SIZE  MODIFIED                   
+  ⬘  │    ───────────────────────────────────           
+  ◍  │> ▱ .git/              2026-11-02 09:00           
+ [➤] │  ▱ .qatlas/           2026-11-02 09:00           
      │  ▱ demo-stack/        2026-11-02 09:00           
      │                                                  
      │                                                  
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

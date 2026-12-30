@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Close                                                                   ↯ Actions  ? Help 
-  ▸ ◎ Host                │  What does moving the stack demo-stack to another host take along, and what stops it?      ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │  This only reads: nothing is changed, copied or started.                                   ▐
-  ▸ ◷ Monitoring          │                                                                                            ▐
-  ▸ ▦ Software            │  Verdict                                                                                   ▐
-  ▸ ◌ Network             │    Export to another host  blocked                                                         ▐
-  ▾ ▤ Deployment          │    Import into a source that exists  blocked                                               ▐
+  ▸ ⊞ Overview            │ ⊗ Close                                                                   ↯ Actions  ? Help 
+  ▸ ▭ Host                │  What does moving the stack demo-stack to another host take along, and what stops it?      ▐
+  ▸ ⌔ Security            │                                                                                            ▐
+  ▸ ▬ Backups             │  This only reads: nothing is changed, copied or started.                                   ▐
+  ▸ ▟ Monitoring          │                                                                                            ▐
+  ▸ ⬘ Software            │  Verdict                                                                                   ▐
+  ▸ ◍ Network             │    Export to another host  blocked                                                         ▐
+  ▾ ➤ Deployment          │    Import into a source that exists  blocked                                               ▐
         Stacks            │                                                                                            ▐
          [Overview]       │  Blocks (2)                                                                                ▐
           Update rules    │  The move does not work as long as they stand.                                             ▐
@@ -41,7 +41,7 @@
                           │    demo/db:9, architecture: unknown                                                        ▐
                           │                                                                                            ▐
 ──────────────────────────│  Could not be checked (2)                                                                  ▐
-    ⚙ Settings            │    Paths that depend on a variable without a value, so they are not checked: ${DATA}/db    ▐
+    ✲ Settings            │    Paths that depend on a variable without a value, so they are not checked: ${DATA}/db    ▐
   « Collapse              │      A block may hide here, so the move is not clear until this is checked.                ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

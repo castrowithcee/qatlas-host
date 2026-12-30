@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
-  ◎  │ ✓ Setzen und pushen                              
-  ▣  │    Ordner: /srv/local-example                   ▕
-  ◈  │    Adresse: ssh://git.example.test/ops/local-   ▕
-  ◷  │    example.git                                  ▕
-  ▦  │    Branch: main                                 ▕
-  ◌  │    Commit: 111111111111                         ▕
- [▤] │                                                 ▕
+  ⊞  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✓ Setzen und pushen                              
+  ⌔  │    Ordner: /srv/local-example                   ▕
+  ▬  │    Adresse: ssh://git.example.test/ops/local-   ▕
+  ▟  │    example.git                                  ▕
+  ⬘  │    Branch: main                                 ▕
+  ◍  │    Commit: 111111111111                         ▕
+ [➤] │                                                 ▕
      │  Abweichende Pfade (12)                         ▕
      │    demo/compose.yaml                            ▕
      │    demo/.env                                    ▐
@@ -32,7 +32,7 @@
      │      SHA256:ExampleFingerprintForTestsOnly000000▐
      │      0000 --expect-state different              ▐
 ─────│      --expect-commit                            ▐
-  ⚙  │      1111111111111111111111111111111111111111   ▐
+  ✲  │      1111111111111111111111111111111111111111   ▐
      │      --yes --output json -- /srv/local-example  ▐
   »  │      ssh://git.example.test/ops/local-example.gi▐
      │      t                                          ▐

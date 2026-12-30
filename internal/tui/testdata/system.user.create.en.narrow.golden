@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ New line  ⇤ Discard                                    ↯ Actions  ? Help 
- [◎] │  New user                                                                
-  ▣  │                                                                          
-  ◈  │The user must change the initial password at the first login.             
-  ◷  │                                                                          
-  ▦  │Admin                                                                    ▕
-  ◌  │ yes                                                                   ▾ ▕
-  ▤  │─────────────────────────────────────────────────────────────────────────▕
+  ⊞  │ New line  ⇤ Discard                                    ↯ Actions  ? Help 
+ [▭] │  New user                                                                
+  ⌔  │                                                                          
+  ▬  │The user must change the initial password at the first login.             
+  ▟  │                                                                          
+  ⬘  │Admin                                                                    ▕
+  ◍  │ yes                                                                   ▾ ▕
+  ➤  │─────────────────────────────────────────────────────────────────────────▕
      │Docker                                                                   ▕
      │ no                                                                    ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▐
@@ -16,7 +16,7 @@
      │─────────────────────────────────────────────────────────────────────────▐
      │SSH keys                                                                 ▐
 ─────│ (hidden, lines: 1)                                                      ▐
-  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+  ✲  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │Optional. Paste public keys, one per line. They are not shown.           ▐
   »  │                                                                          
      │● not saved yet                                      [ Discard ]  [ Save ]

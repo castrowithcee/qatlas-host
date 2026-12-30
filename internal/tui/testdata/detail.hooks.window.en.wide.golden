@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ▯ Log  ⇩ Update  Back to before update  ⌫ Clear settings                  ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ⌕ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
-  ▸ ▣ Security            │ Restore backup  Open or close  ⬚ Checks  ◿ Files  + Add hook  ⌫ Remove hook  ◙ Grant        
-  ▸ ◈ Backups             │ ⬚ Move check  ⇪ Export  Collapse all  Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back          
-  ▸ ◷ Monitoring          │  demo-stack                                                                                ▐
-  ▸ ▦ Software            │                                                                                            ▐
-  ▸ ◌ Network             │  mode      automatic                                                                       ▐
-  ▾ ▤ Deployment          │  state     deployed                                                                        ▐
+  ▸ ⊞ Overview            │ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
+  ▸ ⌔ Security            │ Restore backup  Open or close  ⊡ Checks  ▱ Files  + Add hook  ⌫ Remove hook  + Grant        
+  ▸ ▬ Backups             │ ⬚ Move check  ⇪ Export  ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back      
+  ▸ ▟ Monitoring          │  demo-stack                                                                                ▐
+  ▸ ⬘ Software            │                                                                                            ▐
+  ▸ ◍ Network             │  mode      automatic                                                                       ▐
+  ▾ ➤ Deployment          │  state     deployed                                                                        ▐
         Stacks            │  findings  1 warning                                                                       ▐
          [Overview]       │                                                                                            ▐
           Update rules    │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
@@ -58,7 +58,7 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Functions ──────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────││ Deploy  works                                                                            │▕
-    ⚙ Settings            ││   Compose starts the stack from compose.yaml                                             │▕
+    ✲ Settings            ││   Compose starts the stack from compose.yaml                                             │▕
   « Collapse              ││ Update  works, automatic                                                                 │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
-  ▸ ◎ Host                │  ⚠ Let 12 new stacks in past the limit?                                                     
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  After this 9 stacks start. 3 of them cannot start yet, the list of stacks then says why.   
-  ▸ ◷ Monitoring          │  The limits stay as they are.                                                               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │    new-001                                                                                  
-  ▾ ▤ Deployment          │    new-002                                                                                  
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Let 12 new stacks in past the limit?                                                     
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  After this 9 stacks start. 3 of them cannot start yet, the list of stacks then says why.   
+  ▸ ▟ Monitoring          │  The limits stay as they are.                                                               
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │    new-001                                                                                  
+  ▾ ➤ Deployment          │    new-002                                                                                  
        [Stacks]           │    new-003                                                                                  
         Changes           │    new-004                                                                                  
         Runs              │    new-005                                                                                  
@@ -20,5 +20,5 @@
         Backups           │                                                                                             
         Limits            │    $ sudo qhost stack admit --source srv-main --yes --output json --all --expect-digest     
 ──────────────────────────│      digest-of-the-list --engine rootless:alice                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             

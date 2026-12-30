@@ -48,8 +48,8 @@ const (
 
 func securityFindingsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyClear:                    "clear suspicion",
-		textKeyProgramCheck:             "compare programs",
+		textKeyClear:                    "Clear suspicion",
+		textKeyProgramCheck:             "Compare programs",
 		textTitleClear:                  "Clear suspicion",
 		textTitleAccept:                 "Mark finding as known",
 		textTitleProgramCheck:           "Compare program files",

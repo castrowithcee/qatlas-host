@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Close                        ↯ Actions  ? Help 
-  ◎  │  The stack demo-stack cannot be imported yet.   ▐
-  ▣  │                                                 ▐
-  ◈  │  Nothing was changed. Resolve what stands       ▐
-  ◷  │  against the import, then start it again.       ▐
-  ▦  │                                                 ▐
-  ◌  │    Stack demo-stack, folder /srv/demo-stack     ▐
- [▤] │    The folder becomes a local source of its own ▐
+  ⊞  │ ⊗ Close                        ↯ Actions  ? Help 
+  ▭  │  The stack demo-stack cannot be imported yet.   ▐
+  ⌔  │                                                 ▐
+  ▬  │  Nothing was changed. Resolve what stands       ▐
+  ▟  │  against the import, then start it again.       ▐
+  ⬘  │                                                 ▐
+  ◍  │    Stack demo-stack, folder /srv/demo-stack     ▐
+ [➤] │    The folder becomes a local source of its own ▐
      │    without a remote.                            ▐
      │    Archive /home/ada/demo-stack.tar.age, 5.0    ▐
      │    MiB, written 2026-11-02T09:00:00Z by Qatlas  ▐
@@ -34,7 +34,7 @@
      │    this host)                                   ▕
      │    !! web mounts /var/run/docker.sock, which    ▕
 ─────│    reaches the socket of the container engine   ▕
-  ⚙  │    (full control over this host)                ▕
+  ✲  │    (full control over this host)                ▕
      │    ! db mounts the folder /etc/hosts of this    ▕
   »  │    host (read-only)                             ▕
      │    ! The setting backup.command runs this       ▕

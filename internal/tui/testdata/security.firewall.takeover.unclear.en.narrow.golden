@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✎ Port reason  Zone  ≣ Menu  ↻ Reload  ✕ Quit          ↯ Actions  ? Help 
-  ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
->[▣] ││   ▾ ⚠ Qatlas Host does not take over the firewall of nftables.        │▐
-  ◈  ││     It would have to guess what the rules marked below mean, so       │▐
-  ◷  ││     nothing was changed. Change those rules yourself, or keep the     │▐
-  ▦  ││     firewall as it is, then Qatlas Host only assesses it.             │▐
-  ◌  │╰───────────────────────────────────────────────────────────────────────╯▐
-  ▤  │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
+  ⊞  │ ✎ Port reason  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▭  │╭───────────────────────────────────────────────────────────────────────╮▐
+>[⌔] ││   ▾ ⚠ Qatlas Host does not take over the firewall of nftables.        │▐
+  ▬  ││     It would have to guess what the rules marked below mean, so       │▐
+  ▟  ││     nothing was changed. Change those rules yourself, or keep the     │▐
+  ⬘  ││     firewall as it is, then Qatlas Host only assesses it.             │▐
+  ◍  │╰───────────────────────────────────────────────────────────────────────╯▐
+  ➤  │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
      ││ Firewall: nftables                                                    │▐
      ││ Who leads it: another tool leads it, Qatlas Host only assesses it     │▐
      ││ Rules: read                                                           │▐
@@ -16,7 +16,7 @@
      │╭─ Taking the firewall over into ufw ───────────────────────────────────╮▕
      ││ nftables inet filter input (both): jump demo-chain                    │▕
 ─────││   -> cannot be taken over: Qatlas Host cannot read this rule to the   │▕
-  ⚙  ││   end, such as a jump to another chain or a match it does not know    │▕
+  ✲  ││   end, such as a jump to another chain or a match it does not know    │▕
      ││ nftables inet filter input (both): tcp dport 22 accept                │▕
   »  ││   -> ufw allow 22/tcp                                                 │▕
      ││ nftables inet filter input (both): tcp dport 443 accept               │▕

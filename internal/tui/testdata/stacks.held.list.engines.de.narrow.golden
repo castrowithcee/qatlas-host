@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ❚ Angehaltene Stacks         ↯ Aktionen  ? Hilfe 
-  ◎  │ ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Registries prüfen 
-  ▣  │ ⌕ Alle prüfen  Details  ⌕ Suchen  Markieren      
-  ◈  │ + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden      
-  ◷  │ ✕ Beenden                                        
-  ▦  │  ⚠ 1 neuer Stack in /srv/stacks-example (system) 
-  ◌  │  ist angehalten und wartet auf deine             
- [▤] │  Entscheidung. Über der Grenze: 256 Stacks       
+  ⊞  │ ⊠ Angehaltene Stacks         ↯ Aktionen  ? Hilfe 
+  ▭  │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen 
+  ⌔  │ ⬚ Alle prüfen  Details  ⌕ Suchen  Markieren      
+  ▬  │ + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden      
+  ▟  │ ✕ Beenden                                        
+  ⬘  │  ⚠ 1 neuer Stack in /srv/stacks-example (system) 
+  ◍  │  ist angehalten und wartet auf deine             
+ [➤] │  Entscheidung. Über der Grenze: 256 Stacks       
      │  insgesamt.                                      
      │╔═ Engine system ════════════════════════════════╗
      │║           STACK                    VERSION  VE ║
@@ -20,7 +20,7 @@
      ││           STACK                           VERS │
      ││           ───────────────────────────────────  │
 ─────││   ▾ [ ] ■ /home/alice/stacks-example (2)  lo…  │
-  ⚙  ││       [ ] photo-album                     - …  │
+  ✲  ││       [ ] photo-album                     - …  │
      ││       [ ] wiki                            - …  │
   »  │╰────────────────────────────────────────────────╯
      │                                                  

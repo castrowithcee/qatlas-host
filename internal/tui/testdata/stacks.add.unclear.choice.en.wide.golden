@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ Toggle  ⇤ Discard                                                         ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│  Choose unclear files                                                                       
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Files to take                                                                                
-  ▸ ◷ Monitoring         ▐│ >[x] demo/acme.json (writable-file)  [ ] demo/secrets/db.txt (secrets-file)                 
-  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network            ▐│space ticks a file. Ticked files go into the first commit, the others stay out               
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ⊞ Overview           ▐│ Toggle  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Choose unclear files                                                                       
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Files to take                                                                                
+  ▸ ▟ Monitoring         ▐│ >[x] demo/acme.json (writable-file)  [ ] demo/secrets/db.txt (secrets-file)                 
+  ▸ ⬘ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network            ▐│space ticks a file. Ticked files go into the first commit, the others stay out               
+  ▾ ➤ Deployment         ▐│                                                                                             
        [Stacks]          ▐│                                                                                             
         Changes          ▐│                                                                                             
         Runs             ▐│                                                                                             
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

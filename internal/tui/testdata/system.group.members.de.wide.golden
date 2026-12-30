@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Umschalten  ⇤ Verwerfen                                                 ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │  Mitglieder von media                                                                       
+  ▸ ⊞ Übersicht           │ Umschalten  ⇤ Verwerfen                                                 ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  Mitglieder von media                                                                       
         Benutzer          │                                                                                             
        [Gruppen]          │Eine Rückfrage deckt alle Änderungen ab. Wessen primäre Gruppe dies ist, kann weder          
         Ordner            │hinzugefügt noch entfernt werden.                                                            
@@ -12,12 +12,12 @@
         Leitstellen       │●Entfernen                                                                                   
         Dienste           │ >[x] cleo                                                                    vorher: keine  
         Profile           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ▣ Sicherheit          │ Leertaste wählt einen Benutzer, auch mehrere auf einmal.                                    
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │ Leertaste wählt einen Benutzer, auch mehrere auf einmal.                                    
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● 2 ungespeicherte Änderungen                                    [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

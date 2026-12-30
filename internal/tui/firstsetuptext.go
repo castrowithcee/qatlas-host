@@ -89,8 +89,8 @@ func firstSetupEnglish() map[kittui.TextID]string {
 		textFsComplete:      "The first setup is done: you log in as %s with your key, and root and logins with a password are off.",
 		textFsPortOffer:     "Optional: move SSH from port 22 to another port, which keeps away bots that try port 22 only.",
 		textFsNothing:       "Nothing is left to change.",
-		textKeyFsAdmin:      "create administrator",
-		textKeyFsRoot:       "lock root password",
+		textKeyFsAdmin:      "Create administrator",
+		textKeyFsRoot:       "Lock root password",
 		textTitleFsAdmin:    "Create the administrator",
 		textLeadFsAdmin: "The administrator logs in with an SSH key and uses sudo with the password. " +
 			"At the first login the password must be changed.",

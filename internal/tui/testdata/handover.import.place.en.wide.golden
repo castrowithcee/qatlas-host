@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Handover: where the stack goes                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Into                                                                                         
-  ▸ ◷ Monitoring          │ a new stack folder of its own                                                            ▾  
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network             │A new stack folder of its own, or a source that exists, where the stack becomes a folder in  
-  ▾ ▤ Deployment          │one commit.                                                                                  
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Handover: where the stack goes                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Into                                                                                         
+  ▸ ▟ Monitoring          │ a new stack folder of its own                                                            ▾  
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network             │A new stack folder of its own, or a source that exists, where the stack becomes a folder in  
+  ▾ ➤ Deployment          │one commit.                                                                                  
         Stacks            │Folder                                                                                       
         Changes           │ empty                                                                                       
         Runs              │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

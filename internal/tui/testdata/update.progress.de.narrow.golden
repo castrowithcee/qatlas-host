@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⌕ Suchen  Log  ► Mitlaufen   ↯ Aktionen  ? Hilfe 
-  ◎  │ ‣ Zeilen umbrechen  ◷ Zeitstempel  ≣ Menü        
-  ▣  │ ↻ Neu laden  ✕ Beenden  ⇤ Schließen              
-  ◈  │  Update von 2 Stacks                    läuft 1/2
-  ◷  │                                                  
-  ▦  │  demo-stack  läuft                               
-  ◌  │    APP_VERSION 1.4.2 -> 1.5.0  läuft             
- [▤] │      data-dirs  1s                               
+  ⊞  │ ⌕ Suchen  Log  ► Mitlaufen   ↯ Aktionen  ? Hilfe 
+  ▭  │ ‣ Zeilen umbrechen  ◷ Zeitstempel  ≣ Menü        
+  ⌔  │ ↻ Neu laden  ✕ Beenden  ⇤ Schließen              
+  ▬  │  Update von 2 Stacks                    läuft 1/2
+  ▟  │                                                  
+  ⬘  │  demo-stack  läuft                               
+  ◍  │    APP_VERSION 1.4.2 -> 1.5.0  läuft             
+ [➤] │      data-dirs  1s                               
      │      backup  9s                                  
      │      pull  läuft 20s                             
      │  mail-relay  wartet                              
@@ -18,7 +18,7 @@
      │  step backup                                     
      │  info backup 20261031T100001Z-0123abcd, 12.0 MiB 
 ─────│  step pull                                       
-  ⚙  │  info pulling example/app:1.5.0                  
+  ✲  │  info pulling example/app:1.5.0                  
      │                                                  
   »  │                                                  
      │[ Mitlaufend ]  [ Suchen ]        Zeilen 1-6 von 6

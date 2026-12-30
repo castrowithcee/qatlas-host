@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
-  ╔═ stop ═══════════════════════════════════════ × ═╗─ 
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │      STACK        CURRENT  AVAILABLE  STATE  FIND
+  ╔═ Stop ═══════════════════════════════════════ × ═╗─ 
   ║ ⚠ Stop demo-stack and keep it stopped until it   ║… 
   ║   is started?                                    ║… 
   ║                                                  ║… 

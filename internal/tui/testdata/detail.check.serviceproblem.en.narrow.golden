@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Check                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
-  ◎  │  Check of a stack                                                        
-  ▣  │                                                                          
-  ◈  │  Check of the stack demo-stack. Update rules, backup and compose files   
-  ◷  │  stay as they are.                                                       
-  ▦  │                                                                          
-  ◌  │ Address (URL)                                                           ▕
- [▤] │ http://localhost:8080/health_                                           ▕
+  ⊞  │ ⇤ Discard                                              ↯ Actions  ? Help 
+  ▭  │  Check of a stack                                                        
+  ⌔  │                                                                          
+  ▬  │  Check of the stack demo-stack. Update rules, backup and compose files   
+  ▟  │  stay as they are.                                                       
+  ⬘  │                                                                          
+  ◍  │ Address (URL)                                                           ▕
+ [➤] │ http://localhost:8080/health_                                           ▕
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │ An absolute http or https URL, for example http://localhost:8080/health.▐
      │ Empty when a service is given below.                                    ▐
@@ -16,7 +16,7 @@
      │ Service                                                                 ▕
      │ empty                                                                   ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                         ▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
   »  │                                                                          
      │● 1 unsaved change                                   [ Discard ]  [ Save ]

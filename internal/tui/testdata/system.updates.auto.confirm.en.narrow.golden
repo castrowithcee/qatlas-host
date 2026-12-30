@@ -1,13 +1,13 @@
 ◆ Qatlas╔═ Change the host ════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Set up automatic updates: security updates only, with a    ║────────
-  ◉  │  ║   restart when an update needs one?                          ║ ? Help 
- [◎] │╭─║                                                              ║───────╮
-  ▣  ││ ║ The restart stops all services and all stacks of this host.  ║       │
-  ◈  ││ ║ A late update run can hit the window of the deployment while ║old    │
-  ◷  ││ ║ it is still running. Runs with sudo, goes into the journal   ║re.    │
-  ▦  ││ ║ and can be undone.                                           ║       │
-  ◌  │╰─║ They start on Sunday at 05:00 (UTC), in the place "Updates  ▐║───────╯
-  ▤  │  ║ of the host" of the schedule.                               ▐║        
+  ⊞  │  ║   restart when an update needs one?                          ║ ? Help 
+ [▭] │╭─║                                                              ║───────╮
+  ⌔  ││ ║ The restart stops all services and all stacks of this host.  ║       │
+  ▬  ││ ║ A late update run can hit the window of the deployment while ║old    │
+  ▟  ││ ║ it is still running. Runs with sudo, goes into the journal   ║re.    │
+  ⬘  ││ ║ and can be undone.                                           ║       │
+  ◍  │╰─║ They start on Sunday at 05:00 (UTC), in the place "Updates  ▐║───────╯
+  ➤  │  ║ of the host" of the schedule.                               ▐║        
      │  ║ Qatlas Host writes three files of its own. Files of the     ▐║        
      │  ║ system, such as the settings of the package, stay as they   ▐║        
      │  ║ are:                                                        ▐║        
@@ -16,7 +16,7 @@
      │  ║   f                                                         ▕║        
      │  ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║es      
 ─────│  ║   onf                                                       ▕║        
-  ⚙  │  ║ The package unattended-upgrades is not installed. It is     ▕║        
+  ✲  │  ║ The package unattended-upgrades is not installed. It is     ▕║        
      │  ║ installed now, from the package sources of this host.       ▕║        
   »  │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▕║        
      │  ║                                                              ║        

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
-  ◎  │  No containers on this host. Deploying a stack creates them.             
-  ▣  │                                                                          
-  ◈  │                                                                          
-  ◷  │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
- [▤] │                                                                          
+  ⊞  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
+  ▭  │  No containers on this host. Deploying a stack creates them.             
+  ⌔  │                                                                          
+  ▬  │                                                                          
+  ▟  │                                                                          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

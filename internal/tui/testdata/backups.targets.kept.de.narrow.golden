@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Ziele                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Ziel hinzufügen  ⊸ Schlüssel verwahren  ⨀ Prüfen   ↯ Aktionen  ? Hilfe 
-  ◎  │ ⇈ Stände  ◉ Schlüssel zeigen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden           
-  ▣  │ ✕ Beenden  ⇤ Zurück                                                      
- [◈] │╭────────────────────────────────────────────────────────────────────────╮
-  ◷  ││     ⚠ Kopien von Schlüsseln fehlen.                                    │
-  ▦  ││     Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels. │
-  ◌  ││     [ Schlüssel verwahren (v) ]                                        │
-  ▤  │╰────────────────────────────────────────────────────────────────────────╯
+  ⊞  │ + Ziel hinzufügen  ⊸ Schlüssel verwahren  ⬚ Prüfen   ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇈ Stände  ◉ Schlüssel zeigen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden           
+  ⌔  │ ✕ Beenden  ⇤ Zurück                                                      
+ [▬] │╭────────────────────────────────────────────────────────────────────────╮
+  ▟  ││     ⚠ Kopien von Schlüsseln fehlen.                                    │
+  ⬘  ││     Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels. │
+  ◍  ││     [ Schlüssel verwahren (v) ]                                        │
+  ➤  │╰────────────────────────────────────────────────────────────────────────╯
      │                                                                          
      │  NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG       
      │  ─────────────────────────────────────────────────────────────────       
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

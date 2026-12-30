@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht           │ ⊗ Schließen  ✓ Freigeben                                                ↯ Aktionen  ? Hilfe 
+  ▾ ⊞ Übersicht           │ ⊗ Schließen  ✓ Freigeben                                                ↯ Aktionen  ? Hilfe 
         Übersicht         │  ⚠ Begründung: „Suspicion of a break-in: deploy logged in from 203.0.113.9.“ Vorschlag h-   
        [Vorschläge (2)]   │    0100 von Qatlas Host selbst                                                              
-  ▸ ◎ Host                │                                                                                             
-  ▸ ▣ Sicherheit          │  Ja führt zur Rückfrage mit den Befehlen. Vorher wird nichts angewendet.                    
-  ▸ ◈ Backups             │  Begründung: Suspicion of a break-in: deploy logged in from 203.0.113.9.                    
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  von          Qatlas Host selbst                                                            
-  ▸ ◌ Netzwerk            │  eingereicht  10-30 16:00                                                                   
-  ▸ ▤ Deployment          │  läuft ab     10-30 00:00                                                                   
+  ▸ ▭ Host                │                                                                                             
+  ▸ ⌔ Sicherheit          │  Ja führt zur Rückfrage mit den Befehlen. Vorher wird nichts angewendet.                    
+  ▸ ▬ Backups             │  Begründung: Suspicion of a break-in: deploy logged in from 203.0.113.9.                    
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  von          Qatlas Host selbst                                                            
+  ▸ ◍ Netzwerk            │  eingereicht  10-30 16:00                                                                   
+  ▸ ➤ Deployment          │  läuft ab     10-30 00:00                                                                   
                           │  Zustand      offen                                                                         
                           │  Anlass       Einbruchsverdacht, siehe Sicherheit > Auffälligkeiten                         
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

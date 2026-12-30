@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ▿ Filtern  Details  ⌕ Suchen  Markieren        ↯ Aktionen  ? Hilfe 
+  ▾ ⊞ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ▿ Filtern  Details  ⌕ Suchen  Markieren        ↯ Aktionen  ? Hilfe 
         Übersicht         │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                    
        [Vorschläge (2)]   │      BEREICH  ART            VON                 BEGRÜNDUNG            LÄUFT AB     ZUSTAND 
-  ▸ ◎ Host                │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▣ Sicherheit          │> [ ] Host     Host-Änderung  Qatlas Host selbst  Suspicion of a brea…  10-30 00:00  offen   
-  ▸ ◈ Backups             │  [ ] Host     Host-Änderung  Qatlas Host selbst  Suspicion of a brea…  10-30 01:00  offen   
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▭ Host                │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⌔ Sicherheit          │> [ ] Host     Host-Änderung  Qatlas Host selbst  Suspicion of a brea…  10-30 00:00  offen   
+  ▸ ▬ Backups             │  [ ] Host     Host-Änderung  Qatlas Host selbst  Suspicion of a brea…  10-30 01:00  offen   
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

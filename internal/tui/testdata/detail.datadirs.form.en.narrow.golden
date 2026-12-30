@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇤ Discard                      ↯ Actions  ? Help 
-  ◎  │  Create data directories                         
-  ▣  │                                                  
-  ◈  │  Missing below /srv/stacks/demo-stack:           
-  ◷  │    data/db                                       
-  ▦  │    data/files                                    
-  ◌  │                                                  
- [▤] │Owner                                             
+  ⊞  │ ⇤ Discard                      ↯ Actions  ? Help 
+  ▭  │  Create data directories                         
+  ⌔  │                                                  
+  ▬  │  Missing below /srv/stacks/demo-stack:           
+  ▟  │    data/db                                       
+  ⬘  │    data/files                                    
+  ◍  │                                                  
+ [➤] │Owner                                             
      │ 1000:1000_                                       
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │UID:GID of the user the container runs as, for    
@@ -16,7 +16,7 @@
      │ 0750                                             
      │───────────────────────────────────────────────── 
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │● not saved yet              [ Discard ]  [ Save ]

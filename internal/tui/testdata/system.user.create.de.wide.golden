@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Neue Zeile  ⇤ Verwerfen                                                 ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │  Neuer Benutzer                                                                             
+  ▸ ⊞ Übersicht           │ Neue Zeile  ⇤ Verwerfen                                                 ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  Neuer Benutzer                                                                             
        [Benutzer]         │                                                                                             
         Gruppen           │Der Benutzer muss das Startpasswort beim ersten Login ändern.                                
         Ordner            │                                                                                             
@@ -12,12 +12,12 @@
         Leitstellen       │ (eingegeben, verborgen)                                                                     
         Dienste           │──────────────────────────────────────────────────────────────────────────────────────────── 
         Profile           │Wiederholen                                                                                  
-  ▸ ▣ Sicherheit          │ (eingegeben, verborgen)                                                                     
-  ▸ ◈ Backups             │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◷ Überwachung         │Admin                                                                                        
-  ▸ ▦ Software            │ ja                                                                                       ▾  
-  ▸ ◌ Netzwerk            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▤ Deployment          │Docker                                                                                       
+  ▸ ⌔ Sicherheit          │ (eingegeben, verborgen)                                                                     
+  ▸ ▬ Backups             │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Überwachung         │Admin                                                                                        
+  ▸ ⬘ Software            │ ja                                                                                       ▾  
+  ▸ ◍ Netzwerk            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ➤ Deployment          │Docker                                                                                       
                           │ nein                                                                                     ▾  
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │Weitere Gruppen                                                                              
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

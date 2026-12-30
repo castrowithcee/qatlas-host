@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Schließen  ✓ Freigeben                                                ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │  ⚠ Begründung: „The new web hosts.“ Vorschlag h-0010 von Leitstelle office                  
+  ▸ ⊞ Übersicht           │ ⊗ Schließen  ✓ Freigeben                                                ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  ⚠ Begründung: „The new web hosts.“ Vorschlag h-0010 von Leitstelle office                  
         Benutzer          │                                                                                             
         Gruppen           │  Ja vergleicht den Host mit sudo mit dem Profil und zeigt jede Änderung mit ihren Befehlen. 
         Ordner            │  Vor deiner Antwort auf jenes Blatt ändert sich nichts.                                     
@@ -12,12 +12,12 @@
         Leitstellen       │  läuft ab     11-13 09:00                                                                   
         Dienste           │  Zustand      offen                                                                         
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                                    
-  ▸ ◈ Backups             │    > format: 1                                                                              
-  ▸ ◷ Überwachung         │    > # web hosts                                                                            
-  ▸ ▦ Software            │    > ssh:                                                                                   
-  ▸ ◌ Netzwerk            │    >   harden: true                                                                         
-  ▸ ▤ Deployment          │    >   port: 40222                                                                          
+  ▸ ⌔ Sicherheit          │  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                                    
+  ▸ ▬ Backups             │    > format: 1                                                                              
+  ▸ ▟ Überwachung         │    > # web hosts                                                                            
+  ▸ ⬘ Software            │    > ssh:                                                                                   
+  ▸ ◍ Netzwerk            │    >   harden: true                                                                         
+  ▸ ➤ Deployment          │    >   port: 40222                                                                          
                           │    > firewall:                                                                              
                           │    >   ports: []                                                                            
                           │    > updates:                                                                               
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

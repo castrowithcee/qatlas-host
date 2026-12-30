@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
-  ▣  │      ─────────────────────────────────────────── 
-  ╔═ pin ════════════════════════════════════════ × ═╗… 
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │      STACK        CURRENT  AVAILABLE  STATE  FIND
+  ⌔  │      ─────────────────────────────────────────── 
+  ╔═ Pin ════════════════════════════════════════ × ═╗… 
   ║ ⚠ Pin demo-stack?                                ║… 
   ║                                                  ║… 
   ║ The maintenance window and update leave the      ║… 
@@ -12,7 +12,7 @@
   ║                                                  ║  
   ║                       > Cancel <  [ Yes, do it ] ║  
 ──╚══════════════════════════════════════════════════╝  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

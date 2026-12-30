@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ⇤ Fertig        ↯ Aktionen  ? Hilfe 
-  ◎  │  Changelog-Repositories                                                  
-  ▣  │  Die Releases dieses Repositorys werden als Changelog der Variable       
-  ◈  │  gezeigt.                                                                
-  ◷  │                                                                          
-  ▦  │  VARIABLE     REPOSITORY                                                 
-  ◌  │  ─────────────────────────────────────                                   
- [▤] │> APP_VERSION  example/app  (Vorschlag)                                   
+  ⊞  │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ⇤ Fertig        ↯ Aktionen  ? Hilfe 
+  ▭  │  Changelog-Repositories                                                  
+  ⌔  │  Die Releases dieses Repositorys werden als Changelog der Variable       
+  ▬  │  gezeigt.                                                                
+  ▟  │                                                                          
+  ⬘  │  VARIABLE     REPOSITORY                                                 
+  ◍  │  ─────────────────────────────────────                                   
+ [➤] │> APP_VERSION  example/app  (Vorschlag)                                   
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │  Das Repository nennt das Image-Label der laufenden Version. e übernimmt 
      │  ihn als Eintrag. Er gilt erst, wenn das Formular gespeichert ist.       

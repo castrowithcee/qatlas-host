@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
-  ▸ ◎ Host                │  ⚠ Does the stack demo-stack go on, into the folder /srv/stacks-example/demo-stack, once   ▐
-  ▸ ▣ Security            │    you have read what it may do on this host?                                              ▐
-  ▸ ◈ Backups             │                                                                                            ▐
-  ▸ ◷ Monitoring          │  Nothing was changed so far. Anyone can make an archive, and its stack runs with the rights▐
-  ▸ ▦ Software            │  its files ask for. Read every line, above all the warnings. Scroll with the arrow keys.   ▐
-  ▸ ◌ Network             │                                                                                            ▐
-  ▾ ▤ Deployment          │    Stack demo-stack, folder /srv/stacks-example/demo-stack                                 ▐
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Does the stack demo-stack go on, into the folder /srv/stacks-example/demo-stack, once   ▐
+  ▸ ⌔ Security            │    you have read what it may do on this host?                                              ▐
+  ▸ ▬ Backups             │                                                                                            ▐
+  ▸ ▟ Monitoring          │  Nothing was changed so far. Anyone can make an archive, and its stack runs with the rights▐
+  ▸ ⬘ Software            │  its files ask for. Read every line, above all the warnings. Scroll with the arrow keys.   ▐
+  ▸ ◍ Network             │                                                                                            ▐
+  ▾ ➤ Deployment          │    Stack demo-stack, folder /srv/stacks-example/demo-stack                                 ▐
        [Stacks]           │    The folder joins the source /srv/stacks-example in one commit, which is pushed to       ▐
         Changes           │    ssh://git.example.test/ops/stacks.git.                                                  ▐
         Runs              │    Archive /home/ada/demo-stack.tar.age, 5.0 MiB, written 2026-11-02T09:00:00Z by Qatlas   ▐
@@ -34,7 +34,7 @@
                           │    demo/web:1.2: here already                                                              ▕
                           │    demo/db:9: NOT for this architecture                                                    ▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Settings            │  Data                                                                                      ▕
+    ✲ Settings            │  Data                                                                                      ▕
   « Collapse              │    12.0 MiB in all                                                                         ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

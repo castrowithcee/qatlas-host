@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
-  ◎  │  Install or set up a recipe                      
-  ▣  │                                                  
-  ◈  │Proposes to install a software recipe, or to set  
-  ◷  │up the one that is installed on the host.         
-  ▦  │                                                  
-  ◌  │Recipe                                            
-  ▤  │ aide                                          ▾  
- [⌖] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ⊞  │ Choose  ⇤ Discard              ↯ Actions  ? Help 
+  ▭  │  Install or set up a recipe                      
+  ⌔  │                                                  
+  ▬  │Proposes to install a software recipe, or to set  
+  ▟  │up the one that is installed on the host.         
+  ⬘  │                                                  
+  ◍  │Recipe                                            
+  ➤  │ aide                                          ▾  
+ [⊜] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Only recipes that can be installed or set up from 
      │here are offered.                                 
      │Action                                            
@@ -22,7 +22,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │● not saved yet              [ Discard ]  [ Save ]

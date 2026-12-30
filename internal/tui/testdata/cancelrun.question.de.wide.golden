@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
-  ▸ ▣ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
-  ▸ ◈ Backups            ▐│  [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
-  ▸ ◷ Überwachung        ▐│  [ ] mail-relay   3.1          aktuell        man · major   offen     keine                 
-  ▸ ▦ Software           ▐│ ╔═ Lauf abbrechen ═════════════════════════════════════════ × ═╗ernt  keine                 
-  ▸ ◌ Netzwerk           ▐│ ║ ⚠ Den Lauf des Stacks web-shop abbrechen?                    ║back  1 Fehler              
-  ▾ ▤ Deployment         ▐│>║                                                              ║t     keine                 
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ⌔ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
+  ▸ ▬ Backups            ▐│  [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
+  ▸ ▟ Überwachung        ▐│  [ ] mail-relay   3.1          aktuell        man · major   offen     keine                 
+  ▸ ⬘ Software           ▐│ ╔═ Lauf abbrechen ═════════════════════════════════════════ × ═╗ernt  keine                 
+  ▸ ◍ Netzwerk           ▐│ ║ ⚠ Den Lauf des Stacks web-shop abbrechen?                    ║back  1 Fehler              
+  ▾ ➤ Deployment         ▐│>║                                                              ║t     keine                 
        [Stacks]          ▐│ ║ Der Lauf endet als abgebrochen. Der Stack wird               ║nnt   2 Warnungen           
         Änderungen       ▐│ ║ zurückgerollt, falls der Lauf ihn schon verändert hat, und   ║                            
         Läufe            ▐│ ║ seine Daten werden aus dem Backup des Laufs                  ║                            
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -178,3 +178,16 @@ func TestBackStaysInANarrowActionBar(t *testing.T) {
 		}
 	}
 }
+
+func TestAClickOnAButtonInTheSecondRowOfTheBarActs(t *testing.T) {
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
+	m.mouseOn = true
+	x, y := cellOf(t, m, "+ Add")
+	if y != 3 {
+		t.Fatalf("add stands in line %d, not in the second row of the bar:\n%s", y, m.render())
+	}
+	clickAt(m, x, y)
+	if m.set.form == nil && m.modal == nil {
+		t.Fatalf("the click did not act:\n%s", m.render())
+	}
+}

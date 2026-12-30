@@ -136,8 +136,8 @@ const (
 
 func notifyFollowEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyFollowHost: "follow host",
-		textKeyFollowOwn:  "own channels",
+		textKeyFollowHost: "Follow host",
+		textKeyFollowOwn:  "Own channels",
 		textFollowOn:      "This instance follows the channels of the host. Its own channels below rest and send nothing.",
 		textFollowOff:     "This instance sends through its own channels below, not through those of the host.",
 		textAskFollowOn:   "Let this instance follow the channels of the host?",
@@ -154,7 +154,7 @@ func notifyFollowEnglish() map[kittui.TextID]string {
 func notifyFollowGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyFollowHost: "Host folgen",
-		textKeyFollowOwn:  "eigene Kanäle",
+		textKeyFollowOwn:  "Eigene Kanäle",
 		textFollowOn:      "Diese Instanz folgt den Kanälen des Hosts. Ihre eigenen Kanäle unten ruhen und senden nichts.",
 		textFollowOff:     "Diese Instanz sendet über ihre eigenen Kanäle unten, nicht über die des Hosts.",
 		textAskFollowOn:   "Soll diese Instanz den Kanälen des Hosts folgen?",

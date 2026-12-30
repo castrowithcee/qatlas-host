@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Ersteinrichtung    
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ≣ Menü  ↻ Neu laden          ↯ Aktionen  ? Hilfe 
-  ◎  │ ✕ Beenden  ⇤ Zurück                              
- [▣] │╭─ Ersteinrichtung ─────────────────────────────╮ 
-  ◈  ││ Administrator mit SSH-Schlüssel: demo-admin   │ 
-  ◷  ││ Anmeldung mit dem Schlüssel getestet: offen   │ 
-  ▦  ││ SSH: nur Schlüssel, keine Anmeldung als root: │ 
-  ◌  ││ Passwort von root gesperrt: offen             │ 
-  ▤  ││ SSH-Port (optional): 22                       │ 
+  ⊞  │ ≣ Menü  ↻ Neu laden          ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                              
+ [⌔] │╭─ Ersteinrichtung ─────────────────────────────╮ 
+  ▬  ││ Administrator mit SSH-Schlüssel: demo-admin   │ 
+  ▟  ││ Anmeldung mit dem Schlüssel getestet: offen   │ 
+  ⬘  ││ SSH: nur Schlüssel, keine Anmeldung als root: │ 
+  ◍  ││ Passwort von root gesperrt: offen             │ 
+  ➤  ││ SSH-Port (optional): 22                       │ 
      │╰───────────────────────────────────────────────╯ 
      │                                                  
      │  Nächster Schritt                                
@@ -24,7 +24,7 @@
      │  eventuell die Verbindung, dann melde dich noch  
      │  einmal an.                                      
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

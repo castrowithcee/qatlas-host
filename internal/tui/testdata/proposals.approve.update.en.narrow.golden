@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ Cancel  ✓ Yes, do it                                 ↯ Actions  ? Help 
-  ◎  │  ⚠ Why proposed: “The new major version fixes the export we need.”      ▐
-  ▣  │    Approve proposal p-0030 and update the stack demo-stack to this      ▐
-  ◈  │    version?                                                             ▐
-  ◷  │                                                                         ▐
-  ▦  │  Yes runs the command shown. It checks the version and the commit again,▐
-  ◌  │  marks the proposal as approved and then runs the update, the way qhost ▐
- [▤] │  stack update --version does. It refuses and applies nothing if the     ▐
+  ⊞  │ ⊗ Cancel  ✓ Yes, do it                                 ↯ Actions  ? Help 
+  ▭  │  ⚠ Why proposed: “The new major version fixes the export we need.”      ▐
+  ⌔  │    Approve proposal p-0030 and update the stack demo-stack to this      ▐
+  ▬  │    version?                                                             ▐
+  ▟  │                                                                         ▐
+  ⬘  │  Yes runs the command shown. It checks the version and the commit again,▐
+  ◍  │  marks the proposal as approved and then runs the update, the way qhost ▐
+ [➤] │  stack update --version does. It refuses and applies nothing if the     ▐
      │  proposal is not the one you see. The result is kept on the proposal.   ▐
      │    stack: demo-stack                                                    ▐
      │    variable: APP_VERSION                                                ▐
@@ -16,7 +16,7 @@
      │    would not take it on their own.                                      ▐
      │    !! Qatlas Host does not detect changes in how the app is built or    ▐
 ─────│    configured, such as new settings, renamed volumes or a changed       ▐
-  ⚙  │    database. Read the release notes before you approve.                 ▕
+  ✲  │    database. Read the release notes before you approve.                 ▕
      │    Steps: the new version is pulled, the stack is stopped and backed up ▕
   »  │    if it has backup rules, the change of the .env file is committed and ▕
      │    pushed, then the stack is started and checked. A step that fails is  ▕

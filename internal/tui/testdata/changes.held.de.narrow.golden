@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Änderungen         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ✓ Committen                  ↯ Aktionen  ? Hilfe 
-  ◎  │ ⬚ Alle bereiten  ∓ Ordner  Dateien  ⌕ Suchen     
-  ▣  │ Markieren  ≣ Menü  ↻ Neu laden  ✕ Beenden        
-  ◈  │ ⇤ Zurück                                         
-  ◷  │╭────────────────────────────────────────────────╮
-  ▦  ││   ▾ ✗ Nicht jeder Ordner liefert seine         │
-  ◌  ││       Änderungen.                              │
- [▤] ││     Die Änderungen von /srv/local-example      │
+  ⊞  │ ✓ Committen                  ↯ Aktionen  ? Hilfe 
+  ▭  │ ☐ Alle bereiten  ∓ Ordner  Dateien  ⌕ Suchen     
+  ⌔  │ Markieren  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ▬  │ ⇤ Zurück                                         
+  ▟  │╭────────────────────────────────────────────────╮
+  ⬘  ││   ▾ ✗ Nicht jeder Ordner liefert seine         │
+  ◍  ││       Änderungen.                              │
+ [➤] ││     Die Änderungen von /srv/local-example      │
      ││     waren nicht lesbar: cannot open the        │
      ││     repository                                 │
      ││     [ Neu laden (R) ]                          │
@@ -16,7 +16,7 @@
      │      ──────────────────────────────────────────  
      │  [ ] ▸ demo-stack         2        bereit        
 ─────│  [ ] ▸ mail-relay         1        bereit        
-  ⚙  │  [ ] ▸ shop, shop-worker  1        bereit        
+  ✲  │  [ ] ▸ shop, shop-worker  1        bereit        
      │> [ ] ▸ wiki               1        Lauf im Gang  
   »  │  [ ] ▸ Andere Dateien     1        bereit        
      │                                                  

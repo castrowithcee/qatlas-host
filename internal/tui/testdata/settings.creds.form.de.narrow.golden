@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten       
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
-  ◎  │  Zugangsdaten setzen                             
-  ▣  │                                                  
-  ◈  │Zugangsdaten                                      
-  ◷  │ Registry-Login                                ▾  
-  ▦  │───────────────────────────────────────────────── 
-  ◌  │Registry-Host                                     
- [▤] │ Registry.Example.test:5000                       
+  ⊞  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  Zugangsdaten setzen                             
+  ⌔  │                                                  
+  ▬  │Zugangsdaten                                      
+  ▟  │ Registry-Login                                ▾  
+  ⬘  │───────────────────────────────────────────────── 
+  ◍  │Registry-Host                                     
+ [➤] │ Registry.Example.test:5000                       
      │───────────────────────────────────────────────── 
      │Registry-Benutzer                                 
      │ alice                                            
@@ -16,7 +16,7 @@
      │ ••••••••••••••••••••••••_                        
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
 ─────│verborgen: das Registry-Token oder das GitHub-    
-  ⚙  │Token                                             
+  ✲  │Token                                             
      │                                                  
   »  │● noch nicht gespeichert                          
      │                      [ Verwerfen ]  [ Speichern ]

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │  Stack-Übergabe: Export                                           p-0030 
-  ▣  │  ╔═ Übergabe: Export ═══════════════════════════════════════ × ═╗        
-  ◈  │  ║ ⚠ Vorschlag p-0030 freigeben und den Stack shop jetzt für    ║        
-  ◷  │  ║   host-b exportieren?                                        ║        
-  ▦  │  ║                                                              ║        
-  ◌  │  ║ Ja führt den gezeigten Befehl aus. Er stoppt den Stack,      ║        
- [▤] │  ║ exportiert ihn verschlüsselt für den Schlüssel des anderen   ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  Stack-Übergabe: Export                                           p-0030 
+  ⌔  │  ╔═ Übergabe: Export ═══════════════════════════════════════ × ═╗        
+  ▬  │  ║ ⚠ Vorschlag p-0030 freigeben und den Stack shop jetzt für    ║        
+  ▟  │  ║   host-b exportieren?                                        ║        
+  ⬘  │  ║                                                              ║        
+  ◍  │  ║ Ja führt den gezeigten Befehl aus. Er stoppt den Stack,      ║        
+ [➤] │  ║ exportiert ihn verschlüsselt für den Schlüssel des anderen   ║        
      │  ║ Hosts und hält das Archiv für die Leitstelle bereit. Weicht  ║        
      │  ║ der Vorschlag oder die Wirkung von dem ab, was du gelesen    ║        
      │  ║ hast, geschieht nichts. Der Fortschritt erscheint im         ║        
@@ -16,7 +16,7 @@
      │  ║   --confirm --expect-effect SHA256:effectfingerprintexample  ║ zeigt. 
      │  ║   --output json                                              ║        
 ─────│  ║                                                              ║        
-  ⚙  │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
+  ✲  │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝nur ein 
   »  │    Lauf mit root kann: die Umzugsprüfung, die Vorschau des Imports oder  
      │    der Plan des Entfernens.                                              

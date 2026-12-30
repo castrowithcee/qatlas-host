@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ + Own window  ⌫ Follow host  Zone  ≣ Menu  ↻ Reload  ✕ Quit               ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│╭─ system ──────────────────────────────────────────────────────────────────── host window ─╮
-  ▸ ▣ Security           ▐││ days: sun                                                                                 │
-  ▸ ◈ Backups            ▐││ start: 03:00, duration: 2h, time zone: UTC                                                │
-  ▸ ◷ Monitoring         ▐││ maintenance window closed                                                                 │
-  ▸ ▦ Software           ▐││ next opening: Sat 2026-10-31 03:00                                                        │
-  ▸ ◌ Network            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment         ▐│    The host window follows the Deployment place of the schedule. Change it in Settings >    
+  ▸ ⊞ Overview           ▐│ + Own window  ⌫ Follow host  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit             ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│╭─ system ──────────────────────────────────────────────────────────────────── host window ─╮
+  ▸ ⌔ Security           ▐││ days: sun                                                                                 │
+  ▸ ▬ Backups            ▐││ start: 03:00, duration: 2h, time zone: UTC                                                │
+  ▸ ▟ Monitoring         ▐││ maintenance window closed                                                                 │
+  ▸ ⬘ Software           ▐││ next opening: Sat 2026-10-31 03:00                                                        │
+  ▸ ◍ Network            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ➤ Deployment         ▐│    The host window follows the Deployment place of the schedule. Change it in Settings >    
         Stacks           ▐│    Schedule.                                                                                
         Changes          ▐│                                                                                             
         Runs             ▐│                                                                                             
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

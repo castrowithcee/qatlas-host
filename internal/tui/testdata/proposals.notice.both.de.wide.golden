@@ -1,13 +1,13 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Registries prüfen  ⌕ Alle prüfen         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  Zone  ✧ Deploy-Dienst einrichten  ⇓ Import      
-  ▸ ▣ Sicherheit          │ ≣ Menü  ↻ Neu laden  ✕ Beenden                                                              
-  ▸ ◈ Backups             │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ◷ Überwachung         │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software            │  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
-  ▸ ◌ Netzwerk            │  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
-  ▾ ▤ Deployment          │      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+  ▸ ⊞ Übersicht           │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇥ Zone  ✧ Deploy-Dienst einrichten  ⇓ Import    
+  ▸ ⌔ Sicherheit          │ ≣ Menü  ↻ Neu laden  ✕ Beenden                                                              
+  ▸ ▬ Backups             │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▟ Überwachung         │          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⬘ Software            │  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
+  ▸ ◍ Netzwerk            │  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
+  ▾ ➤ Deployment          │      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
 >      [Stacks]           │      [ ] mail-relay               3.1          aktuell        offen     keine               
         Änderungen        │      [ ] old-tool                 -            ungeprüft      entfernt  keine               
         Läufe             │      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
@@ -34,7 +34,7 @@
                           │                                                  │ ● 5 offene Vorschläge warten auf dich. │ 
                           │                                                  │   Öffne Übersicht > Vorschläge im Menü │ 
 ──────────────────────────│                                                  │   (m), um sie zu prüfen.               │ 
-    ⚙ Einstellungen       │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+    ✲ Einstellungen       │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Einklappen            │                                                  ╰────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

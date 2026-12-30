@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
-  ▾ ◎ Host                │ ⇤ Back                                                                                      
+  ▸ ⊞ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ⇤ Back                                                                                      
        [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
         Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
         Fo║ │ ⌕ Search…                                                                                    │ ║          
@@ -12,12 +12,12 @@
         Co║   Schedule         │  a short name for people, such as Shop production, shown next to the host   ║          
         Se║   Host channels    │  name in messages. Changing it needs sudo                                   ║          
         Pr║   Storage          │                                                                             ║          
-  ▸ ▣ Secu║   Areas            │  Free proposals                                 > off                    ▾  ║          
-  ▸ ◈ Back║                    │  agents may propose commands that Qatlas Host does not check and cannot     ║          
-  ▸ ◷ Moni║                    │  undo                                                                       ║          
-  ▸ ▦ Soft║                    │                                                                             ║          
-  ▸ ◌ Netw║                    │                                                                             ║          
-  ▸ ▤ Depl║                    │                                                                             ║          
+  ▸ ⌔ Secu║   Areas            │  Free proposals                                 > off                    ▾  ║          
+  ▸ ▬ Back║                    │  agents may propose commands that Qatlas Host does not check and cannot     ║          
+  ▸ ▟ Moni║                    │  undo                                                                       ║          
+  ▸ ⬘ Soft║                    │                                                                             ║          
+  ▸ ◍ Netw║                    │                                                                             ║          
+  ▸ ➤ Depl║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
@@ -34,7 +34,7 @@
           ║                                                                                                  ║         │
           ║ enter choose  / search  esc close                                                                ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
+    ✲ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

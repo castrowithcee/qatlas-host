@@ -101,7 +101,7 @@ const (
 )
 
 var deviceTexts = map[kittui.TextID]tuiparts.Pair{
-	TextKeyCtlDevice: {"add device", "Gerät hinzufügen"},
+	TextKeyCtlDevice: {"Add device", "Gerät hinzufügen"},
 
 	textTitleCtlDevice: {"Add device", "Gerät hinzufügen"},
 	textLeadCtlDevice: {

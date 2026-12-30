@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
- [◎] │╭─ /etc/demo ────────────────────────────────────────────────────────────╮
-  ▣  ││ Type: folder                                                           │
-  ◈  ││ ╔═ Change the host ════════════════════════════════════════ × ═╗       │
-  ◷  ││ ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║       │
-  ▦  ││ ║   read and write, the group read, everyone else nothing.     ║       │
-  ◌  ││ ║                                                              ║       │
-  ▤  ││ ║ This is a system path: wrong owners or permissions here can  ║k the… │
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │╭─ /etc/demo ────────────────────────────────────────────────────────────╮
+  ⌔  ││ Type: folder                                                           │
+  ▬  ││ ╔═ Change the host ════════════════════════════════════════ × ═╗       │
+  ▟  ││ ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║       │
+  ⬘  ││ ║   read and write, the group read, everyone else nothing.     ║       │
+  ◍  ││ ║                                                              ║       │
+  ➤  ││ ║ This is a system path: wrong owners or permissions here can  ║k the… │
      │╰─║ stop services and block logins on this host. Runs with sudo, ║───────╯
      │  ║ goes into the journal and can be undone.                     ║        
      │  ║ $ chown -- cleo:media /etc/demo                              ║        
@@ -16,7 +16,7 @@
      │  ║                                                              ║        
      │  ║                               > Cancel <  [!Yes, with sudo ] ║        
 ─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⟜ Clone a repository           ↯ Actions  ? Help 
-  ◎  │ ⊗ Cancel  ✓ Create empty                         
-  ▣  │  ⚠ Create /srv/empty-example as an empty stack  ▐
-  ◈  │    folder, or clone a repository into it?       ▐
-  ◷  │                                                 ▐
-  ▦  │  Yes makes the changes listed below and sets no ▐
-  ◌  │  remote. Add one later on its row. The other    ▐
- [▤] │  answer asks for the SSH address and shows the  ▐
+  ⊞  │ ⟜ Clone a repository           ↯ Actions  ? Help 
+  ▭  │ ⊗ Cancel  ✓ Create empty                         
+  ⌔  │  ⚠ Create /srv/empty-example as an empty stack  ▐
+  ▬  │    folder, or clone a repository into it?       ▐
+  ▟  │                                                 ▐
+  ⬘  │  Yes makes the changes listed below and sets no ▐
+  ◍  │  remote. Add one later on its row. The other    ▐
+ [➤] │  answer asks for the SSH address and shows the  ▐
      │  host key first. Nothing changes before the last▐
      │  question.                                      ▐
      │                                                 ▐
@@ -32,7 +32,7 @@
      │    already.                                     ▐
      │    The folder is added to the systemd drop-in of▐
 ─────│    the service, which restarts once.            ▐
-  ⚙  │                                                 ▐
+  ✲  │                                                 ▐
      │    $ sudo qhost source add --expect-effect      ▐
   »  │      sha256:example-effect-for-tests-only-000000▐
      │      0000000000000000000000 --yes --output json ▕

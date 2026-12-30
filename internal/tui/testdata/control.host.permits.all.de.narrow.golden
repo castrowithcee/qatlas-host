@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇩ Updates einspielen         ↯ Aktionen  ? Hilfe 
-  ◎  │ ⬘ Rezept  ⇄ Einen Dienst neu starten             
-  ▣  │ ⇄ Stack neu starten  ⇩ Stack aktualisieren       
-  ◈  │ ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe      
-  ◷  │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen       
-  ▦  │ ⇰ Stacks umziehen  ≣ Menü  ↻ Neu laden           
-  ◌  │ ✕ Beenden  ⇤ Zurück                              
-  ▤  │╭─ Vorschläge ──────────────────────────────────╮▕
- [⌖] ││ Auf dem Host ändert sich nichts, bis dort ein │▕
+  ⊞  │ ⇩ Updates einspielen         ↯ Aktionen  ? Hilfe 
+  ▭  │ ⬘ Rezept  ⇄ Einen Dienst neu starten             
+  ⌔  │ ⇄ Stack neu starten  ✦ Stack aktualisieren       
+  ▬  │ ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe      
+  ▟  │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen       
+  ⬘  │ ➜ Stacks umziehen  ≣ Menü  ↻ Neu laden           
+  ◍  │ ✕ Beenden  ⇤ Zurück                              
+  ➤  │╭─ Vorschläge ──────────────────────────────────╮▕
+ [⊜] ││ Auf dem Host ändert sich nichts, bis dort ein │▕
      ││ Admin einen Vorschlag übernimmt.              │▕
      ││                                               │▕
      ││ Direkte Aktionen:                             │▕
@@ -36,7 +36,7 @@
      ││   Grund des Admins: Not before the            │▐
      ││   maintenance window.                         │▐
 ─────││ 10-25 09:00  zurückgezogen: Alle verfügbaren… │▐
-  ⚙  ││ 10-24 09:00  fehlgeschlagen: Den Dienst work… │▐
+  ✲  ││ 10-24 09:00  fehlgeschlagen: Den Dienst work… │▐
      ││ Warum eine Änderung fehlschlug, zeigt nur der │▐
   »  ││ Host selbst.                                  │▐
      │╰───────────────────────────────────────────────╯▐

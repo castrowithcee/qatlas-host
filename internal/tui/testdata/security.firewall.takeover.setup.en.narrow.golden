@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ? Help 
-  ◎  │╭─║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║──────╮▐
->[▣] ││ ║   ufw on with the rules shown?                               ║      │▐
-  ◈  ││ ║                                                              ║ ufw  │▐
-  ◷  ││ ║ Runs with sudo, goes into the journal and can be undone.     ║s     │▐
-  ▦  ││ ║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║0m,   │▐
-  ◌  ││ ║ rules, each for everyone, over IPv4 and IPv6, with the       ║e on  │▐
-  ▤  ││ ║ comment "taken over from ...". nftables stays on, so for now ║      │▐
+  ⊞  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ? Help 
+  ▭  │╭─║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║──────╮▐
+>[⌔] ││ ║   ufw on with the rules shown?                               ║      │▐
+  ▬  ││ ║                                                              ║ ufw  │▐
+  ▟  ││ ║ Runs with sudo, goes into the journal and can be undone.     ║s     │▐
+  ⬘  ││ ║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║0m,   │▐
+  ◍  ││ ║ rules, each for everyone, over IPv4 and IPv6, with the       ║e on  │▐
+  ➤  ││ ║ comment "taken over from ...". nftables stays on, so for now ║      │▐
      ││ ║ a connection must pass both firewalls. Nothing is turned off ║      │▐
      │╰─║ yet.                                                         ║──────╯▐
      │╭─║ Before the time is up, log in anew from another terminal and ║──────╮▐
@@ -16,7 +16,7 @@
      ││ ║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║      │▕
      ││ ║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║      │▕
 ─────│╰─║ $ ufw --force enable                                         ║──────╯▕
-  ⚙  │╭─║ $ systemctl enable --now ufw.service                         ║over ─╮▕
+  ✲  │╭─║ $ systemctl enable --now ufw.service                         ║over ─╮▕
      ││ ║                                                              ║      │▕
   »  ││ ║                               > Cancel <  [ Yes, with sudo ] ║      │▕
      ││ ╚══════════════════════════════════════════════════════════════╝      │▕

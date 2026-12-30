@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
-  ▸ ▣ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────           
-  ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  läuft     1 Warnung             
-  ▸ ◷ Überwachung         │  [ ] mail-relay   3.1          aktuell        man · major   offen     keine                 
-  ▸ ▦ Software            │  [ ] old-tool     -            ungeprüft      -             entfernt  keine                 
-  ▸ ◌ Netzwerk            │ ╔═ Update beendet ═════════════════════════════════════════ × ═╗back  1 Fehler              
-  ▾ ▤ Deployment          │ ║ Update von 2 Stacks beendet: 2 ok, 0 fehlgeschlagen          ║t     keine                 
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ⌔ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────           
+  ▸ ▬ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  läuft     1 Warnung             
+  ▸ ▟ Überwachung         │  [ ] mail-relay   3.1          aktuell        man · major   offen     keine                 
+  ▸ ⬘ Software            │  [ ] old-tool     -            ungeprüft      -             entfernt  keine                 
+  ▸ ◍ Netzwerk            │ ╔═ Update beendet ═════════════════════════════════════════ × ═╗back  1 Fehler              
+  ▾ ➤ Deployment          │ ║ Update von 2 Stacks beendet: 2 ok, 0 fehlgeschlagen          ║t     keine                 
        [Stacks]           │ ║                                                              ║nnt   2 Warnungen           
         Änderungen        │ ║ Log zeigen öffnet das Lauflog in Läufe.                      ║                            
         Läufe             │ ║ demo-stack: ok                                               ║                            
@@ -20,7 +20,7 @@
         Backups           │                                                                                             
         Limits            │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                 ⠋ Lauf web-shop 19:00:30  ● Update 2 Stacks: erfolgreich

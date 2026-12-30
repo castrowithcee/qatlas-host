@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Angehaktes wiederherstellen  ⇥ Auslassen  Markieren  ≣ Menü             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ▣ Sicherheit          │  Schritt 12 von 18: Stacks mit ihren Daten                                                  
-  ▾ ◈ Backups             │  Holt Ordner, Volumes und Datenbanken der Stacks zurück und startet sie.                    
+  ▸ ⊞ Übersicht           │ Angehaktes wiederherstellen  ⇥ Auslassen  Markieren  ≣ Menü             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⌔ Sicherheit          │  Schritt 12 von 18: Stacks mit ihren Daten                                                  
+  ▾ ▬ Backups             │  Holt Ordner, Volumes und Datenbanken der Stacks zurück und startet sie.                    
         Ziele             │                                                                                             
         Regelmäßiges Bac… │  Du hast noch nicht bestätigt, dass der alte Server aus ist (Schritt 4). Solange er läuft,  
        [Host wiederhers…] │  stören sich beide Server hier.                                                             
-  ▸ ◷ Überwachung         │  Mache besser zuerst diese Schritte:                                                        
-  ▸ ▦ Software            │    Deploy-Dienste und Quellen                                                               
-  ▸ ◌ Netzwerk            │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▟ Überwachung         │  Mache besser zuerst diese Schritte:                                                        
+  ▸ ⬘ Software            │    Deploy-Dienste und Quellen                                                               
+  ▸ ◍ Netzwerk            │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
+  ▸ ➤ Deployment          │                                                                                             
                           │          EINTRAG  GUT ZU WISSEN                                                             
                           │          ────────────────────────────────────────────────────────────────────               
                           │  ▾ Stacks                                                                                   
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │  ausgelassen, wenn du es nicht anhakst                                                      
+    ✲ Einstellungen       │  ausgelassen, wenn du es nicht anhakst                                                      
   « Einklappen            │  läuft hier schon: Die Wiederherstellung ERSETZT seine Daten                                
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

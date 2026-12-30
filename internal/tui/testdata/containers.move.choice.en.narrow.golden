@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard  ⇤ Back                              ↯ Actions  ? Help 
-  ◎  │  Adopt a foreign project                                                 
-  ▣  │                                                                          
-  ◈  │Take over as                                                              
-  ◷  │ a source of its own                                                   ▾  
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │╔═════════════════════════════════════════════╗t exists, where the        
- [▤] │║ > a source of its own                       ║                           
+  ⊞  │ Choose  ⇤ Discard  ⇤ Back                              ↯ Actions  ? Help 
+  ▭  │  Adopt a foreign project                                                 
+  ⌔  │                                                                          
+  ▬  │Take over as                                                              
+  ▟  │ a source of its own                                                   ▾  
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │╔═════════════════════════════════════════════╗t exists, where the        
+ [➤] │║ > a source of its own                       ║                           
      │║   moved into the source /srv/stacks-example ║                           
      │╚═════════════════════════════════════════════╝                           
      │                                                                          
@@ -32,7 +32,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                    [ Discard ]  [ Save ] 

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Software › Rezepte                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⬘ Installieren  ≣ Menü  ↻ Neu laden  ✕ Beenden       ↯ Aktionen  ? Hilfe 
-  ◎  │ ⇤ Zurück                                                                 
-  ▣  │╭─ Web-Host ────────────────────────────────────── teilweise vorhanden ─╮ 
-  ◈  ││ Docker, ein Reverse-Proxy nach Wahl (Traefik oder Caddy) und fail2ban │ 
-  ◷  ││ in einem Zug, in dieser Reihenfolge. Vorhandene Werkzeuge werden      │ 
- [▦] ││ übernommen, nicht ausgetauscht.                                       │ 
-  ◌  ││                                                                       │ 
-  ▤  ││ Eine Sammlung richtet mehrere Rezepte mit einer Bestätigung ein, in   │ 
+  ⊞  │ ⇩ Installieren  ≣ Menü  ↻ Neu laden  ✕ Beenden       ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇤ Zurück                                                                 
+  ⌔  │╭─ Web-Host ────────────────────────────────────── teilweise vorhanden ─╮ 
+  ▬  ││ Docker, ein Reverse-Proxy nach Wahl (Traefik oder Caddy) und fail2ban │ 
+  ▟  ││ in einem Zug, in dieser Reihenfolge. Vorhandene Werkzeuge werden      │ 
+ [⬘] ││ übernommen, nicht ausgetauscht.                                       │ 
+  ◍  ││                                                                       │ 
+  ➤  ││ Eine Sammlung richtet mehrere Rezepte mit einer Bestätigung ein, in   │ 
      ││ dieser Reihenfolge. Jedes ist eine eigene Änderung mit eigenem        │ 
      ││ Journaleintrag: Bricht eines ab, bleiben die davor bestehen, und der  │ 
      ││ Bericht nennt das abgebrochene.                                       │ 
@@ -16,7 +16,7 @@
      ││ 1. Docker: ist da und wird übernommen, nichts wird ersetzt            │ 
      ││ 2. Reverse-Proxy: Traefik / Caddy, nach deiner Wahl: wird installiert │ 
 ─────││ 3. fail2ban: wird installiert                                         │ 
-  ⚙  │╰───────────────────────────────────────────────────────────────────────╯ 
+  ✲  │╰───────────────────────────────────────────────────────────────────────╯ 
      │                                                                          
   »  │                                                                          
      │                                                                          

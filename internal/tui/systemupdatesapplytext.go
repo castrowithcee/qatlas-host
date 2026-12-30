@@ -22,7 +22,7 @@ const (
 
 func updatesActionEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyUpdRefresh: "refresh list", textKeyUpdInstall: "install all", textKeyUpdSecurity: "install security",
+		textKeyUpdRefresh: "Refresh list", textKeyUpdInstall: "Install all", textKeyUpdSecurity: "Install security",
 		textAskUpdRefresh:  "Refresh the list of available packages?",
 		textAskUpdAll:      "Install all available updates, as listed below?",
 		textAskUpdSecurity: "Install the security updates listed below?",
@@ -43,7 +43,7 @@ func updatesActionEnglish() map[kittui.TextID]string {
 
 func updatesActionGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyUpdRefresh: "Liste auffrischen", textKeyUpdInstall: "alle einspielen", textKeyUpdSecurity: "Sicherheit einspielen",
+		textKeyUpdRefresh: "Liste auffrischen", textKeyUpdInstall: "Alle einspielen", textKeyUpdSecurity: "Sicherheit einspielen",
 		textAskUpdRefresh:  "Die Liste der verfügbaren Pakete auffrischen?",
 		textAskUpdAll:      "Alle unten aufgeführten Updates einspielen?",
 		textAskUpdSecurity: "Die unten aufgeführten Sicherheitsupdates einspielen?",

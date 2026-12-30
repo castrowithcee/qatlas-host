@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
-  ◎  │  storage cleanup                                                  p-0040 
-  ▣  │                                                                          
-  ◈  │  why proposed: disk is filling up                                        
-  ◷  │                                                                          
-  ▦  │  from       ana (1001)                                                   
-  ◌  │  submitted  10-30 15:00                                                  
- [▤] │  expires    11-13 15:00                                                  
+  ⊞  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
+  ▭  │  storage cleanup                                                  p-0040 
+  ⌔  │                                                                          
+  ▬  │  why proposed: disk is filling up                                        
+  ▟  │                                                                          
+  ⬘  │  from       ana (1001)                                                   
+  ◍  │  submitted  10-30 15:00                                                  
+ [➤] │  expires    11-13 15:00                                                  
      │  state      open                                                         
      │                                                                          
      │  Proposed                                                                
@@ -16,7 +16,7 @@
      │                                                                          
      │  Effect if applied now                                                   
 ─────│    Expired logs and history entries of the deploy service of this engine 
-  ⚙  │    (action log, service log, release note cache) are deleted for good,   
+  ✲  │    (action log, service log, release note cache) are deleted for good,   
      │    as each store would delete them itself at its next write. Entries     
   »  │    inside their retention are kept. A deleted entry cannot be restored.  
      │    Backups, run history, channels and settings are not touched.          

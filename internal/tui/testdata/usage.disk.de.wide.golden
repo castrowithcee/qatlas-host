@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▿ Zeitraum  Voriger Wert  Nächster Wert  ≣ Menü  ↻ Neu laden            ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
-  ▸ ▣ Sicherheit          │  CPU  Last  Arbeitsspeicher  Swap [Platte] GPU  Netz                                        
-  ▸ ◈ Backups             │  Live [1 Stunde] 24 Stunden  7 Tage                                                         
-  ▾ ◷ Überwachung         │                                                                                             
+  ▸ ⊞ Übersicht           │ ▿ Zeitraum  Voriger Wert  Nächster Wert  ≣ Menü  ↻ Neu laden            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⌔ Sicherheit          │  CPU  Last  Arbeitsspeicher  Swap [Platte] GPU  Netz                                        
+  ▸ ▬ Backups             │  Live [1 Stunde] 24 Stunden  7 Tage                                                         
+  ▾ ▟ Überwachung         │                                                                                             
        [Auslastung]       │    /  40.0 GiB / 100.0 GiB  40 %   Spitze 39.3 GiB                                          
         Logs              │                                                                                             
         Alarme            │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                          ⣀⣀⣀⣀⣤⣤⣤⣤⣶⣶⣶⣶⣶⣶     
@@ -34,7 +34,7 @@
                           │                  ⣀⣀⣀⣀⣤⣤⣤⣤⣶⣶⣶⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     
                           │    ⣀⣀⣠⣤⣤⣤⣤⣶⣶⣶⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿     
 ──────────────────────────│    -1 h                                                                           jetzt     
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

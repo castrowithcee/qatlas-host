@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Stack-Übergabe: Export                                                              p-0030 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  von          Leitstelle office                                                             
-  ▸ ◷ Überwachung         │  eingereicht  10-30 15:00                                                                   
-  ▸ ▦ Software            │  läuft ab     11-13 15:00                                                                   
-  ▸ ◌ Netzwerk            │  Zustand      offen                                                                         
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Stack-Übergabe: Export                                                              p-0030 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  von          Leitstelle office                                                             
+  ▸ ▟ Überwachung         │  eingereicht  10-30 15:00                                                                   
+  ▸ ⬘ Software            │  läuft ab     11-13 15:00                                                                   
+  ▸ ◍ Netzwerk            │  Zustand      offen                                                                         
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │  Vorgeschlagen                                                                              
         Änderungen        │  Stack         shop                                                                         
         Läufe             │ ╔═ Übergabe: Export ═══════════════════════════════════════ × ═╗                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -24,7 +24,7 @@ const (
 
 func includeEnglish() map[kittui.TextID]string {
 	out := map[kittui.TextID]string{
-		textAnswerChoose:      "choose files",
+		textAnswerChoose:      "Choose files",
 		textTitleInclude:      "Choose unclear files",
 		textFieldInclude:      "Files to take",
 		textHintInclude:       "space ticks a file. Ticked files go into the first commit, the others stay out",

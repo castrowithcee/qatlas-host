@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ + Add  Follow host  ✎ Edit  ⨀ Send test  ⌫ Remove  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│ ✕ Quit  ⇤ Back                                                                              
-  ▸ ▣ Security           ▐│  This instance sends through its own channels below, not through those of the host.         
-  ▸ ◈ Backups            ▐│  No notification channels. n adds one.                                                      
-  ▸ ◷ Monitoring         ▐│                                                                                             
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ⊞ Overview           ▐│ + Add  Follow host  ✎ Edit  ⨀ Send test  ⌫ Remove  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⌔ Security           ▐│  This instance sends through its own channels below, not through those of the host.         
+  ▸ ▬ Backups            ▐│  No notification channels. n adds one.                                                      
+  ▸ ▟ Monitoring         ▐│                                                                                             
+  ▸ ⬘ Software           ▐│                                                                                             
+  ▸ ◍ Network            ▐│                                                                                             
+  ▾ ➤ Deployment         ▐│                                                                                             
         Stacks           ▐│                                                                                             
         Changes          ▐│                                                                                             
         Runs             ▐│                                                                                             
@@ -18,7 +18,7 @@
        [Notifications]   ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

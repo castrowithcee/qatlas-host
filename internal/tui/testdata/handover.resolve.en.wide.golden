@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
-  ▸ ◎ Host                │  End a handover                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │An import broke off or nobody reported its end. Look at the stack on this host first, then   
-  ▸ ◷ Monitoring          │say how it ended.                                                                            
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │Outcome                                                                                      
-  ▾ ▤ Deployment          │ the stack runs rightly on this host                                                      ▾  
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  End a handover                                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │An import broke off or nobody reported its end. Look at the stack on this host first, then   
+  ▸ ▟ Monitoring          │say how it ended.                                                                            
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │Outcome                                                                                      
+  ▾ ➤ Deployment          │ the stack runs rightly on this host                                                      ▾  
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Changes           │Choose what you found out by looking at the stack on this host.                              
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

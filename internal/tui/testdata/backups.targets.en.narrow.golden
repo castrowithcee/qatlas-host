@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Targets                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Add target  ⨀ Check  ⇈ Snapshots  ◉ Show key         ↯ Actions  ? Help 
-  ◎  │ ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                               
-  ▣  │                                                                          
- [◈] │  NAME     KIND    TOOL    REPOSITORY              LOGIN     KEYS KEPT BY 
-  ◷  │  ─────────────────────────────────────────────────────────────────────── 
-  ▦  │> disk     folder  restic  /mnt/backup/restic      none      -            
-  ◌  │  offsite  SFTP    restic  sftp:u100@192.0.2.10:…  password  -            
-  ▤  │                                                                          
+  ⊞  │ + Add target  ⬚ Check  ⇈ Snapshots  ◉ Show key         ↯ Actions  ? Help 
+  ▭  │ ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                               
+  ⌔  │                                                                          
+ [▬] │  NAME     KIND    TOOL    REPOSITORY              LOGIN     KEYS KEPT BY 
+  ▟  │  ─────────────────────────────────────────────────────────────────────── 
+  ⬘  │> disk     folder  restic  /mnt/backup/restic      none      -            
+  ◍  │  offsite  SFTP    restic  sftp:u100@192.0.2.10:…  password  -            
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

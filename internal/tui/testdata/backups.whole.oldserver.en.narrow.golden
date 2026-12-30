@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
-  ◎  │  Step 4 of 18: Make sure that the old server is off                      
-  ▣  │  Two servers with the same stacks, VPN keys and SSH keys disturb each    
- [◈] │  other. Switch the old one off before you go on.                         
-  ◷  │  ╔═ Old server ═════════════════════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Is the old server switched off for good?                   ║        
-  ◌  │  ║                                                              ║        
-  ▤  │  ║ Two servers with the same stacks, VPN keys and SSH keys      ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  Step 4 of 18: Make sure that the old server is off                      
+  ⌔  │  Two servers with the same stacks, VPN keys and SSH keys disturb each    
+ [▬] │  other. Switch the old one off before you go on.                         
+  ▟  │  ╔═ Old server ═════════════════════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Is the old server switched off for good?                   ║        
+  ◍  │  ║                                                              ║        
+  ➤  │  ║ Two servers with the same stacks, VPN keys and SSH keys      ║        
      │  ║ disturb each other. Qatlas Host cannot check it and only     ║        
      │  ║ notes your answer.                                           ║        
      │  ║ $ sudo qhost backup restore-host done old-server-off         ║        
@@ -16,7 +16,7 @@
      │  ║                               > Cancel <  [ Yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

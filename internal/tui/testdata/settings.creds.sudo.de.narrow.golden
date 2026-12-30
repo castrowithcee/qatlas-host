@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten                               
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │  Zugangsdaten setzen                                                     
-  ▣  │                                                                          
-  ◈  │Zugangsdaten                                                              
-  ◷  │ R╔═ Zugangsdaten setzen ════════════════════════════════════ × ═╗     ▾  
-  ▦  │──║ ⚠ Die Zugangsdaten registry.registry.example.test-5000       ║─────── 
-  ◌  │Re║   speichern?                                                 ║        
- [▤] │ R║                                                              ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  Zugangsdaten setzen                                                     
+  ⌔  │                                                                          
+  ▬  │Zugangsdaten                                                              
+  ▟  │ R╔═ Zugangsdaten setzen ════════════════════════════════════ × ═╗     ▾  
+  ⬘  │──║ ⚠ Die Zugangsdaten registry.registry.example.test-5000       ║─────── 
+  ◍  │Re║   speichern?                                                 ║        
+ [➤] │ R║                                                              ║        
      │──║ Der Dienst speichert den Wert und zeigt ihn nie wieder.      ║─────── 
      │Re║ Zugangsdaten gleichen Namens werden ersetzt.                 ║        
      │ a║ $ sudo qhost credential set --output json --                 ║        
@@ -16,7 +16,7 @@
      │ •║                              > Abbrechen <  [ Ja, mit sudo ] ║        
      │━━╚══════════════════════════════════════════════════════════════╝━━━━━━━ 
 ─────│verborgen: das Registry-Token oder das GitHub-Token                       
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]

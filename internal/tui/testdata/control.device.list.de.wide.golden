@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Schließen  ❐ Kopieren                                                 ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Die Liste der Hosts für laptop                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Kopiere den Text am Ende, von qhost- bis zum Punkt, und wähle auf laptop wieder 'Gerät     
-  ▸ ◷ Überwachung         │  hinzufügen', um ihn zu übernehmen. Dieser Schritt lässt sich jederzeit wiederholen: Er     
-  ▸ ▦ Software            │  sendet nichts doppelt und erzeugt eine Liste mit dem Stand von dann.                       
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │  offen: web.example.org, new.example.org                                                    
-    ⌖[Leitstelle]         │  Nächster Schritt: Ein Admin des Hosts vergleicht den Schlüssel und übernimmt den Vorschlag 
+  ▸ ⊞ Übersicht           │ ⊗ Schließen  ❐ Kopieren                                                 ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Die Liste der Hosts für laptop                                                             
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Kopiere den Text am Ende, von qhost- bis zum Punkt, und wähle auf laptop wieder 'Gerät     
+  ▸ ▟ Überwachung         │  hinzufügen', um ihn zu übernehmen. Dieser Schritt lässt sich jederzeit wiederholen: Er     
+  ▸ ⬘ Software            │  sendet nichts doppelt und erzeugt eine Liste mit dem Stand von dann.                       
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │  offen: web.example.org, new.example.org                                                    
+    ⊜[Leitstelle]         │  Nächster Schritt: Ein Admin des Hosts vergleicht den Schlüssel und übernimmt den Vorschlag 
                           │  dort unter Übersicht > Vorschläge.                                                         
                           │                                                                                             
                           │  nur mit einem Token: db.example.org:2222                                                   
@@ -44,7 +44,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

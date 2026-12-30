@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ Cancel  ✓ Continue                                   ↯ Actions  ? Help 
-  ◎  │  ⚠ Import the stack shop from the host host-a? Read the whole effect    ▐
-  ▣  │    below.                                                               ▐
-  ◈  │                                                                         ▐
-  ◷  │  The archive is not trusted: the preview and all checks of an import by ▐
-  ▦  │  hand apply. Compare the SHA-256 checksum with the other host before you▐
-  ◌  │  go on.                                                                 ▐
- [▤] │                                                                         ▐
+  ⊞  │ ⊗ Cancel  ✓ Continue                                   ↯ Actions  ? Help 
+  ▭  │  ⚠ Import the stack shop from the host host-a? Read the whole effect    ▐
+  ⌔  │    below.                                                               ▐
+  ▬  │                                                                         ▐
+  ▟  │  The archive is not trusted: the preview and all checks of an import by ▐
+  ⬘  │  hand apply. Compare the SHA-256 checksum with the other host before you▐
+  ◍  │  go on.                                                                 ▐
+ [➤] │                                                                         ▐
      │  SHA-256 checksum of the archive                                        ▐
      │    abababababababababababababababababababababababababababababababab     ▐
      │    Compare it with the checksum the other host shows. If they differ,   ▐
@@ -16,7 +16,7 @@
      │  Proposal p-0031, kind stack-handover-import, from station office,      ▐
      │  submitted 2026-10-30 14:00, expires 2026-11-06 14:00:                  ▐
 ─────│    handover: m-00000000000000000000000000000002                         ▐
-  ⚙  │    stack:    shop                                                       ▐
+  ✲  │    stack:    shop                                                       ▐
      │    source:   host-a (the name the control station gives it; nothing     ▕
   »  │  proves it)                                                             ▕
      │  Preview of the import:                                                 ▕

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
        [Users]            │      ───────────────────────────────────────────────────────────────────                    
         Groups            │  ▾ ■ Users (3)                                                                              
         Folders           │      ada        1000   yes                       yes     unknown                            
@@ -12,12 +12,12 @@
         Control stations  │      daemon     1      no                        no      unknown                            
         Services          │      nobody     65534  no                        no      unknown                            
         Profiles          │                                                                                             
-  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ Lock root: no login is possible any more, with a password  ║                            
-  ▸ ◷ Monitoring          │ ║   or an SSH key.                                             ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Network             │ ║ root is the account with all rights on this host. Running    ║                            
-  ▸ ▤ Deployment          │ ║ sessions stay open until they end. Runs with sudo, goes into ║                            
+  ▸ ⌔ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ ⚠ Lock root: no login is possible any more, with a password  ║                            
+  ▸ ▟ Monitoring          │ ║   or an SSH key.                                             ║                            
+  ▸ ⬘ Software            │ ║                                                              ║                            
+  ▸ ◍ Network             │ ║ root is the account with all rights on this host. Running    ║                            
+  ▸ ➤ Deployment          │ ║ sessions stay open until they end. Runs with sudo, goes into ║                            
                           │ ║ the journal and can be undone.                               ║                            
                           │ ║ $ usermod -L root                                            ║                            
                           │ ║                                                              ║                            
@@ -34,7 +34,7 @@
                           ││ Further groups: -                                                                         │
                           ││ Access: no administrator                                                                  │
 ──────────────────────────││ Login: unknown                                                                            │
-    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
+    ✲ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

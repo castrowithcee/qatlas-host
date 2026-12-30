@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│ ╔═ Zurück auf den Stand davor ═════════════════════════════ × ═╗                           ▐
-  ▸ ▣ Sicherheit         ▐│ ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║                           ▐
-  ▸ ◈ Backups            ▐│ ║   20261030T140200Z-0000000c zurücksetzen?                    ║                           ▐
-  ▸ ◷ Überwachung        ▐│ ║                                                              ║                           ▐
-  ▸ ▦ Software           ▐│ ║ Danach ist der Stack festgehalten, kein Update und kein      ║                           ▐
-  ▸ ◌ Netzwerk           ▐│ ║ Fenster bewegt ihn weiter. Wähle, was mit seinen Daten       ║                           ▕
-  ▾ ▤ Deployment         ▐│╭║ geschieht.                                                   ║──────────────────────────╮▕
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ╔═ Zurück auf den Stand davor ═════════════════════════════ × ═╗                           ▐
+  ▸ ⌔ Sicherheit         ▐│ ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║                           ▐
+  ▸ ▬ Backups            ▐│ ║   20261030T140200Z-0000000c zurücksetzen?                    ║                           ▐
+  ▸ ▟ Überwachung        ▐│ ║                                                              ║                           ▐
+  ▸ ⬘ Software           ▐│ ║ Danach ist der Stack festgehalten, kein Update und kein      ║                           ▐
+  ▸ ◍ Netzwerk           ▐│ ║ Fenster bewegt ihn weiter. Wähle, was mit seinen Daten       ║                           ▕
+  ▾ ➤ Deployment         ▐│╭║ geschieht.                                                   ║──────────────────────────╮▕
         Stacks           ▐││║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                          │▕
          [Übersicht]     ▐││║ DB_VERSION: 16.2 -> 16.1                                     ║                          │▕
           Update-Regeln  ▐│╰║ Mit Daten: Alles seit diesem Update Geschriebene geht        ║──────────────────────────╯▕
@@ -18,7 +18,7 @@
         Läufe            ▕││║ Version zurück.                                              ║                          │▕
         Container        ▕││║                                                              ║                          │▕
 ──────────────────────────││║                               > Abbrechen <  [ Nur Version ] ║                          │▕
-    ⚙ Einstellungen       ││╚══════════════════════════════════════════════════════════════╝                          │▕
+    ✲ Einstellungen       ││╚══════════════════════════════════════════════════════════════╝                          │▕
   « Einklappen            ││                                                                                          │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

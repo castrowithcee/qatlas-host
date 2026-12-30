@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║ ╭───────────────╔═ Change the vault ═══════════════════════════════════════ × ═╗───────────────╮ ║s  ? Help 
-  ▸ ◎ Host║ │ ⌕ Search…     ║ Change                                                       ║               │ ║          
-  ▸ ▣ Secu║ ╰───────────────║  strict on: only a person opens it                        ▾  ║───────────────╯ ║          
-  ▸ ◈ Back║   Appearance    ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                 ║          
-  ▸ ◷ Moni║   General       ║ every change asks for the passphrase. The passphrase and     ║                 ║          
-  ▸ ▦ Soft║   Schedule      ║ recovery key are not stored on the server                    ║opens by itself  ║          
-  ▸ ◌ Netw║ > Host channels ║ Passphrase                                                   ║                 ║          
-  ▾ ▤ Depl║   Storage       ║  empty                                                       ║                 ║          
+  ▸ ⊞ Over║ ╭───────────────╔═ Change the vault ═══════════════════════════════════════ × ═╗───────────────╮ ║s  ? Help 
+  ▸ ▭ Host║ │ ⌕ Search…     ║ Change                                                       ║               │ ║          
+  ▸ ⌔ Secu║ ╰───────────────║  strict on: only a person opens it                        ▾  ║───────────────╯ ║          
+  ▸ ▬ Back║   Appearance    ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                 ║          
+  ▸ ▟ Moni║   General       ║ every change asks for the passphrase. The passphrase and     ║                 ║          
+  ▸ ⬘ Soft║   Schedule      ║ recovery key are not stored on the server                    ║opens by itself  ║          
+  ▸ ◍ Netw║ > Host channels ║ Passphrase                                                   ║                 ║          
+  ▾ ➤ Depl║   Storage       ║  empty                                                       ║                 ║          
        [St║   Areas         ║ ──────────────────────────────────────────────────────────── ║                 ║          
         Ch║                 ║ New passphrase                                               ║                 ║          
         Ru║                 ║  empty                                                       ║                 ║          
@@ -18,7 +18,7 @@
         No║                 ║                                                              ║                 ║          
         We║                 ║                                        [ Discard ]  [ Save ] ║                 ║          
 ──────────║                 ║                                                              ║                 ║          
-    ⚙ Sett║                 ║ enter choose                                                 ║                 ║          
-  « Collap║ n add  e edit  t╚══════════════════════════════════════════════════════════════╝ose              ║          
+    ✲ Sett║                 ║ enter choose                                                 ║                 ║          
+  « Collap║ n Add  e Edit  t╚══════════════════════════════════════════════════════════════╝ose              ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

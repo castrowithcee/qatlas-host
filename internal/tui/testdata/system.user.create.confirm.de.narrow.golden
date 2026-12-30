@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
- [◎] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
-  ▣  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
-  ◈  │  ║ ⚠ Den Benutzer dora mit einem Startpasswort anlegen, das     ║        
-  ◷  │> ║   beim ersten Login zu ändern ist.                           ║        
-  ▦  │  ║                                                              ║        
-  ◌  │  ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║        
-  ▤  │  ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
+  ⌔  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
+  ▬  │  ║ ⚠ Den Benutzer dora mit einem Startpasswort anlegen, das     ║        
+  ▟  │> ║   beim ersten Login zu ändern ist.                           ║        
+  ⬘  │  ║                                                              ║        
+  ◍  │  ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║        
+  ➤  │  ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║        
      │  ║ rückgängig machen.                                           ║        
      │  ║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║        
      │  ║   dora                                                       ║        
@@ -16,7 +16,7 @@
      ││ ║ $ [builtin] authorized-keys-add dora < <ssh key              ║       │
      ││ ║   SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE>        ║       │
 ─────││ ║                                                              ║       │
-  ⚙  ││ ║                              > Abbrechen <  [ Ja, mit sudo ] ║       │
+  ✲  ││ ║                              > Abbrechen <  [ Ja, mit sudo ] ║       │
      ││ ╚══════════════════════════════════════════════════════════════╝       │
   »  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
      │╰────────────────────────────────────────────────────────────────────────╯

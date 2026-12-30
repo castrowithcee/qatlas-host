@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Überwachung › Auslastung                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▿ Zeitraum  Verlauf einstellen  Voriger Wert         ↯ Aktionen  ? Hilfe 
-  ◎  │ Nächster Wert  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                  
-  ▣  │ [CPU] Last  Arbeitsspeicher  Swap  Platte  GPU  Netz                     
-  ◈  │  Live [1 Stunde] 24 Stunden  7 Tage                                      
- [◷] │    Verlauf aus oder nicht lesbar. Zur Einstellung.                       
-  ▦  │                                                                          
-  ◌  │    CPU  42 %   Spitze 42 %                                               
-  ▤  │                                                                          
+  ⊞  │ ▿ Zeitraum  Verlauf einstellen  Voriger Wert         ↯ Aktionen  ? Hilfe 
+  ▭  │ Nächster Wert  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                  
+  ⌔  │ [CPU] Last  Arbeitsspeicher  Swap  Platte  GPU  Netz                     
+  ▬  │  Live [1 Stunde] 24 Stunden  7 Tage                                      
+ [▟] │    Verlauf aus oder nicht lesbar. Zur Einstellung.                       
+  ⬘  │                                                                          
+  ◍  │    CPU  42 %   Spitze 42 %                                               
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                    ⣶     
      │                                                                    ⣿     
 ─────│                                                                    ⣿     
-  ⚙  │                                                                    ⣿     
+  ✲  │                                                                    ⣿     
      │                                                                    ⣿     
   »  │    -4 min                                                      jetzt     
      │                                                                          

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
-  ◎  │  Tag-Filter                                                              
-  ▣  │                                                                          
-  ◈  │ Variable                                                                 
-  ◷  │ APP_VERSION                                                           ▾  
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │ eine Image-Versionsvariable des Stacks                                   
- [▤] │ Muster                                                                   
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+  ▭  │  Tag-Filter                                                              
+  ⌔  │                                                                          
+  ▬  │ Variable                                                                 
+  ▟  │ APP_VERSION                                                           ▾  
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │ eine Image-Versionsvariable des Stacks                                   
+ [➤] │ Muster                                                                   
      │ ^1\.[0-9.]+$                                                             
      │───────────────────────────────────────────────────────────────────────── 
      │ Vorlage                                                                  
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                            [ Verwerfen ]  [ Übernehmen ] 
   »  │                                                                          
      │  Die Tags werden abgefragt…                                              

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⊞ Übersicht           │ + Neuer Benutzer  ✎ Ändern  ⌫ Löschen  ⌕ Suchen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
        [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
         Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
         Or║ │ ⌕ Suchen…                                                                                    │ ║          
@@ -12,12 +12,12 @@
         Le║   Host-Kanäle      │  Die Sprache der Oberfläche. System folgt diesem Gerät.                    ▐║          
         Di║   Speicher         │                                                                            ▐║          
         Pr║   Bereiche         │  Startansicht                                     Deployment             ▾ ▐║          
-  ▸ ▣ Sich║                    │  Die Ansicht, mit der das Programm öffnet. Sie gilt ab dem nächsten Start. ▐║          
-  ▸ ◈ Back║                    │                                                                            ▐║          
-  ▸ ◷ Über║                    │  Maus                                             an                     ▾ ▐║          
-  ▸ ▦ Soft║                    │  Klicks und das Rad im Programm. Aus überlässt die Maus dem Terminal. Die  ▐║          
-  ▸ ◌ Netz║                    │  Tasten gehen immer.                                                       ▐║          
-  ▸ ▤ Depl║                    │                                                                            ▐║          
+  ▸ ⌔ Sich║                    │  Die Ansicht, mit der das Programm öffnet. Sie gilt ab dem nächsten Start. ▐║          
+  ▸ ▬ Back║                    │                                                                            ▐║          
+  ▸ ▟ Über║                    │  Maus                                             an                     ▾ ▐║          
+  ▸ ⬘ Soft║                    │  Klicks und das Rad im Programm. Aus überlässt die Maus dem Terminal. Die  ▐║          
+  ▸ ◍ Netz║                    │  Tasten gehen immer.                                                       ▐║          
+  ▸ ➤ Depl║                    │                                                                            ▐║          
           ║                    │  Rechtsklick                                      an                     ▾ ▐║          
           ║                    │  Öffnet das Menü dessen, was unter dem Zeiger liegt. Aus ignoriert ihn, für▐║          
           ║                    │  ein Terminal, das den Rechtsklick selbst nutzt.                           ▐║          
@@ -34,7 +34,7 @@
           ║                                                                                                  ║         │
           ║ enter Auswählen  / Suchen  esc Schließen                                                         ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+    ✲ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -7,16 +7,16 @@
   ║ > ▯ Log                                        l▐║  
   ║ >   Zeigt die Ausgabe des Containers oder des   ▐║  
   ║ >   ganzen Stacks.                              ▐║  
- [║   ⇩ Update                                     u▐║  
+ [║   ✦ Update                                     u▐║  
   ║     Setzt den Stack auf die neuesten Versionen, ▐║  
   ║     die seine Regeln erlauben.                  ▐║ ▐
-  ║     Zurück auf Stand davor                     B▐║ ▐
+  ║   ↶ Zurück auf Stand davor                     B▐║ ▐
   ║     Setzt den Stack auf den Stand vor seinem    ▐║ ▐
   ║     letzten Update zurück.                      ▐║ ▐
   ║   ⌫ Einstellungen entfernen                    s▐║ ▐
   ║     Entfernt alle Einstellungen des Stacks, nach▐║ ▐
   ║     Rückfrage.                                  ▐║╮▐
-  ║   ⌕ Registries prüfen                          G▐║│▐
+  ║   ⬚ Registries prüfen                          G▐║│▐
   ║     Sucht in den Registries nach neueren Images ▕║│▐
   ║     des Stacks.                                 ▕║╯▐
   ║   ✎ Ändern                                     e▕║╮▐
@@ -26,10 +26,10 @@
   ║     Stacks.                                     ▕║╮▐
   ║   ▯ Compose                                    p▕║│▕
   ║     Öffnet die Compose-Einstellungen des Stacks.▕║│▕
-  ║   ⬚ Prüfung                                    H▕║│▕
+  ║   ⊡ Prüfung                                    H▕║│▕
   ║     Öffnet die Prüfungen, die entscheiden, ob   ▕║│▕
   ║     der Stack gut läuft.                        ▕║│▕
-  ║   ◿ Dateien                                    I▕║│▕
+  ║   ▱ Dateien                                    I▕║│▕
   ║     Öffnet die Dateien des Stack-Ordners.       ▕║│▕
   ║   + Hinzufügen                                 n▕║│▕
   ║     Legt einen neuen Eintrag an.                ▕║│▕
@@ -39,7 +39,7 @@
   ║     Backup einspielen                          o▕║│▕
   ║     Stellt die Daten einer Sicherung des Stacks ▕║│▕
 ──║     wieder her.                                 ▕║╯▕
-  ║   ◙ Freigeben                                  z▕║╮▕
+  ║   + Freigeben                                  z▕║╮▕
   ║     Erlaubt einem Benutzer oder einer           ▕║│▕
   ║     Leitstelle, eine Aktion auf dem Stack       ▕║│▕
   ║                                                  ║╯▕

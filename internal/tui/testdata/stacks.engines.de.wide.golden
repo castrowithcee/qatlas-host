@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ➤ Deploy  ⇩ Update  ❚ Pause  ⌕ Registries prüfen  ⌕ Alle prüfen         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
-  ▸ ▣ Sicherheit          │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
-  ▸ ◈ Backups             │║           STACK                    VERSION  VERFÜGBAR  MODUS    ZUSTAND  BEFUNDE          ║
-  ▸ ◷ Überwachung         │║           ──────────────────────────────────────────────────────────────────────────────  ║
-  ▸ ▦ Software            │║   ▾ [ ] ■ /srv/stacks-example (2)  Klon                                  abgerufen 2026…  ║
-  ▸ ◌ Netzwerk            │║ >     [ ] mail-relay               -        -          manuell  deployt  keine            ║
-  ▾ ▤ Deployment          │║       [ ] wiki                     -        -          keiner   deployt  keine            ║
+  ▸ ⊞ Übersicht           │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ▸ ⌔ Sicherheit          │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
+  ▸ ▬ Backups             │║           STACK                    VERSION  VERFÜGBAR  MODUS    ZUSTAND  BEFUNDE          ║
+  ▸ ▟ Überwachung         │║           ──────────────────────────────────────────────────────────────────────────────  ║
+  ▸ ⬘ Software            │║   ▾ [ ] ■ /srv/stacks-example (2)  Klon                                  abgerufen 2026…  ║
+  ▸ ◍ Netzwerk            │║ >     [ ] mail-relay               -        -          manuell  deployt  keine            ║
+  ▾ ➤ Deployment          │║       [ ] wiki                     -        -          keiner   deployt  keine            ║
        [Stacks]           │╚═══════════════════════════════════════════════════════════════════════════════════════════╝
         Änderungen        │╭─ Engine rootless:alice ───────────────────────────────────────────────────────────────────╮
         Läufe             ││           STACK                           VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE            │
@@ -22,5 +22,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             

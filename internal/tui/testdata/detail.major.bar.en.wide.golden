@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ▯ Log  ⇩ Update  ⇩ Update to newest  Back to before update                ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ⌫ Clear settings  ⌕ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret     
-  ▸ ▣ Security            │ ⌫ Delete secret  Restore backup  Open or close  ⬚ Checks  ◿ Files  ◙ Grant  ⬚ Move check    
-  ▸ ◈ Backups             │ ⇪ Export  Collapse all  Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                        
-  ▸ ◷ Monitoring          │  demo-stack                                                                                ▐
-  ▸ ▦ Software            │                                                                                            ▐
-  ▸ ◌ Network             │  mode      automatic                                                                       ▐
-  ▾ ▤ Deployment          │  state     deployed                                                                        ▐
+  ▸ ⊞ Overview            │ ▯ Log  ✦ Update  ✦ Update to newest  ↶ Back to before update              ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret     
+  ▸ ⌔ Security            │ ⌫ Delete secret  Restore backup  Open or close  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check    
+  ▸ ▬ Backups             │ ⇪ Export  ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                    
+  ▸ ▟ Monitoring          │  demo-stack                                                                                ▐
+  ▸ ⬘ Software            │                                                                                            ▐
+  ▸ ◍ Network             │  mode      automatic                                                                       ▐
+  ▾ ➤ Deployment          │  state     deployed                                                                        ▐
         Stacks            │  findings  1 warning                                                                       ▐
          [Overview]       │                                                                                            ▐
           Update rules    │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
@@ -34,7 +34,7 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────││ API_SIGNING_KEY                                                                          │▕
-    ⚙ Settings            ││ DB_PASSWORD                                                                              │▕
+    ✲ Settings            ││ DB_PASSWORD                                                                              │▕
   « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

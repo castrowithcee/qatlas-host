@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▾ ◎ Host                │  /etc/secret-demo                                                                           
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │  /etc/secret-demo                                                                           
         Users             │  Reading /etc/secret-demo...                                                                
         Groups            │                                                                                             
        [Folders]          │                                                                                             
@@ -12,12 +12,12 @@
         Control stations  │                                                                                             
         Services          │                                                                                             
         Profiles          │                                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │ ╔═ Read as root ═══════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ ⚠ Only root may read /etc/secret-demo. Read it with sudo?    ║                            
-  ▸ ◌ Network             │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ sudo asks for your password. Nothing is changed.             ║                            
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │ ╔═ Read as root ═══════════════════════════════════════════ × ═╗                            
+  ▸ ⬘ Software            │ ║ ⚠ Only root may read /etc/secret-demo. Read it with sudo?    ║                            
+  ▸ ◍ Network             │ ║                                                              ║                            
+  ▸ ➤ Deployment          │ ║ sudo asks for your password. Nothing is changed.             ║                            
                           │ ║ $ sudo qhost host file --output json -- /etc/secret-demo     ║                            
                           │ ║                                                              ║                            
                           │ ║                               > Cancel <  [ Yes, with sudo ] ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

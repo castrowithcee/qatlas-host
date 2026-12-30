@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Changes            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⌕ Search  Log  ► Follow        ↯ Actions  ? Help 
-  ◎  │ ‣ Wrap lines  ◷ Timestamps  ≣ Menu  ↻ Reload     
-  ▣  │ ✕ Quit  ⇤ Close                                  
-  ◈  │  Commit and roll out                             
-  ◷  │                                                  
-  ▦  │  STACK        RESULT       REASON                
-  ◌  │  ─────────────────────────────────────────────── 
- [▤] │  demo-stack   succeeded                         ▐
+  ⊞  │ ⌕ Search  Log  ► Follow        ↯ Actions  ? Help 
+  ▭  │ ‣ Wrap lines  ◷ Timestamps  ≣ Menu  ↻ Reload     
+  ⌔  │ ✕ Quit  ⇤ Close                                  
+  ▬  │  Commit and roll out                             
+  ▟  │                                                  
+  ⬘  │  STACK        RESULT       REASON                
+  ◍  │  ─────────────────────────────────────────────── 
+ [➤] │  demo-stack   succeeded                         ▐
      │> mail-relay   rolled back  the container exited ▐
      │  shop         not started  changed since it was…▕
      │╭─ mail-relay ───────────────────── rolled back ─╮
@@ -16,7 +16,7 @@
      ││ Run 20261031T100100Z-mail-relay                │
      ││ the container exited                           │
 ─────│╰────────────────────────────────────────────────╯
-  ⚙  │  Log of run 20261031T100100Z-mail-relay          
+  ✲  │  Log of run 20261031T100100Z-mail-relay          
      │  step   run mail-relay at 222222222222 (commit)  
   »  │  result rolled-back                              
      │[ Following ]  [ Search ]           lines 1-2 of 2

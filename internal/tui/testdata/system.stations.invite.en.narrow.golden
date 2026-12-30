@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
- [◎] │  Invite a control station                                                
-  ▣  │                                                                          
-  ◈  │A token lets one other machine become a control station of this host: it  
-  ◷  │may then ask questions over SSH, as far as the role you choose allows.    
-  ▦  │Nothing happens until you confirm with sudo. The token is shown once.     
-  ◌  │                                                                          
-  ▤  │Station id                                                               ▐
+  ⊞  │ ⇤ Discard                                              ↯ Actions  ? Help 
+ [▭] │  Invite a control station                                                
+  ⌔  │                                                                          
+  ▬  │A token lets one other machine become a control station of this host: it  
+  ▟  │may then ask questions over SSH, as far as the role you choose allows.    
+  ⬘  │Nothing happens until you confirm with sudo. The token is shown once.     
+  ◍  │                                                                          
+  ➤  │Station id                                                               ▐
      │ _                                                                       ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │The name the station gets here: lower-case letters, digits and dashes, at▐
@@ -16,7 +16,7 @@
      │ read                                                                  ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
 ─────│Approval                                                                 ▕
-  ⚙  │ Approve every change                                                  ▾ ▕
+  ✲  │ Approve every change                                                  ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
   »  │                                                                          
      │● not saved yet                                      [ Discard ]  [ Save ]

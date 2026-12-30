@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Overview › Overview             
 ─────┬──────────────────────────────────────────────────
- [◉]▐│ Open  ≣ Menu  ↻ Reload         ↯ Actions  ? Help 
-  ◎ ▐│ ✕ Quit  ⇤ Back                                   
-  ▣ ▐│  Host ───────────────────────────────────────────
-  ◈ ▐│> Host service    unreachable                     
-  ◷ ▐│  Monitoring ─────────────────────────────────────
-  ▦ ▐│  The host service cannot be reached. error:      
-  ◌ ▕│  cannot talk to the service: connection refused  
+ [⊞]▐│ Open  ≣ Menu  ↻ Reload         ↯ Actions  ? Help 
+  ▭ ▐│ ✕ Quit  ⇤ Back                                   
+  ⌔ ▐│  Host ───────────────────────────────────────────
+  ▬ ▐│> Host service    unreachable                     
+  ▟ ▐│  Monitoring ─────────────────────────────────────
+  ⬘ ▐│  The host service cannot be reached. error:      
+  ◍ ▕│  cannot talk to the service: connection refused  
 ─────│  Deployment ─────────────────────────────────────
-  ⚙  │  Attention                                       
+  ✲  │  Attention                                       
   »  │  photo-album     rollback                        
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

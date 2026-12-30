@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊜ Instanz  + Hinzufügen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden  ✕ Beenden    ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇤ Zurück                                                                                    
-  ▸ ▣ Sicherheit          │  Es gibt mehrere Deploy-Dienste, und keiner ist der Standard. I wählt die Instanz, deren    
-  ▸ ◈ Backups             │  Einstellungen diese Seite zeigt.                                                           
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ⊜ Instanz  + Hinzufügen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden  ✕ Beenden    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
+  ▸ ⌔ Sicherheit          │  Es gibt mehrere Deploy-Dienste, und keiner ist der Standard. I wählt die Instanz, deren    
+  ▸ ▬ Backups             │  Einstellungen diese Seite zeigt.                                                           
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
@@ -20,5 +20,5 @@
         Backups           │                                                                                             
         Limits            │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             

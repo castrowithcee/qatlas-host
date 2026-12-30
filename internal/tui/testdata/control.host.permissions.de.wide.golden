@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇄ Stack neu starten  ⇩ Stack aktualisieren  ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe     
-  ▸ ▣ Sicherheit          │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen  ⇰ Stacks umziehen  ≣ Menü  ↻ Neu laden          
-  ▸ ◈ Backups             │ ✕ Beenden  ⇤ Zurück                                                                         
-  ▸ ◷ Überwachung         ││ Gruppe                                  -                                                │▕
-  ▸ ▦ Software            ││ Fingerabdruck des Host-Keys                                                              │▕
-  ▸ ◌ Netzwerk            ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▕
-  ▸ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-    ⌖[Leitstelle]         │╭─ Backup-Schlüssel ───────────────────────────────────────────────────────────────────────╮▕
+  ▸ ⊞ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇄ Stack neu starten  ✦ Stack aktualisieren  ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe     
+  ▸ ⌔ Sicherheit          │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen  ➜ Stacks umziehen  ≣ Menü  ↻ Neu laden          
+  ▸ ▬ Backups             │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ▟ Überwachung         ││ Gruppe                                  -                                                │▕
+  ▸ ⬘ Software            ││ Fingerabdruck des Host-Keys                                                              │▕
+  ▸ ◍ Netzwerk            ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▕
+  ▸ ➤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+    ⊜[Leitstelle]         │╭─ Backup-Schlüssel ───────────────────────────────────────────────────────────────────────╮▕
                           ││ Dieser Host hat eine ältere Version und bietet nicht an, seine Backup-Schlüssel zu       │▕
                           ││ verwahren. Entferne diese Leitstelle nach dem Update auf jenem Host und lade sie dort    │▕
                           ││ neu ein.                                                                                 │▕
@@ -38,7 +38,7 @@
                           ││   Grund des Admins: Not before the maintenance window.                                   │▐
                           ││ 10-25 09:00  zurückgezogen: Alle verfügbaren Updates einspielen                          │▐
 ──────────────────────────││ 10-24 09:00  fehlgeschlagen: Den Dienst worker.service neu starten                       │▐
-    ⚙ Einstellungen       ││ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                               │▐
+    ✲ Einstellungen       ││ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                               │▐
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

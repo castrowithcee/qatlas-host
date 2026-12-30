@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
-  ◎  │ ✓ Ja, ausführen                                  
-  ▣  │  ⚠ ssh://git.example.test/ops/stacks.git nach    
-  ◈  │    /srv/new-example klonen?                      
-  ◷  │                                                  
-  ▦  │  Erst jetzt wird der Hostschlüssel gespeichert,  
-  ◌  │  und die unten aufgeführten Änderungen werden    
- [▤] │  vorgenommen.                                    
+  ⊞  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✓ Ja, ausführen                                  
+  ⌔  │  ⚠ ssh://git.example.test/ops/stacks.git nach    
+  ▬  │    /srv/new-example klonen?                      
+  ▟  │                                                  
+  ⬘  │  Erst jetzt wird der Hostschlüssel gespeichert,  
+  ◍  │  und die unten aufgeführten Änderungen werden    
+ [➤] │  vorgenommen.                                    
      │    Host: example.test                            
      │    Schlüsseltyp: ssh-ed25519                     
      │    Fingerabdruck:                                
@@ -32,7 +32,7 @@
      │      0000 --expect-effect                        
      │      sha256:example-effect-for-tests-only-000000 
 ─────│      0000000000000000000000 --yes --output json  
-  ⚙  │      -- /srv/new-example                         
+  ✲  │      -- /srv/new-example                         
      │                                                  
   »  │                                                  
      │                                                  

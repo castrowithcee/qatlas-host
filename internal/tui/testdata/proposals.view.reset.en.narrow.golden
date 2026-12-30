@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
-  ◎  │  window reset                                                     p-0032 
-  ▣  │                                                                          
-  ◈  │  from       ana (1001)                                                   
-  ◷  │  submitted  10-30 13:00                                                  
-  ▦  │  expires    11-13 13:00                                                  
-  ◌  │  state      open                                                         
- [▤] │                                                                          
+  ⊞  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
+  ▭  │  window reset                                                     p-0032 
+  ⌔  │                                                                          
+  ▬  │  from       ana (1001)                                                   
+  ▟  │  submitted  10-30 13:00                                                  
+  ⬘  │  expires    11-13 13:00                                                  
+  ◍  │  state      open                                                         
+ [➤] │                                                                          
      │  Proposed                                                                
      │    No further content: the proposal asks to remove the own maintenance   
      │    window of this engine.                                                
@@ -16,7 +16,7 @@
      │    The own maintenance window of this engine (mon,thu 02:30 / 2h / UTC)  
      │    is removed. Its maintenance runs then follow the host window, or the  
 ─────│    default window while the host has none. The host window is not        
-  ⚙  │    touched.                                                              
+  ✲  │    touched.                                                              
      │                                                                          
   »  │                                                                          
      │                                                                          

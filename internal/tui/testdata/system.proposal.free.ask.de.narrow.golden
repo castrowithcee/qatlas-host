@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Vorschläge                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
- [◎] │      VORSCHLAG  ART           VON  BEGRÜNDUNG    EINGEREICHT  ZUSTAND    
-  ▣  │      ─────────────────────────────────────────────────────────────────── 
-  ◈  │  [ ] h-0001     Host-Änderu…  ben  Cleo needs …  10-30 16:00  offen      
-  ◷  │  ╔═ Freie Befehle ausführen ════════════════════════════════ × ═╗en      
-  ▦  │  ║ ⚠ Die 3 Befehle von Vorschlag h-0005 als root ausführen?     ║ewendet 
-  ◌  │  ║                                                              ║elehnt  
-  ▤  │> ║ Der Einreicher hat sie geschrieben und nichts prüft sie. Sie ║en      
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │      VORSCHLAG  ART           VON  BEGRÜNDUNG    EINGEREICHT  ZUSTAND    
+  ⌔  │      ─────────────────────────────────────────────────────────────────── 
+  ▬  │  [ ] h-0001     Host-Änderu…  ben  Cleo needs …  10-30 16:00  offen      
+  ▟  │  ╔═ Freie Befehle ausführen ════════════════════════════════ × ═╗en      
+  ⬘  │  ║ ⚠ Die 3 Befehle von Vorschlag h-0005 als root ausführen?     ║ewendet 
+  ◍  │  ║                                                              ║elehnt  
+  ➤  │> ║ Der Einreicher hat sie geschrieben und nichts prüft sie. Sie ║en      
      │  ║ laufen nacheinander, der Lauf endet beim ersten, der         ║        
      │  ║ scheitert, und nichts lässt sich rückgängig machen. Das      ║        
      │  ║ läuft mit sudo.                                              ║        
@@ -16,7 +16,7 @@
      │  ║                                                              ║        
      │  ║                              > Abbrechen <  [!Ja, mit sudo ] ║        
 ─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

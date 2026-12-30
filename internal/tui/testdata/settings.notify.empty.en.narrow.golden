@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Notifications      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + Add  Follow host  ✎ Edit     ↯ Actions  ? Help 
-  ◎  │ ⨀ Send test  ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  
-  ▣  │ ⇤ Back                                           
-  ◈  │  This instance sends through its own channels    
-  ◷  │  below, not through those of the host.           
-  ▦  │  No notification channels. n adds one.           
-  ◌  │                                                  
- [▤] │                                                  
+  ⊞  │ + Add  Follow host  ✎ Edit     ↯ Actions  ? Help 
+  ▭  │ ⨀ Send test  ⌫ Remove  ≣ Menu  ↻ Reload  ✕ Quit  
+  ⌔  │ ⇤ Back                                           
+  ▬  │  This instance sends through its own channels    
+  ▟  │  below, not through those of the host.           
+  ⬘  │  No notification channels. n adds one.           
+  ◍  │                                                  
+ [➤] │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

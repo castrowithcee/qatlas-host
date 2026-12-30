@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
-  ◎  │  Vorschlag zurückziehen                          
-  ▣  │                                                  
-  ◈  │Schließt einen offenen Vorschlag dieser           
-  ◷  │Leitstelle auf dem Host. Ein Vorschlag, über den  
-  ▦  │ein Admin schon entschieden hat, bleibt, wie er   
-  ◌  │ist.                                              
-  ▤  │                                                  
- [⌖] │Vorschlag                                         
+  ⊞  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
+  ▭  │  Vorschlag zurückziehen                          
+  ⌔  │                                                  
+  ▬  │Schließt einen offenen Vorschlag dieser           
+  ▟  │Leitstelle auf dem Host. Ein Vorschlag, über den  
+  ⬘  │ein Admin schon entschieden hat, bleibt, wie er   
+  ◍  │ist.                                              
+  ➤  │                                                  
+ [⊜] │Vorschlag                                         
      │ 10-28 10:00  Den Stack web aktualisieren      ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Nur offene Vorschläge lassen sich zurückziehen.   
@@ -22,7 +22,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                     [ Verwerfen ]  [ Speichern ] 

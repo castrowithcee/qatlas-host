@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Neue Zeile  ⇤ Verwerfen                              ↯ Aktionen  ? Hilfe 
- [◎] │  Neuer Benutzer                                                          
-  ▣  │                                                                          
-  ◈  │Der Benutzer muss das Startpasswort beim ersten Login ändern.             
-  ◷  │                                                                          
-  ▦  │Docker                                                                   ▕
-  ◌  │ nein                                                                  ▾ ▕
-  ▤  │─────────────────────────────────────────────────────────────────────────▕
+  ⊞  │ Neue Zeile  ⇤ Verwerfen                              ↯ Aktionen  ? Hilfe 
+ [▭] │  Neuer Benutzer                                                          
+  ⌔  │                                                                          
+  ▬  │Der Benutzer muss das Startpasswort beim ersten Login ändern.             
+  ▟  │                                                                          
+  ⬘  │Docker                                                                   ▕
+  ◍  │ nein                                                                  ▾ ▕
+  ➤  │─────────────────────────────────────────────────────────────────────────▕
      │Weitere Gruppen                                                          ▕
      │  [ ] ada  [ ] backup-ops  [ ] ben  [ ] cleo  [ ] media                  ▕
      │─────────────────────────────────────────────────────────────────────────▕
@@ -16,7 +16,7 @@
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │Optional. Öffentliche Schlüssel einfügen, einer je Zeile. Sie werden     ▐
 ─────│nicht angezeigt.                                                         ▐
-  ⚙  │                                                                         ▐
+  ✲  │                                                                         ▐
      │                                                                         ▐
   »  │                                                                          
      │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]

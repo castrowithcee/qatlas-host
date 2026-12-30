@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
-  ◎  │  Stack-Ordner hinzufügen                                                 
-  ▣  │                                                                          
-  ◈  │Engine                                                                    
-  ◷  │ rootless:alice (hier laufen 2 Container des Ordners)                  ▾  
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │vorgewählt ist die Engine, in der Container des Ordners laufen. Für eine  
- [▤] │andere wird der Ordner neu geprüft                                        
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+  ▭  │  Stack-Ordner hinzufügen                                                 
+  ⌔  │                                                                          
+  ▬  │Engine                                                                    
+  ▟  │ rootless:alice (hier laufen 2 Container des Ordners)                  ▾  
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │vorgewählt ist die Engine, in der Container des Ordners laufen. Für eine  
+ [➤] │andere wird der Ordner neu geprüft                                        
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                             [ Verwerfen ]  [ Speichern ] 

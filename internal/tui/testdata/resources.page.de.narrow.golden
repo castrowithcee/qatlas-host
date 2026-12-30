@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Überwachung › Alarme                                    
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✎ Ändern  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden   ↯ Aktionen  ? Hilfe 
-  ◎  │ ⇤ Zurück                                                                 
-  ▣  │  Eine Stufe gilt erst, wenn ein Wert so lange über seiner Schwelle blieb,
-  ◈  │  wie unter Dauer steht.                                                  
- [◷] │                                                                          
-  ▦  │  ÜBERWACHT                WARNUNG  KRITISCH  DAUER                       
-  ◌  │  ─────────────────────────────────────────────────                       
-  ▤  │> Plattenplatz                85 %      95 %     5m                       
+  ⊞  │ ✎ Ändern  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden   ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇤ Zurück                                                                 
+  ⌔  │  Eine Stufe gilt erst, wenn ein Wert so lange über seiner Schwelle blieb,
+  ▬  │  wie unter Dauer steht.                                                  
+ [▟] │                                                                          
+  ⬘  │  ÜBERWACHT                WARNUNG  KRITISCH  DAUER                       
+  ◍  │  ─────────────────────────────────────────────────                       
+  ➤  │> Plattenplatz                85 %      95 %     5m                       
      │  Inodes                      85 %      95 %     5m                       
      │  Speicher mit Swap           90 %      95 %    10m                       
      │  CPU-Last                    1.5x        2x    15m                       
@@ -16,7 +16,7 @@
      │                                                                          
      │╭─ Plattenplatz ─────────────────────────────────────────────────────────╮
 ─────││ Der belegte Anteil jedes Dateisystems, je für sich, etwa /srv. Eine    │
-  ⚙  ││ volle Platte hindert Datenbanken und Container am Schreiben. Warnung   │
+  ✲  ││ volle Platte hindert Datenbanken und Container am Schreiben. Warnung   │
      ││ und kritisch gelten je, sobald der Anteil so lange wie unter Dauer an  │
   »  ││ der Schwelle oder darüber blieb.                                       │
      │╰────────────────────────────────────────────────────────────────────────╯

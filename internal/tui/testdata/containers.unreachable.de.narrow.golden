@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             ↯ Aktionen  ? Hilfe 
-  ◎  │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││   ▾ ✗ Die Container lassen sich nicht lesen.                           │
-  ◈  ││     Fehler: die Container-Engine ist nicht erreichbar. Starte sie und  │
-  ◷  ││     drücke dann R                                                      │
-  ▦  ││     [ Neu laden (R) ]                                                  │
-  ◌  │╰────────────────────────────────────────────────────────────────────────╯
- [▤] │                                                                          
+  ⊞  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück             ↯ Aktionen  ? Hilfe 
+  ▭  │╭────────────────────────────────────────────────────────────────────────╮
+  ⌔  ││   ▾ ✗ Die Container lassen sich nicht lesen.                           │
+  ▬  ││     Fehler: die Container-Engine ist nicht erreichbar. Starte sie und  │
+  ▟  ││     drücke dann R                                                      │
+  ⬘  ││     [ Neu laden (R) ]                                                  │
+  ◍  │╰────────────────────────────────────────────────────────────────────────╯
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

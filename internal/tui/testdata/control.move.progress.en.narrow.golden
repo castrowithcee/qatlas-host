@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ Cancel move  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back        ↯ Actions  ? Help 
-  ◎  │  Move from web.example.org to spare.example.org                         ▐
-  ▣  │                                                                         ▐
-  ◈  │  running, started 10-28 09:00, moved 1 of 3, open 2                     ▐
-  ◷  │                                                                         ▐
-  ▦  │  shop: moved, runs on spare.example.org                                 ▐
-  ◌  │                                                                         ▐
-  ▤  │  web: waits for the approval of the export on web.example.org           ▐
- [⌖] │    An administrator of web.example.org approves this in Deployment,     ▐
+  ⊞  │ ⊗ Cancel move  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back        ↯ Actions  ? Help 
+  ▭  │  Move from web.example.org to spare.example.org                         ▐
+  ⌔  │                                                                         ▐
+  ▬  │  running, started 10-28 09:00, moved 1 of 3, open 2                     ▐
+  ▟  │                                                                         ▐
+  ⬘  │  shop: moved, runs on spare.example.org                                 ▐
+  ◍  │                                                                         ▐
+  ➤  │  web: waits for the approval of the export on web.example.org           ▐
+ [⊜] │    An administrator of web.example.org approves this in Deployment,     ▐
      │    Proposals there.                                                     ▐
      │    Compare with the key fingerprint spare.example.org shows for this    ▐
      │    handover before approving:                                           ▐
@@ -16,7 +16,7 @@
      │    From the approval on the stack stands still until its move is over.  ▐
      │                                                                         ▐
 ─────│  blog: waits for its turn                                               ▐
-  ⚙  │                                                                         ▐
+  ✲  │                                                                         ▐
      │  To do outside of Qatlas Host                                           ▕
   »  │    shop: Point the DNS records that lead to it at the new host:         ▕
      │    shop.example.org                                                     ▕

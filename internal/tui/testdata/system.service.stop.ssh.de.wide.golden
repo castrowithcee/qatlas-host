@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                          
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                          
         Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Gruppen           │  demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job                
         Ordner            │  demo-web.service    läuft           ja               Demo web server                       
@@ -12,12 +12,12 @@
         Leitstellen       │                                                                                             
        [Dienste]          │                                                                                             
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ ssh.service jetzt stoppen?                                 ║                            
-  ▸ ◷ Überwachung         │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ Stoppen von SSH kann deine eigene Verbindung trennen, wenn   ║                            
-  ▸ ◌ Netzwerk            │ ║ du über SSH verbunden bist. Auf Ubuntu ab 22.10 startet      ║                            
-  ▸ ▤ Deployment          │ ║ ssh.socket SSH beim nächsten Zugriff wieder, niemand bleibt  ║                            
+  ▸ ⌔ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ ⚠ ssh.service jetzt stoppen?                                 ║                            
+  ▸ ▟ Überwachung         │ ║                                                              ║                            
+  ▸ ⬘ Software            │ ║ Stoppen von SSH kann deine eigene Verbindung trennen, wenn   ║                            
+  ▸ ◍ Netzwerk            │ ║ du über SSH verbunden bist. Auf Ubuntu ab 22.10 startet      ║                            
+  ▸ ➤ Deployment          │ ║ ssh.socket SSH beim nächsten Zugriff wieder, niemand bleibt  ║                            
                           │ ║ lange ausgesperrt. Läuft mit sudo, steht im Journal und      ║                            
                           │ ║ lässt sich rückgängig machen.                                ║                            
                           │ ║ $ systemctl stop -- ssh.service                              ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

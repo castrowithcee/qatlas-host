@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Beenden  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück  ↯ Aktionen  ? Hilfe 
-  ◎  │  Stack-Übergabe: an                   m-00000000000000000000000000000002▐
-  ▣  │                                                                         ▐
-  ◈  │  Stack         shop                                                     ▐
-  ◷  │  anderer Host  host-a                                                   ▐
-  ▦  │  Station       office                                                   ▐
-  ◌  │  Zustand       needs-admin                                              ▐
- [▤] │  Schlüssel     SHA256:demodemodemodemodemodemodemodemodemodemodem       ▐
+  ⊞  │ ✓ Beenden  ≣ Menü  ↻ Neu laden  ⇤ Zurück             ↯ Aktionen  ? Hilfe 
+  ▭  │  Stack-Übergabe: an                   m-00000000000000000000000000000002▐
+  ⌔  │                                                                         ▐
+  ▬  │  Stack         shop                                                     ▐
+  ▟  │  anderer Host  host-a                                                   ▐
+  ⬘  │  Station       office                                                   ▐
+  ◍  │  Zustand       needs-admin                                              ▐
+ [➤] │  Schlüssel     SHA256:demodemodemodemodemodemodemodemodemodemodem       ▐
      │  SHA-256       abababababababababababababababababababababababababababab…▐
      │    abababababababababababababababababababababababababababababababab     ▐
      │  empfangen     2.0 KiB von 2.0 KiB                                      ▐
@@ -16,7 +16,7 @@
      │                                                                         ▐
      │  Vergleiche Fingerabdruck und Prüfsumme mit dem, was der andere Host in ▐
 ─────│  Deployment > Proposals oder mit 'qhost stack handover list' zeigt. Sie ▐
-  ⚙  │  müssen gleich sein.                                                    ▕
+  ✲  │  müssen gleich sein.                                                    ▕
      │                                                                         ▕
   »  │  Hinweis: the import broke off                                          ▕
      │                                                                         ▕

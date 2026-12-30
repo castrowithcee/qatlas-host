@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
-  ◎  │  Vorschlag: Einen Dienst neu starten             
-  ▣  │                                                  
-  ◈  │Schlägt vor, einen Dienst neu zu starten: Er hält 
-  ◷  │an und startet wieder, sobald ein Admin des Hosts 
-  ▦  │den Vorschlag übernimmt.                          
-  ◌  │                                                  
-  ▤  │Dienst                                            
- [⌖] │ _                                                
+  ⊞  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  Vorschlag: Einen Dienst neu starten             
+  ⌔  │                                                  
+  ▬  │Schlägt vor, einen Dienst neu zu starten: Er hält 
+  ▟  │an und startet wieder, sobald ein Admin des Hosts 
+  ⬘  │den Vorschlag übernimmt.                          
+  ◍  │                                                  
+  ➤  │Dienst                                            
+ [⊜] │ _                                                
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Der volle Name des Dienstes, etwa nginx.service.  
      │Der Host selbst wird nicht neu gestartet.         
@@ -22,7 +22,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │● noch nicht gespeichert                          
      │                      [ Verwerfen ]  [ Speichern ]

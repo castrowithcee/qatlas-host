@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Security › Unusual activity                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-> ◉  │ ✓ Run all proposals  ⬘ Install fail2ban                ↯ Actions  ? Help 
-  ◎  │ ✓ Clear suspicion  ✠ Compare programs  ✎ Automatic reaction  ⌕ Search    
- [▣] │ Zone  ≣ Menu  ↻ Reload  ✕ Quit                                           
-  ◈  │╭────────────────────────────────────────────────────────────────────────╮
-  ◷  ││     ⚠ The last comparison of the program files is incomplete.          │
-  ▦  ││     Run of 2026-10-27 03:10: some programs could not be read.          │
-  ◌  ││     [ Compare programs (G) ]                                           │
-  ▤  │╰────────────────────────────────────────────────────────────────────────╯
+> ⊞  │ ✓ Run all proposals  ⇩ Install fail2ban                ↯ Actions  ? Help 
+  ▭  │ ⌦ Clear suspicion  ∓ Compare programs  ✎ Automatic reaction  ⌕ Search    
+ [⌔] │ ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit                                         
+  ▬  │╭────────────────────────────────────────────────────────────────────────╮
+  ▟  ││     ⚠ The last comparison of the program files is incomplete.          │
+  ⬘  ││     Run of 2026-10-27 03:10: some programs could not be read.          │
+  ◍  ││     [ Compare programs (G) ]                                           │
+  ➤  │╰────────────────────────────────────────────────────────────────────────╯
      │╭────────────────────────────────────────────────────────────────────────╮
      ││     ⚠ The comparison of the program files is old.                      │
      ││     That is 84 hours ago, so the daily comparison seems to be missing. │
@@ -16,7 +16,7 @@
      │  TIME              WHAT HAPPENED     USER    FROM OR DETAIL  KNOWN PLACE 
      │  ─────────────────────────────────────────────────────────────────────── 
 ─────│  2026-10-30 09:30  BREAK-IN SUSPEC…  deploy  203.0.113.9 (…             ▐
-  ⚙  │                    proposal                  Lock the acco…             ▕
+  ✲  │                    proposal                  Lock the acco…             ▕
      │                    proposal                  End the sessi…             ▕
   »  │  2026-10-30 09:40  new service or …  root    /etc/systemd/…             ▕
      │  Automatic reaction: off.                                                

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update                ↯ Actions  ? Help 
-  ◎  │ Back to before update  ⌫ Clear settings          
-  ▣  │ ⌕ Check registries  ✎ Update rules  ▬ Backup     
-  ◈  │ ▯ Compose  + Set secret  ⌫ Delete secret         
-  ◷  │ Restore backup  Open or close  ⬚ Checks  ◿ Files 
-  ▦  │ ◙ Grant  ⬚ Move check  ⇪ Export  Collapse all    
-  ◌  │ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     
- [▤] ││ Measured 10-30 14:30                          │▕
+  ⊞  │ ▯ Log  ✦ Update                ↯ Actions  ? Help 
+  ▭  │ ↶ Back to before update  ⌫ Clear settings        
+  ⌔  │ ⬚ Check registries  ✎ Update rules  ▬ Backup     
+  ▬  │ ▯ Compose  + Set secret  ⌫ Delete secret         
+  ▟  │ Restore backup  Open or close  ⊡ Checks  ▱ Files 
+  ⬘  │ + Grant  ⬚ Move check  ⇪ Export  ⌃ Collapse all  
+  ◍  │ ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back   
+ [➤] ││ Measured 10-30 14:30                          │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Last runs ───────────────────────────────────╮▕
      ││ succeeded  10-30 14:02  update  48s           │▕
@@ -16,7 +16,7 @@
      ││   20261029T020000Z-00000010                   │▕
      ││   compose pull failed: registry unreachable   │▕
 ─────│╰───────────────────────────────────────────────╯▕
-  ⚙  │╭─ Functions ───────────────────────────────────╮▐
+  ✲  │╭─ Functions ───────────────────────────────────╮▐
      ││ Deploy  works                                 │▐
   »  ││   Compose starts the stack from compose.yaml  │▕
      ││ Update  works, automatic                      │▕

@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + Confirm port change  Zone  ≣ Menu  ↻ Reload  ✕ Quit                     ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Security            ││   ▾ ⚠ The move of SSH to port 40222 waits for your confirmation.                         │ 
+  ▸ ⊞ Overview            │ + Confirm port change  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit                   ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Security            ││   ▾ ⚠ The move of SSH to port 40222 waits for your confirmation.                         │ 
         Assessment        ││     Deadline: 7 min left.                                                                │ 
 >      [SSH]              ││     Open a new SSH login through port 40222, start Qatlas Host there and confirm on this │ 
         Firewall          ││     page. Only a login through the new port can confirm. Without it the host takes the   │ 
@@ -10,11 +10,11 @@
           Blocked addres… ││     If that login does not come through, a firewall of your provider may block the port. │ 
         Unusual activity  ││     Open it there too. Qatlas Host does not lead the firewall of this host, so open the  │ 
         First setup       ││     port there yourself as well.                                                         │ 
-  ▸ ◈ Backups             ││     [ Confirm port change (n) ]                                                          │ 
-  ▸ ◷ Monitoring          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▦ Software            │╭─ SSH ────────────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◌ Network             ││ Login with a password: no                                                                │ 
-  ▸ ▤ Deployment          ││ Login with a typed answer (keyboard-interactive): no                                     │ 
+  ▸ ▬ Backups             ││     [ Confirm port change (n) ]                                                          │ 
+  ▸ ▟ Monitoring          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ⬘ Software            │╭─ SSH ────────────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◍ Network             ││ Login with a password: no                                                                │ 
+  ▸ ➤ Deployment          ││ Login with a typed answer (keyboard-interactive): no                                     │ 
                           ││ Login as root: no                                                                        │ 
                           ││ Login with a key: yes                                                                    │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
@@ -34,7 +34,7 @@
                           │                                                  │   confirm it from a new SSH login (not │ 
                           │                                                  │   tmux or screen). Open the Overview   │ 
 ──────────────────────────│                                                  │   from the menu (m) to see it.         │ 
-    ⚙ Settings            │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+    ✲ Settings            │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Collapse              │                                                  ╰────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                         ⠋ Run web-shop 0:42  ⚠ 1 message

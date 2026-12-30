@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✓ Beenden  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                     ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Stack-Übergabe: an                                      m-00000000000000000000000000000002 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Stack         shop                                                                         
-  ▸ ◷ Überwachung         │  anderer Host  host-a                                                                       
-  ▸ ▦ Software            │  Station       office                                                                       
-  ▸ ◌ Netzwerk            │  Zustand       needs-admin                                                                  
-  ▾ ▤ Deployment          │  Schlüssel     SHA256:demodemodemodemodemodemodemodemodemodemodem                           
+  ▸ ⊞ Übersicht           │ ✓ Beenden  ≣ Menü  ↻ Neu laden  ⇤ Zurück                                ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Stack-Übergabe: an                                      m-00000000000000000000000000000002 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Stack         shop                                                                         
+  ▸ ▟ Überwachung         │  anderer Host  host-a                                                                       
+  ▸ ⬘ Software            │  Station       office                                                                       
+  ▸ ◍ Netzwerk            │  Zustand       needs-admin                                                                  
+  ▾ ➤ Deployment          │  Schlüssel     SHA256:demodemodemodemodemodemodemodemodemodemodem                           
         Stacks            │  SHA-256       abababababababababababababababababababababababababababababababab             
         Änderungen        │  empfangen     2.0 KiB von 2.0 KiB                                                          
         Läufe             │  angelegt      10-30 08:00                                                                  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

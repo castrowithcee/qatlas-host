@@ -58,9 +58,9 @@ const (
 func assessEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageAssess:    "Assessment",
-		textKeyAsFix:      "fix it",
-		textKeyAsAccept:   "accept",
-		textKeyAsWithdraw: "withdraw",
+		textKeyAsFix:      "Fix it",
+		textKeyAsAccept:   "Accept",
+		textKeyAsWithdraw: "Withdraw",
 		textColAsFinding:  "Finding",
 		textColAsNote:     "Fix or reason",
 		textAsEmpty:       "Nothing found.",
@@ -158,9 +158,9 @@ func assessFindingsEnglish() map[kittui.TextID]string {
 func assessGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageAssess:    "Bewertung",
-		textKeyAsFix:      "beheben",
-		textKeyAsAccept:   "akzeptieren",
-		textKeyAsWithdraw: "zurücknehmen",
+		textKeyAsFix:      "Beheben",
+		textKeyAsAccept:   "Akzeptieren",
+		textKeyAsWithdraw: "Zurücknehmen",
 		textColAsFinding:  "Befund",
 		textColAsNote:     "Behebung oder Grund",
 		textAsEmpty:       "Nichts gefunden.",

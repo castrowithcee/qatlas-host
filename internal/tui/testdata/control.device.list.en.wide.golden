@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Close  ❐ Copy                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │  The list of the hosts for laptop                                                           
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Copy the text at the end, from qhost- to the point, and choose 'add device' on laptop      
-  ▸ ◷ Monitoring          │  again to take it. This step can be done again at any time: it sends nothing twice and      
-  ▸ ▦ Software            │  makes a list with the states at that time.                                                 
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │  open: web.example.org, new.example.org                                                     
-    ⌖[Control]            │  Next step: An administrator of the host compares the key and applies the proposal there    
+  ▸ ⊞ Overview            │ ⊗ Close  ❐ Copy                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  The list of the hosts for laptop                                                           
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Copy the text at the end, from qhost- to the point, and choose 'add device' on laptop      
+  ▸ ▟ Monitoring          │  again to take it. This step can be done again at any time: it sends nothing twice and      
+  ▸ ⬘ Software            │  makes a list with the states at that time.                                                 
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │  open: web.example.org, new.example.org                                                     
+    ⊜[Control]            │  Next step: An administrator of the host compares the key and applies the proposal there    
                           │  under Overview > Proposals.                                                                
                           │                                                                                             
                           │  only with a token: db.example.org:2222                                                     
@@ -44,7 +44,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

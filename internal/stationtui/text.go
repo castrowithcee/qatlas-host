@@ -85,9 +85,9 @@ const (
 )
 
 var texts = map[kittui.TextID]tuiparts.Pair{
-	textKeyHost:       {"manage this host", "diesen Host verwalten"},
-	textKeyPassphrase: {"change passphrase", "Passphrase ändern"},
-	textKeyContinue:   {"continue", "weiter"},
+	textKeyHost:       {"Manage this host", "Diesen Host verwalten"},
+	textKeyPassphrase: {"Change passphrase", "Passphrase ändern"},
+	textKeyContinue:   {"Continue", "Weiter"},
 
 	tuiparts.TextTitleHostChange: {"Confirm the change", "Änderung bestätigen"},
 	tuiparts.TextTitleHostResult: {"Result", "Ergebnis"},
@@ -150,11 +150,11 @@ var texts = map[kittui.TextID]tuiparts.Pair{
 	textBusyChange:        {"changing", "wird geändert"},
 	textBusyCommand:       {"working", "läuft"},
 
-	textKeyUpdate:    {"update Qatlas Host", "Qatlas Host aktualisieren"},
+	textKeyUpdate:    {"Update Qatlas Host", "Qatlas Host aktualisieren"},
 	textTitleUpdate:  {"Update Qatlas Host", "Qatlas Host aktualisieren"},
 	textAskUpdate:    {"Update Qatlas Host from %s to %s?", "Qatlas Host von %s auf %s aktualisieren?"},
 	textWhatUpdate:   {"The release is downloaded from GitHub and installed for the whole computer, and sudo asks for your password. The running interface keeps the old version until you open it again.", "Das Release wird von GitHub geladen und für den ganzen Rechner installiert, und sudo fragt nach deinem Passwort. Die laufende Oberfläche bleibt auf der alten Version, bis du sie neu öffnest."},
-	textAnswerUpdate: {"update", "aktualisieren"},
+	textAnswerUpdate: {"Update", "Aktualisieren"},
 	textBusyUpdate:   {"updating", "wird aktualisiert"},
 	textUpdated:      {"Qatlas Host is updated. Quit and open it again to use the new release.", "Qatlas Host ist aktualisiert. Beende die Oberfläche und öffne sie neu, um das neue Release zu nutzen."},
 	textUpdateFailed: {"Qatlas Host was not updated: %s", "Qatlas Host wurde nicht aktualisiert: %s"},

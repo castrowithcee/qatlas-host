@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
-  ◎  │  Das Projekt legacy-blog kann nicht übernommen werden.                   
-  ▣  │                                                                          
-  ◈  │  Es wurde nichts geändert.                                               
-  ◷  │                                                                          
-  ▦  │    Ordner: /srv/demo-foreign                                             
-  ◌  │                                                                          
- [▤] │  Fremdes Projekt                                                         
+  ⊞  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
+  ▭  │  Das Projekt legacy-blog kann nicht übernommen werden.                   
+  ⌔  │                                                                          
+  ▬  │  Es wurde nichts geändert.                                               
+  ▟  │                                                                          
+  ⬘  │    Ordner: /srv/demo-foreign                                             
+  ◍  │                                                                          
+ [➤] │  Fremdes Projekt                                                         
      │    Projekt: legacy-blog                                                  
      │    Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml              
      │    Env-Dateien (Labels): /srv/elsewhere/blog.env                         
@@ -16,7 +16,7 @@
      │    alle Dateien seines Stacks                                            
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

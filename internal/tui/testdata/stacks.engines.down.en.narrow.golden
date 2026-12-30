@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ➤ Deploy  ⇩ Update  ❚ Pause    ↯ Actions  ? Help 
-  ◎  │ ⌕ Check registries  ⌕ Check all  Details         
-  ▣  │ ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu          
-  ◈  │ ↻ Reload  ✕ Quit                                 
-  ◷  │╭────────────────────────────────────────────────╮
-  ▦  ││   ▾ ⚠ An engine of the host was not checked.   │
-  ◌  ││     Engine rootless:bob: its deploy service is │
- [▤] ││     not running.                               │
+  ⊞  │ ➤ Deploy  ✦ Update  ❚ Pause    ↯ Actions  ? Help 
+  ▭  │ ⬚ Check registries  ⬚ Check all  Details         
+  ⌔  │ ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu          
+  ▬  │ ↻ Reload  ✕ Quit                                 
+  ▟  │╭────────────────────────────────────────────────╮
+  ⬘  ││   ▾ ⚠ An engine of the host was not checked.   │
+  ◍  ││     Engine rootless:bob: its deploy service is │
+ [➤] ││     not running.                               │
      ││     [ Reload (R) ]                             │
      │╰────────────────────────────────────────────────╯
      │╔═ Engine system ════════════════════════════════╗
@@ -24,7 +24,7 @@
      ││       [ ] photo-album                     - …  │
      ││       [ ] wiki                            - …  │
 ─────│╰────────────────────────────────────────────────╯
-  ⚙  │╭─ Engine rootless:bob ──────────────────────────╮
+  ✲  │╭─ Engine rootless:bob ──────────────────────────╮
      │╰────────────────────────────────────────────────╯
   »  │                                                  
      │                                                  

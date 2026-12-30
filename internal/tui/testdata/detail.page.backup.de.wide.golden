@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⬚ Prüfung  Zone  ≣ Menü           ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ▣ Sicherheit          │  Backup eines Stacks                                                                        
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
-  ▸ ▦ Software            │  unverändert.                                                                               
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │ Backups für diesen Stack                                                                    
+  ▸ ⊞ Übersicht           │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⊡ Prüfung  ⇥ Zone  ≣ Menü         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⌔ Sicherheit          │  Backup eines Stacks                                                                        
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
+  ▸ ⬘ Software            │  unverändert.                                                                               
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │ Backups für diesen Stack                                                                    
         Stacks            │ an                                                                                       ▾  
           Übersicht       │──────────────────────────────────────────────────────────────────────────────────────────── 
           Update-Regeln   │ Datenordner                                                                                 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

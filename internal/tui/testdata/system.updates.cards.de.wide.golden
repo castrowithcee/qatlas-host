@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇄ Liste auffrischen  ⇩ Alle einspielen  ⇩ Sicherheit einspielen         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │ ‣ Neustart-Pakete  ⇄ Host neu starten  ✎ Automatische Updates  Auf- oder zuklappen          
+  ▸ ⊞ Übersicht           │ ↻ Liste auffrischen  ⇩ Alle einspielen  ⇩ Sicherheit einspielen         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ‣ Neustart-Pakete  ⇄ Host neu starten  ✎ Automatische Updates  Auf- oder zuklappen          
         Benutzer          │ ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                          
         Gruppen           │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Ordner            ││   ▾ ⚠ Der Host braucht einen Neustart.                                                    │
@@ -12,12 +12,12 @@
         Leitstellen       │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Dienste           ││   ▸ ⚠ Die Paketliste wurde zuletzt vor 9 Tagen aufgefrischt.                              │
         Profile           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▣ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups             ││ > ▸ ⚠ Automatische Updates sind von Qatlas Host eingerichtet, laufen aber nicht.          │
-  ▸ ◷ Überwachung         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                
-  ▸ ▤ Deployment          │  ──────────────────────────────────────────────────────────────────────────                 
+  ▸ ⌔ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││ > ▸ ⚠ Automatische Updates sind von Qatlas Host eingerichtet, laufen aber nicht.          │
+  ▸ ▟ Überwachung         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                
+  ▸ ➤ Deployment          │  ──────────────────────────────────────────────────────────────────────────                 
                           │  libdemo1     1.2.3-1      1.2.4-1    Sicherheit                                            
                           │  demo-tools   2.0-1        2.1-1      Update                                                
                           │  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt                 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

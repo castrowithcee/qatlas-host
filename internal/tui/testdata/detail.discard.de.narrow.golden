@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │  Geheimnis setzen                                
-  ▣  │                                                  
-  ◈  │Name                                              
-  ◷  │ SERVICE_TOKEN                                    
-  ▦  │───────────────────────────────────────────────── 
-  ◌  │Wert                                              
- [▤] │ ••••••••••••••••••••••••_                        
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Geheimnis setzen                                
+  ⌔  │                                                  
+  ▬  │Name                                              
+  ▟  │ SERVICE_TOKEN                                    
+  ⬘  │───────────────────────────────────────────────── 
+  ◍  │Wert                                              
+ [➤] │ ••••••••••••••••••••••••_                        
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │verborgen, 4 bis 8192 Zeichen                     
      │                                                  
@@ -39,7 +39,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │● noch nicht gespeichert                          
      │                      [ Verwerfen ]  [ Speichern ]

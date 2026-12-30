@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Turn on  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back              ↯ Actions  ? Help 
- [◎] │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ Some grants or runs of this control station are missing here.    │
-  ◈  ││     rootless:away was not asked: not running. Its grants and runs are  │
-  ◷  ││     not shown.                                                         │
-  ▦  ││     [ Reload (R) ]                                                     │
-  ◌  │╰────────────────────────────────────────────────────────────────────────╯
-  ▤  │  Permissions of the control station lab                                  
+  ⊞  │ Turn on  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back              ↯ Actions  ? Help 
+ [▭] │╭────────────────────────────────────────────────────────────────────────╮
+  ⌔  ││   ▾ ⚠ Some grants or runs of this control station are missing here.    │
+  ▬  ││     rootless:away was not asked: not running. Its grants and runs are  │
+  ▟  ││     not shown.                                                         │
+  ⬘  ││     [ Reload (R) ]                                                     │
+  ◍  │╰────────────────────────────────────────────────────────────────────────╯
+  ➤  │  Permissions of the control station lab                                  
      │                                                                          
      │  PERMISSION                        STATE        UNTIL                    
      │  ─────────────────────────────────────────────────────                   
@@ -16,7 +16,7 @@
      │                                                                          
      │    Turn on to let this control station run every action on every stack of
 ─────│    rootless:demo, also later ones, without an approval. Only an admin    
-  ⚙  │    with sudo on this host allows this.                                   
+  ✲  │    with sudo on this host allows this.                                   
      │                                                                          
   »  │  Run without an approval                                                 
      │    2026-10-29 09:00  restart the stack: shop (system)  done              

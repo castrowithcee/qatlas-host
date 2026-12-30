@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS    SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF     
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS    SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF     
         Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Gruppen           │> office   lesen     SHA256:AbCdEf0123456789AbCdEf…  nein                2026-10-28 09:30:00 
         Ordner            │  lab      anfragen  SHA256:ZyXwVu9876543210ZyXwVu…  nein                nie                 
@@ -12,12 +12,12 @@
        [Leitstellen]      │ ║ ⚠ Mit dem Host unter 203.0.113.7, Port 22, als seine         ║                            
         Dienste           │ ║   Leitstelle office koppeln?                                 ║                            
         Profile           │ ║                                                              ║                            
-  ▸ ▣ Sicherheit          │ ║ Dieser Host verbindet sich per SSH mit dem Einmal-Schlüssel  ║                            
-  ▸ ◈ Backups             │ ║ des Tokens und nimmt nur einen Host mit genau dem Schlüssel  ║                            
-  ▸ ◷ Überwachung         │ ║ oben an, sonst bricht er ab, bevor er etwas sendet. Dann     ║                            
-  ▸ ▦ Software            │ ║ sendet er den öffentlichen Teil seines eigenen dauerhaften   ║                            
-  ▸ ◌ Netzwerk            │ ║ Schlüssels und einen zweiten öffentlichen Schlüssel, mit dem ║                            
-  ▸ ▤ Deployment          │ ║ nur die Backup-Schlüssel verschlüsselt werden. Beide         ║                            
+  ▸ ⌔ Sicherheit          │ ║ Dieser Host verbindet sich per SSH mit dem Einmal-Schlüssel  ║                            
+  ▸ ▬ Backups             │ ║ des Tokens und nimmt nur einen Host mit genau dem Schlüssel  ║                            
+  ▸ ▟ Überwachung         │ ║ oben an, sonst bricht er ab, bevor er etwas sendet. Dann     ║                            
+  ▸ ⬘ Software            │ ║ sendet er den öffentlichen Teil seines eigenen dauerhaften   ║                            
+  ▸ ◍ Netzwerk            │ ║ Schlüssels und einen zweiten öffentlichen Schlüssel, mit dem ║                            
+  ▸ ➤ Deployment          │ ║ nur die Backup-Schlüssel verschlüsselt werden. Beide         ║                            
                           │ ║ entstehen beim ersten Mal. Er behält Adresse, Port, Host-    ║                            
                           │ ║ Schlüssel, Kennung und Rolle, wenn der andere Host ihn       ║                            
                           │ ║ annimmt. Es bleibt kein Geheimnis zurück. Das Token gilt     ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

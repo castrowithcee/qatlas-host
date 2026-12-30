@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Services                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ► Start  ⇄ Restart  Open  ⌕ Search  ≣ Menu  ↻ Reload   ↯ Actions  ? Help 
- [◎] │ ✕ Quit  ⇤ Back                                                           
-  ▣  │  SERVICE             STATE    AT BOOT      DESCRIPTION                   
-  ◈  │  ─────────────────────────────────────────────────────────────────────── 
-  ◷  │> demo-batch.service  failed   when needed  Demo nightly batch job        
-  ▦  │  demo-web.service    running  yes          Demo web server               
-  ◌  │  qhost-hook.service  running  yes          managed by Qatlas Host, Webh… 
-  ▤  │  ssh.service         running  yes          OpenBSD Secure Shell server   
+  ⊞  │ ► Start  ⇄ Restart  Open  ⌕ Search  ≣ Menu  ↻ Reload   ↯ Actions  ? Help 
+ [▭] │ ✕ Quit  ⇤ Back                                                           
+  ⌔  │  SERVICE             STATE    AT BOOT      DESCRIPTION                   
+  ▬  │  ─────────────────────────────────────────────────────────────────────── 
+  ▟  │> demo-batch.service  failed   when needed  Demo nightly batch job        
+  ⬘  │  demo-web.service    running  yes          Demo web server               
+  ◍  │  qhost-hook.service  running  yes          managed by Qatlas Host, Webh… 
+  ➤  │  ssh.service         running  yes          OpenBSD Secure Shell server   
      │  demo-idle.service   stopped  no           Demo idle service             
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

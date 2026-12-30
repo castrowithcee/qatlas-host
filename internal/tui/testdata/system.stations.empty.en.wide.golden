@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + Invite station  + Pair with a host  ⊸ Replace key  ≣ Menu  ↻ Reload     ↯ Actions  ? Help 
-  ▾ ◎ Host                │ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⊞ Overview            │ + Invite station  + Pair with a host  ⊸ Replace key  ≣ Menu  ↻ Reload     ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ✕ Quit  ⇤ Back                                                                              
         Users             │  No control station is set up. n invites one, and p pairs this host with another one.       
         Groups            │                                                                                             
         Folders           │                                                                                             
@@ -12,12 +12,12 @@
        [Control stations] │                                                                                             
         Services          │                                                                                             
         Profiles          │                                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▯ Log  + Übernehmen  ► Start  ▮ Stop  ⇄ Restart      ↯ Aktionen  ? Hilfe 
-  ◎  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                 
-  ▣  │╭────────────────────────────────────────────────────────────────────────╮
-  ◈  ││   ▾ ✗ Die Container lassen sich nicht lesen.                           │
-  ◷  ││     wiki-app-1: Fehler: der Dienst hat die Anfrage abgelehnt: no such  │
-  ▦  ││     container                                                          │
-  ◌  ││     [ Neu laden (R) ]                                                  │
- [▤] │╰────────────────────────────────────────────────────────────────────────╯
+  ⊞  │ ▯ Log  + Übernehmen  ► Start  ▮ Stop  ⇄ Restart      ↯ Aktionen  ? Hilfe 
+  ▭  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                 
+  ⌔  │╭────────────────────────────────────────────────────────────────────────╮
+  ▬  ││   ▾ ✗ Die Container lassen sich nicht lesen.                           │
+  ▟  ││     wiki-app-1: Fehler: der Dienst hat die Anfrage abgelehnt: no such  │
+  ⬘  ││     container                                                          │
+  ◍  ││     [ Neu laden (R) ]                                                  │
+ [➤] │╰────────────────────────────────────────────────────────────────────────╯
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

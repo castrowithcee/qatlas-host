@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⬘ Install  Details  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back   ↯ Actions  ? Help 
-  ◎  │  RECIPE       STATE      VERSION  DESCRIPTION                            
-  ▣  │  ─────────────────────────────────────────────────────────────────────── 
-  ◈  │  Demo editor  present    3.1-2    An invented tool for the tests.        
-  ◷  │  Demo viewer  installed  2.0-1    An invented tool for the tests.        
- [▦] │  Test stack   installed           Runs one test container as a stack. O… 
-  ◌  │> Test tool    missing             Installs one test package. Only for t… 
-  ▤  │                                                                          
+  ⊞  │ ⇩ Install  Details  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back   ↯ Actions  ? Help 
+  ▭  │  RECIPE       STATE      VERSION  DESCRIPTION                            
+  ⌔  │  ─────────────────────────────────────────────────────────────────────── 
+  ▬  │  Demo editor  present    3.1-2    An invented tool for the tests.        
+  ▟  │  Demo viewer  installed  2.0-1    An invented tool for the tests.        
+ [⬘] │  Test stack   installed           Runs one test container as a stack. O… 
+  ◍  │> Test tool    missing             Installs one test package. Only for t… 
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

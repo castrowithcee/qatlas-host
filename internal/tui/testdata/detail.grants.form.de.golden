@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
-  ◎  │  Aktion freigeben                                                        
-  ▣  │                                                                          
-  ◈  │Wer                                                                       
-  ◷  │ ada                                                                   ▾  
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │Ein Benutzer mit Zugang zu Qatlas Host oder eine Leitstelle mit der Rolle 
- [▤] │anfragen.                                                                 
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+  ▭  │  Aktion freigeben                                                        
+  ⌔  │                                                                          
+  ▬  │Wer                                                                       
+  ▟  │ ada                                                                   ▾  
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │Ein Benutzer mit Zugang zu Qatlas Host oder eine Leitstelle mit der Rolle 
+ [➤] │anfragen.                                                                 
      │Aktion                                                                    
      │ Stack neu starten                                                     ▾  
      │───────────────────────────────────────────────────────────────────────── 
@@ -16,7 +16,7 @@
      │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]

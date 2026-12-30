@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ► Let ticked start  ► Let all start  ✎ Raise limit  Tick  ⌕ Search        ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Leave as it is                                                  
-  ▸ ▣ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups             ││   ▾ ⚠ New stacks wait for your decision.                                                  │
-  ▸ ◷ Monitoring          ││     300 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the  │
-  ▸ ▦ Software            ││     limit: 10 new stacks at once.                                                         │
-  ▸ ◌ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment          │  New stacks held back in /srv/stacks-example                                                
+  ▸ ⊞ Overview            │ ✓ Let ticked start  ✓ Let all start  ✎ Raise limit  Tick  ⌕ Search        ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Leave as it is                                                  
+  ▸ ⌔ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││   ▾ ⚠ New stacks wait for your decision.                                                  │
+  ▸ ▟ Monitoring          ││     300 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the  │
+  ▸ ⬘ Software            ││     limit: 10 new stacks at once.                                                         │
+  ▸ ◍ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ➤ Deployment          │  New stacks held back in /srv/stacks-example                                                
        [Stacks]           │  Let them start once, raise the limit or leave them as they are. The other stacks run as    
         Changes           │  before.                                                                                    
         Runs              │                                                                                             
@@ -20,7 +20,7 @@
         Backups           │  [ ] new-004  apps/new-004  starts                                                         ▕
         Limits            │  [ ] new-005  apps/new-005  starts                                                         ▕
 ──────────────────────────│  [ ] new-006  apps/new-006  starts                                                         ▕
-    ⚙ Settings            │  [ ] new-007  apps/new-007  starts                                                         ▕
+    ✲ Settings            │  [ ] new-007  apps/new-007  starts                                                         ▕
   « Collapse              │  [ ] new-008  apps/new-008  starts                                                         ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

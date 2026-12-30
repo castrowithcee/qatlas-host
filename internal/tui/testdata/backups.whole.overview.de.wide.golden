@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Schritt öffnen  ⌫ Fortschritt verwerfen  ≣ Menü  ↻ Neu laden            ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
-  ▸ ▣ Sicherheit          │  Aus dem Stand 89abcdef des Ziels disk.                                                     
-  ▾ ◈ Backups             │                                                                                             
+  ▸ ⊞ Übersicht           │ Schritt öffnen  ⌫ Fortschritt verwerfen  ≣ Menü  ↻ Neu laden            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⌔ Sicherheit          │  Aus dem Stand 89abcdef des Ziels disk.                                                     
+  ▾ ▬ Backups             │                                                                                             
         Ziele             │  SCHRITT                                     ZUSTAND        ERGEBNIS                        
         Regelmäßiges Bac… │  ─────────────────────────────────────────────────────────────────────────────────────────  
        [Host wiederhers…] │   1  Backup-Ziel mit Schlüssel anbinden      ✓ erledigt                                     
-  ▸ ◷ Überwachung         │   2  Stand wählen                            ✓ erledigt                                     
-  ▸ ▦ Software            │   3  Alten Server mit diesem vergleichen     ✓ erledigt                                     
-  ▸ ◌ Netzwerk            │   4  Alter Server ist aus                    ✓ erledigt                                     
-  ▸ ▤ Deployment          │   5  Paketquellen und Pakete                 ✓ erledigt     1 ansehen                       
+  ▸ ▟ Überwachung         │   2  Stand wählen                            ✓ erledigt                                     
+  ▸ ⬘ Software            │   3  Alten Server mit diesem vergleichen     ✓ erledigt                                     
+  ▸ ◍ Netzwerk            │   4  Alter Server ist aus                    ✓ erledigt                                     
+  ▸ ➤ Deployment          │   5  Paketquellen und Pakete                 ✓ erledigt     1 ansehen                       
                           │   6  Software-Rezepte und Docker             ✗ gescheitert  the package lists did not load  
                           │   7  Konten und Gruppen                        ausgelassen                                  
                           │   8  Dateien der Konten und Dienste            offen                                        
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

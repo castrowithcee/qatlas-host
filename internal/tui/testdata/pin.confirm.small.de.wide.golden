@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Sicherheit         ▕│                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◈ Backups            ▐│ ╔═ pin ════════════════════════════════════════════════════ × ═╗AND   BEFUNDE               
-  ▸ ◷ Überwachung        ▐│ ║ ⚠ demo-stack pinnen?                                         ║─────────────────           
-  ▸ ▦ Software           ▐│>║                                                              ║oyt   1 Warnung             
-  ▸ ◌ Netzwerk           ▕│ ║ Wartungsfenster und update lassen die Image-Versionen des    ║n     keine                 
-  ▾ ▤ Deployment         ▕│ ║ Stacks unverändert, bis du den Pin aufhebst.                 ║ernt  keine                 
+  ▸ ⌔ Sicherheit         ▕│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▬ Backups            ▐│ ╔═ Pin ════════════════════════════════════════════════════ × ═╗AND   BEFUNDE               
+  ▸ ▟ Überwachung        ▐│ ║ ⚠ demo-stack pinnen?                                         ║─────────────────           
+  ▸ ⬘ Software           ▐│>║                                                              ║oyt   1 Warnung             
+  ▸ ◍ Netzwerk           ▕│ ║ Wartungsfenster und update lassen die Image-Versionen des    ║n     keine                 
+  ▾ ➤ Deployment         ▕│ ║ Stacks unverändert, bis du den Pin aufhebst.                 ║ernt  keine                 
        [Stacks]          ▕│ ║                                                              ║back  1 Fehler              
 ──────────────────────────│ ║                             > Abbrechen <  [ Ja, ausführen ] ║t     keine                 
-    ⚙ Einstellungen       │ ╚══════════════════════════════════════════════════════════════╝nnt   2 Warnungen           
+    ✲ Einstellungen       │ ╚══════════════════════════════════════════════════════════════╝nnt   2 Warnungen           
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

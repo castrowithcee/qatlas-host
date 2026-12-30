@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Turn on  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                 ↯ Actions  ? Help 
-  ▾ ◎ Host                │  Permissions of the control station lab                                                     
+  ▸ ⊞ Overview            │ Turn on  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                 ↯ Actions  ? Help 
+  ▾ ▭ Host                │  Permissions of the control station lab                                                     
         Users             │                                                                                             
         Groups            │  PERMISSION  STATE  UNTIL                                                                   
         Folders           │  ────────────────────────                                                                   
@@ -12,12 +12,12 @@
        [Control stations] │  updates     off    -                                                                       
         Services          │  Access      never  -                                                                       
         Profiles          │                                                                                             
-  ▸ ▣ Security            │    Assign a profile and, as root, match updates, recipes and areas to it without an         
-  ▸ ◈ Backups             │    approval, also with recipes off. Never admins, SSH or the firewall.                      
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │  Run without an approval                                                                    
-  ▸ ◌ Network             │    2026-10-27 08:15  service.restart  done                                                  
-  ▸ ▤ Deployment          │    2026-10-26 08:15  service.restart  unclear                                               
+  ▸ ⌔ Security            │    Assign a profile and, as root, match updates, recipes and areas to it without an         
+  ▸ ▬ Backups             │    approval, also with recipes off. Never admins, SSH or the firewall.                      
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │  Run without an approval                                                                    
+  ▸ ◍ Network             │    2026-10-27 08:15  service.restart  done                                                  
+  ▸ ➤ Deployment          │    2026-10-26 08:15  service.restart  unclear                                               
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

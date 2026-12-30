@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
-  ◎  │ ✕ Beenden  ⇤ Zurück                                                      
-  ▣  │  Stack-Ordner                                                     p-0005 
-  ◈  │                                                                          
-  ◷  │  Begründung: The demo stacks live in this folder and should be deployed  
-  ▦  │  from it.                                                                
-  ◌  │                                                                          
- [▤] │  von          ana (1001)                                                 
+  ⊞  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                                                      
+  ⌔  │  Stack-Ordner                                                     p-0005 
+  ▬  │                                                                          
+  ▟  │  Begründung: The demo stacks live in this folder and should be deployed  
+  ⬘  │  from it.                                                                
+  ◍  │                                                                          
+ [➤] │  von          ana (1001)                                                 
      │  eingereicht  10-30 16:00                                                
      │  läuft ab     11-13 16:00                                                
      │  Zustand      offen                                                      
@@ -16,7 +16,7 @@
      │    Pfad: /srv/files-example                                              
      │    Adresse: keine vorgeschlagen                                          
 ─────│                                                                          
-  ⚙  │  Wirkung bei Anwendung jetzt                                             
+  ✲  │  Wirkung bei Anwendung jetzt                                             
      │    Die Wirkung dieses Vorschlags wird bei der Freigabe berechnet. Dafür  
   »  │    fragt sudo nach deinem Passwort, und bis zu deiner Bestätigung ändert 
      │    sich nichts.                                                          

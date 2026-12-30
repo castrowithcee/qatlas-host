@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Monitoring         ▕│ Back to before update  ▯ Service log  ▿ All stacks  Log  ⌕ Search         ↯ Actions  ? Help 
-  ▸ ▦ Software           ▐│ ◉ Stack detail  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                            
-  ▸ ◌ Network            ▐│  Runs of demo-stack only. f shows all stacks.                                               
-  ▾ ▤ Deployment         ▐│  STACK       STARTED      RESULT     TRIGGER  DURATION  RUN                        TAG      
+  ▸ ▟ Monitoring         ▕│ ↶ Back to before update  ▯ Service log  ▿ All stacks  Log  ⌕ Search       ↯ Actions  ? Help 
+  ▸ ⬘ Software           ▐│ ◉ Stack detail  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                            
+  ▸ ◍ Network            ▐│  Runs of demo-stack only. f shows all stacks.                                               
+  ▾ ➤ Deployment         ▐│  STACK       STARTED      RESULT     TRIGGER  DURATION  RUN                        TAG      
         Stacks           ▕│  ─────────────────────────────────────────────────────────────────────────────────────      
         Changes          ▕│> demo-stack  10-30 14:02  succeeded  update   48s       20261030T140200Z-0000000c  -        
        [Runs]            ▕│  demo-stack  10-29 02:00  failed     poll     850ms     20261029T020000Z-00000010  -        
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

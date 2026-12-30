@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Sicherheit         ▕│                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◈ Backups            ▕│  Grenzen für neue Stacks                                                                    
-  ▸ ◷ Überwachung        ▐│                                                                                             
-  ▸ ▦ Software           ▐│300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
-  ▸ ◌ Netzwerk           ▐│starten.                                                                                     
-  ▾ ▤ Deployment         ▐│ ╔═ Grenzen ändern ═════════════════════════════════════════ × ═╗                            
+  ▸ ⌔ Sicherheit         ▕│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▬ Backups            ▕│  Grenzen für neue Stacks                                                                    
+  ▸ ▟ Überwachung        ▐│                                                                                             
+  ▸ ⬘ Software           ▐│300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
+  ▸ ◍ Netzwerk           ▐│starten.                                                                                     
+  ▾ ➤ Deployment         ▐│ ╔═ Grenzen ändern ═════════════════════════════════════════ × ═╗                            
         Stacks           ▐│●║ ⚠ Die Grenzen für neue Stacks ändern?                        ║                            
         Änderungen       ▐│ ║                                                              ║               vorher: 256  
         Läufe            ▐│─║ Danach starten 300 Stacks.                                   ║─────────────────────────── 
@@ -18,7 +18,7 @@
         Backups          ▐│                                                                                             
        [Limits]          ▐│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● 2 ungespeicherte Änderungen                                    [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

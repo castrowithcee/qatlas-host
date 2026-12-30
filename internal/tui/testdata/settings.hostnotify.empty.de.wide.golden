@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
-  ▸ ◎ Host║ │ ⌕ Suchen…                                                                                    │ ║en        
-  ▸ ▣ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◈ Back║   Aussehen         │ [ Hinzufügen ]  [ Tresor ]                                                  ║          
-  ▸ ◷ Über║   Allgemein        │                                                                             ║          
-  ▸ ▦ Soft║   Zeitplan         │   Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich║          
-  ▸ ◌ Netz║ > Host-Kanäle      │   nach einem Neustart selbst.                                               ║          
-  ▾ ▤ Depl║   Speicher         │   Keine Benachrichtigungskanäle. n legt einen an.                           ║          
+  ▸ ⊞ Über║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║  ? Hilfe 
+  ▸ ▭ Host║ │ ⌕ Suchen…                                                                                    │ ║en        
+  ▸ ⌔ Sich║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Aussehen         │ [ Hinzufügen ]  [ Tresor ]                                                  ║          
+  ▸ ▟ Über║   Allgemein        │                                                                             ║          
+  ▸ ⬘ Soft║   Zeitplan         │   Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich║          
+  ▸ ◍ Netz║ > Host-Kanäle      │   nach einem Neustart selbst.                                               ║          
+  ▾ ➤ Depl║   Speicher         │   Keine Benachrichtigungskanäle. n legt einen an.                           ║          
        [St║   Bereiche         │                                                                             ║          
         Än║                    │                                                                             ║          
         Lä║                    │                                                                             ║          
@@ -18,7 +18,7 @@
         Be║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Eins║                                                                                                  ║          
-  « Einkla║ n hinzufügen  $ Tresor  R Neu laden  / Suchen  esc Schließen                                     ║          
+    ✲ Eins║                                                                                                  ║          
+  « Einkla║ n Hinzufügen  $ Tresor  R Neu laden  / Suchen  esc Schließen                                     ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

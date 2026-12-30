@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▾ ◎ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
         Users             ││ Type: folder                                                                              │
         Groups            ││ Owner cleo may: read and write                                                            │
        [Folders]          ││ Group media may: read                                                                     │
@@ -12,12 +12,12 @@
         Control stations  │                                                                                             
         Services          │                                                                                             
         Profiles          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ▣ Security            │ ║ ⚠ Change /srv/media and everything below it: owner cleo,     ║                            
-  ▸ ◈ Backups             │ ║   group media. The owner may read and write, the group read, ║                            
-  ▸ ◷ Monitoring          │ ║   everyone else nothing.                                     ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Network             │ ║ 42 entries change: the folder and everything below it. Runs  ║                            
-  ▸ ▤ Deployment          │ ║ with sudo, goes into the journal and can be undone.          ║                            
+  ▸ ⌔ Security            │ ║ ⚠ Change /srv/media and everything below it: owner cleo,     ║                            
+  ▸ ▬ Backups             │ ║   group media. The owner may read and write, the group read, ║                            
+  ▸ ▟ Monitoring          │ ║   everyone else nothing.                                     ║                            
+  ▸ ⬘ Software            │ ║                                                              ║                            
+  ▸ ◍ Network             │ ║ 42 entries change: the folder and everything below it. Runs  ║                            
+  ▸ ➤ Deployment          │ ║ with sudo, goes into the journal and can be undone.          ║                            
                           │ ║ $ chown -R -h -- cleo:media /srv/media                       ║                            
                           │ ║ $ chmod -R -- u=rwX,g=rX,o= /srv/media                       ║                            
                           │ ║ $ [builtin] folder-acl-group /srv/media recursive            ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

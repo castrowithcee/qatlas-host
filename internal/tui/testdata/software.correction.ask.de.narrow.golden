@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Software › Rezepte                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
-  ▣  │  ║ ⚠ Die Korrektur für Testwerkzeug anwenden?                   ║─────── 
-  ◈  │  ║                                                              ║eug fü… 
-  ◷  │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║ontain… 
- [▦] │> ║ machen.                                                      ║paket.… 
-  ◌  │  ║ Qatlas Host bringt das Werkzeug auf den Stand dieses         ║        
-  ▤  │  ║ Release. Die gespeicherten Einstellungen bleiben, wie sie    ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
+  ⌔  │  ║ ⚠ Die Korrektur für Testwerkzeug anwenden?                   ║─────── 
+  ▬  │  ║                                                              ║eug fü… 
+  ▟  │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║ontain… 
+ [⬘] │> ║ machen.                                                      ║paket.… 
+  ◍  │  ║ Qatlas Host bringt das Werkzeug auf den Stand dieses         ║        
+  ➤  │  ║ Release. Die gespeicherten Einstellungen bleiben, wie sie    ║        
      │  ║ sind.                                                        ║        
      │  ║   Das Werkzeug behält sein Log eine Woche.                   ║        
      │  ║   Startet neu: demo-tool.service                             ║        
@@ -16,7 +16,7 @@
      │  ║ $ systemctl try-restart -- demo-tool.service                 ║        
      │  ║ $ [builtin] recipe-state configure test-tool < <recorded     ║        
 ─────│  ║   state>                                                     ║        
-  ⚙  │  ║                                                              ║        
+  ✲  │  ║                                                              ║        
      │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
   »  │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          

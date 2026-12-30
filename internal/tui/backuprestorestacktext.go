@@ -31,7 +31,7 @@ func init() {
 }
 
 var backupRestoreStackTexts = map[kittui.TextID][2]string{
-	textKeyBkRestoreStack:   {"restore stack", "Stack zurückholen"},
+	textKeyBkRestoreStack:   {"Restore stack", "Stack zurückholen"},
 	textTitleBkRestoreStack: {"Restore a stack from the snapshot %s", "Einen Stack aus dem Stand %s wiederherstellen"},
 	textLeadBkRestoreStack: {
 		"Name a stack of the system engine or of a rootless engine. Where several engines have the name, choose the engine. Qatlas Host asks its deploy service for its data folders, its volumes and its databases and shows them before anything happens. " +

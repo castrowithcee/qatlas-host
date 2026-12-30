@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose target  Tick  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back           ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Move stacks of web.example.org                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Tick the stacks that move, then choose the target.                                         
-  ▸ ◷ Monitoring          │  2 ticked                                                                                   
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │      STACK  STATE    ENGINE          VERSION                                                
-  ▸ ▤ Deployment          │      ──────────────────────────────────────────────────────────────────────────────         
-    ⌖[Control]            │  [x] shop   failing                  APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2         
+  ▸ ⊞ Overview            │ Choose target  Tick  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Move stacks of web.example.org                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Tick the stacks that move, then choose the target.                                         
+  ▸ ▟ Monitoring          │  2 ticked                                                                                   
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │      STACK  STATE    ENGINE          VERSION                                                
+  ▸ ➤ Deployment          │      ──────────────────────────────────────────────────────────────────────────────         
+    ⊜[Control]            │  [x] shop   failing                  APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2         
                           │> [x] web    running                  1.2.3, update to 1.3.0                                 
                           │  [ ] blog   paused   rootless:alice                                                         
                           │  [ ] mail   blocked  rootless:alice  4.1                                                    
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

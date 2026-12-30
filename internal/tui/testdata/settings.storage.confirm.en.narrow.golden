@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Details  ↻ Reload  ⌕ Search    ↯ Actions  ? Help 
-  ◎  │ ✧ Clean up  ⇤ Close                              
-  ▣  │Settings                                        × 
+  ⊞  │ Details  ↻ Reload  ⌕ Search    ↯ Actions  ? Help 
+  ▭  │ ⌦ Clean up  ⇤ Close                              
+  ⌔  │Settings                                        × 
   ╔═ Clean up stored data ═══════════════════════ × ═╗╮ 
   ║ ⚠ Delete everything that is older than its       ║│ 
   ║   retention in every store, and give the space   ║╯ 
@@ -16,7 +16,7 @@
   ║                                                  ║  
   ║                   > Cancel <  [!Yes, with sudo ] ║  
 ──╚══════════════════════════════════════════════════╝  
-  ⚙  │      Action log           2.0 KiB  90d           
+  ✲  │      Action log           2.0 KiB  90d           
      │      Run history             10 B  50 entries    
   »  │                                                  
      │                                                  

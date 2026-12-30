@@ -43,7 +43,7 @@ func TestRemoteKeyOnlyOnTheRowOfALocalFolder(t *testing.T) {
 	m := newSettingsModel(t, remoteBackend(cmpEmpty))
 	send(m, toFolders...)
 	onFolder(t, m, stackDir)
-	if slices.Contains(hintLabels(m), "add remote") {
+	if slices.Contains(hintLabels(m), "Add remote") {
 		t.Fatalf("hint on a folder with a remote: %v", hintLabels(m))
 	}
 	send(m, "A")
@@ -60,7 +60,7 @@ func TestRemoteKeyOnlyOnTheRowOfALocalFolder(t *testing.T) {
 		t.Fatal("O acted on a stack row")
 	}
 	onFolder(t, m, localDir)
-	if !slices.Contains(hintLabels(m), "add remote") {
+	if !slices.Contains(hintLabels(m), "Add remote") {
 		t.Fatalf("no hint on a local folder: %v", hintLabels(m))
 	}
 }

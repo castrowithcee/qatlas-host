@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Protokoll                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⬕ Log speichern  ⊜ Dienst  ⌕ Suchen  ≣ Menü          ↯ Aktionen  ? Hilfe 
- [◎] │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
-  ▣  │  Dienst: Host                                                            
-  ◈  │  Kette der Hashes intakt: 2 Tage mit 42 Einträgen geprüft.               
-  ◷  │                                                                          
-  ▦  │  ZEIT                 BENUTZER  AKTION          ERGEBNIS                 
-  ◌  │  ────────────────────────────────────────────────────────────────        
-  ▤  │> 2026-11-02 09:05:00  ada       host.change     Erfolg                   
+  ⊞  │ ⬕ Log speichern  ⊜ Dienst  ⌕ Suchen  ≣ Menü          ↯ Aktionen  ? Hilfe 
+ [▭] │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
+  ⌔  │  Dienst: Host                                                            
+  ▬  │  Kette der Hashes intakt: 2 Tage mit 42 Einträgen geprüft.               
+  ▟  │                                                                          
+  ⬘  │  ZEIT                 BENUTZER  AKTION          ERGEBNIS                 
+  ◍  │  ────────────────────────────────────────────────────────────────        
+  ➤  │> 2026-11-02 09:05:00  ada       host.change     Erfolg                   
      │  2026-11-02 09:04:00  root      control.refuse  Fehler: not-admin        
      │  2026-11-02 09:03:00  ada       log.list        Erfolg                   
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

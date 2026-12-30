@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Übersicht › Übersicht           
 ─────┬──────────────────────────────────────────────────
- [◉] │ Öffnen  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
-  ◎  │ ✕ Beenden  ⇤ Zurück                              
-  ▣  │  Host ───────────────────────────────────────────
-  ◈  │> Host-Dienst       erreichbar                    
-  ◷  │  Sicherheit ─────────────────────────────────────
-  ▦  │  Einbruchsverdach  ⚠ deploy von 203.0.113.9      
-  ◌  │  t                                               
-  ▤  │  Offene Funde      ⚠ 5                           
+ [⊞] │ Öffnen  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                              
+  ⌔  │  Host ───────────────────────────────────────────
+  ▬  │> Host-Dienst       erreichbar                    
+  ▟  │  Sicherheit ─────────────────────────────────────
+  ⬘  │  Einbruchsverdach  ⚠ deploy von 203.0.113.9      
+  ◍  │  t                                               
+  ➤  │  Offene Funde      ⚠ 5                           
      │  Überwachung ────────────────────────────────────
      │╭─ CPU ─────────────────╮ ╭─ Last ───────────────╮
      ││         42 %          │ │         1.00         │
@@ -32,7 +32,7 @@
      ││           2           │ │          0           │
      │╰───────────────────────╯ ╰──────────────────────╯
 ─────│╭─ Vorschläge ───────────────────────────────────╮
-  ⚙  ││                       0                        │
+  ✲  ││                       0                        │
      │╰────────────────────────────────────────────────╯
   »  │  Hinweise                                        
      │  photo-album       Rollback                      

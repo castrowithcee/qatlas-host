@@ -34,7 +34,7 @@ const (
 
 func anomalyFilesEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyFileCheck:                     "check system files",
+		textKeyFileCheck:                     "Check system files",
 		textTitleFileCheck:                   "Check system files",
 		textAskFileCheck:                     "Look for changed system files now?",
 		textWhatFileCheck:                    "sudo asks for your password. It runs in the background, after other heavy tasks of the host, and changes no system file.",

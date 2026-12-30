@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
-  ◎  │  data directories                                                 p-0021▐
-  ▣  │                                                                         ▐
-  ◈  │  from       ana (1001)                                                  ▐
-  ◷  │  submitted  10-30 14:00                                                 ▐
-  ▦  │  expires    11-13 14:00                                                 ▐
-  ◌  │  state      open                                                        ▐
- [▤] │                                                                         ▐
+  ⊞  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
+  ▭  │  data directories                                                 p-0021▐
+  ⌔  │                                                                         ▐
+  ▬  │  from       ana (1001)                                                  ▐
+  ▟  │  submitted  10-30 14:00                                                 ▐
+  ⬘  │  expires    11-13 14:00                                                 ▐
+  ◍  │  state      open                                                        ▐
+ [➤] │                                                                         ▐
      │  Proposed                                                               ▐
      │    stack: demo                                                          ▐
      │    owner: the one the finding proposes                                  ▐
@@ -18,7 +18,7 @@
      │    Stack demo: these directories are missing and are created below its  ▐
      │    folder, with owner 999:999 and mode 0750:                            ▐
 ─────│      data/db  container user 999:999, host owner 999:999                ▐
-  ⚙  │      logs  owner 999:999                                                ▐
+  ✲  │      logs  owner 999:999                                                ▐
      │    No existing directory is changed and nothing outside the stack folder▐
   »  │    is touched. Then a run of the stack starts at the commit of the      ▐
      │    working copy. A deployed stack with backup rules is stopped for its  ▕

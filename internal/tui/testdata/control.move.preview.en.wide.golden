@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Start move  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                              ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Compare 2 stacks: web.example.org to spare.example.org                                     
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Stacks                                                                                     
-  ▸ ◷ Monitoring          │    shop: blocked                                                                            
-  ▸ ▦ Software            │      Block: uncommitted changes in the stack folder                                         
-  ▸ ◌ Network             │      Warnings: a webhook calls it                                                           
-  ▸ ▤ Deployment          │    web: unknown, the source did not answer                                                  
-    ⌖[Control]            │                                                                                             
+  ▸ ⊞ Overview            │ Start move  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                              ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Compare 2 stacks: web.example.org to spare.example.org                                     
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Stacks                                                                                     
+  ▸ ▟ Monitoring          │    shop: blocked                                                                            
+  ▸ ⬘ Software            │      Block: uncommitted changes in the stack folder                                         
+  ▸ ◍ Network             │      Warnings: a webhook calls it                                                           
+  ▸ ➤ Deployment          │    web: unknown, the source did not answer                                                  
+    ⊜[Control]            │                                                                                             
                           │  Possible conflicts                                                                         
                           │    The selection peaked at 6.0 GiB of memory, the target has 8.0 GiB with 3.0 GiB in use    
                           │    now: it may not be enough.                                                               
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▾ ◎ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
         Users             ││ Type: folder                                                                              │
         Groups            ││ Owner cleo may: read and write                                                            │
        [Folders]          ││ Group media may: read                                                                     │
@@ -12,12 +12,12 @@
         Control stations  ││ execute (r-x)                                                                             │
         Services          ││ Group dev may: read, execute (r-x)                                                        │
         Profiles          ││╔═ Change the host ════════════════════════════════════════ × ═╗                           │
-  ▸ ▣ Security            ││║ ⚠ Change who may use /srv/media: for this folder, user ben.  ║                           │
-  ▸ ◈ Backups             ││║   Now: read, write, execute (rwx). Afterwards: nothing (---  ║ here can grant more than  │
-  ▸ ◷ Monitoring          ││║   ).                                                         ║                           │
-  ▸ ▦ Software            │╰║                                                              ║───────────────────────────╯
-  ▸ ◌ Network             │ ║ If the entry needs more than the group level allows now, the ║                            
-  ▸ ▤ Deployment          │ ║ group level is raised to match. It is never lowered. Runs    ║                            
+  ▸ ⌔ Security            ││║ ⚠ Change who may use /srv/media: for this folder, user ben.  ║                           │
+  ▸ ▬ Backups             ││║   Now: read, write, execute (rwx). Afterwards: nothing (---  ║ here can grant more than  │
+  ▸ ▟ Monitoring          ││║   ).                                                         ║                           │
+  ▸ ⬘ Software            │╰║                                                              ║───────────────────────────╯
+  ▸ ◍ Network             │ ║ If the entry needs more than the group level allows now, the ║                            
+  ▸ ➤ Deployment          │ ║ group level is raised to match. It is never lowered. Runs    ║                            
                           │ ║ with sudo, goes into the journal and can be undone.          ║                            
                           │ ║ $ [builtin] folder-acl-edit /srv/media once                  ║                            
                           │ ║   access:user:ben=---                                        ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

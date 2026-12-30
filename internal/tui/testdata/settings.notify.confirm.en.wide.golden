@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│  Settings of the channel                                                                    
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│Webhook URL                                                                                  
-  ▸ ◷ Monitoring         ▐│ (entered, hidden)                                                                           
-  ▸ ▦ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network            ▐│S╔═ Add a notification channel ═════════════════════════════ × ═╗                            
-  ▾ ▤ Deployment         ▐│ ║ ⚠ Add the channel deploy-hook (webhook)?                     ║                            
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Settings of the channel                                                                    
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│Webhook URL                                                                                  
+  ▸ ▟ Monitoring         ▐│ (entered, hidden)                                                                           
+  ▸ ⬘ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network            ▐│S╔═ Add a notification channel ═════════════════════════════ × ═╗                            
+  ▾ ➤ Deployment         ▐│ ║ ⚠ Add the channel deploy-hook (webhook)?                     ║                            
         Stacks           ▐│━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Changes          ▐│h║ The service stores the secret parts and never shows them     ║                            
         Runs             ▐│S║ again.                                                       ║                            
@@ -18,7 +18,7 @@
        [Notifications]   ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

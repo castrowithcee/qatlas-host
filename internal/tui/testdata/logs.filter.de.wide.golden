@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Systemprotokoll filtern                                                                    
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Die Einträge werden mit sudo qhost logs --full und diesen Werten gelesen. Ein leeres Feld    
-  ▾ ◷ Überwachung         │schränkt nichts ein.                                                                         
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Systemprotokoll filtern                                                                    
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Die Einträge werden mit sudo qhost logs --full und diesen Werten gelesen. Ein leeres Feld    
+  ▾ ▟ Überwachung         │schränkt nichts ein.                                                                         
         Auslastung        │                                                                                             
        [Logs]             │Dienst                                                                                       
         Alarme            │ demo-failing.service_                                                                       
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Netzwerk            │die systemd-Unit, etwa ssh.service oder ssh. Leer für alle Dienste                           
-  ▸ ▤ Deployment          │Schwere                                                                                      
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk            │die systemd-Unit, etwa ssh.service oder ssh. Leer für alle Dienste                           
+  ▸ ➤ Deployment          │Schwere                                                                                      
                           │ alle                                                                                     ▾  
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │Seit                                                                                         
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

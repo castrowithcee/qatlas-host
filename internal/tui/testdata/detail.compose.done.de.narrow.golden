@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │  Compose-Dateien eines Stacks                                            
-  ▣  │                                                                          
-  ◈  │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │●D╔═ Erledigt ═══════════════════════════════════════════════ × ═╗        
- [▤] │ c║ Compose-Dateien des Stacks demo-stack gespeichert.           ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  Compose-Dateien eines Stacks                                            
+  ⌔  │                                                                          
+  ▬  │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung
+  ▟  │  bleiben unverändert.                                                    
+  ⬘  │                                                                          
+  ◍  │●D╔═ Erledigt ═══════════════════════════════════════════════ × ═╗        
+ [➤] │ c║ Compose-Dateien des Stacks demo-stack gespeichert.           ║        
      │ v║                                                              ║        
      │━━║ Commit: 222222222222                                         ║━━━━━━━ 
      │ i║                                                              ║teien,  
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                             [ Verwerfen ]  [ Speichern ] 

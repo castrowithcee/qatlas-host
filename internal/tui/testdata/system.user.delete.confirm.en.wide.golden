@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
        [Users]            │      ───────────────────────────────────────────────────────────────────                    
         Groups            │  ▾ ■ Users (3)                                                                              
         Folders           │      ada        1000   yes                       yes     unknown                            
@@ -12,12 +12,12 @@
         Control stations  │      daemon     1      no                        no      unknown                            
         Services          │      nobody     65534  no                        no      unknown                            
         Profiles          │                                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Monitoring          │ ║ ⚠ Delete the user cleo together with the home and the mail   ║                            
-  ▸ ▦ Software            │ ║   spool.                                                     ║                            
-  ▸ ◌ Network             │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ This cannot be undone: the home /home/cleo and the mail      ║                            
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ▟ Monitoring          │ ║ ⚠ Delete the user cleo together with the home and the mail   ║                            
+  ▸ ⬘ Software            │ ║   spool.                                                     ║                            
+  ▸ ◍ Network             │ ║                                                              ║                            
+  ▸ ➤ Deployment          │ ║ This cannot be undone: the home /home/cleo and the mail      ║                            
                           │ ║ spool are deleted with all their files.                      ║                            
                           │ ║ $ userdel -r cleo                                            ║                            
                           │ ║                                                              ║                            
@@ -34,7 +34,7 @@
                           ││ Further groups: media                                                                     │
                           ││ Access: no administrator                                                                  │
 ──────────────────────────││ Login: unknown                                                                            │
-    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
+    ✲ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

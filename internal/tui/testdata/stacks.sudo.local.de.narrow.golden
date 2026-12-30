@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
-  ◎  │ ✓ Ja, ausführen                                  
-  ▣  │  ⚠ Das Repository /srv/repo-example als lokalen  
-  ◈  │    Stack-Ordner übernehmen?                      
-  ◷  │                                                  
-  ▦  │  Ja nimmt die unten aufgeführten Änderungen vor. 
-  ◌  │                                                  
- [▤] │    Ordner: /srv/repo-example                     
+  ⊞  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✓ Ja, ausführen                                  
+  ⌔  │  ⚠ Das Repository /srv/repo-example als lokalen  
+  ▬  │    Stack-Ordner übernehmen?                      
+  ▟  │                                                  
+  ⬘  │  Ja nimmt die unten aufgeführten Änderungen vor. 
+  ◍  │                                                  
+ [➤] │    Ordner: /srv/repo-example                     
      │    Fall: local (ein Repository ohne Remote, das  
      │    so ausgerollt wird)                           
      │    Eigentümer: qhost, Gruppe: qhost, Modus: 0755 
@@ -32,7 +32,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

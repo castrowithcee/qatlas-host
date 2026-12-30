@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ⇤ Discard                                                                 ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│  Add a remote                                                                               
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│SSH URL                                                                                      
-  ▸ ◷ Monitoring         ▐│ _                                                                                           
-  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Network            ▐│address of the repository for the marked stack folder. It is compared before anything        
-  ▾ ▤ Deployment         ▐│changes                                                                                      
+  ▸ ⊞ Overview           ▐│ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  Add a remote                                                                               
+  ▸ ⌔ Security           ▐│                                                                                             
+  ▸ ▬ Backups            ▐│SSH URL                                                                                      
+  ▸ ▟ Monitoring         ▐│ _                                                                                           
+  ▸ ⬘ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Network            ▐│address of the repository for the marked stack folder. It is compared before anything        
+  ▾ ➤ Deployment         ▐│changes                                                                                      
        [Stacks]          ▐│                                                                                             
         Changes          ▐│                                                                                             
         Runs             ▐│                                                                                             
@@ -18,7 +18,7 @@
         Notifications    ▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                       [ Discard ]  [ Save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

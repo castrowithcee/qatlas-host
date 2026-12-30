@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  ⚠ ssh://git.example.test/ops/stacks.git nach /srv/new-example klonen?                      
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Erst jetzt wird der Hostschlüssel gespeichert, und die unten aufgeführten Änderungen       
-  ▸ ◷ Überwachung         │  werden vorgenommen.                                                                        
-  ▸ ▦ Software            │    Host: example.test                                                                       
-  ▸ ◌ Netzwerk            │    Schlüsseltyp: ssh-ed25519                                                                
-  ▾ ▤ Deployment          │    Fingerabdruck: SHA256:ExampleFingerprintForTestsOnly0000000000                           
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ ssh://git.example.test/ops/stacks.git nach /srv/new-example klonen?                      
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Erst jetzt wird der Hostschlüssel gespeichert, und die unten aufgeführten Änderungen       
+  ▸ ▟ Überwachung         │  werden vorgenommen.                                                                        
+  ▸ ⬘ Software            │    Host: example.test                                                                       
+  ▸ ◍ Netzwerk            │    Schlüsseltyp: ssh-ed25519                                                                
+  ▾ ➤ Deployment          │    Fingerabdruck: SHA256:ExampleFingerprintForTestsOnly0000000000                           
        [Stacks]           │    Ordner: /srv/new-example                                                                 
         Änderungen        │                                                                                             
         Läufe             │  Änderungen nach Ja                                                                         
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⟫ Group  ⊤ Way  ◉ Show keys    ↯ Actions  ? Help 
-  ◎  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
-  ▣  │╭────────────────────────────────────────────────╮
-  ◈  ││   ▾ ✗ The host does not answer.                │
-  ◷  ││     Both ways failed: there is no direct       │
-  ▦  ││     connection, and qrelay does not let this   │
-  ◌  ││     control station connect: its user lacks    │
-  ▤  ││     the right or the access to the client of   │
- [⌖] ││     qrelay. qrelay said: no right assigned to  │
+  ⊞  │ ⟫ Group  ⊤ Way  ◉ Show keys    ↯ Actions  ? Help 
+  ▭  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 
+  ⌔  │╭────────────────────────────────────────────────╮
+  ▬  ││   ▾ ✗ The host does not answer.                │
+  ▟  ││     Both ways failed: there is no direct       │
+  ⬘  ││     connection, and qrelay does not let this   │
+  ◍  ││     control station connect: its user lacks    │
+  ➤  ││     the right or the access to the client of   │
+ [⊜] ││     qrelay. qrelay said: no right assigned to  │
      ││     this user                                  │
      ││     Next step: The host service connects as    │
      ││     the user qhost, which may not use qrelay,  │
@@ -36,7 +36,7 @@
      ││ no readings.                                  │▕
      │╰───────────────────────────────────────────────╯▕
 ─────│╭─ Stacks ──────────────────────────────────────╮▕
-  ⚙  ││ The host did not answer, so its stacks are    │▕
+  ✲  ││ The host did not answer, so its stacks are    │▕
      ││ not known.                                    │▕
   »  │╰───────────────────────────────────────────────╯▕
      │╭─ Pairing ─────────────────────────────────────╮▕

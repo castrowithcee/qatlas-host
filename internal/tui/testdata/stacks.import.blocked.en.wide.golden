@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Close                                                                   ↯ Actions  ? Help 
-  ▸ ◎ Host                │  The stack demo-stack cannot be imported yet.                                              ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │  Nothing was changed. Resolve what stands against the import, then start it again.         ▐
-  ▸ ◷ Monitoring          │                                                                                            ▐
-  ▸ ▦ Software            │    Stack demo-stack, folder /srv/demo-stack                                                ▐
-  ▸ ◌ Network             │    The folder becomes a local source of its own without a remote.                          ▐
-  ▾ ▤ Deployment          │    Archive /home/ada/demo-stack.tar.age, 5.0 MiB, written 2026-11-02T09:00:00Z by Qatlas   ▐
+  ▸ ⊞ Overview            │ ⊗ Close                                                                   ↯ Actions  ? Help 
+  ▸ ▭ Host                │  The stack demo-stack cannot be imported yet.                                              ▐
+  ▸ ⌔ Security            │                                                                                            ▐
+  ▸ ▬ Backups             │  Nothing was changed. Resolve what stands against the import, then start it again.         ▐
+  ▸ ▟ Monitoring          │                                                                                            ▐
+  ▸ ⬘ Software            │    Stack demo-stack, folder /srv/demo-stack                                                ▐
+  ▸ ◍ Network             │    The folder becomes a local source of its own without a remote.                          ▐
+  ▾ ➤ Deployment          │    Archive /home/ada/demo-stack.tar.age, 5.0 MiB, written 2026-11-02T09:00:00Z by Qatlas   ▐
        [Stacks]           │    Host v1.2.3 on amd64.                                                                   ▐
         Changes           │    The stack stood still while it was exported.                                            ▐
         Runs              │    SHA-256 of the file: abababababababababababababababababababababababababababababababab   ▐
@@ -36,5 +36,5 @@
                           │  Data                                                                                      ▕
                           │    12.0 MiB in all                                                                         ▕
 ──────────────────────────│    Folder data                                                                             ▕
-    ⚙ Settings            │    Volume demo-stack_db                                                                    ▕
+    ✲ Settings            │    Volume demo-stack_db                                                                    ▕
   « Collapse              │    Volume demo-stack_cache, which had no data yet                                          ▕

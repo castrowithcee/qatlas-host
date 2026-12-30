@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Schließen                                                             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  start beendet: 0 ok, 1 fehlgeschlagen                                                      
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  demo-stack-app-1  fehlgeschlagen                                                           
-  ▸ ◷ Überwachung         │    ein Lauf des Stacks ist aktiv: versuche es nach seinem Ende erneut                       
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ⊗ Schließen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Start beendet: 0 ok, 1 fehlgeschlagen                                                      
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  demo-stack-app-1  fehlgeschlagen                                                           
+  ▸ ▟ Überwachung         │    ein Lauf des Stacks ist aktiv: versuche es nach seinem Ende erneut                       
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                              ⠋ Lauf web-shop 0:42  ● Start demo-stack-app-1: gescheitert

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
- [◎] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
-  ▣  │      ────────────────────────────────────────────────────────────        
-  ◈  │  ▾ ■ Benutzer (3)                                                        
-  ◷  │      ada           1000   ja                    ja      unbekannt        
-  ▦  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
-  ◌  │> ║ ⚠ Den Benutzer cleo mit Home und Mail-Spool löschen.         ║        
-  ▤  │  ║                                                              ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
+  ⌔  │      ────────────────────────────────────────────────────────────        
+  ▬  │  ▾ ■ Benutzer (3)                                                        
+  ▟  │      ada           1000   ja                    ja      unbekannt        
+  ⬘  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
+  ◍  │> ║ ⚠ Den Benutzer cleo mit Home und Mail-Spool löschen.         ║        
+  ➤  │  ║                                                              ║        
      │  ║ Das lässt sich nicht rückgängig machen: Das Home /home/cleo  ║        
      │  ║ und der Mail-Spool werden mit allen Dateien gelöscht.        ║        
      │  ║ $ userdel -r cleo                                            ║        
@@ -16,7 +16,7 @@
      ││ ╚══════════════════════════════════════════════════════════════╝       │
      ││ Primäre Gruppe: cleo                                                   │
 ─────││ Weitere Gruppen: media                                                 │
-  ⚙  ││ Zugang: kein Administrator                                             │
+  ✲  ││ Zugang: kein Administrator                                             │
      ││ Login: unbekannt                                                       │
   »  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
      │╰────────────────────────────────────────────────────────────────────────╯

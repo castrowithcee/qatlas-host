@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update  Zurück auf Stand davor              ↯ Aktionen  ? Hilfe 
-  ◎  │ ⌫ Einstellungen entfernen  ⌕ Registries prüfen  ✎ Update-Regeln          
-  ▣  │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen             
-  ◈  │ Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  ◿ Dateien             
-  ◷  │ ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen  Alle ausklappen 
-  ▦  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                 
-  ◌  │  demo-stack                                                             ▐
- [▤] │                                                                         ▐
+  ⊞  │ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor            ↯ Aktionen  ? Hilfe 
+  ▭  │ ⌫ Einstellungen entfernen  ⬚ Registries prüfen  ✎ Update-Regeln          
+  ⌔  │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen             
+  ▬  │ Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien             
+  ▟  │ + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen                
+  ⬘  │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              
+  ◍  │  demo-stack                                                             ▐
+ [➤] │                                                                         ▐
      │  Modus    automatisch                                                   ▐
      │  Zustand  deployt                                                       ▕
      │  Befunde  1 Warnung                                                     ▕
@@ -16,7 +16,7 @@
      ││ APP_VERSION  example/app                                              │▕
      ││   1.4.2 -> 1.5.0  Update verfügbar                                    │▕
 ─────│╰───────────────────────────────────────────────────────────────────────╯▕
-  ⚙  │╭─ Container ───────────────────────────────────────────────────────────╮▕
+  ✲  │╭─ Container ───────────────────────────────────────────────────────────╮▕
      ││ demo-stack-app-1  ok                                                  │▕
   »  ││   example.invalid/app:1.4.2  3h2m                                     │▕
      ││   kein Healthcheck                                                    │▕

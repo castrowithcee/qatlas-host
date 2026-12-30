@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Close                        ↯ Actions  ? Help 
-  ◎  │  stop finished: 1 ok, 1 failed                   
-  ▣  │                                                  
-  ◈  │  demo-stack  ok                                  
-  ◷  │    stopped, it stays stopped until it is started 
-  ▦  │                                                  
-  ◌  │  mail-relay  failed                              
- [▤] │    the stack action failed: compose stop failed  
+  ⊞  │ ⊗ Close                        ↯ Actions  ? Help 
+  ▭  │  Stop finished: 1 ok, 1 failed                   
+  ⌔  │                                                  
+  ▬  │  demo-stack  ok                                  
+  ▟  │    stopped, it stays stopped until it is started 
+  ⬘  │                                                  
+  ◍  │  mail-relay  failed                              
+ [➤] │    the stack action failed: compose stop failed  
      │                                                  
      │  wiki  not run                                   
      │    an earlier stack failed                       
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Schließen                  ↯ Aktionen  ? Hilfe 
-  ◎  │  stop beendet: 1 ok, 1 fehlgeschlagen            
-  ▣  │                                                  
-  ◈  │  demo-stack  ok                                  
-  ◷  │    gestoppt, bleibt gestoppt, bis er gestartet   
-  ▦  │    wird                                          
-  ◌  │                                                  
- [▤] │  mail-relay  fehlgeschlagen                      
+  ⊞  │ ⊗ Schließen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  Stop beendet: 1 ok, 1 fehlgeschlagen            
+  ⌔  │                                                  
+  ▬  │  demo-stack  ok                                  
+  ▟  │    gestoppt, bleibt gestoppt, bis er gestartet   
+  ⬘  │    wird                                          
+  ◍  │                                                  
+ [➤] │  mail-relay  fehlgeschlagen                      
      │    die Stack-Aktion ist fehlgeschlagen: compose  
      │    stop failed                                   
      │                                                  
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

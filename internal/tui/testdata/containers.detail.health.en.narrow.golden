@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇄ Restart  ▮ Stop  ► Start  ◉ Stack detail      ↯ Actions  ? Help 
-  ◎  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                         
-  ▣  │  demo-stack-app-1                                                       ▐
-  ◈  │                                                                         ▐
-  ◷  │  group                             own stack demo-stack                 ▐
-  ▦  │  state                             ok (running)                         ▐
-  ◌  │  image                             example.invalid/app:1.4.2            ▐
- [▤] │  uptime                            3h2m                                 ▐
+  ⊞  │ ▯ Log  ⇄ Restart  ▮ Stop  ► Start  ◉ Stack detail      ↯ Actions  ? Help 
+  ▭  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                         
+  ⌔  │  demo-stack-app-1                                                       ▐
+  ▬  │                                                                         ▐
+  ▟  │  group                             own stack demo-stack                 ▐
+  ⬘  │  state                             ok (running)                         ▐
+  ◍  │  image                             example.invalid/app:1.4.2            ▐
+ [➤] │  uptime                            3h2m                                 ▐
      │  restarts                          0                                    ▐
      │  restarts by Qatlas Host (7 days)  0                                    ▐
      │                                                                         ▕
@@ -16,7 +16,7 @@
      ││ http://localhost:8080/ready --max-time 4 || exit 1                    │▕
      ││ every 30s, timeout 5s, retries 3                                      │▕
 ─────││ last result 2030-01-02 03:04:06, exit code 1                          │▕
-  ⚙  ││   line 1                                                              │▕
+  ✲  ││   line 1                                                              │▕
      ││   line 2                                                              │▕
   »  ││   line 3                                                              │▕
      ││   line 4                                                              │▕

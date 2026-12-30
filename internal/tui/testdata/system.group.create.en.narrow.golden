@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Groups                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
- [◎] │  New group                                                               
-  ▣  │                                                                          
-  ◈  │The system gives the group a regular group number.                        
-  ◷  │                                                                          
-  ▦  │Name                                                                      
-  ◌  │ crew_                                                                    
-  ▤  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ⊞  │ ⇤ Discard                                              ↯ Actions  ? Help 
+ [▭] │  New group                                                               
+  ⌔  │                                                                          
+  ▬  │The system gives the group a regular group number.                        
+  ▟  │                                                                          
+  ⬘  │Name                                                                      
+  ◍  │ crew_                                                                    
+  ➤  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Lower-case letters, digits, _ and -, at most 32.                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                    [ Discard ]  [ Save ] 

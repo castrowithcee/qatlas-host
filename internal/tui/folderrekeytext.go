@@ -29,7 +29,7 @@ const (
 
 func rekeyEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyRekey:       "host key",
+		textKeyRekey:       "Host key",
 		textTitleRekey:     "Replace host key",
 		textRekeyLocal:     "This folder has no remote, so it has no host key to replace.",
 		textRekeyUnchanged: "The host key of %s has not changed. There is nothing to replace.",

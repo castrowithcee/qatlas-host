@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│  Remote hinzufügen                                                                          
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│SSH-URL                                                                                      
-  ▸ ◷ Überwachung        ▐│ _                                                                                           
-  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Netzwerk           ▐│Adresse des Repositorys für den markierten Stack-Ordner. Sie wird verglichen, bevor sich     
-  ▾ ▤ Deployment         ▐│etwas ändert                                                                                 
+  ▸ ⊞ Übersicht          ▐│ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  Remote hinzufügen                                                                          
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│SSH-URL                                                                                      
+  ▸ ▟ Überwachung        ▐│ _                                                                                           
+  ▸ ⬘ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk           ▐│Adresse des Repositorys für den markierten Stack-Ordner. Sie wird verglichen, bevor sich     
+  ▾ ➤ Deployment         ▐│etwas ändert                                                                                 
        [Stacks]          ▐│                                                                                             
         Änderungen       ▐│                                                                                             
         Läufe            ▐│                                                                                             
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
         Webhooks         ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

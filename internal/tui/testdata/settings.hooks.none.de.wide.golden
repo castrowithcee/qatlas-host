@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ + Empfänger einrichten  ✎ Adresse  Zone  ≣ Menü  ↻ Neu laden            ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│ ✕ Beenden                                                                                   
-  ▸ ▣ Sicherheit         ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups            ▐││ Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse  │
-  ▸ ◷ Überwachung        ▐││ Qatlas Host sofort einen Stack prüfen. Eine erste Einrichtung lauscht nur auf diesem      │
-  ▸ ▦ Software           ▐││ Host, auf 127.0.0.1:8480, wenn unten keine andere Adresse steht.                          │
-  ▸ ◌ Netzwerk           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment         ▐│                                                                                             
+  ▸ ⊞ Übersicht          ▐│ + Empfänger einrichten  ✎ Adresse  ⇥ Zone  ≣ Menü  ↻ Neu laden          ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ✕ Beenden                                                                                   
+  ▸ ⌔ Sicherheit         ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups            ▐││ Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse  │
+  ▸ ▟ Überwachung        ▐││ Qatlas Host sofort einen Stack prüfen. Eine erste Einrichtung lauscht nur auf diesem      │
+  ▸ ⬘ Software           ▐││ Host, auf 127.0.0.1:8480, wenn unten keine andere Adresse steht.                          │
+  ▸ ◍ Netzwerk           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ➤ Deployment         ▐│                                                                                             
         Stacks           ▐│ Adresse                                                                                     
         Änderungen       ▐│ leer                                                                                        
         Läufe            ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│                                                                                             
 >      [Webhooks]        ▕│                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
-  ▸ ▣ Security            │  demo-stack-app-1                                                                           
-  ▸ ◈ Backups             │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◷ Monitoring          ││     ✗ The log cannot be read.                                                             │
-  ▸ ▦ Software            ││     error: the container engine is not reachable. Start it, then press R                  │
-  ▸ ◌ Network             ││     [ Reload (R) ]                                                                        │
-  ▾ ▤ Deployment          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ⊞ Overview            │ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▸ ⌔ Security            │  demo-stack-app-1                                                                           
+  ▸ ▬ Backups             │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▟ Monitoring          ││     ✗ The log cannot be read.                                                             │
+  ▸ ⬘ Software            ││     error: the container engine is not reachable. Start it, then press R                  │
+  ▸ ◍ Network             ││     [ Reload (R) ]                                                                        │
+  ▾ ➤ Deployment          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Stacks            │No lines yet.                                                                                
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │[ Following ]  [ Search ]  [ Period: all ]  [ Wrap lines off ]  [ Timestamps off ]           
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

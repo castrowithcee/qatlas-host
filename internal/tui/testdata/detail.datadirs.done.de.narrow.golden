@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │  demo-stack                                     ▐
-  ▣  │                                                 ▐
-  ◈  │╭───────────────────────────────────────────────╮▐
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  demo-stack                                     ▐
+  ⌔  │                                                 ▐
+  ▬  │╭───────────────────────────────────────────────╮▐
   ╔═ Erledigt ═══════════════════════════════════ × ═╗│▐
   ║ Datenordner für den Stack demo-stack angelegt.   ║│▕
   ║                                                  ║│▕
@@ -16,7 +16,7 @@
   ║                                    > Schließen < ║ ▕
   ╚══════════════════════════════════════════════════╝ ▕
 ─────│  Befunde  1 Warnung                             ▕
-  ⚙  │                                                 ▕
+  ✲  │                                                 ▕
      │╭─ Image-Versionen ─────────────────────────────╮▕
   »  ││ APP_VERSION  example/app                      │▕
      ││   1.4.2 -> 1.5.0  Update verfügbar            │▕

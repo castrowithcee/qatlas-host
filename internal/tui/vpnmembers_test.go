@@ -132,7 +132,7 @@ func TestVPNRemovePicksAMemberOrAnInvitation(t *testing.T) {
 func TestVPNExpiredInvitationHasNoTextToCopy(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, hubRead(time.Now().Add(-time.Hour)))
 	s := flat(m.render())
-	if !strings.Contains(s, "invitation expired") || strings.Contains(s, "qhost-vpn-invitation-") || strings.Contains(s, "copy invitation") {
+	if !strings.Contains(s, "invitation expired") || strings.Contains(s, "qhost-vpn-invitation-") || strings.Contains(s, "Copy invitation") {
 		t.Fatalf("expired invitation:\n%s", s)
 	}
 }

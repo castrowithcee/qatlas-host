@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Wartungsfenster    
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │  Eigenes Fenster von rootless:alice              
-  ▣  │                                                  
-  ◈  │Tage                                              
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Eigenes Fenster von rootless:alice              
+  ⌔  │                                                  
+  ▬  │Tage                                              
   ╔═ Eigenes Fenster setzen ═════════════════════ × ═╗  
   ║ ⚠ Das eigene Fenster von rootless:alice setzen?  ║─ 
   ║                                                  ║  
@@ -18,7 +18,7 @@
      │───────────────────────────────────────────────── 
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │● noch nicht gespeichert                          
      │                      [ Verwerfen ]  [ Speichern ]

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ▴ Nach oben  ⇅ Nach unten          ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇤ Fertig                                                                                    
-  ▸ ▣ Sicherheit          │  Compose-Dateien                                                                            
-  ▸ ◈ Backups             │  Eine spätere Datei überschreibt eine frühere, und K und J ändern die Reihenfolge.          
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  DATEI                                                                                      
-  ▸ ◌ Netzwerk            │  ─────────────────                                                                          
-  ▾ ▤ Deployment          │> compose.yaml                                                                               
+  ▸ ⊞ Übersicht           │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ⇡ Nach oben  ⇣ Nach unten          ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Fertig                                                                                    
+  ▸ ⌔ Sicherheit          │  Compose-Dateien                                                                            
+  ▸ ▬ Backups             │  Eine spätere Datei überschreibt eine frühere, und K und J ändern die Reihenfolge.          
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │  DATEI                                                                                      
+  ▸ ◍ Netzwerk            │  ─────────────────                                                                          
+  ▾ ➤ Deployment          │> compose.yaml                                                                               
         Stacks            │  compose.prod.yaml                                                                          
           Übersicht       │                                                                                             
           Update-Regeln   │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

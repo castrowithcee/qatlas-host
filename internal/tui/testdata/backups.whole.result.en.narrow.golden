@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Next step  ⇄ Do it again  ≣ Menu  ↻ Reload  ✕ Quit     ↯ Actions  ? Help 
-  ◎  │ ⇤ Back                                                                   
-  ▣  │  Step 5 of 18: Package sources and packages                              
- [◈] │  Installs the packages you had chosen on the old server, with their own  
-  ◷  │  sources.                                                                
-  ▦  │                                                                          
-  ◌  │  Done, but not everything you ticked came back (missing: 1). It stands   
-  ▤  │  first.                                                                  
+  ⊞  │ Next step  ⇄ Do it again  ≣ Menu  ↻ Reload  ✕ Quit     ↯ Actions  ? Help 
+  ▭  │ ⇤ Back                                                                   
+  ⌔  │  Step 5 of 18: Package sources and packages                              
+ [▬] │  Installs the packages you had chosen on the old server, with their own  
+  ▟  │  sources.                                                                
+  ⬘  │                                                                          
+  ◍  │  Done, but not everything you ticked came back (missing: 1). It stands   
+  ➤  │  first.                                                                  
      │                                                                          
      │  ENTRY              RESULT          WHAT TO KNOW                         
      │  ─────────────────────────────────────────────────────────────────────── 
@@ -16,7 +16,7 @@
      │  package:restic       was here      this server has it already           
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │  no package source of this server offers it                              

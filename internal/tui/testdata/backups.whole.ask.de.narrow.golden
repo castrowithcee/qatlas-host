@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │  Schritt 13 von 18: Offene Ports der Firewall                            
-  ▣  │  Öffnet die Ports, die auf dem alten Server für alle offen waren. Kein   
- [◈] │  Port wird geschlossen, und dein SSH-Zugang bleibt.                      
-  ◷  │  ╔═ Schritt wiederherstellen ═══════════════════════════════ × ═╗        
-  ▦  │  ║ ⚠ Offene Ports der Firewall: die angehakten Einträge (1)     ║        
-  ◌  │  ║   wiederherstellen?                                          ║        
-  ▤  │  ║                                                              ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  Schritt 13 von 18: Offene Ports der Firewall                            
+  ⌔  │  Öffnet die Ports, die auf dem alten Server für alle offen waren. Kein   
+ [▬] │  Port wird geschlossen, und dein SSH-Zugang bleibt.                      
+  ▟  │  ╔═ Schritt wiederherstellen ═══════════════════════════════ × ═╗        
+  ⬘  │  ║ ⚠ Offene Ports der Firewall: die angehakten Einträge (1)     ║        
+  ◍  │  ║   wiederherstellen?                                          ║        
+  ➤  │  ║                                                              ║        
      │  ║ Die Änderung wird nach 10 Minuten zurückgenommen, wenn du    ║en.     
      │  ║ sie nicht aus einer neuen SSH-Anmeldung bestätigst. Offene   ║        
      │  ║ Sitzungen bleiben offen. Halte ein zweites Terminal bereit.  ║        
@@ -16,7 +16,7 @@
      │> ║                                                              ║offen   
      │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
 ─────│  ╚══════════════════════════════════════════════════════════════╝        
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │  war auf dem alten Server offen                                          

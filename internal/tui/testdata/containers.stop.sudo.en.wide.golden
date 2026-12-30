@@ -1,17 +1,17 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
-  ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │  ▾ ■ foreign project legacy-blog (2)                                                        
-  ▸ ◷ Monitoring          │      legacy-blog-db-1   stopped     example.invalid…  -       0         -                   
-  ▸ ▦ Software            │      legacy-blog-web-1  ok          example.invalid…  5d1h    0         -                   
-  ▸ ◌ Network             │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
-  ▾ ▤ Deployment          │      wiki-app-1         restarting  example.invalid…  -       14        -                   
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
+  ▸ ⌔ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups             │  ▾ ■ foreign project legacy-blog (2)                                                        
+  ▸ ▟ Monitoring          │      legacy-blog-db-1   stopped     example.invalid…  -       0         -                   
+  ▸ ⬘ Software            │      legacy-blog-web-1  ok          example.invalid…  5d1h    0         -                   
+  ▸ ◍ Network             │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
+  ▾ ➤ Deployment          │      wiki-app-1         restarting  example.invalid…  -       14        -                   
         Stacks            │  ▾ ■ own stack demo-stack (2)                                                               
         Changes           │>     demo-stack-app-1   ok          example.invalid…  3h2m    0         0                   
         Runs              │      demo-stack-db-1    unhealthy   example.invalid…  1m      2         2                   
-       [Containers]       │ ╔═ stop ═══════════════════════════════════════════════════ × ═╗                            
+       [Containers]       │ ╔═ Stop ═══════════════════════════════════════════════════ × ═╗                            
         Proposals         │ ║ ⚠ Stop container demo-stack-app-1 (own stack demo-stack)?    ║        -                   
         Credentials       │ ║                                                              ║                            
         Maintenance wind… │ ║ Signals the container to end and kills it after 10 seconds.  ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

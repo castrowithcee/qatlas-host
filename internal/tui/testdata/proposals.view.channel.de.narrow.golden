@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
-  ◎  │ ✕ Beenden  ⇤ Zurück                                                      
-  ▣  │  Benachrichtigungskanal                                           p-0014▐
-  ◈  │                                                                         ▐
-  ◷  │  von          ana (1001)                                                ▐
-  ▦  │  eingereicht  10-30 14:00                                               ▐
-  ◌  │  läuft ab     11-13 14:00                                               ▐
- [▤] │  Zustand      offen                                                     ▐
+  ⊞  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                                                      
+  ⌔  │  Benachrichtigungskanal                                           p-0014▐
+  ▬  │                                                                         ▐
+  ▟  │  von          ana (1001)                                                ▐
+  ⬘  │  eingereicht  10-30 14:00                                               ▐
+  ◍  │  läuft ab     11-13 14:00                                               ▐
+ [➤] │  Zustand      offen                                                     ▐
      │                                                                         ▐
      │  Vorgeschlagen                                                          ▐
      │    from: "qhost@example.test"                                           ▐
@@ -16,7 +16,7 @@
      │    label.long-label.example.test"                                       ▐
      │    name: "alerts"                                                       ▐
 ─────│    port: 2525                                                           ▐
-  ⚙  │    security: "tls"                                                      ▕
+  ✲  │    security: "tls"                                                      ▕
      │    to[0]: "ops@example.test"                                            ▕
   »  │    to[1]: "dev@example.test"                                            ▕
      │    type: "smtp"                                                         ▕

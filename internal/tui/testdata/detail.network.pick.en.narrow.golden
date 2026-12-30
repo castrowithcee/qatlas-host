@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Choose  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
-  ◎  │ ✕ Quit  ⇤ Back                                   
-  ▣  │  Join the proxy network                          
-  ◈  │                                                  
-  ◷  │  SERVICE  NOTE                                   
-  ▦  │  ─────────────────────────────────────────────── 
-  ◌  │> app                                             
- [▤] │  sniffer  Cannot join: service sniffer of stack… 
+  ⊞  │ Choose  ≣ Menu  ↻ Reload       ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                   
+  ⌔  │  Join the proxy network                          
+  ▬  │                                                  
+  ▟  │  SERVICE  NOTE                                   
+  ⬘  │  ─────────────────────────────────────────────── 
+  ◍  │> app                                             
+ [➤] │  sniffer  Cannot join: service sniffer of stack… 
      │                                                  
      │                                                  
      │                                                  
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

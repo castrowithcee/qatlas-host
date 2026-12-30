@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
-  ◎  │  Einen Stack importieren                         
-  ▣  │                                                  
-  ◈  │Hier wird ein Stack aus dem Archiv eingerichtet,  
-  ◷  │das 'Export' auf einem anderen Host geschrieben   
-  ▦  │hat. Qatlas Host liest zuerst das ganze Archiv    
-  ◌  │und zeigt dir, was der Import tun würde. Vor      
- [▤] │deiner Bestätigung ändert sich nichts.            
+  ⊞  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  Einen Stack importieren                         
+  ⌔  │                                                  
+  ▬  │Hier wird ein Stack aus dem Archiv eingerichtet,  
+  ▟  │das 'Export' auf einem anderen Host geschrieben   
+  ⬘  │hat. Qatlas Host liest zuerst das ganze Archiv    
+  ◍  │und zeigt dir, was der Import tun würde. Vor      
+ [➤] │deiner Bestätigung ändert sich nichts.            
      │                                                  
      │Datei                                             
      │ _                                                
@@ -32,7 +32,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │● noch nicht gespeichert                          
      │                      [ Verwerfen ]  [ Speichern ]

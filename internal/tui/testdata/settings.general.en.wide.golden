@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
-  ▾ ◎ Host                │ ⇤ Back                                                                                      
+  ▸ ⊞ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ⇤ Back                                                                                      
        [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
         Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
         Fo║ │ ⌕ Search…                                                                                    │ ║          
@@ -12,12 +12,12 @@
         Co║   Host channels    │  The language of the interface. System follows this device.                ▐║          
         Se║   Storage          │                                                                            ▐║          
         Pr║   Areas            │  start view                                       Deployment             ▾ ▐║          
-  ▸ ▣ Secu║                    │  The view the program opens on. It applies from the next start.            ▐║          
-  ▸ ◈ Back║                    │                                                                            ▐║          
-  ▸ ◷ Moni║                    │  mouse                                            on                     ▾ ▐║          
-  ▸ ▦ Soft║                    │  Clicks and the wheel in the program. Off leaves the mouse to the terminal.▐║          
-  ▸ ◌ Netw║                    │  The keys always work.                                                     ▐║          
-  ▸ ▤ Depl║                    │                                                                            ▐║          
+  ▸ ⌔ Secu║                    │  The view the program opens on. It applies from the next start.            ▐║          
+  ▸ ▬ Back║                    │                                                                            ▐║          
+  ▸ ▟ Moni║                    │  mouse                                            on                     ▾ ▐║          
+  ▸ ⬘ Soft║                    │  Clicks and the wheel in the program. Off leaves the mouse to the terminal.▐║          
+  ▸ ◍ Netw║                    │  The keys always work.                                                     ▐║          
+  ▸ ➤ Depl║                    │                                                                            ▐║          
           ║                    │  right click                                      on                     ▾ ▐║          
           ║                    │  Opens the menu of what lies under the pointer. Off ignores it, for a      ▐║          
           ║                    │  terminal that takes the right click itself.                               ▐║          
@@ -34,7 +34,7 @@
           ║                                                                                                  ║         │
           ║ enter choose  / search  esc close                                                                ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
+    ✲ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

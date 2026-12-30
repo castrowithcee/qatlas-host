@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + Hinzufügen                 ↯ Aktionen  ? Hilfe 
-  ◎  │ ⇩ Jetzt abrufen  ✎ Deploy-Schlüssel  ⌫ Lösen     
-  ▣  │ Details  ⌕ Suchen  Markieren  ◷ Verlauf          
-  ◈  │ ◿ Dateien  ⇓ Import  ≣ Menü  ↻ Neu laden         
-  ◷  │ ✕ Beenden                                        
-  ▦  │          STACK                    VERSION  VERFÜG
-  ◌  │          ─────────────────────────────────────── 
- [▤] │  ▾ [ ] ■ /srv/local-example (0)   lokal        … 
+  ⊞  │ + Hinzufügen                 ↯ Aktionen  ? Hilfe 
+  ▭  │ ◛ Jetzt abrufen  ✎ Deploy-Schlüssel  ⌫ Lösen     
+  ⌔  │ Details  ⌕ Suchen  Markieren  ◷ Verlauf          
+  ▬  │ ▱ Dateien  ⇓ Import  ≣ Menü  ↻ Neu laden         
+  ▟  │ ✕ Beenden                                        
+  ⬘  │          STACK                    VERSION  VERFÜG
+  ◍  │          ─────────────────────────────────────── 
+ [➤] │  ▾ [ ] ■ /srv/local-example (0)   lokal        … 
      │> ▾ [ ] ■ /srv/stacks-example (6)  Klon         … 
      │      [ ] demo-stack               1.4.2    1.5.… 
      │      [ ] mail-relay               3.1      aktu… 
@@ -16,7 +16,7 @@
      │     │ ✗ Fehler: der Abruf von /srv/stacks-     │ 
      │     │   example ist fehlgeschlagen: der Dienst │ 
 ─────│     │   hat die Anfrage abgelehnt: cannot      │ 
-  ⚙  │╭─ /s│   reach git.example.test: connection     │╮
+  ✲  │╭─ /s│   reach git.example.test: connection     │╮
      ││ Adr│   refused                                ││
   »  ││ let│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
      │╰────╰──────────────────────────────────────────╯╯

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────╔═ Hilfe ══════════════════════════════════════════════════════════════ × ═╗──────────────────────
-  ▸ ▣ Sicherheit      ║  ⌕ backup_                                                               ║  ↯ Aktionen  ? Hilfe 
-  ▸ ◈ Backups         ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                      
-  ▸ ◷ Überwachung     ║ ▸ Stack-Details › [Backup] eines Stacks                                 ▐║BEFUNDE               
-  ▸ ▦ Software        ║   [Backup] eines Stacks                                                 ▕║───────────           
-  ▸ ◌ Netzwerk        ║                                                                         ▕║1 Warnung             
-  ▾ ▤ Deployment      ║   Stack-Details › [Backup] einspielen                                   ▕║keine                 
+  ▸ ⌔ Sicherheit      ║  ⌕ backup_                                                               ║  ↯ Aktionen  ? Hilfe 
+  ▸ ▬ Backups         ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                      
+  ▸ ▟ Überwachung     ║ ▸ Stack-Details › [Backup] eines Stacks                                 ▐║BEFUNDE               
+  ▸ ⬘ Software        ║   [Backup] eines Stacks                                                 ▕║───────────           
+  ▸ ◍ Netzwerk        ║                                                                         ▕║1 Warnung             
+  ▾ ➤ Deployment      ║   Stack-Details › [Backup] einspielen                                   ▕║keine                 
        [Stacks]       ║   [Backup] wiederherstellen                                             ▕║keine                 
 ──────────────────────║                                                                          ║1 Fehler              
-    ⚙ Einstellungen   ║ enter Auswählen  esc Zurück                                              ║keine                 
+    ✲ Einstellungen   ║ enter Auswählen  esc Zurück                                              ║keine                 
   « Einklappen        ╚══════════════════════════════════════════════════════════════════════════╝2 Warnungen           
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

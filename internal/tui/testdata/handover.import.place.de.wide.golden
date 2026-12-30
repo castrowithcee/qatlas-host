@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Übergabe: Wohin der Stack kommt                                                            
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Wohin                                                                                        
-  ▸ ◷ Überwachung         │ ein neuer Stack-Ordner für sich                                                          ▾  
-  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ◌ Netzwerk            │In einen neuen Stack-Ordner für sich oder in eine bestehende Quelle, in der der Stack in     
-  ▾ ▤ Deployment          │einem Commit zum Ordner wird.                                                                
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Übergabe: Wohin der Stack kommt                                                            
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │Wohin                                                                                        
+  ▸ ▟ Überwachung         │ ein neuer Stack-Ordner für sich                                                          ▾  
+  ▸ ⬘ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◍ Netzwerk            │In einen neuen Stack-Ordner für sich oder in eine bestehende Quelle, in der der Stack in     
+  ▾ ➤ Deployment          │einem Commit zum Ordner wird.                                                                
         Stacks            │Ordner                                                                                       
         Änderungen        │ leer                                                                                        
         Läufe             │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

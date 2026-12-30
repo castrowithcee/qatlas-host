@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Turn on firewall  ⇥ Skip  ▯ Setup file  ▯ Shipped profile  ≣ Menu         ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
-  ▾ ▣ Security            │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ⊞ Overview            │ Turn on firewall  ⇥ Skip  ▯ Setup file  ▞ Shipped profile  ≣ Menu         ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
+  ▾ ⌔ Security            │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
         Assessment        ││ Administrator with SSH key: demo-admin                                                   │ 
         SSH               ││ Login with the key tested: done                                                          │ 
         Firewall          ││ SSH: keys only, no login as root: done                                                   │ 
@@ -10,11 +10,11 @@
           Blocked addres… ││ SSH port (optional): 24680                                                               │ 
         Unusual activity  ││ Firewall: open                                                                           │ 
        [First setup]      ││ Automatic security updates: open                                                         │ 
-  ▸ ◈ Backups             ││ Blocking of failed logins: open                                                          │ 
-  ▸ ◷ Monitoring          ││ Parts of Qatlas Host: open                                                               │ 
-  ▸ ▦ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │  Next step                                                                                  
+  ▸ ▬ Backups             ││ Blocking of failed logins: open                                                          │ 
+  ▸ ▟ Monitoring          ││ Parts of Qatlas Host: open                                                               │ 
+  ▸ ⬘ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │  Next step                                                                                  
                           │                                                                                             
                           │  Turn on the firewall ufw. It blocks every incoming connection except the ports you open.   
                           │  Qatlas Host opens SSH on port 24680 first, so your login keeps working.                    
@@ -26,7 +26,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

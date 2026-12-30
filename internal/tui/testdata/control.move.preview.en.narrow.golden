@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Start move  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back           ↯ Actions  ? Help 
-  ◎  │  Compare 2 stacks: web.example.org to spare.example.org                 ▐
-  ▣  │                                                                         ▐
-  ◈  │  Stacks                                                                 ▐
-  ◷  │    shop: blocked                                                        ▐
-  ▦  │      Block: uncommitted changes in the stack folder                     ▐
-  ◌  │      Warnings: a webhook calls it                                       ▐
-  ▤  │    web: unknown, the source did not answer                              ▐
- [⌖] │                                                                         ▐
+  ⊞  │ Start move  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back           ↯ Actions  ? Help 
+  ▭  │  Compare 2 stacks: web.example.org to spare.example.org                 ▐
+  ⌔  │                                                                         ▐
+  ▬  │  Stacks                                                                 ▐
+  ▟  │    shop: blocked                                                        ▐
+  ⬘  │      Block: uncommitted changes in the stack folder                     ▐
+  ◍  │      Warnings: a webhook calls it                                       ▐
+  ➤  │    web: unknown, the source did not answer                              ▐
+ [⊜] │                                                                         ▐
      │  Possible conflicts                                                     ▐
      │    The selection peaked at 6.0 GiB of memory, the target has 8.0 GiB    ▐
      │    with 3.0 GiB in use now: it may not be enough.                       ▐
@@ -16,7 +16,7 @@
      │      sum is high                                                        ▐
      │                                                                         ▐
 ─────│  Notes                                                                  ▐
-  ⚙  │    The need for memory and CPU is unknown for web.                      ▕
+  ✲  │    The need for memory and CPU is unknown for web.                      ▕
      │      Based on no load history of these stacks on the source             ▕
   »  │    A rule of a later release.                                           ▕
      │      Based on something new                                             ▕

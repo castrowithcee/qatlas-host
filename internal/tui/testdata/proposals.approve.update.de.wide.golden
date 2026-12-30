@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  ⚠ Begründung: „The new major version fixes the export we need.“ Vorschlag p-0030 freigeben 
-  ▸ ▣ Sicherheit          │    und den Stack demo-stack auf diese Version aktualisieren?                                
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Ja führt den gezeigten Befehl aus. Er prüft Version und Commit noch einmal, markiert den   
-  ▸ ▦ Software            │  Vorschlag als freigegeben und führt dann das Update aus, so wie qhost stack update --      
-  ▸ ◌ Netzwerk            │  version es ausführt. Er lehnt ab und wendet nichts an, wenn der Vorschlag nicht der        
-  ▾ ▤ Deployment          │  gezeigte ist. Das Ergebnis bleibt am Vorschlag.                                            
+  ▸ ⊞ Übersicht           │ ⊗ Abbrechen  ✓ Ja, ausführen                                            ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Begründung: „The new major version fixes the export we need.“ Vorschlag p-0030 freigeben 
+  ▸ ⌔ Sicherheit          │    und den Stack demo-stack auf diese Version aktualisieren?                                
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Ja führt den gezeigten Befehl aus. Er prüft Version und Commit noch einmal, markiert den   
+  ▸ ⬘ Software            │  Vorschlag als freigegeben und führt dann das Update aus, so wie qhost stack update --      
+  ▸ ◍ Netzwerk            │  version es ausführt. Er lehnt ab und wendet nichts an, wenn der Vorschlag nicht der        
+  ▾ ➤ Deployment          │  gezeigte ist. Das Ergebnis bleibt am Vorschlag.                                            
         Stacks            │    Stack: demo-stack                                                                        
         Änderungen        │    Variable: APP_VERSION                                                                    
         Läufe             │    Wechsel: 1.4.0 -> 2.1.0                                                                  
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

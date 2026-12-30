@@ -79,7 +79,7 @@ func TestSSHPortWithUFWOpensTheFirewallThenMovesSSH(t *testing.T) {
 	m, f := sshPortModel(t, i18n.English, sshPortJSON(`"22"`, true, 0), nil)
 	s := flat(m.render())
 	lacks(t, "page", s, "SSH listens on port: 22", "Suggested new port: 24680", "firewall of your provider", "Change port")
-	if strings.Contains(s, "does not lead the firewall") || strings.Contains(s, "finish port change") {
+	if strings.Contains(s, "does not lead the firewall") || strings.Contains(s, "Finish port change") {
 		t.Errorf("page shows the wrong note or step:\n%s", s)
 	}
 	send(m, "n")
@@ -162,12 +162,12 @@ func TestSSHPortFinishIsOfferedOnlyAfterTheConfirmationFromTheNewPort(t *testing
 
 func TestSSHPortFinishIsNotOfferedFromAnotherLoginOrWhileWaiting(t *testing.T) {
 	m, _ := sshPortModel(t, i18n.English, sshPortJSON(`"22","40222"`, true, 0), nil)
-	if s := flat(m.render()); strings.Contains(s, "finish port change") || !strings.Contains(s, "open Qatlas Host in an SSH login that came in on the new port") {
+	if s := flat(m.render()); strings.Contains(s, "Finish port change") || !strings.Contains(s, "open Qatlas Host in an SSH login that came in on the new port") {
 		t.Fatalf("finish offered from a login on no listed port:\n%s", s)
 	}
 	orders := []roothelper.OpenOrder{{ID: revertID, Made: testNow, At: testNow.Add(7 * time.Minute)}}
 	m, _ = sshPortModel(t, i18n.English, sshTrialJSON(`"22","40222"`, true, 40222, revertID), orders)
-	if s := flat(m.render()); strings.Contains(s, "finish port change") {
+	if s := flat(m.render()); strings.Contains(s, "Finish port change") {
 		t.Fatalf("finish offered while a change waits:\n%s", s)
 	}
 }

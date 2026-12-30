@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Continue                                                      ↯ Actions  ? Help 
-  ▸ ◎ Host                │  ⚠ Remove the stack shop from this host after its handover to host-b? Read the whole effect 
-  ▸ ▣ Security            │    below.                                                                                   
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  The other host reported the first run of the stack. Look at it there before you go on.     
-  ▸ ▦ Software            │  Removing cannot be undone. Next you type the name and decide for each open port.           
-  ▸ ◌ Network             │  Proposal p-0032, kind stack-handover-remove, from station office, submitted 2026-10-30     
-  ▾ ▤ Deployment          │  13:00, expires 2026-11-06 13:00:                                                           
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Continue                                                      ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Remove the stack shop from this host after its handover to host-b? Read the whole effect 
+  ▸ ⌔ Security            │    below.                                                                                   
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  The other host reported the first run of the stack. Look at it there before you go on.     
+  ▸ ⬘ Software            │  Removing cannot be undone. Next you type the name and decide for each open port.           
+  ▸ ◍ Network             │  Proposal p-0032, kind stack-handover-remove, from station office, submitted 2026-10-30     
+  ▾ ➤ Deployment          │  13:00, expires 2026-11-06 13:00:                                                           
         Stacks            │    stack:    shop                                                                           
         Changes           │    target:   host-b (the name the control station gives it; nothing proves it)              
         Runs              │  Goes:                                                                                      
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇄ Stack neu starten  ⇩ Stack aktualisieren  ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe     
-  ▸ ▣ Sicherheit          │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen  ⇰ Stacks umziehen  ≣ Menü  ↻ Neu laden          
-  ▸ ◈ Backups             │ ✕ Beenden  ⇤ Zurück                                                                         
-  ▸ ◷ Überwachung         │  web.example.org                                                                            
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▤ Deployment          ││ Zustand            erreichbar                                                            │ 
-    ⌖[Leitstelle]         ││ Zuletzt abgefragt  2026-10-28 09:30:00                                                   │ 
+  ▸ ⊞ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇄ Stack neu starten  ✦ Stack aktualisieren  ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe     
+  ▸ ⌔ Sicherheit          │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen  ➜ Stacks umziehen  ≣ Menü  ↻ Neu laden          
+  ▸ ▬ Backups             │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ▟ Überwachung         │  web.example.org                                                                            
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ➤ Deployment          ││ Zustand            erreichbar                                                            │ 
+    ⊜[Leitstelle]         ││ Zuletzt abgefragt  2026-10-28 09:30:00                                                   │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮ 
                           ││ Version                  v1.4.0                                                          │ 
@@ -84,7 +84,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

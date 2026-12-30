@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ? Help 
- [◎] │╭─║ ⚠ Install all available updates, as listed below?            ║───────╮
-  ▣  ││ ║                                                              ║       │
-  ◈  ││ ║ The updates are installed now. This can take several         ║old    │
-  ◷  ││ ║ minutes, and the previous versions are not kept, so it       ║re.    │
-  ▦  ││ ║ cannot be undone. Programs that are updated may restart.     ║       │
-  ◌  │╰─║ Some updates only take effect after the host restarts, and   ║───────╯
-  ▤  │  ║ this page says so afterwards. Packages that are held back    ║grades. 
+  ⊞  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ ? Help 
+ [▭] │╭─║ ⚠ Install all available updates, as listed below?            ║───────╮
+  ⌔  ││ ║                                                              ║       │
+  ▬  ││ ║ The updates are installed now. This can take several         ║old    │
+  ▟  ││ ║ minutes, and the previous versions are not kept, so it       ║re.    │
+  ⬘  ││ ║ cannot be undone. Programs that are updated may restart.     ║       │
+  ◍  │╰─║ Some updates only take effect after the host restarts, and   ║───────╯
+  ➤  │  ║ this page says so afterwards. Packages that are held back    ║grades. 
      │  ║ stay as they are. The output of the package manager shows    ║        
      │  ║ here while it runs. If another update is running, it waits   ║        
      │  ║ up to 10 minutes for it to finish.                           ║        
@@ -16,7 +16,7 @@
      │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
      │  ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║es      
 ─────│  ║   Dpkg::Options::=--force-confdef -o                         ║        
-  ⚙  │  ║   Dpkg::Options::=--force-confold upgrade                    ║        
+  ✲  │  ║   Dpkg::Options::=--force-confold upgrade                    ║        
      │  ║                                                              ║        
   »  │  ║                               > Cancel <  [!Yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ⇰ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ⇤ Back                                                                                      
-  ▸ ▣ Security            │  web.example.org                                                                           ▐
-  ▸ ◈ Backups             │                                                                                            ▐
-  ▸ ◷ Monitoring          │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ▦ Software            ││ State         reachable                                                                  │▐
-  ▸ ◌ Network             ││ Last checked  2026-10-28 09:30:00                                                        │▐
-  ▸ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-    ⌖[Control]            │╭─ Readings ───────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⊞ Overview            │ ⟫ Group  ⊤ Way  ◉ Show keys  ➜ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⇤ Back                                                                                      
+  ▸ ⌔ Security            │  web.example.org                                                                           ▐
+  ▸ ▬ Backups             │                                                                                            ▐
+  ▸ ▟ Monitoring          │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⬘ Software            ││ State         reachable                                                                  │▐
+  ▸ ◍ Network             ││ Last checked  2026-10-28 09:30:00                                                        │▐
+  ▸ ➤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+    ⊜[Control]            │╭─ Readings ───────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Version               v1.4.0                                                             │▐
                           ││ CPU                   12 %                                                               │▐
                           ││ Cores                 4                                                                  │▐
@@ -54,7 +54,7 @@
                           ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────│╭─ Backup keys ────────────────────────────────────────────────────────────────────────────╮▕
-    ⚙ Settings            ││ This host is of an older version and does not offer to keep its backup keys. After its   │▕
+    ✲ Settings            ││ This host is of an older version and does not offer to keep its backup keys. After its   │▕
   « Collapse              ││ update, remove this station on that host and invite it again.                            │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Edit  ⇤ Discard                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Update rules of a stack                                                                    
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │ Observation (minutes)                                                                      ▕
-  ▸ ◌ Network             │ 15                                                                                         ▕
-  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▕
+  ▸ ⊞ Overview            │ Edit  ⇤ Discard                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Update rules of a stack                                                                    
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │ Observation (minutes)                                                                      ▕
+  ▸ ◍ Network             │ 15                                                                                         ▕
+  ▾ ➤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▕
         Stacks            │ Run time limit                                                                             ▕
           Overview        │ 30m                                                                                        ▕
          [Update rules]   │────────────────────────────────────────────────────────────────────────────────────────────▕
@@ -34,7 +34,7 @@
                           │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │                                                                                            ▐
 ──────────────────────────│                                                                                            ▐
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● 1 unsaved change                                                      [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

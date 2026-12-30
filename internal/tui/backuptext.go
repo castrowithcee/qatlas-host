@@ -75,10 +75,10 @@ const (
 
 func backupFormEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyBackupForm:            "backup",
-		textKeyComposeForm:           "compose",
-		textKeyMoveUp:                "move up",
-		textKeyMoveDown:              "move down",
+		textKeyBackupForm:            "Backup",
+		textKeyComposeForm:           "Compose",
+		textKeyMoveUp:                "Move up",
+		textKeyMoveDown:              "Move down",
 		textTitleBackup:              "Backup of a stack",
 		textTitleCompose:             "Compose files of a stack",
 		textTitleBackupPaths:         "Data directories",
@@ -138,8 +138,8 @@ func backupFormGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyBackupForm:            "Backup",
 		textKeyComposeForm:           "Compose",
-		textKeyMoveUp:                "nach oben",
-		textKeyMoveDown:              "nach unten",
+		textKeyMoveUp:                "Nach oben",
+		textKeyMoveDown:              "Nach unten",
 		textTitleBackup:              "Backup eines Stacks",
 		textTitleCompose:             "Compose-Dateien eines Stacks",
 		textTitleBackupPaths:         "Datenordner",

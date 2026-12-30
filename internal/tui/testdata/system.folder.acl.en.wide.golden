@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✎ Change  ☻ Access list  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 ↯ Actions  ? Help 
-  ▾ ◎ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Overview            │ ✎ Change  ☻ Access list  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                 ↯ Actions  ? Help 
+  ▾ ▭ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
         Users             ││ Type: folder                                                                              │
         Groups            ││ Owner cleo may: read and write                                                            │
        [Folders]          ││ Group media may: read                                                                     │
@@ -12,12 +12,12 @@
         Control stations  ││ execute (r-x)                                                                             │
         Services          ││ Group dev may: read, execute (r-x)                                                        │
         Profiles          ││ New files and folders inside get these extra rights:                                      │
-  ▸ ▣ Security            ││ User ada may: read, execute (r-x)                                                         │
-  ▸ ◈ Backups             ││ With an ACL, the group level above is the upper limit: no entry here can grant more than  │
-  ▸ ◷ Monitoring          ││ the group level, and the group itself is held to it too.                                  │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            ││ User ada may: read, execute (r-x)                                                         │
+  ▸ ▬ Backups             ││ With an ACL, the group level above is the upper limit: no entry here can grant more than  │
+  ▸ ▟ Monitoring          ││ the group level, and the group itself is held to it too.                                  │
+  ▸ ⬘ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

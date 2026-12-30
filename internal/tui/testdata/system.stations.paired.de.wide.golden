@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS    SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF     
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS    SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF     
         Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Gruppen           │> office   lesen     SHA256:AbCdEf0123456789AbCdEf…  nein                2026-10-28 09:30:00 
         Ordner            │  lab      anfragen  SHA256:ZyXwVu9876543210ZyXwVu…  nein                nie                 
@@ -12,12 +12,12 @@
        [Leitstellen]      │                                                                                             
         Dienste           │                                                                                             
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ Gekoppelt mit 203.0.113.7, Port 22                           ║                            
-  ▸ ◷ Überwachung         │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ Der andere Host kennt diesen als Leitstelle office mit der   ║                            
-  ▸ ◌ Netzwerk            │ ║ Rolle read.                                                  ║                            
-  ▸ ▤ Deployment          │ ║ Geprüfter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo    ║                            
+  ▸ ⌔ Sicherheit          │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ Gekoppelt mit 203.0.113.7, Port 22                           ║                            
+  ▸ ▟ Überwachung         │ ║                                                              ║                            
+  ▸ ⬘ Software            │ ║ Der andere Host kennt diesen als Leitstelle office mit der   ║                            
+  ▸ ◍ Netzwerk            │ ║ Rolle read.                                                  ║                            
+  ▸ ➤ Deployment          │ ║ Geprüfter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo    ║                            
                           │ ║ Dieser Host verwahrt keine Backup-Schlüssel des anderen      ║                            
                           │ ║ Hosts.                                                       ║                            
                           │ ║ Das Token gilt nicht mehr.                                   ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

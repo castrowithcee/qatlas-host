@@ -1,18 +1,18 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⟫ Gruppe  ⊤ Weg              ↯ Aktionen  ? Hilfe 
-  ◎  │ ➤ Profil senden  ❘ Gerät hinzufügen  Details     
-  ▣  │ ⌕ Suchen  ⇰ Umzüge  ≣ Menü  ↻ Neu laden          
-  ◈  │ ✕ Beenden  ⇤ Zurück                              
-  ◷  │  Schlüsseltausch offen: Ein Host nimmt noch nur  
-  ▦  │  einen älteren Schlüssel dieser Leitstelle an. Er
-  ◌  │  wird beim nächsten Kontakt nachgezogen, solange 
-  ▤  │  der Zweckbereich Leitstelle an ist, oder beim   
- [⌖] │  nächsten Tausch des Schlüssels unter Host >     
+  ⊞  │ ⟫ Gruppe  ⊤ Weg              ↯ Aktionen  ? Hilfe 
+  ▭  │ ➤ Profil senden  + Gerät hinzufügen  Details     
+  ⌔  │ ⌕ Suchen  ⇰ Umzüge  ≣ Menü  ↻ Neu laden          
+  ▬  │ ✕ Beenden  ⇤ Zurück                              
+  ▟  │  Schlüsseltausch offen: Ein Host nimmt noch nur  
+  ⬘  │  einen älteren Schlüssel dieser Leitstelle an. Er
+  ◍  │  wird beim nächsten Kontakt nachgezogen, solange 
+  ➤  │  der Zweckbereich Leitstelle an ist, oder beim   
+ [⊜] │  nächsten Tausch des Schlüssels unter Host >     
      │  Leitstellen.                                    
      │                                                  
 ─────│  HOST                 ZUSTAND    SCHLÜSSELTAUSCH 
-  ⚙  │  ─────────────────────────────────────────────── 
+  ✲  │  ─────────────────────────────────────────────── 
      │> web.example.org      erreichb…  offen           
   »  │  db.example.org:2222  nicht er…  -               
      │  new.example.org      noch nic…  -               

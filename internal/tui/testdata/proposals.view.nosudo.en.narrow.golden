@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
-  ◎  │  stack folder                                                     p-0005 
-  ▣  │                                                                          
-  ◈  │  why proposed: The demo stacks live in this folder and should be         
-  ◷  │  deployed from it.                                                       
-  ▦  │                                                                          
-  ◌  │  from       ana (1001)                                                   
- [▤] │  submitted  10-30 16:00                                                  
+  ⊞  │ ✓ Approve  ⊘ Reject  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  ↯ Actions  ? Help 
+  ▭  │  stack folder                                                     p-0005 
+  ⌔  │                                                                          
+  ▬  │  why proposed: The demo stacks live in this folder and should be         
+  ▟  │  deployed from it.                                                       
+  ⬘  │                                                                          
+  ◍  │  from       ana (1001)                                                   
+ [➤] │  submitted  10-30 16:00                                                  
      │  expires    11-13 16:00                                                  
      │  state      open                                                         
      │                                                                          
@@ -16,7 +16,7 @@
      │    address: none proposed                                                
      │                                                                          
 ─────│  Effect if applied now                                                   
-  ⚙  │    The effect of this proposal is worked out when you approve it. It     
+  ✲  │    The effect of this proposal is worked out when you approve it. It     
      │    asks for your sudo password and changes nothing until you confirm.    
   »  │                                                                          
      │                                                                          

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Schließen                  ↯ Aktionen  ? Hilfe 
-  ◎  │  Was nimmt der Umzug des Stacks demo-stack auf  ▐
-  ▣  │  einen anderen Host mit, und was hält ihn auf?  ▐
-  ◈  │                                                 ▐
-  ◷  │  Das liest nur: Nichts wird geändert, kopiert   ▐
-  ▦  │  oder gestartet.                                ▐
-  ◌  │                                                 ▐
- [▤] │  Urteil                                         ▐
+  ⊞  │ ⊗ Schließen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  Was nimmt der Umzug des Stacks demo-stack auf  ▐
+  ⌔  │  einen anderen Host mit, und was hält ihn auf?  ▐
+  ▬  │                                                 ▐
+  ▟  │  Das liest nur: Nichts wird geändert, kopiert   ▐
+  ⬘  │  oder gestartet.                                ▐
+  ◍  │                                                 ▐
+ [➤] │  Urteil                                         ▐
      │    Export auf einen anderen Host  gesperrt      ▐
      │    Import in eine bestehende Quelle  gesperrt   ▐
      │                                                 ▐
@@ -39,7 +39,7 @@
      │      Zu tun: Lege auf dem anderen Host einen    ▕
      │      Webhook für den Stack an und trage seine   ▕
 ─────│      Adresse dort ein, wo der alte aufgerufen   ▕
-  ⚙  │      wurde.                                     ▕
+  ✲  │      wurde.                                     ▕
      │      Betrifft: hook-1                           ▕
   »  │                                                 ▕
      │  Routen, die mitgehen (1)                       ▕

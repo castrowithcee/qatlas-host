@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◎ ▕│ ⊗ Cancel run  ▯ Service log    ↯ Actions  ? Help 
-  ▣ ▐│ ▿ This stack  Log  ⌕ Search  ◉  ≣  ↻  ✕  ⇤ Back  
-  ◈ ▐│  STACK        STARTED      RESULT                
-  ◷ ▐│  ─────────────────────────────────────────       
-  ▦ ▐│> web-shop     10-30 15:00  running              ▐
-  ◌ ▐│  demo-stack   10-30 14:02  succeeded            ▐
- [▤]▐│  web-shop     10-30 12:00  rolled back          ▐
+  ▭ ▕│ ⊗ Cancel run  ▯ Service log    ↯ Actions  ? Help 
+  ⌔ ▐│ ▿ This stack  Log  ⌕ Search  ◉  ≣  ↻  ✕  ⇤ Back  
+  ▬ ▐│  STACK        STARTED      RESULT                
+  ▟ ▐│  ─────────────────────────────────────────       
+  ⬘ ▐│> web-shop     10-30 15:00  running              ▐
+  ◍ ▐│  demo-stack   10-30 14:02  succeeded            ▐
+ [➤]▐│  web-shop     10-30 12:00  rolled back          ▐
 ─────│  photo-album  10-29 03:10  rollback failed      ▐
-  ⚙  │  demo-stack   10-29 02:00  failed               ▐
+  ✲  │  demo-stack   10-29 02:00  failed               ▐
   »  │  mail-relay   10-28 03:10  succeeded            ▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

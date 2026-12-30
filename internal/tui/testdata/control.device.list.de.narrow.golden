@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Schließen  ❐ Kopieren      ↯ Aktionen  ? Hilfe 
-  ◎  │  Die Liste der Hosts für laptop                  
-  ▣  │                                                  
-  ◈  │  Kopiere den Text am Ende, von qhost- bis zum    
-  ◷  │  Punkt, und wähle auf laptop wieder 'Gerät       
-  ▦  │  hinzufügen', um ihn zu übernehmen. Dieser       
-  ◌  │  Schritt lässt sich jederzeit wiederholen: Er    
-  ▤  │  sendet nichts doppelt und erzeugt eine Liste    
- [⌖] │  mit dem Stand von dann.                         
+  ⊞  │ ⊗ Schließen  ❐ Kopieren      ↯ Aktionen  ? Hilfe 
+  ▭  │  Die Liste der Hosts für laptop                  
+  ⌔  │                                                  
+  ▬  │  Kopiere den Text am Ende, von qhost- bis zum    
+  ▟  │  Punkt, und wähle auf laptop wieder 'Gerät       
+  ⬘  │  hinzufügen', um ihn zu übernehmen. Dieser       
+  ◍  │  Schritt lässt sich jederzeit wiederholen: Er    
+  ➤  │  sendet nichts doppelt und erzeugt eine Liste    
+ [⊜] │  mit dem Stand von dann.                         
      │                                                  
      │  offen: web.example.org, new.example.org         
      │  Nächster Schritt: Ein Admin des Hosts           
@@ -42,7 +42,7 @@
      │  oDemoDemoDemoDemoDemoDemoDemo                   
      │  DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDem 
 ─────│  oDemoDemoDemoDemoDemoDemoDemo                   
-  ⚙  │  DemoDemoDemoDemoDemo.                           
+  ✲  │  DemoDemoDemoDemoDemo.                           
      │                                                  
   »  │                                                  
      │                                                  

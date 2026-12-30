@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Sicherheit         ▕│ ╔═ Laufende Arbeit ════════════════════════════════════════ × ═╗        ↯ Aktionen  ? Hilfe 
-  ▸ ◈ Backups            ▐│ ║ 3 laufend                                                    ║AND   BEFUNDE               
-  ▸ ◷ Überwachung        ▐│ ║                                                              ║─────────────────           
-  ▸ ▦ Software           ▐│>║ Lauf mail-relay 1:42                                         ║oyt   1 Warnung             
-  ▸ ◌ Netzwerk           ▕│ ║ Lauf web-shop 0:42                                           ║t     keine                 
-  ▾ ▤ Deployment         ▕│ ║ Wartungsfenster 5:00                                         ║ernt  keine                 
+  ▸ ⌔ Sicherheit         ▕│ ╔═ Laufende Arbeit ════════════════════════════════════════ × ═╗        ↯ Aktionen  ? Hilfe 
+  ▸ ▬ Backups            ▐│ ║ 3 laufend                                                    ║AND   BEFUNDE               
+  ▸ ▟ Überwachung        ▐│ ║                                                              ║─────────────────           
+  ▸ ⬘ Software           ▐│>║ Lauf mail-relay 1:42                                         ║oyt   1 Warnung             
+  ▸ ◍ Netzwerk           ▕│ ║ Lauf web-shop 0:42                                           ║t     keine                 
+  ▾ ➤ Deployment         ▕│ ║ Wartungsfenster 5:00                                         ║ernt  keine                 
        [Stacks]          ▕│ ║                                                              ║back  1 Fehler              
 ──────────────────────────│ ║                                                > Schließen < ║t     keine                 
-    ⚙ Einstellungen       │ ╚══════════════════════════════════════════════════════════════╝nnt   2 Warnungen           
+    ✲ Einstellungen       │ ╚══════════════════════════════════════════════════════════════╝nnt   2 Warnungen           
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                               ⠋ Lauf mail-relay 1:42 +2  ● Wartung aktiv

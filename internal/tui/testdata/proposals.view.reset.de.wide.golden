@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Fenster zurücksetzen                                                                p-0032 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  von          ana (1001)                                                                    
-  ▸ ◷ Überwachung         │  eingereicht  10-30 13:00                                                                   
-  ▸ ▦ Software            │  läuft ab     11-13 13:00                                                                   
-  ▸ ◌ Netzwerk            │  Zustand      offen                                                                         
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Fenster zurücksetzen                                                                p-0032 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  von          ana (1001)                                                                    
+  ▸ ▟ Überwachung         │  eingereicht  10-30 13:00                                                                   
+  ▸ ⬘ Software            │  läuft ab     11-13 13:00                                                                   
+  ▸ ◍ Netzwerk            │  Zustand      offen                                                                         
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │  Vorgeschlagen                                                                              
         Änderungen        │    Kein weiterer Inhalt: Der Vorschlag bittet darum, das eigene Wartungsfenster dieser      
         Läufe             │    Engine zu entfernen.                                                                     
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

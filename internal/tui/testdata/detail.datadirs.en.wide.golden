@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ▯ Log  ⇩ Update  Back to before update  ▱ Create data directories         ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│ ⌫ Clear settings  ⌕ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret     
-  ▸ ▣ Security           ▐│ ⌫ Delete secret  Restore backup  Open or close  ⬚ Checks  ◿ Files  ◙ Grant  ⬚ Move check    
-  ▸ ◈ Backups            ▐│ ⇪ Export  Collapse all  Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                        
-  ▸ ◷ Monitoring         ▐│  demo-stack                                                                                ▐
-  ▸ ▦ Software           ▐│                                                                                            ▐
-  ▸ ◌ Network            ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-  ▾ ▤ Deployment         ▐││   ▾ ⚠ The stack is missing data directories.                                             │▕
+  ▸ ⊞ Overview           ▐│ ▯ Log  ✦ Update  ↶ Back to before update  + Create data directories       ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│ ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret     
+  ▸ ⌔ Security           ▐│ ⌫ Delete secret  Restore backup  Open or close  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check    
+  ▸ ▬ Backups            ▐│ ⇪ Export  ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                    
+  ▸ ▟ Monitoring         ▐│  demo-stack                                                                                ▐
+  ▸ ⬘ Software           ▐│                                                                                            ▐
+  ▸ ◍ Network            ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▾ ➤ Deployment         ▐││   ▾ ⚠ The stack is missing data directories.                                             │▕
         Stacks           ▐││     data/db  owner 1000:1000                                                             │▕
          [Overview]      ▐││     data/files  owner 1000:1000                                                          │▕
           Update rules   ▐││     The stack waits until these directories exist. D creates them with an owner and mode │▕
@@ -18,7 +18,7 @@
         Runs             ▕│  state     needs data dirs                                                                 ▕
         Containers       ▕│  findings  1 warning                                                                       ▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Settings            │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▕
+    ✲ Settings            │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▕
   « Collapse              ││ APP_VERSION  example/app                                                                 │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

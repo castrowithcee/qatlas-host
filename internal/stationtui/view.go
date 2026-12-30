@@ -7,6 +7,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+	"github.com/castrowithcee/qatlas-kit/tui/icons"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
 	"github.com/castrowithcee/qatlas-host/internal/controlview"
@@ -14,11 +15,16 @@ import (
 )
 
 // areas are the main points with the icons of the preference. The settings are a window, never the area shown.
+// The icons of the areas, after the icon table of the kit.
+const (
+	controlIcon  = icons.Server
+	platformIcon = icons.Settings
+)
+
 func (m *model) areas() []kittui.Area {
-	icons := map[string][3]string{uiprefs.IconsUnicode: {"◆", "⌖", "⚙"}, uiprefs.IconsNerdFont: {"\uf0c2", "\uf233", "\uf013"}}[m.prefs.Icons]
 	return []kittui.Area{
-		{ID: areaControl, Title: controlview.TextArea, Icon: icons[1]},
-		{ID: areaPlatform, Title: tuiparts.TextAreaPlatform, Icon: icons[2], Window: true},
+		{ID: areaControl, Title: controlview.TextArea, Icon: tuiparts.Glyph(controlIcon, m.prefs.Icons)},
+		{ID: areaPlatform, Title: tuiparts.TextAreaPlatform, Icon: tuiparts.Glyph(platformIcon, m.prefs.Icons), Window: true},
 	}
 }
 
@@ -143,8 +149,8 @@ func (m *model) footerHints() []kittui.Hint {
 func (m *model) frame() *kittui.Frame { return kittui.NewFrame(m.pageKeys(), m.text) }
 
 func (m *model) frameSpec() kittui.FrameSpec {
-	icons := map[string]string{uiprefs.IconsUnicode: "◆", uiprefs.IconsNerdFont: "\uf0c2"}
-	spec := kittui.FrameSpec{Width: m.width, Height: m.height, FooterRows: m.prefs.FooterRows, StatusTop: m.prefs.StatusTop, Product: tuiparts.ProductName, Icon: icons[m.prefs.Icons],
+	logo := map[string]string{uiprefs.IconsUnicode: "◆", uiprefs.IconsNerdFont: "\uf0c2"}
+	spec := kittui.FrameSpec{Width: m.width, Height: m.height, FooterRows: m.prefs.FooterRows, StatusTop: m.prefs.StatusTop, Product: tuiparts.ProductName, Icon: logo[m.prefs.Icons],
 		Areas: m.areas(), ActiveArea: areaControl, ActiveTab: tabControl, Nav: kittui.NavSidebar, Sidebar: m.sidebar, Focus: m.zone, Input: m.input(),
 		Version: m.headerVersion(), Toast: m.msgs.Toast(), Now: m.now(),
 		Bar: tuiparts.Bar(m.mainActions()), Footer: unique(m.cardHints(m.footerHints()))}

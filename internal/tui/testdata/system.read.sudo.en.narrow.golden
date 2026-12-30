@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
- [◎] │  /etc/secret-demo                                                        
-  ▣  │  Reading /etc/secret-demo...                                             
-  ◈  │                                                                          
-  ◷  │                                                                          
-  ▦  │                                                                          
-  ◌  │  ╔═ Read as root ═══════════════════════════════════════════ × ═╗        
-  ▤  │  ║ ⚠ Only root may read /etc/secret-demo. Read it with sudo?    ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+ [▭] │  /etc/secret-demo                                                        
+  ⌔  │  Reading /etc/secret-demo...                                             
+  ▬  │                                                                          
+  ▟  │                                                                          
+  ⬘  │                                                                          
+  ◍  │  ╔═ Read as root ═══════════════════════════════════════════ × ═╗        
+  ➤  │  ║ ⚠ Only root may read /etc/secret-demo. Read it with sudo?    ║        
      │  ║                                                              ║        
      │  ║ sudo asks for your password. Nothing is changed.             ║        
      │  ║ $ sudo qhost host file --output json -- /etc/secret-demo     ║        
@@ -16,7 +16,7 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

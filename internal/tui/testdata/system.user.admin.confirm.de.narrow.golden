@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
- [◎] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
-  ▣  │      ────────────────────────────────────────────────────────────        
-  ◈  │  ▾ ■ Benutzer (3)                                                        
-  ◷  │      ada           1000   ja                    ja      unbekannt        
-  ▦  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
-  ◌  │> ║ ⚠ cleo zum Administrator mit Zugang zu Qatlas Host machen.   ║        
-  ▤  │  ║                                                              ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
+  ⌔  │      ────────────────────────────────────────────────────────────        
+  ▬  │  ▾ ■ Benutzer (3)                                                        
+  ▟  │      ada           1000   ja                    ja      unbekannt        
+  ⬘  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
+  ◍  │> ║ ⚠ cleo zum Administrator mit Zugang zu Qatlas Host machen.   ║        
+  ➤  │  ║                                                              ║        
      │  ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║        
      │  ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║        
      │  ║ rückgängig machen.                                           ║        
@@ -16,7 +16,7 @@
      ││ ║                              > Abbrechen <  [ Ja, mit sudo ] ║       │
      ││ ╚══════════════════════════════════════════════════════════════╝       │
 ─────││ Weitere Gruppen: media                                                 │
-  ⚙  ││ Zugang: kein Administrator                                             │
+  ✲  ││ Zugang: kein Administrator                                             │
      ││ Login: unbekannt                                                       │
   »  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
      │╰────────────────────────────────────────────────────────────────────────╯

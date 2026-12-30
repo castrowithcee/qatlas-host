@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Benutzer          ││   ▾ ⚠ Der Host braucht einen Neustart.                                                    │
         Gruppen           ││     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter.  │
         Ordner            ││     Drücke p, um zu sehen, welche Pakete das sind.                                        │
@@ -12,12 +12,12 @@
         Leitstellen       │ ║                                                              ║                            
         Dienste           │ ║ Die Updates werden jetzt eingespielt. Das kann mehrere       ║                            
         Profile           │ ║ Minuten dauern, und die bisherigen Versionen bleiben nicht   ║───────────                 
-  ▸ ▣ Sicherheit          │>║ erhalten, deshalb lässt es sich nicht rückgängig machen.     ║                            
-  ▸ ◈ Backups             │ ║ Programme, die aktualisiert werden, starten eventuell neu.   ║                            
-  ▸ ◷ Überwachung         │ ║ Manche Updates wirken erst nach einem Neustart des Hosts,    ║se verteilt                 
-  ▸ ▦ Software            │ ║ das sagt diese Seite danach. Zurückgehaltene Pakete bleiben, ║                            
-  ▸ ◌ Netzwerk            │ ║ wie sie sind. Die Ausgabe der Paketverwaltung erscheint      ║                            
-  ▸ ▤ Deployment          │ ║ hier, während sie läuft. Läuft gerade ein anderes Update,    ║                            
+  ▸ ⌔ Sicherheit          │>║ erhalten, deshalb lässt es sich nicht rückgängig machen.     ║                            
+  ▸ ▬ Backups             │ ║ Programme, die aktualisiert werden, starten eventuell neu.   ║                            
+  ▸ ▟ Überwachung         │ ║ Manche Updates wirken erst nach einem Neustart des Hosts,    ║se verteilt                 
+  ▸ ⬘ Software            │ ║ das sagt diese Seite danach. Zurückgehaltene Pakete bleiben, ║                            
+  ▸ ◍ Netzwerk            │ ║ wie sie sind. Die Ausgabe der Paketverwaltung erscheint      ║                            
+  ▸ ➤ Deployment          │ ║ hier, während sie läuft. Läuft gerade ein anderes Update,    ║                            
                           │ ║ wartet sie bis zu 10 Minuten darauf.                         ║                            
                           │ ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║                            
                           │ ║ - demo-tools  2.0-1 -> 2.1-1                                 ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

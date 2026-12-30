@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Prüfung eines Stacks                                                                       
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
-  ▸ ◷ Überwachung         │  unverändert.                                                                               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │●Container-Prüfung                                                                          ▐
-  ▾ ▤ Deployment          │ aus                                                                          ▾  vorher: an ▐
+  ▸ ⊞ Übersicht           │ ⇤ Verwerfen                                                             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Prüfung eines Stacks                                                                       
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
+  ▸ ▟ Überwachung         │  unverändert.                                                                               
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │●Container-Prüfung                                                                          ▐
+  ▾ ➤ Deployment          │ aus                                                                          ▾  vorher: an ▐
         Stacks            │────────────────────────────────────────────────────────────────────────────────────────────▐
           Übersicht       │ HTTP-Prüfung                                                                               ▐
           Update-Regeln   │ an                                                                                       ▾ ▐
@@ -34,7 +34,7 @@
                           │ Erwarteter Status                                                                          ▕
                           │ 200                                                                                        ▕
 ──────────────────────────│────────────────────────────────────────────────────────────────────────────────────────────▕
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ Speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

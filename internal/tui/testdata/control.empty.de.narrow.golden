@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ▣ ▕│ ❘ Gerät hinzufügen           ↯ Aktionen  ? Hilfe 
-  ◈ ▕│ ⇰ Umzüge  ≣ Menü  ↻ Neu laden  ✕  ⇤ Zurück       
-  ◷ ▐│  Mit dieser Leitstelle ist kein Host gekoppelt.  
-  ▦ ▐│  Öffne zum Koppeln Host > Leitstellen und wähle  
-  ◌ ▐│  'mit Host koppeln'. Ist eine andere deiner      
-  ▤ ▐│  Leitstellen schon gekoppelt, bringt A deren     
- [⌖]▐│  Hosts hierher.                                  
+  ⌔ ▕│ + Gerät hinzufügen           ↯ Aktionen  ? Hilfe 
+  ▬ ▕│ ⇰ Umzüge  ≣ Menü  ↻ Neu laden  ✕  ⇤ Zurück       
+  ▟ ▐│  Mit dieser Leitstelle ist kein Host gekoppelt.  
+  ⬘ ▐│  Öffne zum Koppeln Host > Leitstellen und wähle  
+  ◍ ▐│  'mit Host koppeln'. Ist eine andere deiner      
+  ➤ ▐│  Leitstellen schon gekoppelt, bringt A deren     
+ [⊜]▐│  Hosts hierher.                                  
 ─────│                                                  
-  ⚙  │  Dieser Host stellt jedem Host der Liste alle 5  
+  ✲  │  Dieser Host stellt jedem Host der Liste alle 5  
   »  │  Minuten per SSH nur feste Lesefragen und ändert 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

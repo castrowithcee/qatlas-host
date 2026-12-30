@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + Invite station  + Pair with a host  ⊸ Replace key  Permissions          ↯ Actions  ? Help 
-  ▾ ◎ Host                │ ⌫ Remove  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                        
+  ▸ ⊞ Overview            │ + Invite station  + Pair with a host  ⊸ Replace key  Permissions          ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ⌫ Remove  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                        
         Users             │  STATION  ROLE     KEY FINGERPRINT                           KEYS KEPT  LAST ACCESS         
         Groups            │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Folders           │> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789…  no         2026-10-28 09:30:00 
@@ -12,12 +12,12 @@
        [Control stations] │                                                                                             
         Services          │                                                                                             
         Profiles          │                                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Security › Unusual activity                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Mark known  ✑ Check system files                     ↯ Actions  ? Help 
-  ◎  │ ✎ Automatic reaction  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back         
- [▣] │  TIME              WHAT HAPPENED      USER   FROM OR DETAIL  KNOWN PLACE 
-  ◈  │  ─────────────────────────────────────────────────────────────────────── 
-  ◷  │> 2026-10-30 09:45  changed system f…         /etc (2 files)             ▐
-  ▦  │                      file                    /etc/hosts                 ▐
-  ◌  │                      file                    /etc/demo.conf             ▐
-  ▤  │  2026-10-29 02:00  new system files          /usr/local/bi…             ▐
+  ⊞  │ ✓ Mark known  ⬚ Check system files                     ↯ Actions  ? Help 
+  ▭  │ ✎ Automatic reaction  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back         
+ [⌔] │  TIME              WHAT HAPPENED      USER   FROM OR DETAIL  KNOWN PLACE 
+  ▬  │  ─────────────────────────────────────────────────────────────────────── 
+  ▟  │> 2026-10-30 09:45  changed system f…         /etc (2 files)             ▐
+  ⬘  │                      file                    /etc/hosts                 ▐
+  ◍  │                      file                    /etc/demo.conf             ▐
+  ➤  │  2026-10-29 02:00  new system files          /usr/local/bi…             ▐
      │                      file                    /usr/local/bi…             ▕
      │                                              and 6 more fi…             ▕
      │  Automatic reaction: off.                                                
@@ -16,7 +16,7 @@
      │                                                                          
      │  Last check of the system files: 2026-10-30 03:40, complete, 4321 files  
 ─────│  compared, 12 changes explained.                                         
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │  Qatlas Host looks for unusual logins, new administrators, SSH keys,     
   »  │  ports, services and cron jobs every few minutes and compares the program
      │  files once a day.                                                       

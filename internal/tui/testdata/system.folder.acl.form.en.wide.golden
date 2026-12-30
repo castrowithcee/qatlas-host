@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
-  ▾ ◎ Host                │  Access list of /srv/media                                                                  
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▾ ▭ Host                │  Access list of /srv/media                                                                  
         Users             │                                                                                             
         Groups            │Give one more user or group rights to this folder, change what they may do, or remove their  
        [Folders]          │entry. These come on top of owner, group and everyone else.                                  
@@ -12,12 +12,12 @@
         Control stations  │User or group                                                                                
         Services          │ user ben                                                                                 ▾  
         Profiles          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ▣ Security            │One entry at a time. Run the form again for more.                                            
-  ▸ ◈ Backups             │May                                                                                          
-  ▸ ◷ Monitoring          │ read                                                                                     ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network             │Everything below it                                                                          
-  ▸ ▤ Deployment          │ no                                                                                       ▾  
+  ▸ ⌔ Security            │One entry at a time. Run the form again for more.                                            
+  ▸ ▬ Backups             │May                                                                                          
+  ▸ ▟ Monitoring          │ read                                                                                     ▾  
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network             │Everything below it                                                                          
+  ▸ ➤ Deployment          │ no                                                                                       ▾  
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

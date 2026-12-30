@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
-  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║          
-  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◈ Back║   Appearance       │ [ Add ]  [ Edit ]  [ Send test ]  [ Remove ]  [ Vault ]                     ║          
-  ▸ ◷ Moni║   General          │                                                                             ║          
-  ▸ ▦ Soft║   Schedule         │   Vault: open. It encrypts the credentials of the host and opens by itself  ║          
-  ▸ ◌ Netw║ > Host channels    │   after a restart.                                                          ║          
-  ▾ ▤ Depl║   Storage          │   NAME       TYPE     EVENTS  REPORT  TARGET                                ║          
+  ▸ ⊞ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ▭ Host║ │ ⌕ Search…                                                                                    │ ║          
+  ▸ ⌔ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▬ Back║   Appearance       │ [ Add ]  [ Edit ]  [ Send test ]  [ Remove ]  [ Vault ]                     ║          
+  ▸ ▟ Moni║   General          │                                                                             ║          
+  ▸ ⬘ Soft║   Schedule         │   Vault: open. It encrypts the credentials of the host and opens by itself  ║          
+  ▸ ◍ Netw║ > Host channels    │   after a restart.                                                          ║          
+  ▾ ➤ Depl║   Storage          │   NAME       TYPE     EVENTS  REPORT  TARGET                                ║          
        [St║   Areas            │   ──────────────────────────────────────────                                ║          
         Ch║                    │ > host-hook  webhook  failed  daily   -                                     ║          
         Ru║                    │                                                                             ║          
@@ -18,7 +18,7 @@
         No║                    │                                                                             ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Sett║                                                                                                  ║          
-  « Collap║ n add  e edit  t send test  delete/d remove  $ vault  R reload  / search  esc close              ║          
+    ✲ Sett║                                                                                                  ║          
+  « Collap║ n Add  e Edit  t Send test  delete/d Remove  $ Vault  R reload  / search  esc close              ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

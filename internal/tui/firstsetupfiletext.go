@@ -40,7 +40,7 @@ const (
 
 func firstSetupFileEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyFsFile:           "setup file",
+		textKeyFsFile:           "Setup file",
 		textTitleFsFile:         "Setup from a file",
 		textTitleFsFilePassword: "Password of the new administrator",
 		textLeadFsFile: "Paste your setup file, as qhost profile template prints it. Qatlas Host checks it, shows per entry what fits and every " +

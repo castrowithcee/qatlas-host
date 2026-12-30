@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ⇤ Fertig        ↯ Aktionen  ? Hilfe 
-  ◎  │  Tag-Filter                                                              
-  ▣  │  Nur Tags, die zum Muster passen, werden als Update der Variable         
-  ◈  │  angeboten.                                                              
-  ◷  │                                                                          
-  ▦  │  VARIABLE     MUSTER                                                     
-  ◌  │  ──────────────────────────────────────────────────                      
- [▤] │> APP_VERSION  ^[0-9]+\.[0-9]+\.[0-9]+$  (Vorschlag)                      
+  ⊞  │ + Hinzufügen  ✎ Ändern  ⌫ Entfernen  ⇤ Fertig        ↯ Aktionen  ? Hilfe 
+  ▭  │  Tag-Filter                                                              
+  ⌔  │  Nur Tags, die zum Muster passen, werden als Update der Variable         
+  ▬  │  angeboten.                                                              
+  ▟  │                                                                          
+  ⬘  │  VARIABLE     MUSTER                                                     
+  ◍  │  ──────────────────────────────────────────────────                      
+ [➤] │> APP_VERSION  ^[0-9]+\.[0-9]+\.[0-9]+$  (Vorschlag)                      
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │  Allows tags like 1.4.2: three numbers and nothing else. e übernimmt ihn 
      │  als Eintrag. Er gilt erst, wenn das Formular gespeichert ist.           

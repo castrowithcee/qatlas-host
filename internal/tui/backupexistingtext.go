@@ -47,7 +47,7 @@ var backupExistingTexts = map[kittui.TextID][2]string{
 		"Nothing in the repository changes, and the regular backup is not switched on. Then Qatlas Host reads its snapshots and shows them.",
 		"Im Repository ändert sich nichts, und das regelmäßige Backup wird nicht eingeschaltet. Danach liest Qatlas Host seine Stände und zeigt sie.",
 	},
-	textKeyBkSnapshots:   {"snapshots", "Stände"},
+	textKeyBkSnapshots:   {"Snapshots", "Stände"},
 	textTitleBkSnapshots: {"Snapshots of a target", "Stände eines Ziels"},
 	textAskBkSnapshots:   {"Read the snapshots of the target %s?", "Die Stände des Ziels %s lesen?"},
 	textWhatBkSnapshots: {

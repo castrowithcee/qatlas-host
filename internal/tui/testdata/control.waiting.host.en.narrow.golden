@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⟫ Group  ⊤ Way  ≣ Menu         ↯ Actions  ? Help 
-  ◎  │ ↻ Reload  ✕ Quit  ⇤ Back                         
-  ▣  │╭────────────────────────────────────────────────╮
-  ◈  ││   ▾ ⚠ This control station waits for the       │
-  ◷  ││       admission.                               │
-  ▦  ││     This host came with the list of another    │
-  ◌  ││     control station and has not let this one   │
-  ▤  ││     in yet. The state above is the last one    │
- [⌖] ││     that list named. Only the host decides.    │
+  ⊞  │ ⟫ Group  ⊤ Way  ≣ Menu         ↯ Actions  ? Help 
+  ▭  │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ⌔  │╭────────────────────────────────────────────────╮
+  ▬  ││   ▾ ⚠ This control station waits for the       │
+  ▟  ││       admission.                               │
+  ⬘  ││     This host came with the list of another    │
+  ◍  ││     control station and has not let this one   │
+  ➤  ││     in yet. The state above is the last one    │
+ [⊜] ││     that list named. Only the host decides.    │
      ││     Next step: An administrator of the host    │
      ││     compares the key of this control station   │
      ││     and applies the proposal there under       │
@@ -26,7 +26,7 @@
      ││ Address                         db.example.o… │▐
      ││ Port                            2222          │▐
 ─────││ Over qrelay                     -             │▐
-  ⚙  ││ Way used last                   -             │▕
+  ✲  ││ Way used last                   -             │▕
      ││ Host key type                   ssh-ed25519   │▕
   »  ││ ID of this station on the host  office        │▕
      ││ Role                            propose       │▕

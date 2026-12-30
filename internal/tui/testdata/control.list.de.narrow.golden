@@ -1,18 +1,18 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⟫ Gruppe  ⊤ Weg              ↯ Aktionen  ? Hilfe 
-  ◎  │ ➤ Profil senden  ❘ Gerät hinzufügen  Details     
-  ▣  │ ⌕ Suchen  ⇰ Umzüge  ≣ Menü  ↻ Neu laden          
-  ◈  │ ✕ Beenden  ⇤ Zurück                              
-  ◷  │  HOST                 ZUSTAND    SCHLÜSSELTAUSCH 
-  ▦  │  ─────────────────────────────────────────────── 
-  ◌  │> web.example.org      erreichb…  -               
-  ▤  │  db.example.org:2222  nicht er…  -               
- [⌖] │  new.example.org      noch nic…  -               
+  ⊞  │ ⟫ Gruppe  ⊤ Weg              ↯ Aktionen  ? Hilfe 
+  ▭  │ ➤ Profil senden  + Gerät hinzufügen  Details     
+  ⌔  │ ⌕ Suchen  ⇰ Umzüge  ≣ Menü  ↻ Neu laden          
+  ▬  │ ✕ Beenden  ⇤ Zurück                              
+  ▟  │  HOST                 ZUSTAND    SCHLÜSSELTAUSCH 
+  ⬘  │  ─────────────────────────────────────────────── 
+  ◍  │> web.example.org      erreichb…  -               
+  ➤  │  db.example.org:2222  nicht er…  -               
+ [⊜] │  new.example.org      noch nic…  -               
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │  Dieser Host stellt jedem Host der Liste alle 5  
   »  │  Minuten per SSH nur feste Lesefragen und ändert 
      │  von sich aus nichts.                            

@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Change port  ⇥ Skip  ▯ Setup file  ▯ Shipped profile  ≣ Menu  ↻ Reload    ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ✕ Quit  ⇤ Back                                                                              
-  ▾ ▣ Security            │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ⊞ Overview            │ Change port  ⇥ Skip  ▯ Setup file  ▞ Shipped profile  ≣ Menu  ↻ Reload    ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ✕ Quit  ⇤ Back                                                                              
+  ▾ ⌔ Security            │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
         Assessment        ││ Administrator with SSH key: demo-admin                                                   │ 
         SSH               ││ Login with the key tested: done                                                          │ 
         Firewall          ││ SSH: keys only, no login as root: done                                                   │ 
@@ -10,11 +10,11 @@
           Blocked addres… ││ SSH port (optional): 22                                                                  │ 
         Unusual activity  ││ Firewall: not offered on this system                                                     │ 
        [First setup]      ││ Automatic security updates: not offered on this system                                   │ 
-  ▸ ◈ Backups             ││ Blocking of failed logins: not offered on this system                                    │ 
-  ▸ ◷ Monitoring          ││ Parts of Qatlas Host: chosen                                                             │ 
-  ▸ ▦ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │  Next step                                                                                  
+  ▸ ▬ Backups             ││ Blocking of failed logins: not offered on this system                                    │ 
+  ▸ ▟ Monitoring          ││ Parts of Qatlas Host: chosen                                                             │ 
+  ▸ ⬘ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◍ Network             │                                                                                             
+  ▸ ➤ Deployment          │  Next step                                                                                  
                           │                                                                                             
                           │  The first setup is done: you log in as demo-admin with your key, and root and logins with  
                           │  a password are off.                                                                        
@@ -26,7 +26,7 @@
                           │  Qatlas Host can neither see nor change it: open the new port there too before you log in   
                           │  on it, or the login fails and the change is taken back at its deadline.                    
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -170,7 +170,7 @@ func TestTheStripReachesThePagesByKeyAndClick(t *testing.T) {
 	for name, open := range map[string]func(t *testing.T, m *Model){
 		"list by key": func(_ *testing.T, m *Model) { send(m, "home", "down", "enter", "down", "enter") },
 		"list by click": func(t *testing.T, m *Model) {
-			x, y := cellOf(t, m, "◎")
+			x, y := cellOf(t, m, "▭")
 			clickAt(m, x, y)
 			x, y = cellOf(t, m, "Groups")
 			clickAt(m, x, y)

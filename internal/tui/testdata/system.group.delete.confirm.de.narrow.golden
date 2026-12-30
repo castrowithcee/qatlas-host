@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Gruppen                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
- [◎] │      NAME         GID    MITGLIEDER                                      
-  ▣  │      ──────────────────────────────                                      
-  ◈  │  ▾ ■ Gruppen (5)                                                         
-  ◷  │      ada          1000   ada                                             
-  ▦  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
-  ◌  │  ║ ⚠ Die Gruppe backup-ops löschen.                             ║        
-  ▤  │  ║                                                              ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │      NAME         GID    MITGLIEDER                                      
+  ⌔  │      ──────────────────────────────                                      
+  ▬  │  ▾ ■ Gruppen (5)                                                         
+  ▟  │      ada          1000   ada                                             
+  ⬘  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
+  ◍  │  ║ ⚠ Die Gruppe backup-ops löschen.                             ║        
+  ➤  │  ║                                                              ║        
      │> ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
      │  ║ machen.                                                      ║        
      │  ║ $ groupdel backup-ops                                        ║        
@@ -16,7 +16,7 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │      users        100                                                    
 ─────│      qhost        998    ada                                             
-  ⚙  │      docker       999    ada                                             
+  ✲  │      docker       999    ada                                             
      │      nogroup      65534  nobody                                          
   »  │                                                                          
      │                                                                          

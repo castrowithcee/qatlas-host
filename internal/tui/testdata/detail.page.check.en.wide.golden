@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✎ Update rules  ▬ Backup  ▯ Compose  ⬚ Checks  Zone  ≣ Menu  ↻ Reload     ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ✕ Quit  ⇤ Back                                                                              
-  ▸ ▣ Security            │  Check of a stack                                                                           
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  Check of the stack demo-stack. Update rules, backup and compose files stay as they are.    
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │ Container check                                                                            ▐
-  ▾ ▤ Deployment          │ on                                                                                       ▾ ▐
+  ▸ ⊞ Overview            │ ✎ Update rules  ▬ Backup  ▯ Compose  ⊡ Checks  ⇥ Zone  ≣ Menu  ↻ Reload   ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⌔ Security            │  Check of a stack                                                                           
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Monitoring          │  Check of the stack demo-stack. Update rules, backup and compose files stay as they are.    
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │ Container check                                                                            ▐
+  ▾ ➤ Deployment          │ on                                                                                       ▾ ▐
         Stacks            │────────────────────────────────────────────────────────────────────────────────────────────▐
           Overview        │ HTTP check                                                                                 ▐
           Update rules    │ on                                                                                       ▾ ▐
@@ -34,7 +34,7 @@
                           │ 5m                                                                                         ▕
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ⊗ Abbrechen  ✓ Weiter                                                   ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│  ⚠ Ein Repository nach /srv/new-example klonen?                                             
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│  Als Nächstes werden die SSH-Adresse abgefragt und der Hostschlüssel gezeigt. Vor der       
-  ▸ ◷ Überwachung        ▐│  letzten Frage ändert sich nichts.                                                          
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Netzwerk           ▐│    Ordner: /srv/new-example                                                                 
-  ▾ ▤ Deployment         ▐│    Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines Repositorys)    
+  ▸ ⊞ Übersicht          ▐│ ⊗ Abbrechen  ✓ Weiter                                                   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  ⚠ Ein Repository nach /srv/new-example klonen?                                             
+  ▸ ⌔ Sicherheit         ▐│                                                                                             
+  ▸ ▬ Backups            ▐│  Als Nächstes werden die SSH-Adresse abgefragt und der Hostschlüssel gezeigt. Vor der       
+  ▸ ▟ Überwachung        ▐│  letzten Frage ändert sich nichts.                                                          
+  ▸ ⬘ Software           ▐│                                                                                             
+  ▸ ◍ Netzwerk           ▐│    Ordner: /srv/new-example                                                                 
+  ▾ ➤ Deployment         ▐│    Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines Repositorys)    
        [Stacks]          ▐│    der Ordner fehlt. Der nächste vorhandene Ordner ist /srv                                 
         Änderungen       ▐│    Eigentümer: root, Gruppe: root, Modus: 0755                                              
         Läufe            ▐│    der Dienst kann ihn schreiben: nein                                                      
@@ -18,7 +18,7 @@
         Benachrichtigung…▕│    Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.             
         Webhooks         ▕│    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
 ──────────────────────────│    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

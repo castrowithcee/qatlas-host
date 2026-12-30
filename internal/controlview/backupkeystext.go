@@ -52,7 +52,7 @@ var backupKeysTexts = map[kittui.TextID]tuiparts.Pair{
 		"The host has not answered, so its targets are not known here. What this station kept before stays: show keys lists it, also when the host is lost.",
 		"Der Host hat nicht geantwortet, darum sind seine Ziele hier nicht bekannt. Was diese Leitstelle schon verwahrt, bleibt: Schlüssel zeigen listet es auf, auch wenn der Host verloren ist.",
 	},
-	textKeyCtlShowKeys:   {"show keys", "Schlüssel zeigen"},
+	textKeyCtlShowKeys:   {"Show keys", "Schlüssel zeigen"},
 	textTitleCtlShowKeys: {"Show the backup keys", "Backup-Schlüssel zeigen"},
 	textAskCtlShowKeys: {
 		"Show the backup keys kept of the host %s?",

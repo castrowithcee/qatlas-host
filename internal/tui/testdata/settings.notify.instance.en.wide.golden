@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + Add  ⌫ Remove  ⊜ Instance  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Instance: rootless:alice                                                                   
-  ▸ ▣ Security            │  NAME     STORED                                                                            
-  ▸ ◈ Backups             │  ─────────────────────────                                                                  
-  ▸ ◷ Monitoring          │> ghcr.io  2026-10-29 09:00                                                                  
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Overview            │ + Add  ⌫ Remove  ⊜ Instance  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back             ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Instance: rootless:alice                                                                   
+  ▸ ⌔ Security            │  NAME     STORED                                                                            
+  ▸ ▬ Backups             │  ─────────────────────────                                                                  
+  ▸ ▟ Monitoring          │> ghcr.io  2026-10-29 09:00                                                                  
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -20,5 +20,5 @@
         Backups           │                                                                                             
         Limits            │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             

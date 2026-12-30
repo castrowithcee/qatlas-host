@@ -1,13 +1,13 @@
 ◆ Qatlas Host   Deployment › Credentials                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ + Add  ⌫ Remove  Zone  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
-  ◎  │  No credentials stored, so registries and GitHub are queried without     
-  ▣  │  login. n adds one.                                                      
-  ◈  │                                                                          
-  ◷  │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
- [▤] │                                                                          
+  ⊞  │ + Add  ⌫ Remove  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit      ↯ Actions  ? Help 
+  ▭  │  No credentials stored, so registries and GitHub are queried without     
+  ⌔  │  login. n adds one.                                                      
+  ▬  │                                                                          
+  ▟  │                                                                          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+ [➤] │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-> ⚙  │                                                                          
+> ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

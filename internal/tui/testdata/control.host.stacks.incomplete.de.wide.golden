@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⟫ Gruppe  ⊤ Weg  ◉ Schlüssel zeigen  ⇰ Stacks umziehen  ≣ Menü          ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ▣ Sicherheit          │  web.example.org                                                                           ▐
-  ▸ ◈ Backups             │                                                                                            ▐
-  ▸ ◷ Überwachung         │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ▦ Software            ││ Zustand            erreichbar                                                            │▐
-  ▸ ◌ Netzwerk            ││ Zuletzt abgefragt  2026-10-28 09:30:00                                                   │▐
-  ▸ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-    ⌖[Leitstelle]         │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⊞ Übersicht           │ ⟫ Gruppe  ⊤ Weg  ◉ Schlüssel zeigen  ➜ Stacks umziehen  ≣ Menü          ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⌔ Sicherheit          │  web.example.org                                                                           ▐
+  ▸ ▬ Backups             │                                                                                            ▐
+  ▸ ▟ Überwachung         │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⬘ Software            ││ Zustand            erreichbar                                                            │▐
+  ▸ ◍ Netzwerk            ││ Zuletzt abgefragt  2026-10-28 09:30:00                                                   │▐
+  ▸ ➤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+    ⊜[Leitstelle]         │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Version                  v1.4.0                                                          │▐
                           ││ CPU                      12 %                                                            │▐
                           ││ Kerne                    4                                                               │▐
@@ -54,7 +54,7 @@
                           ││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
                           ││ Rolle                                   lesen                                            │▕
 ──────────────────────────││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
-    ⚙ Einstellungen       ││ Gruppe                                  -                                                │▕
+    ✲ Einstellungen       ││ Gruppe                                  -                                                │▕
   « Einklappen            ││ Fingerabdruck des Host-Keys                                                              │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

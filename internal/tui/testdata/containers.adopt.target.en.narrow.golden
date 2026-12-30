@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
-  ◎  │  Adopt a foreign project                                                 
-  ▣  │                                                                          
-  ◈  │Take over as                                                              
-  ◷  │ a source of its own                                                   ▾  
-  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ◌  │a source of its own. No stack folder of this engine can take it, as there 
- [▤] │is none or each is itself a stack in its root folder: add an empty one    
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+  ▭  │  Adopt a foreign project                                                 
+  ⌔  │                                                                          
+  ▬  │Take over as                                                              
+  ▟  │ a source of its own                                                   ▾  
+  ⬘  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◍  │a source of its own. No stack folder of this engine can take it, as there 
+ [➤] │is none or each is itself a stack in its root folder: add an empty one    
      │under Stacks > Add a stack folder                                         
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                    [ Discard ]  [ Save ] 

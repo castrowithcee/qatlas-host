@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                                              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Profil senden  ≣ Menü  ↻ Neu laden  ✕ Beenden        ↯ Aktionen  ? Hilfe 
-  ◎  │ ⇤ Zurück                                                                 
-  ▣  │  web-host-traefik senden                                                ▐
-  ◈  │                                                                         ▐
-  ◷  │    Ebene  Rolle                                                         ▐
-  ▦  │                                                                         ▐
-  ◌  │  Hosts                                                                  ▐
-  ▤  │    web.example.org: nimmt das Profil als Vorschlag an                   ▐
- [⌖] │    spare.example.org: nimmt das Profil als Vorschlag an                 ▐
+  ⊞  │ Profil senden  ≣ Menü  ↻ Neu laden  ✕ Beenden        ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇤ Zurück                                                                 
+  ⌔  │  web-host-traefik senden                                                ▐
+  ▬  │                                                                         ▐
+  ▟  │    Ebene  Rolle                                                         ▐
+  ⬘  │                                                                         ▐
+  ◍  │  Hosts                                                                  ▐
+  ➤  │    web.example.org: nimmt das Profil als Vorschlag an                   ▐
+ [⊜] │    spare.example.org: nimmt das Profil als Vorschlag an                 ▐
      │    far.example.org: nimmt das Profil als Vorschlag an                   ▐
      │                                                                         ▐
      │  Inhalt des Profils                                                     ▐
@@ -16,7 +16,7 @@
      │                                                                         ▕
      │    recipes:                                                             ▕
 ─────│      - docker                                                           ▕
-  ⚙  │      - traefik                                                          ▕
+  ✲  │      - traefik                                                          ▕
      │      - fail2ban                                                         ▕
   »  │                                                                         ▕
      │    firewall:                                                            ▕

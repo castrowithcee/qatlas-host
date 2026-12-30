@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
-  ▸ ▣ Sicherheit         ▐│                                                                                            ▐
-  ▸ ◈ Backups            ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ◷ Überwachung        ▐││╔═ Erledigt ═══════════════════════════════════════════════ × ═╗                          │▐
-  ▸ ▦ Software           ▐││║ Datenordner für den Stack demo-stack angelegt.               ║                          │▐
-  ▸ ◌ Netzwerk           ▐││║                                                              ║                          │▕
-  ▾ ▤ Deployment         ▐││║ angelegt: data/db                                            ║it dem bestätigten        │▕
+  ▸ ⊞ Übersicht          ▐│                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│  demo-stack                                                                                ▐
+  ▸ ⌔ Sicherheit         ▐│                                                                                            ▐
+  ▸ ▬ Backups            ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ▟ Überwachung        ▐││╔═ Erledigt ═══════════════════════════════════════════════ × ═╗                          │▐
+  ▸ ⬘ Software           ▐││║ Datenordner für den Stack demo-stack angelegt.               ║                          │▐
+  ▸ ◍ Netzwerk           ▐││║                                                              ║                          │▕
+  ▾ ➤ Deployment         ▐││║ angelegt: data/db                                            ║it dem bestätigten        │▕
         Stacks           ▐││║ Elternordner: data                                           ║                          │▕
          [Übersicht]     ▐││║ bereits vorhanden: data/files                                ║                          │▕
           Update-Regeln  ▐│╰║ Lauf 20261031T100000Z-demo-stack bei Commit 222222222222     ║──────────────────────────╯▕
@@ -18,7 +18,7 @@
         Läufe            ▕│╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▕
         Container        ▕││ APP_VERSION  example/app                                                                 │▕
 ──────────────────────────││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▕
-    ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+    ✲ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
   « Einklappen            │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

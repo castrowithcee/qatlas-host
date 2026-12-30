@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
-  ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
-  ▸ ◈ Backups            ▐│ ╔═ start ══════════════════════════════════════════════════ × ═╗oyed  1 warning             
-  ▸ ◷ Monitoring         ▐│>║ ⚠ Start mail-relay?                                          ║ped   none                  
-  ▸ ▦ Software           ▐│ ║                                                              ║ved   none                  
-  ▸ ◌ Network            ▐│ ║ Starts the containers of the stack, removes the stopped mark ║back  1 error               
-  ▾ ▤ Deployment         ▐│ ║ and checks the stack. Missing containers are created from    ║ing   none                  
+  ▸ ⊞ Overview           ▐│                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ⌔ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ▬ Backups            ▐│ ╔═ Start ══════════════════════════════════════════════════ × ═╗oyed  1 warning             
+  ▸ ▟ Monitoring         ▐│>║ ⚠ Start mail-relay?                                          ║ped   none                  
+  ▸ ⬘ Software           ▐│ ║                                                              ║ved   none                  
+  ▸ ◍ Network            ▐│ ║ Starts the containers of the stack, removes the stopped mark ║back  1 error               
+  ▾ ➤ Deployment         ▐│ ║ and checks the stack. Missing containers are created from    ║ing   none                  
        [Stacks]          ▐│ ║ the last rollout, without an update or a backup. A stack     ║ed    2 warnings            
         Changes          ▕│ ║ that was never deployed needs a deploy.                      ║                            
         Runs             ▕│ ║                                                              ║                            
         Containers       ▕│ ║                                   > Cancel <  [ Yes, do it ] ║                            
         Proposals        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

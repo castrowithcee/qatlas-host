@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
-  ◎  │  Vault des alten Servers öffnen                                          
-  ▣  │                                                                          
- [◈] │Der Vault kommt mit seiner alten Passphrase verschlossen zurück. Qatlas   
-  ◷  │Host gibt sie nur an den Befehl weiter und behält sie nie.                
-  ▦  │                                                                          
-  ◌  │Öffnen mit                                                                
-  ▤  │ Passphrase                                                            ▾  
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+  ▭  │  Vault des alten Servers öffnen                                          
+  ⌔  │                                                                          
+ [▬] │Der Vault kommt mit seiner alten Passphrase verschlossen zurück. Qatlas   
+  ▟  │Host gibt sie nur an den Befehl weiter und behält sie nie.                
+  ⬘  │                                                                          
+  ◍  │Öffnen mit                                                                
+  ➤  │ Passphrase                                                            ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │den Wiederherstellungsschlüssel hast du beim Anlegen des Vaults gesichert 
      │Passphrase oder Schlüssel                                                 
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]

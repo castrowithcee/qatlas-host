@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │╭─ demo-web.service ────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │╭─ demo-web.service ────────────────────────────────────────────────────────────────────────╮
         Benutzer          ││ Beschreibung: Demo web server                                                             │
         Gruppen           ││ Zustand: läuft (systemd: active, running)                                                 │
         Ordner            ││ Seit: 2023-11-14 22:13                                                                    │
@@ -12,12 +12,12 @@
         Leitstellen       │╰───────────────────────────────────────────────────────────────────────────────────────────╯
        [Dienste]          │                                                                                             
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │ ╔═ Als root lesen ═════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Überwachung         │ ║ ⚠ Nur root darf das Log von demo-web.service lesen. Mit sudo ║                            
-  ▸ ▦ Software            │ ║   lesen?                                                     ║                            
-  ▸ ◌ Netzwerk            │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║                            
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │ ╔═ Als root lesen ═════════════════════════════════════════ × ═╗                            
+  ▸ ▟ Überwachung         │ ║ ⚠ Nur root darf das Log von demo-web.service lesen. Mit sudo ║                            
+  ▸ ⬘ Software            │ ║   lesen?                                                     ║                            
+  ▸ ◍ Netzwerk            │ ║                                                              ║                            
+  ▸ ➤ Deployment          │ ║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║                            
                           │ ║ $ sudo qhost host service --output json --lines 20 --        ║                            
                           │ ║   demo-web.service                                           ║                            
                           │ ║                                                              ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ✎ Ablauf  ≣ Menü  ↻ Neu laden  ✕ Beenden       ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇤ Zurück                                                                                    
-  ▸ ▣ Sicherheit          │  Dauerfreigabe                                                                       p-0020 
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  von          ana (1001)                                                                    
-  ▸ ▦ Software            │  eingereicht  10-30 18:00                                                                   
-  ▸ ◌ Netzwerk            │  läuft ab     11-13 18:00                                                                   
-  ▾ ▤ Deployment          │  Zustand      offen                                                                         
+  ▸ ⊞ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ✎ Ablauf  ≣ Menü  ↻ Neu laden  ✕ Beenden       ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
+  ▸ ⌔ Sicherheit          │  Dauerfreigabe                                                                       p-0020 
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  von          ana (1001)                                                                    
+  ▸ ⬘ Software            │  eingereicht  10-30 18:00                                                                   
+  ▸ ◍ Netzwerk            │  läuft ab     11-13 18:00                                                                   
+  ▾ ➤ Deployment          │  Zustand      offen                                                                         
         Stacks            │                                                                                             
         Änderungen        │  Vorgeschlagen                                                                              
         Läufe             │    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als dauerhafte Freigabe.     
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
-  ◎  │  Rezept installieren oder einstellen             
-  ▣  │                                                  
-  ◈  │Installiert ein Software-Rezept oder stellt das   
-  ◷  │auf dem Host ein. Als direkt markierte Rezepte    
-  ▦  │laufen ohne Genehmigung, jedes andere wird ein    
-  ◌  │Vorschlag.                                        
-  ▤  │                                                  
- [⌖] │Rezept                                            
+  ⊞  │ Auswählen  ⇤ Verwerfen       ↯ Aktionen  ? Hilfe 
+  ▭  │  Rezept installieren oder einstellen             
+  ⌔  │                                                  
+  ▬  │Installiert ein Software-Rezept oder stellt das   
+  ▟  │auf dem Host ein. Als direkt markierte Rezepte    
+  ⬘  │laufen ohne Genehmigung, jedes andere wird ein    
+  ◍  │Vorschlag.                                        
+  ➤  │                                                  
+ [⊜] │Rezept                                            
      │ borg (direkt)                                 ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Angeboten werden nur Rezepte, die sich von hier   
@@ -36,7 +36,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │● noch nicht gespeichert                          
      │                      [ Verwerfen ]  [ Speichern ]

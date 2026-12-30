@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Stand lesen  ≣ Menü  ↻ Neu laden  ✕ Beenden          ↯ Aktionen  ? Hilfe 
-  ◎  │ ⇤ Zurück                                                                 
-  ▣  │  Stelle einen alten Server Schritt für Schritt aus seinem Backup auf     
- [◈] │  diesem wieder her. Zum Lesen des Stands braucht es dein sudo-Passwort.  
-  ◷  │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
-  ▤  │                                                                          
+  ⊞  │ Stand lesen  ≣ Menü  ↻ Neu laden  ✕ Beenden          ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇤ Zurück                                                                 
+  ⌔  │  Stelle einen alten Server Schritt für Schritt aus seinem Backup auf     
+ [▬] │  diesem wieder her. Zum Lesen des Stands braucht es dein sudo-Passwort.  
+  ▟  │                                                                          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

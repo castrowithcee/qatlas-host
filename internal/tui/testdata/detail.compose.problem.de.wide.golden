@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Bearbeiten  ⇤ Verwerfen                                                 ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Compose-Dateien eines Stacks                                                               
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung bleiben           
-  ▸ ◷ Überwachung         │  unverändert.                                                                               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │ Dateien                                                                                     
-  ▾ ▤ Deployment          │ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.yaml, compose.4.yaml, compose.5…  
+  ▸ ⊞ Übersicht           │ Bearbeiten  ⇤ Verwerfen                                                 ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Compose-Dateien eines Stacks                                                               
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung bleiben           
+  ▸ ▟ Überwachung         │  unverändert.                                                                               
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │ Dateien                                                                                     
+  ▾ ➤ Deployment          │ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.yaml, compose.4.yaml, compose.5…  
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Übersicht       │ in Merge-Reihenfolge, relativ zum Stack-Ordner. Leer nutzt die Dateien, die Compose selbst  
           Update-Regeln   │ findet                                                                                      
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ Speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

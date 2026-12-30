@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Close                        ↯ Actions  ? Help 
-  ◎  │  pin finished: 2 ok, 1 failed                    
-  ▣  │                                                  
-  ◈  │  demo-stack  ok                                  
-  ◷  │    pinned                                        
-  ▦  │                                                  
-  ◌  │  mail-relay  failed                              
- [▤] │    the service refused the request: the stack    
+  ⊞  │ ⊗ Close                        ↯ Actions  ? Help 
+  ▭  │  Pin finished: 2 ok, 1 failed                    
+  ⌔  │                                                  
+  ▬  │  demo-stack  ok                                  
+  ▟  │    pinned                                        
+  ⬘  │                                                  
+  ◍  │  mail-relay  failed                              
+ [➤] │    the service refused the request: the stack    
      │    has local changes                             
      │                                                  
      │  wiki  ok                                        
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

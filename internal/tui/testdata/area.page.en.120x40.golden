@@ -1,14 +1,14 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ Open  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                    ↯ Actions  ? Help 
+  ▾ ⊞ Overview            │ Open  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                    ↯ Actions  ? Help 
        [Overview]         │  Host ──────────────────────────────────────────────────────────────────────────────────────
         Pr╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
-  ▸ ◎ Host║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
-  ▸ ▣ Secu║ │ ⌕ Search…                                                                                    │ ║──────────
-  ▸ ◈ Back║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
-  ▸ ◷ Moni║   Appearance       │ Changes here take effect once you save them.                                ║          
-  ▸ ▦ Soft║   General          │                                                                             ║          
-  ▸ ◌ Netw║   Schedule         │  Deployment                                     > hidden                 ▾  ║          
+  ▸ ▭ Host║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
+  ▸ ⌔ Secu║ │ ⌕ Search…                                                                                    │ ║──────────
+  ▸ ▬ Back║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║          
+  ▸ ▟ Moni║   Appearance       │ Changes here take effect once you save them.                                ║          
+  ▸ ⬘ Soft║   General          │                                                                             ║          
+  ▸ ◍ Netw║   Schedule         │  Deployment                                     > hidden                 ▾  ║          
           ║   Host channels    │  Deployment is hidden, but a deploy service that is set up keeps deploying  ║          
           ║   Storage          │  on its schedule, and nothing is removed.                                   ║          
           ║ > Areas            │                                                                             ║          
@@ -36,5 +36,5 @@
           ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Folders                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
- [◎] │  Change /srv/media                                                       
-  ▣  │                                                                          
-  ◈  │Owner, group and what each may do. Read lets them open and list it, read  
-  ◷  │and write also change what it holds.                                      
-  ▦  │                                                                          
-  ◌  │ Group                                                                   ▕
-  ▤  │ media                                                                 ▾ ▕
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+ [▭] │  Change /srv/media                                                       
+  ⌔  │                                                                          
+  ▬  │Owner, group and what each may do. Read lets them open and list it, read  
+  ▟  │and write also change what it holds.                                      
+  ⬘  │                                                                          
+  ◍  │ Group                                                                   ▕
+  ➤  │ media                                                                 ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▐
      │●Owner may                                                               ▐
      │ read                                             ▾  was: read and write ▐
@@ -16,7 +16,7 @@
      │ Group may                                                               ▐
      │ read                                                                  ▾ ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                         ▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
   »  │                                                                          
      │● 1 unsaved change                                   [ Discard ]  [ Save ]

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▯ Log  ► Start  + Übernehmen  ▮ Stop  ⇄ Restart  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
-  ▸ ▣ Sicherheit          │  legacy-blog-db-1                                                                           
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Gruppe                                fremdes Projekt legacy-blog                          
-  ▸ ▦ Software            │  Zustand                               gestoppt (exited)                                    
-  ▸ ◌ Netzwerk            │  Image                                 example.invalid/db:15                                
-  ▾ ▤ Deployment          │  Laufzeit                              -                                                    
+  ▸ ⊞ Übersicht           │ ▯ Log  ► Start  + Übernehmen  ▮ Stop  ⇄ Restart  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⌔ Sicherheit          │  legacy-blog-db-1                                                                           
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Gruppe                                fremdes Projekt legacy-blog                          
+  ▸ ⬘ Software            │  Zustand                               gestoppt (exited)                                    
+  ▸ ◍ Netzwerk            │  Image                                 example.invalid/db:15                                
+  ▾ ➤ Deployment          │  Laufzeit                              -                                                    
         Stacks            │  Neustarts                             0                                                    
         Änderungen        │  Neustarts durch Qatlas Host (7 Tage)  -                                                    
         Läufe             │  Ordner                                /srv/demo-foreign                                    
@@ -34,7 +34,7 @@
                           ││ keine                                                                                    │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
 ──────────────────────────│╭─ Umgebungsvariablen (nur Namen) ─────────────────────────────────────────────────────────╮ 
-    ⚙ Einstellungen       ││ keine                                                                                    │ 
+    ✲ Einstellungen       ││ keine                                                                                    │ 
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

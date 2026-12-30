@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │      HOST                 STATE         KEY SWAP 
-  ▣  │      ─────────────────────────────────────────── 
-  ◈  │  ▾ ■ Customers (1)                               
-  ◷  │      web.example.org      reachable     -        
-  ▦  │  ▾ ■ Family (1)                                  
-  ◌  │      db.example.org:2222  unreachable…  -        
-  ▤  │  ▾ ■ Without a group (1)                         
- [⌖] │>     new.example.org      not checked…  -        
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │      HOST                 STATE         KEY SWAP 
+  ⌔  │      ─────────────────────────────────────────── 
+  ▬  │  ▾ ■ Customers (1)                               
+  ▟  │      web.example.org      reachable     -        
+  ⬘  │  ▾ ■ Family (1)                                  
+  ◍  │      db.example.org:2222  unreachable…  -        
+  ➤  │  ▾ ■ Without a group (1)                         
+ [⊜] │>     new.example.org      not checked…  -        
      │                                                  
      │                                                  
      │                                                  
@@ -36,7 +36,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │  This host asks every host in the list over SSH  
   »  │  every 5 minutes only fixed read questions and   
      │  changes nothing on its own.                     

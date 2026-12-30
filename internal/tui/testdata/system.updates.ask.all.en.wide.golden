@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Users             ││   ▾ ⚠ The host needs a restart.                                                           │
         Groups            ││     1 package takes effect only after a restart. Until then the old versions keep         │
         Folders           ││     running. Press p to see which packages these are.                                     │
@@ -12,12 +12,12 @@
         Control stations  │ ║ ⚠ Install all available updates, as listed below?            ║                            
         Services          │ ║                                                              ║                            
         Profiles          │ ║ The updates are installed now. This can take several         ║───                         
-  ▸ ▣ Security            │>║ minutes, and the previous versions are not kept, so it       ║                            
-  ▸ ◈ Backups             │ ║ cannot be undone. Programs that are updated may restart.     ║                            
-  ▸ ◷ Monitoring          │ ║ Some updates only take effect after the host restarts, and   ║ges                         
-  ▸ ▦ Software            │ ║ this page says so afterwards. Packages that are held back    ║                            
-  ▸ ◌ Network             │ ║ stay as they are. The output of the package manager shows    ║                            
-  ▸ ▤ Deployment          │ ║ here while it runs. If another update is running, it waits   ║                            
+  ▸ ⌔ Security            │>║ minutes, and the previous versions are not kept, so it       ║                            
+  ▸ ▬ Backups             │ ║ cannot be undone. Programs that are updated may restart.     ║                            
+  ▸ ▟ Monitoring          │ ║ Some updates only take effect after the host restarts, and   ║ges                         
+  ▸ ⬘ Software            │ ║ this page says so afterwards. Packages that are held back    ║                            
+  ▸ ◍ Network             │ ║ stay as they are. The output of the package manager shows    ║                            
+  ▸ ➤ Deployment          │ ║ here while it runs. If another update is running, it waits   ║                            
                           │ ║ up to 10 minutes for it to finish.                           ║                            
                           │ ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║                            
                           │ ║ - demo-tools  2.0-1 -> 2.1-1                                 ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

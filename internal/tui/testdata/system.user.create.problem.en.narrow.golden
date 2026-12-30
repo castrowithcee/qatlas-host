@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
- [◎] │  New user                                                                
-  ▣  │                                                                          
-  ◈  │The user must change the initial password at the first login.             
-  ◷  │                                                                          
-  ▦  │Name                                                                     ▐
-  ◌  │ cleo_                                                                   ▐
-  ▤  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+  ⊞  │ ⇤ Discard                                              ↯ Actions  ? Help 
+ [▭] │  New user                                                                
+  ⌔  │                                                                          
+  ▬  │The user must change the initial password at the first login.             
+  ▟  │                                                                          
+  ⬘  │Name                                                                     ▐
+  ◍  │ cleo_                                                                   ▐
+  ➤  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │Lower-case letters, digits, _ and -, at most 32.                         ▐
      │[!] This user exists already. Choose another name. Correct the field.    ▐
      │Initial password                                                         ▐
@@ -16,7 +16,7 @@
      │Repeat                                                                   ▕
      │ (entered, hidden)                                                       ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │[!] The two passwords differ. Correct the field.                         ▕
+  ✲  │[!] The two passwords differ. Correct the field.                         ▕
      │                                                                         ▕
   »  │                                                                          
      │● not saved yet                                      [ Discard ]  [ Save ]

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Backups            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ✎ Einschalten  ≣ Menü        ↯ Aktionen  ? Hilfe 
-  ◎  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
-  ▣  │╭─ Backups ──────────────────────────────────────╮
-  ◈  ││ Backups auf diesem Host sind für alle Stacks   │
-  ◷  ││ aus, ein Rollback stellt darum nur den Commit  │
-  ▦  ││ wieder her.                                    │
-  ◌  │╰────────────────────────────────────────────────╯
- [▤] │                                                  
+  ⊞  │ ✎ Einschalten  ≣ Menü        ↯ Aktionen  ? Hilfe 
+  ▭  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                 
+  ⌔  │╭─ Backups ──────────────────────────────────────╮
+  ▬  ││ Backups auf diesem Host sind für alle Stacks   │
+  ▟  ││ aus, ein Rollback stellt darum nur den Commit  │
+  ⬘  ││ wieder her.                                    │
+  ◍  │╰────────────────────────────────────────────────╯
+ [➤] │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

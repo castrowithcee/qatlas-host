@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⬚ Prüfung  Zone  ≣ Menü           ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ▣ Sicherheit          │  Update-Regeln eines Stacks                                                                 
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │ Modus                                                                                      ▐
-  ▾ ▤ Deployment          │ automatisch                                                                              ▾ ▐
+  ▸ ⊞ Übersicht           │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⊡ Prüfung  ⇥ Zone  ≣ Menü         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⌔ Sicherheit          │  Update-Regeln eines Stacks                                                                 
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │ Modus                                                                                      ▐
+  ▾ ➤ Deployment          │ automatisch                                                                              ▾ ▐
         Stacks            │────────────────────────────────────────────────────────────────────────────────────────────▐
           Übersicht       │ Obergrenze                                                                                 ▐
 >        [Update-Regeln]  │ patch                                                                                    ▾ ▐
@@ -34,7 +34,7 @@
                           │ APP_VERSION → example/app                                                                  ▕
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

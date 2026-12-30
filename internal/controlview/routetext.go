@@ -64,7 +64,7 @@ const (
 
 func controlRouteEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyCtlRoute: "way", textTitleCtlRoute: "Way to the host",
+		textKeyCtlRoute: "Way", textTitleCtlRoute: "Way to the host",
 		textLeadCtlRoute: "How this control station reaches the host: directly at its address, over qrelay, or both. With both, the direct way is tried first and qrelay when no connection comes about. " +
 			"The host key is checked on each way, and a wrong key never leads to the other way. Nothing is sent to the host.",
 		textFieldCtlRouteWhat: "Change", textHintCtlRouteWhat: "Set the ways named below, or take the way over qrelay away.",

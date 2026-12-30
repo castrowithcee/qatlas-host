@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
-  ◎  │  Einstellungen eines Rezepts                     
-  ▣  │                                                  
-  ◈  │Diese Leitstelle weiß nicht, was für caddy auf    
-  ◷  │dem Host gerade eingestellt ist. Die Felder       
-  ▦  │zeigen die Voreinstellungen, und was du           
-  ◌  │speicherst, ersetzt dort jede Einstellung. Es     
-  ▤  │läuft direkt, weil der Host es erlaubt.           
- [⌖] │                                                  
+  ⊞  │ ⇤ Verwerfen                  ↯ Aktionen  ? Hilfe 
+  ▭  │  Einstellungen eines Rezepts                     
+  ⌔  │                                                  
+  ▬  │Diese Leitstelle weiß nicht, was für caddy auf    
+  ▟  │dem Host gerade eingestellt ist. Die Felder       
+  ⬘  │zeigen die Voreinstellungen, und was du           
+  ◍  │speicherst, ersetzt dort jede Einstellung. Es     
+  ➤  │läuft direkt, weil der Host es erlaubt.           
+ [⊜] │                                                  
      │E-Mail für Let's Encrypt                          
      │ _                                                
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
@@ -36,7 +36,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                     [ Verwerfen ]  [ Speichern ] 

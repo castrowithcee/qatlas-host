@@ -116,7 +116,7 @@ func TestACardGoesWithItsCause(t *testing.T) {
 	m.autoSrc = autoSource(demoAutoOwn(true), nil)
 	toUpdatesPageAgain(m, ov)
 	s := flat(m.render())
-	fsHasNot(t, "page", s, titleOldList, titleReboot, titleAutoOff, "restart host")
+	fsHasNot(t, "page", s, titleOldList, titleReboot, titleAutoOff, "Restart host")
 	lacks(t, "page", s, "Package list refreshed 2 days ago.", "libdemo1")
 	send(m, "up")
 	if m.focus() == kittui.ZoneRows {

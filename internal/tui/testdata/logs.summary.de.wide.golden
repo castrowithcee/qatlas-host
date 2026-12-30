@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ▿ Filter  Einträge  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Fehler: 2, Warnungen: 1, von 2026-03-01 10:00 bis 2026-03-02 10:00, nach Dienst gruppiert. 
-  ▸ ▣ Sicherheit          │  enter zeigt alle Einträge des markierten Dienstes.                                         
-  ▸ ◈ Backups             │  Gelesen mit: sudo qhost logs --output json                                                 
-  ▾ ◷ Überwachung         │                                                                                             
+  ▸ ⊞ Übersicht           │ ▿ Filter  Einträge  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Fehler: 2, Warnungen: 1, von 2026-03-01 10:00 bis 2026-03-02 10:00, nach Dienst gruppiert. 
+  ▸ ⌔ Sicherheit          │  enter zeigt alle Einträge des markierten Dienstes.                                         
+  ▸ ▬ Backups             │  Gelesen mit: sudo qhost logs --output json                                                 
+  ▾ ▟ Überwachung         │                                                                                             
         Auslastung        │  DIENST                FEHLER  WARNUNGEN  ZULETZT           BEDEUTUNG                       
        [Logs]             │  ────────────────────────────────────────────────────────────────────────────────────────   
         Alarme            │> demo-failing.service       2          0  2026-03-02 09:00  Ein Dienst ist fehlgeschlagen   
-  ▸ ▦ Software            │  demo-tool                  0          1  2026-03-01 12:00  -                               
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⬘ Software            │  demo-tool                  0          1  2026-03-01 12:00  -                               
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           ││ Ergebnis in der Meldung sagt, wie: exit-code (das Programm brach mit Fehler ab), signal   │
                           ││ (es wurde beendet), timeout (es antwortete nicht rechtzeitig) oder start-limit-hit (es    │
 ──────────────────────────││ scheiterte wiederholt, und systemd versucht es nicht mehr). Die Ursache steht im Log des  │
-    ⚙ Einstellungen       ││ Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status <Dienst>`.                     │
+    ✲ Einstellungen       ││ Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status <Dienst>`.                     │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

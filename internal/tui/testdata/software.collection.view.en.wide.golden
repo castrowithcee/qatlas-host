@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⬘ Install  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                               ↯ Actions  ? Help 
-  ▸ ◎ Host                │╭─ Web host ────────────────────────────────────────────────────────────── partly present ─╮ 
-  ▸ ▣ Security            ││ Docker, a reverse proxy of your choice (Traefik or Caddy) and fail2ban in one go, in     │ 
-  ▸ ◈ Backups             ││ this order. Tools that are already there are taken over, not replaced.                   │ 
-  ▸ ◷ Monitoring          ││                                                                                          │ 
-  ▾ ▦ Software            ││ A collection sets up several recipes with one confirmation, in this order. Each one is   │ 
+  ▸ ⊞ Overview            │ ⇩ Install  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                               ↯ Actions  ? Help 
+  ▸ ▭ Host                │╭─ Web host ────────────────────────────────────────────────────────────── partly present ─╮ 
+  ▸ ⌔ Security            ││ Docker, a reverse proxy of your choice (Traefik or Caddy) and fail2ban in one go, in     │ 
+  ▸ ▬ Backups             ││ this order. Tools that are already there are taken over, not replaced.                   │ 
+  ▸ ▟ Monitoring          ││                                                                                          │ 
+  ▾ ⬘ Software            ││ A collection sets up several recipes with one confirmation, in this order. Each one is   │ 
        [Recipes]          ││ its own change with its own journal entry: if one stops, the ones before it stay and the │ 
         Routes            ││ report names the one that stopped.                                                       │ 
-  ▸ ◌ Network             ││                                                                                          │ 
-  ▸ ▤ Deployment          ││ In this order                                                                            │ 
+  ▸ ◍ Network             ││                                                                                          │ 
+  ▸ ➤ Deployment          ││ In this order                                                                            │ 
                           ││ 1. Docker: is there and will be taken over, nothing is replaced                          │ 
                           ││ 2. Reverse proxy: Traefik / Caddy, your choice: will be installed                        │ 
                           ││ 3. fail2ban: will be installed                                                           │ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

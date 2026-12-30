@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
-  ▸ ◎ Host                │  ⚠ Update demo-stack?                                                                       
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Each stack is backed up, committed and deployed step by step, one stack after another. A   
-  ▸ ◷ Monitoring          │  failed step is rolled back. The versions shown are from the last check, the service asks   
-  ▸ ▦ Software            │  the registries again.                                                                      
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │  demo-stack                                                                                 
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Update demo-stack?                                                                       
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Each stack is backed up, committed and deployed step by step, one stack after another. A   
+  ▸ ▟ Monitoring          │  failed step is rolled back. The versions shown are from the last check, the service asks   
+  ▸ ⬘ Software            │  the registries again.                                                                      
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │  demo-stack                                                                                 
        [Stacks]           │    APP_VERSION  example/app                                                                 
         Changes           │      1.4.2 -> 1.5.0  update available                                                       
         Runs              │                                                                                             
@@ -41,7 +41,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

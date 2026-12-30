@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
-  ▾ ◎ Host                │ ⇤ Back                                                                                      
+  ▸ ⊞ Overview            │ + New user  ✎ Change  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ⇤ Back                                                                                      
        [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
         Gr║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║          
         Fo║ │ ⌕ Search…                                                                                    │ ║          
@@ -12,12 +12,12 @@
         Co║   Schedule         │  records the load of the host. With off, recording stops and existing data ▕║          
         Se║   Host channels    │  ages out                                                                  ▕║          
         Pr║   Storage          │                                                                            ▕║          
-  ▸ ▣ Secu║   Areas            │  Keep raw values                                  1d                       ▕║          
-  ▸ ◈ Back║                    │  10-second values, 1h to 7d, such as 24h or 1d                             ▕║          
-  ▸ ◷ Moni║                    │                                                                            ▐║          
-  ▸ ▦ Soft║                    │  Keep minutes                                     7d                       ▐║          
-  ▸ ◌ Netw║                    │  values per minute, 1d to 90d, at least as long as raw values              ▐║          
-  ▸ ▤ Depl║                    │                                                                            ▐║          
+  ▸ ⌔ Secu║   Areas            │  Keep raw values                                  1d                       ▕║          
+  ▸ ▬ Back║                    │  10-second values, 1h to 7d, such as 24h or 1d                             ▕║          
+  ▸ ▟ Moni║                    │                                                                            ▐║          
+  ▸ ⬘ Soft║                    │  Keep minutes                                     7d                       ▐║          
+  ▸ ◍ Netw║                    │  values per minute, 1d to 90d, at least as long as raw values              ▐║          
+  ▸ ➤ Depl║                    │                                                                            ▐║          
           ║                    │  Keep hours                                       365d                     ▐║          
           ║                    │  values per hour, 7d to 1825d, at least as long as minutes                 ▐║          
           ║                    │                                                                            ▐║          
@@ -34,7 +34,7 @@
           ║                                                                                                  ║         │
           ║ esc close                                                                                        ║         │
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
+    ✲ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Schließen                                                             ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │  Vorschlag h-0005 von ben                                                                   
+  ▸ ⊞ Übersicht           │ ⊗ Schließen                                                             ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  Vorschlag h-0005 von ben                                                                   
         Benutzer          │                                                                                             
         Gruppen           │  Das Ausführen ist aus: Schalte Freie Vorschläge unter Einstellungen > Host ein.            
         Ordner            │  ⚠ ungeprüft, keine berechnete Wirkung, kein Rückgängig                                     
@@ -12,12 +12,12 @@
         Leitstellen       │  Zustand      offen                                                                         
         Dienste           │                                                                                             
         Profile           │  Begründung des Einreichers, wie geschrieben                                                
-  ▸ ▣ Sicherheit          │    > Restart the demo app after the config change.                                          
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Befehle des Einreichers, wie geschrieben                                                   
-  ▸ ▦ Software            │     1. systemctl restart demo-app.service                                                   
-  ▸ ◌ Netzwerk            │     2. echo cleanup done                                                                    
-  ▸ ▤ Deployment          │     3. rm -f /var/tmp/demo-cache.tmp                                                        
+  ▸ ⌔ Sicherheit          │    > Restart the demo app after the config change.                                          
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Befehle des Einreichers, wie geschrieben                                                   
+  ▸ ⬘ Software            │     1. systemctl restart demo-app.service                                                   
+  ▸ ◍ Netzwerk            │     2. echo cleanup done                                                                    
+  ▸ ➤ Deployment          │     3. rm -f /var/tmp/demo-cache.tmp                                                        
                           │                                                                                             
                           │  Das Ausführen ist aus: Schalte Freie Vorschläge unter Einstellungen > Host ein.            
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

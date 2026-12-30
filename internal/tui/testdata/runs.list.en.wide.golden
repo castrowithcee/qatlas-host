@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Monitoring         ▕│ ⊗ Cancel run  ▯ Service log  ▿ This stack  Log  ⌕ Search  ◉ Stack detail  ↯ Actions  ? Help 
-  ▸ ▦ Software           ▐│ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
-  ▸ ◌ Network            ▐│  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
-  ▾ ▤ Deployment         ▐│  ───────────────────────────────────────────────────────────────────────────────────────    
+  ▸ ▟ Monitoring         ▕│ ⊗ Cancel run  ▯ Service log  ▿ This stack  Log  ⌕ Search  ◉ Stack detail  ↯ Actions  ? Help 
+  ▸ ⬘ Software           ▐│ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▸ ◍ Network            ▐│  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
+  ▾ ➤ Deployment         ▐│  ───────────────────────────────────────────────────────────────────────────────────────    
         Stacks           ▕│> web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b   ▐
         Changes          ▕│  demo-stack   10-30 14:02  succeeded        update   48s       20261030T140200Z-0000000c   ▐
        [Runs]            ▕│  web-shop     10-30 12:00  rolled back      poll     3m35s     20261030T120000Z-0000000d   ▐
 ──────────────────────────│  photo-album  10-29 03:10  rollback failed  poll     9s        20261029T031000Z-0000000a   ▐
-    ⚙ Settings            │  demo-stack   10-29 02:00  failed           poll     850ms     20261029T020000Z-00000010   ▐
+    ✲ Settings            │  demo-stack   10-29 02:00  failed           poll     850ms     20261029T020000Z-00000010   ▐
   « Collapse              │  mail-relay   10-28 03:10  succeeded        poll     31s       20261028T031000Z-0000000e   ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

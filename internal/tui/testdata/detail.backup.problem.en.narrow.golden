@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Edit  ⇤ Discard                                        ↯ Actions  ? Help 
-  ◎  │  Backup of a stack                                                       
-  ▣  │                                                                          
-  ◈  │  Backup of the stack demo-stack. Update rules, check and compose files   
-  ◷  │  stay as they are.                                                       
-  ▦  │                                                                          
-  ◌  │ Data directories                                                        ▕
- [▤] │ none                                                                    ▐
+  ⊞  │ Edit  ⇤ Discard                                        ↯ Actions  ? Help 
+  ▭  │  Backup of a stack                                                       
+  ⌔  │                                                                          
+  ▬  │  Backup of the stack demo-stack. Update rules, check and compose files   
+  ▟  │  stay as they are.                                                       
+  ⬘  │                                                                          
+  ◍  │ Data directories                                                        ▕
+ [➤] │ none                                                                    ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │ folders below the stack folder that are saved                           ▐
      │ [!] A backup needs at least one data directory, volume or command.      ▐
@@ -16,7 +16,7 @@
      │ none in the compose files (named volumes of the compose files. Space    ▕
      │ ticks)                                                                  ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                         ▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
   »  │                                                                          
      │                                                                          

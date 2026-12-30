@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ► Markierte starten lassen  ► Alle starten lassen  ✎ Grenze anheben     ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ Markieren  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ So lassen                            
-  ▸ ▣ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups             ││   ▾ ⚠ Neue Stacks warten auf deine Entscheidung.                                          │
-  ▸ ◷ Überwachung         ││     300 neue Stacks sind seit Fr 2026-10-30 14:00 angehalten, keiner davon läuft. Über    │
-  ▸ ▦ Software            ││     der Grenze: 10 neue Stacks auf einmal.                                                │
-  ▸ ◌ Netzwerk            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment          │  Angehaltene neue Stacks in /srv/stacks-example                                             
+  ▸ ⊞ Übersicht           │ ✓ Markierte starten lassen  ✓ Alle starten lassen  ✎ Grenze anheben     ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ Markieren  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ So lassen                            
+  ▸ ⌔ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││   ▾ ⚠ Neue Stacks warten auf deine Entscheidung.                                          │
+  ▸ ▟ Überwachung         ││     300 neue Stacks sind seit Fr 2026-10-30 14:00 angehalten, keiner davon läuft. Über    │
+  ▸ ⬘ Software            ││     der Grenze: 10 neue Stacks auf einmal.                                                │
+  ▸ ◍ Netzwerk            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ➤ Deployment          │  Angehaltene neue Stacks in /srv/stacks-example                                             
        [Stacks]           │  Lass sie einmalig starten, hebe die Grenze an oder lass sie, wie sie sind. Die übrigen     
         Änderungen        │  Stacks laufen weiter wie bisher.                                                           
         Läufe             │                                                                                             
@@ -20,7 +20,7 @@
         Backups           │  [ ] new-004  apps/new-004  startet                                                        ▕
         Limits            │  [ ] new-005  apps/new-005  startet                                                        ▕
 ──────────────────────────│  [ ] new-006  apps/new-006  startet                                                        ▕
-    ⚙ Einstellungen       │  [ ] new-007  apps/new-007  startet                                                        ▕
+    ✲ Einstellungen       │  [ ] new-007  apps/new-007  startet                                                        ▕
   « Einklappen            │  [ ] new-008  apps/new-008  startet                                                        ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

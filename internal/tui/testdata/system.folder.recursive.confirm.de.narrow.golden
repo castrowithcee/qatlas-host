@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Ordner                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
- [◎] │╭─ /srv/media ───────────────────────────────────────────────────────────╮
-  ▣  ││ Art: Ordner                                                            │
-  ◈  ││ ╔═ Host ändern ════════════════════════════════════════════ × ═╗       │
-  ◷  ││ ║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║       │
-  ▦  ││ ║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║       │
-  ◌  ││ ║   Gruppe lesen, alle anderen nichts.                         ║       │
-  ▤  │╰─║                                                              ║───────╯
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+ [▭] │╭─ /srv/media ───────────────────────────────────────────────────────────╮
+  ⌔  ││ Art: Ordner                                                            │
+  ▬  ││ ╔═ Host ändern ════════════════════════════════════════════ × ═╗       │
+  ▟  ││ ║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║       │
+  ⬘  ││ ║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║       │
+  ◍  ││ ║   Gruppe lesen, alle anderen nichts.                         ║       │
+  ➤  │╰─║                                                              ║───────╯
      │  ║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║        
      │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
      │  ║ machen.                                                      ║        
@@ -16,7 +16,7 @@
      │  ║ $ [builtin] folder-acl-group /srv/media recursive            ║        
      │  ║                                                              ║        
 ─────│  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
-  ⚙  │  ╚══════════════════════════════════════════════════════════════╝        
+  ✲  │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
   »  │                                                                          
      │                                                                          

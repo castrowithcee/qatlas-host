@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  Inhalt zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇤ Zurück                                                                                    
-  ▸ ▣ Sicherheit          │  Wartungsfenster                                                                     p-0012 
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Begründung: Quiet hours for the demo team.                                                 
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │  von          ana (1001)                                                                    
-  ▾ ▤ Deployment          │  eingereicht  10-30 18:00                                                                   
+  ▸ ⊞ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  Inhalt zeigen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
+  ▸ ⌔ Sicherheit          │  Wartungsfenster                                                                     p-0012 
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Begründung: Quiet hours for the demo team.                                                 
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │  von          ana (1001)                                                                    
+  ▾ ➤ Deployment          │  eingereicht  10-30 18:00                                                                   
         Stacks            │  läuft ab     11-13 18:00                                                                   
         Änderungen        │  Zustand      offen                                                                         
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

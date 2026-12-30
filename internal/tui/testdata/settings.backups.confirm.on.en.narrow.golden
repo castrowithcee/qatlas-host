@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Backups            
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ Actions  ? Help 
-  ◎  │╭─ Backups ──────────────────────────────────────╮
-  ▣  ││ Backups on this host are off for all stacks,   │
-  ◈  ││ so a rollback restores only the commit.        │
-  ◷  │╰────────────────────────────────────────────────╯
+  ⊞  │                                ↯ Actions  ? Help 
+  ▭  │╭─ Backups ──────────────────────────────────────╮
+  ⌔  ││ Backups on this host are off for all stacks,   │
+  ▬  ││ so a rollback restores only the commit.        │
+  ▟  │╰────────────────────────────────────────────────╯
   ╔═ Backups on this host ═══════════════════════ × ═╗  
   ║ ⚠ Switch the backups of all stacks on this host  ║  
  [║   on again?                                      ║  
@@ -16,7 +16,7 @@
   ║                       > Cancel <  [ Yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

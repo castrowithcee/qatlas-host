@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇄ Liste auffrischen  ✎ Automatische Updates  ⌕ Suchen  ≣ Menü           ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⊞ Übersicht           │ ↻ Liste auffrischen  ✎ Automatische Updates  ⌕ Suchen  ≣ Menü           ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
         Benutzer          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Gruppen           ││   ▾ ⚠ Die Paketliste der Quelle demo-baseos ist noch nicht geladen.                       │
         Ordner            ││     Ohne sie ist nicht bekannt, welche Updates es gibt. Das Auffrischen fragt die         │
@@ -12,12 +12,12 @@
         Leitstellen       │                                                                                             
         Dienste           │                                                                                             
         Profile           │                                                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

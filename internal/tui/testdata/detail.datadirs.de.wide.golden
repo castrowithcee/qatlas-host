@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ▯ Log  ⇩ Update  Zurück auf Stand davor  ▱ Datenordner anlegen          ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host               ▐│ ⌫ Einstellungen entfernen  ⌕ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose        
-  ▸ ▣ Sicherheit         ▐│ + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⬚ Prüfung  
-  ▸ ◈ Backups            ▐│ ◿ Dateien  ◙ Freigeben  ⬚ Umzugsprüfung  ⇪ Export  Alle einklappen  Alle ausklappen  ≣ Menü 
-  ▸ ◷ Überwachung        ▐│ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ▦ Software           ▐│  demo-stack                                                                                ▐
-  ▸ ◌ Netzwerk           ▐│                                                                                            ▐
-  ▾ ▤ Deployment         ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ⊞ Übersicht          ▐│ ▯ Log  ✦ Update  ↶ Zurück auf Stand davor  + Datenordner anlegen        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ⌫ Einstellungen entfernen  ⬚ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose        
+  ▸ ⌔ Sicherheit         ▐│ + Geheimnis setzen  ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  
+  ▸ ▬ Backups            ▐│ ▱ Dateien  + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen  ⌄ Alle ausklappen     
+  ▸ ▟ Überwachung        ▐│ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                    
+  ▸ ⬘ Software           ▐│  demo-stack                                                                                ▐
+  ▸ ◍ Netzwerk           ▐│                                                                                            ▐
+  ▾ ➤ Deployment         ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
         Stacks           ▐││   ▾ ⚠ Dem Stack fehlen Datenordner.                                                      │▕
          [Übersicht]     ▐││     data/db  Besitzer 1000:1000                                                          │▕
           Update-Regeln  ▐││     data/files  Besitzer 1000:1000                                                       │▕
@@ -18,7 +18,7 @@
         Läufe            ▕│  Modus    automatisch                                                                      ▕
         Container        ▕│  Zustand  Datenordner fehlen                                                               ▕
 ──────────────────────────│  Befunde  1 Warnung                                                                        ▕
-    ⚙ Einstellungen       │                                                                                            ▕
+    ✲ Einstellungen       │                                                                                            ▕
   « Einklappen            │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Benachrichtigungen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ? Hilfe 
-  ◎  │  Einstellungen des Kanals                                                
-  ▣  │                                                                          
-  ◈  │Webhook-URL                                                               
-  ◷  │ (eingegeben, verborgen)                                                  
-  ▦  │──╔═ Benachrichtigungskanal anlegen ═════════════════════════ × ═╗─────── 
-  ◌  │Si║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║        
- [▤] │ •║                                                              ║        
+  ⊞  │                                                      ↯ Aktionen  ? Hilfe 
+  ▭  │  Einstellungen des Kanals                                                
+  ⌔  │                                                                          
+  ▬  │Webhook-URL                                                               
+  ▟  │ (eingegeben, verborgen)                                                  
+  ⬘  │──╔═ Benachrichtigungskanal anlegen ═════════════════════════ × ═╗─────── 
+  ◍  │Si║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║        
+ [➤] │ •║                                                              ║        
      │━━║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║━━━━━━━ 
      │ve║ wieder.                                                      ║        
      │Lo║ $ sudo qhost notify add --type webhook --events succeeded    ║        
@@ -16,7 +16,7 @@
      │  ║                              > Abbrechen <  [ Ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]

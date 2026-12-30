@@ -1,10 +1,10 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇤ Close                        ↯ Actions  ? Help 
-  ◎  │Settings                                        × 
-  ▣  │╭───────────────────────────────────────────────╮ 
-  ◈  ││ ⌕ Search…                                     │ 
-  ◷  │╰───────────────────────────────────────────────╯ 
+  ⊞  │ ⇤ Close                        ↯ Actions  ? Help 
+  ▭  │Settings                                        × 
+  ⌔  │╭───────────────────────────────────────────────╮ 
+  ▬  ││ ⌕ Search…                                     │ 
+  ▟  │╰───────────────────────────────────────────────╯ 
   ╔═ Change the schedule ════════════════════════ × ═╗› 
   ║ ⚠ Change the schedule of the host?               ║  
  [║                                                  ║ ▐
@@ -16,7 +16,7 @@
   ╚══════════════════════════════════════════════════╝ ▕
      │ Days                   sun                      ▕
 ─────│ daily, or weekdays such as mon,thu. Applies to  ▕
-  ⚙  │ every place                                     ▕
+  ✲  │ every place                                     ▕
      │                                                 ▕
   »  │                                                  
      │● 1 unsaved change          [ Discard ]  [ Save ] 

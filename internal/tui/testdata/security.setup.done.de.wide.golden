@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Port ändern  ⇥ Überspringen  ▯ Einrichtungsdatei                        ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ▯ Profil von Qatlas Host  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                          
-  ▾ ▣ Sicherheit          │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ⊞ Übersicht           │ Port ändern  ⇥ Überspringen  ▯ Einrichtungsdatei                        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ▞ Profil von Qatlas Host  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                          
+  ▾ ⌔ Sicherheit          │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
         Bewertung         ││ Administrator mit SSH-Schlüssel: demo-admin                                              │ 
         SSH               ││ Anmeldung mit dem Schlüssel getestet: erledigt                                           │ 
         Firewall          ││ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                                   │ 
@@ -10,11 +10,11 @@
           Gesperrte Adre… ││ SSH-Port (optional): 22                                                                  │ 
         Auffälligkeiten   ││ Firewall: auf diesem System nicht angeboten                                              │ 
        [Ersteinrichtung]  ││ Automatische Sicherheitsupdates: auf diesem System nicht angeboten                       │ 
-  ▸ ◈ Backups             ││ Sperre bei Fehlanmeldungen: auf diesem System nicht angeboten                            │ 
-  ▸ ◷ Überwachung         ││ Bereiche von Qatlas Host: gewählt                                                        │ 
-  ▸ ▦ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │  Nächster Schritt                                                                           
+  ▸ ▬ Backups             ││ Sperre bei Fehlanmeldungen: auf diesem System nicht angeboten                            │ 
+  ▸ ▟ Überwachung         ││ Bereiche von Qatlas Host: gewählt                                                        │ 
+  ▸ ⬘ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │  Nächster Schritt                                                                           
                           │                                                                                             
                           │  Die Ersteinrichtung ist erledigt: Du meldest dich als demo-admin mit deinem Schlüssel an,  
                           │  root und Anmeldungen mit Passwort sind aus.                                                
@@ -26,7 +26,7 @@
                           │  Qatlas Host kann sie weder sehen noch ändern: Gib den neuen Port auch dort frei, bevor du  
                           │  dich darüber anmeldest, sonst scheitert die Anmeldung, und die Änderung wird nach ihrer    
 ──────────────────────────│  Frist zurückgenommen.                                                                      
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

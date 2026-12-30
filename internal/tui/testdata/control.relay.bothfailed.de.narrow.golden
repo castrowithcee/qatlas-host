@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⟫ Gruppe  ⊤ Weg              ↯ Aktionen  ? Hilfe 
-  ◎  │ ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden          
-  ▣  │ ✕ Beenden  ⇤ Zurück                              
-  ◈  │╭────────────────────────────────────────────────╮
-  ◷  ││   ▾ ✗ Der Host antwortet nicht.                │
-  ▦  ││     Beide Wege sind gescheitert: Es gibt keine │
-  ◌  ││     direkte Verbindung, und qrelay lässt diese │
-  ▤  ││     Leitstelle nicht verbinden: Ihr Benutzer   │
- [⌖] ││     hat nicht das Recht oder nicht den Zugang  │
+  ⊞  │ ⟫ Gruppe  ⊤ Weg              ↯ Aktionen  ? Hilfe 
+  ▭  │ ◉ Schlüssel zeigen  ≣ Menü  ↻ Neu laden          
+  ⌔  │ ✕ Beenden  ⇤ Zurück                              
+  ▬  │╭────────────────────────────────────────────────╮
+  ▟  ││   ▾ ✗ Der Host antwortet nicht.                │
+  ⬘  ││     Beide Wege sind gescheitert: Es gibt keine │
+  ◍  ││     direkte Verbindung, und qrelay lässt diese │
+  ➤  ││     Leitstelle nicht verbinden: Ihr Benutzer   │
+ [⊜] ││     hat nicht das Recht oder nicht den Zugang  │
      ││     zum Client von qrelay. qrelay meldete: no  │
      ││     right assigned to this user                │
      ││     Nächster Schritt: Der Host-Dienst          │
@@ -36,7 +36,7 @@
      ││                                               │▕
      ││ Der Host hat noch nicht geantwortet, darum    │▕
 ─────││ gibt es keine Messwerte.                      │▕
-  ⚙  │╰───────────────────────────────────────────────╯▕
+  ✲  │╰───────────────────────────────────────────────╯▕
      │╭─ Stacks ──────────────────────────────────────╮▕
   »  ││ Der Host hat nicht geantwortet, seine Stacks  │▕
      ││ sind daher nicht bekannt.                     │▕

@@ -1,18 +1,18 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Backup of a stack                                                                          
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
-  ▸ ◷ Monitoring    ╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
-  ▸ ▦ Software      ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║                    
-  ▸ ◌ Network       ║ ┃ ⌕ _Search…                                                               ┃ ║                 ▾  
-  ▾ ▤ Deployment    ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Backup of a stack                                                                          
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
+  ▸ ▟ Monitoring    ╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
+  ▸ ⬘ Software      ║ ╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮ ║                    
+  ▸ ◍ Network       ║ ┃ ⌕ _Search…                                                               ┃ ║                 ▾  
+  ▾ ➤ Deployment    ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║━━━━━━━━━━━━━━━━━━━ 
         Stacks      ║                                                                              ║low stay as they    
           Overview  ║ This screen                                                                  ║                    
           Update rul║ >   Open or confirm  Opens the choices of the field, or                enter ║                    
          [Backup]   ║ >                    takes the marked entry.                                 ║                    
-          Compose   ║     Next field       Moves to the next field of the form.                tab ║─────────────────── 
+          Compose   ║   ⇥ Next field       Moves to the next field of the form.                tab ║─────────────────── 
           Check     ║     Previous field   Moves to the previous field of the            shift+tab ║                    
         Changes     ║                      form.                                                   ║ks)                 
         Runs        ║   ⬕ Save             Saves your changes.                              ctrl+s ║─────────────────── 
@@ -41,7 +41,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Benachrichtigungen 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ? Hilfe 
-  ◎  │  Diese Instanz sendet über ihre eigenen Kanäle   
-  ▣  │  unten, nicht über die des Hosts.                
-  ◈  │  NAME      TYP      ZIEL                         
-  ◷  │  ─────────────────────────────────────────────── 
-  ▦  │  ops-hook  webhook  -                            
+  ⊞  │                              ↯ Aktionen  ? Hilfe 
+  ▭  │  Diese Instanz sendet über ihre eigenen Kanäle   
+  ⌔  │  unten, nicht über die des Hosts.                
+  ▬  │  NAME      TYP      ZIEL                         
+  ▟  │  ─────────────────────────────────────────────── 
+  ⬘  │  ops-hook  webhook  -                            
   ╔═ Benachrichtigungen ═════════════════════════ × ═╗… 
  [║ ⚠ Den Kanal ops-mail entfernen?                  ║  
   ║                                                  ║  
@@ -16,7 +16,7 @@
   ╚══════════════════════════════════════════════════╝  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

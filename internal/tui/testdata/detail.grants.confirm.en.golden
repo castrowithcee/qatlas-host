@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ Actions  ? Help 
-  ◎  │  Grant an action                                                         
-  ▣  │                                                                          
-  ◈  │Who                                                                       
-  ◷  │ ada                                                                   ▾  
-  ▦  │━━╔═ Grant an action ════════════════════════════════════════ × ═╗━━━━━━━ 
-  ◌  │A ║ ⚠ Allow ada to restart the stack (demo-stack) without sudo?  ║ole     
- [▤] │pr║                                                              ║        
+  ⊞  │                                                        ↯ Actions  ? Help 
+  ▭  │  Grant an action                                                         
+  ⌔  │                                                                          
+  ▬  │Who                                                                       
+  ▟  │ ada                                                                   ▾  
+  ⬘  │━━╔═ Grant an action ════════════════════════════════════════ × ═╗━━━━━━━ 
+  ◍  │A ║ ⚠ Allow ada to restart the stack (demo-stack) without sudo?  ║ole     
+ [➤] │pr║                                                              ║        
      │Ac║ The stack has neither a backup nor a check set up.           ║        
      │ r║ The grant does not expire.                                   ║     ▾  
      │──║ $ sudo qhost grant add --confirm --output json -- ada        ║─────── 
@@ -16,7 +16,7 @@
      │──║                               > Cancel <  [ Yes, with sudo ] ║─────── 
      │  ╚══════════════════════════════════════════════════════════════╝        
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │● not saved yet                                      [ Discard ]  [ Save ]

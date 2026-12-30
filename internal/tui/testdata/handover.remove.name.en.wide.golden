@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Handover: remove the stack                                                                 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │The stack goes for good, with its data. Type its name and decide for each open port whether  
-  ▸ ◷ Monitoring          │it is closed.                                                                                
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │Name of the stack                                                                            
-  ▾ ▤ Deployment          │ _                                                                                           
+  ▸ ⊞ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Handover: remove the stack                                                                 
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │The stack goes for good, with its data. Type its name and decide for each open port whether  
+  ▸ ▟ Monitoring          │it is closed.                                                                                
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Network             │Name of the stack                                                                            
+  ▾ ➤ Deployment          │ _                                                                                           
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Changes           │type the name in full                                                                        
         Runs              │8080/tcp                                                                                     
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

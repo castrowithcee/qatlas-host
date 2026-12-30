@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ▯ Log  ⌫ Clear settings  ⌕ Check registries  ✎ Update rules  ▬ Backup     ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  Open or close  ⬚ Checks  ◿ Files  
-  ▸ ▣ Security            │ ◙ Grant  ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                           
-  ▸ ◈ Backups             │  mail-relay                                                                                ▐
-  ▸ ◷ Monitoring          │                                                                                            ▐
-  ▸ ▦ Software            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ◌ Network             ││   ▾ ⚠ Stopped                                                                            │▐
-  ▾ ▤ Deployment          ││     Stopped since 10-29 16:40                                                            │▐
+  ▸ ⊞ Overview            │ ▯ Log  ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup     ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  Open or close  ⊡ Checks  ▱ Files  
+  ▸ ⌔ Security            │ + Grant  ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                           
+  ▸ ▬ Backups             │  mail-relay                                                                                ▐
+  ▸ ▟ Monitoring          │                                                                                            ▐
+  ▸ ⬘ Software            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ◍ Network             ││   ▾ ⚠ Stopped                                                                            │▐
+  ▾ ➤ Deployment          ││     Stopped since 10-29 16:40                                                            │▐
         Stacks            ││     The stack stays stopped: commits, the maintenance window and updates leave it out. s │▐
          [Overview]       ││     in Deployment > Stacks starts it and lifts the mark.                                 │▐
           Update rules    │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
@@ -41,7 +41,7 @@
                           │╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮▐
                           ││ succeeded  10-28 03:10  poll  31s                                                        │▐
 ──────────────────────────││   20261028T031000Z-0000000e                                                              │▕
-    ⚙ Settings            ││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▕
+    ✲ Settings            ││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▕
   « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

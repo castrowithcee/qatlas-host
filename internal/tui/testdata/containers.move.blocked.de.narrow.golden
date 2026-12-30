@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
-  ◎  │  Das Projekt legacy-blog kann nicht in /srv/stacks-example verschoben    
-  ▣  │  werden.                                                                 
-  ◈  │                                                                          
-  ◷  │  Es wurde nichts geändert.                                               
-  ▦  │                                                                          
-  ◌  │    Ordner: /srv/demo-foreign                                             
- [▤] │    Quelle: /srv/stacks-example                                           
+  ⊞  │ ⊗ Schließen                                          ↯ Aktionen  ? Hilfe 
+  ▭  │  Das Projekt legacy-blog kann nicht in /srv/stacks-example verschoben    
+  ⌔  │  werden.                                                                 
+  ▬  │                                                                          
+  ▟  │  Es wurde nichts geändert.                                               
+  ⬘  │                                                                          
+  ◍  │    Ordner: /srv/demo-foreign                                             
+ [➤] │    Quelle: /srv/stacks-example                                           
      │    Zielordner: /srv/stacks-example/demo-foreign                          
      │    Projekt: legacy-blog                                                  
      │    Engine: system                                                        
@@ -32,7 +32,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

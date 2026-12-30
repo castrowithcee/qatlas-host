@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⇤ Schließen                  ↯ Aktionen  ? Hilfe 
-  ◎  │Einstellungen                                   × 
-  ▣  │╭───────────────────────────────────────────────╮ 
-  ◈  ││ ⌕ Suchen…                                     │ 
+  ⊞  │ ⇤ Schließen                  ↯ Aktionen  ? Hilfe 
+  ▭  │Einstellungen                                   × 
+  ⌔  │╭───────────────────────────────────────────────╮ 
+  ▬  ││ ⌕ Suchen…                                     │ 
   ╔═ Zeitplan ändern ════════════════════════════ × ═╗╯ 
   ║ ⚠ Den Zeitplan des Hosts ändern?                 ║  
   ║                                                  ║  
@@ -16,7 +16,7 @@
   ║                  > Abbrechen <  [ Ja, mit sudo ] ║ ▕
   ╚══════════════════════════════════════════════════╝ ▕
 ─────│                                                 ▕
-  ⚙  │                                                 ▕
+  ✲  │                                                 ▕
      │                                                  
   »  │● 1 ungespeicherte Änderung                       
      │                     [ Verwerfen ]  [ Speichern ] 

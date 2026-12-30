@@ -1,18 +1,18 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
-  ▸ ▣ Security            │      ───────────────────────────────────────────────────────────────────────────            
-  ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
-  ▸ ◷ Monitoring          │  [ ] mail-relay   3.1          up to date     man · major   pending   none                  
-  ▸ ▦ Software            │  [ ] old-tool     -            unchecked      -             removed   none                  
-  ▸ ◌ Network             │  [ ] photo-album  2.0.1        error          auto · major  rollback  1 error               
-  ▾ ▤ Deployment          │  [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                  
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ⌔ Security            │      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ▬ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
+  ▸ ▟ Monitoring          │  [ ] mail-relay   3.1          up to date     man · major   pending   none                  
+  ▸ ⬘ Software            │  [ ] old-tool     -            unchecked      -             removed   none                  
+  ▸ ◍ Network             │  [ ] photo-album  2.0.1        error          auto · major  rollback  1 error               
+  ▾ ➤ Deployment          │  [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                  
        [Stacks]           │  [ ] wiki         1.41.0       unchecked      none          pinned    2 warnings            
         Changes           │                                                                                             
         Runs              │                                                                                             
         Containers        │                                                                                             
-        Proposals         │ ╔═ check all ══════════════════════════════════════════════ × ═╗                            
+        Proposals         │ ╔═ Check all ══════════════════════════════════════════════ × ═╗                            
         Credentials       │ ║ ⚠ Ask the registries now about all stacks?                   ║                            
         Maintenance wind… │ ║                                                              ║                            
         Notifications     │ ║ This asks the registries of the images, so the requests      ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

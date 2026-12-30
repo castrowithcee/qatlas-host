@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
-  ◎  │  Settings of Qatlas Argus                                                
-  ▣  │                                                                          
-  ◈  │Qatlas Argus is set up with these settings. Saving shows what changes and 
-  ◷  │the exact commands before anything runs.                                  
- [▦] │                                                                          
-  ◌  │User                                                                      
-  ▤  │ the administrator who confirms                                        ▾  
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+  ▭  │  Settings of Qatlas Argus                                                
+  ⌔  │                                                                          
+  ▬  │Qatlas Argus is set up with these settings. Saving shows what changes and 
+  ▟  │the exact commands before anything runs.                                  
+ [⬘] │                                                                          
+  ◍  │User                                                                      
+  ➤  │ the administrator who confirms                                        ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │The program goes to ~/.local/bin of this user and runs with the rights of 
      │this user, never of root.                                                 
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                    [ Discard ]  [ Save ] 

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Prüfung eines Stacks                                                                       
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
-  ▸ ◷ Überwachung         │  unverändert.                                                                               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │ Container-Prüfung                                                                          ▐
-  ▾ ▤ Deployment          │ an                                                                                       ▾ ▐
+  ▸ ⊞ Übersicht           │ Auswählen  ⇤ Verwerfen                                                  ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Prüfung eines Stacks                                                                       
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
+  ▸ ▟ Überwachung         │  unverändert.                                                                               
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │ Container-Prüfung                                                                          ▐
+  ▾ ➤ Deployment          │ an                                                                                       ▾ ▐
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
           Übersicht       │ An: der Stack gilt nur als gesund, solange alle seine Container laufen.                    ▐
           Update-Regeln   │ HTTP-Prüfung                                                                               ▐
@@ -34,7 +34,7 @@
                           │ Bereit innerhalb                                                                           ▕
                           │ 5m                                                                                         ▕
 ──────────────────────────│────────────────────────────────────────────────────────────────────────────────────────────▕
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

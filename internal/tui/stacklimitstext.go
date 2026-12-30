@@ -33,7 +33,7 @@ const (
 
 var stackLimitsTexts = map[kittui.TextID][2]string{
 	textPageLimits:     {"Limits", "Limits"},
-	textKeyLimits:      {"change limits", "Grenzen ändern"},
+	textKeyLimits:      {"Change limits", "Grenzen ändern"},
 	textFieldMaxStacks: {"Stacks in total", "Stacks insgesamt"},
 	textFieldMaxNew:    {"New stacks at once", "Neue Stacks auf einmal"},
 	textHintMaxStacks:  {"all stacks of the service over all its sources", "alle Stacks des Dienstes über alle seine Quellen"},

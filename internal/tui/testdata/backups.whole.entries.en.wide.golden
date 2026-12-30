@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Restore ticked  ⇥ Leave out  Tick  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Step 5 of 18: Package sources and packages                                                 
-  ▸ ▣ Security            │  Installs the packages you had chosen on the old server, with their own sources.            
-  ▾ ◈ Backups             │                                                                                             
+  ▸ ⊞ Overview            │ Restore ticked  ⇥ Leave out  Tick  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Step 5 of 18: Package sources and packages                                                 
+  ▸ ⌔ Security            │  Installs the packages you had chosen on the old server, with their own sources.            
+  ▾ ▬ Backups             │                                                                                             
         Targets           │  Compare again (step 3) to see possible conflicts here.                                     
         Regular backup    │                                                                                             
        [Restore a host]   │          ENTRY                   WHAT TO KNOW                                               
-  ▸ ◷ Monitoring          │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software            │  ▾ Package sources                                                                          
-  ▸ ◌ Network             │>     [x] demo.list               repo.example.org                                           
-  ▸ ▤ Deployment          │  ▾ Packages                                                                                 
+  ▸ ▟ Monitoring          │          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⬘ Software            │  ▾ Package sources                                                                          
+  ▸ ◍ Network             │>     [x] demo.list               repo.example.org                                           
+  ▸ ➤ Deployment          │  ▾ Packages                                                                                 
                           │      [x] htop                                                                               
                           │  ▾ Here already, stays as it is                                                             
                           │      [ ] restic                  this server has it already                                 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │  repo.example.org                                                                           
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

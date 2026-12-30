@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update  Back to before update                 ↯ Actions  ? Help 
-  ◎  │ ⌫ Clear settings  ⌕ Check registries  ✎ Update rules  ▬ Backup           
-  ▣  │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  Open or close  
-  ◈  │ ⬚ Checks  ◿ Files  ◙ Grant  ⊖ Withdraw grant  ⬚ Move check  ⇪ Export     
-  ◷  │ Collapse all  Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back               
-  ▦  │  demo-stack                                                             ▐
-  ◌  │                                                                         ▐
- [▤] │  mode      automatic                                                    ▐
+  ⊞  │ ▯ Log  ✦ Update  ↶ Back to before update               ↯ Actions  ? Help 
+  ▭  │ ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup           
+  ⌔  │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  Open or close  
+  ▬  │ ⊡ Checks  ▱ Files  + Grant  ⌫ Withdraw grant  ⬚ Move check  ⇪ Export     
+  ▟  │ ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back           
+  ⬘  │  demo-stack                                                             ▐
+  ◍  │                                                                         ▐
+ [➤] │  mode      automatic                                                    ▐
      │  state     deployed                                                     ▐
      │  findings  1 warning                                                    ▐
      │                                                                         ▐
@@ -40,7 +40,7 @@
      ││ A grant applies to the user and to every agent working under the      │▕
      ││ account of the user.                                                  │▕
 ─────││ ada   restart the stack  until 2027-03-31  valid                      │▕
-  ⚙  ││ cleo  update the stack   no expiry                                    │▕
+  ✲  ││ cleo  update the stack   no expiry                                    │▕
      ││   invalid: the account changed                                        │▕
   »  │╰───────────────────────────────────────────────────────────────────────╯▕
      │╭─ Backups ─────────────────────────────────────────────────────────────╮▕

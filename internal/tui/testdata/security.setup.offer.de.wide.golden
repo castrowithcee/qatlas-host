@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Firewall einschalten  ⇥ Überspringen  ▯ Einrichtungsdatei               ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ▯ Profil von Qatlas Host  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                          
-  ▾ ▣ Sicherheit          │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ⊞ Übersicht           │ Firewall einschalten  ⇥ Überspringen  ▯ Einrichtungsdatei               ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ▞ Profil von Qatlas Host  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                          
+  ▾ ⌔ Sicherheit          │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
         Bewertung         ││ Administrator mit SSH-Schlüssel: demo-admin                                              │ 
         SSH               ││ Anmeldung mit dem Schlüssel getestet: erledigt                                           │ 
         Firewall          ││ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                                   │ 
@@ -10,11 +10,11 @@
           Gesperrte Adre… ││ SSH-Port (optional): 24680                                                               │ 
         Auffälligkeiten   ││ Firewall: offen                                                                          │ 
        [Ersteinrichtung]  ││ Automatische Sicherheitsupdates: offen                                                   │ 
-  ▸ ◈ Backups             ││ Sperre bei Fehlanmeldungen: offen                                                        │ 
-  ▸ ◷ Überwachung         ││ Bereiche von Qatlas Host: offen                                                          │ 
-  ▸ ▦ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │  Nächster Schritt                                                                           
+  ▸ ▬ Backups             ││ Sperre bei Fehlanmeldungen: offen                                                        │ 
+  ▸ ▟ Überwachung         ││ Bereiche von Qatlas Host: offen                                                          │ 
+  ▸ ⬘ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │  Nächster Schritt                                                                           
                           │                                                                                             
                           │  Schalte die Firewall ufw ein. Sie blockiert jede eingehende Verbindung außer den Ports,    
                           │  die du öffnest. Qatlas Host öffnet zuerst SSH auf Port 24680, damit deine Anmeldung weiter 
@@ -26,7 +26,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

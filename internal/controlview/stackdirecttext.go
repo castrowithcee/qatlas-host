@@ -42,7 +42,7 @@ const (
 
 func ctlStackDirectEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyCtlContainer: "restart container", textKeyCtlCheck: "check for updates",
+		textKeyCtlContainer: "Restart container", textKeyCtlCheck: "Check for updates",
 		textTitleCtlStContainer: "Restart a container", textTitleCtlStCheck: "Check a stack for updates",
 		textTitleCtlStRunRestart: "Restart a stack", textTitleCtlStRunUpdate: "Update a stack",
 		textLeadCtlStContainer: "Restarts one container directly, because the host permits it. There is no proposal for it.",
@@ -76,7 +76,7 @@ func ctlStackDirectEnglish() map[kittui.TextID]string {
 
 func ctlStackDirectGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyCtlContainer: "Container neu starten", textKeyCtlCheck: "auf Updates prüfen",
+		textKeyCtlContainer: "Container neu starten", textKeyCtlCheck: "Auf Updates prüfen",
 		textTitleCtlStContainer: "Container neu starten", textTitleCtlStCheck: "Stack auf Updates prüfen",
 		textTitleCtlStRunRestart: "Stack neu starten", textTitleCtlStRunUpdate: "Stack aktualisieren",
 		textLeadCtlStContainer: "Startet einen Container direkt neu, weil der Host es erlaubt. Dafür gibt es keinen Vorschlag.",

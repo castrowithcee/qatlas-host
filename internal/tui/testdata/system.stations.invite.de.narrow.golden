@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
- [◎] │  Leitstelle einladen                                                     
-  ▣  │                                                                          
-  ◈  │Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden:  
-  ◷  │Er darf dann über SSH Fragen stellen, so weit es die gewählte Rolle       
-  ▦  │erlaubt. Erst nach deiner Bestätigung mit sudo passiert etwas. Das Token  
-  ◌  │wird einmal gezeigt.                                                      
-  ▤  │                                                                          
+  ⊞  │ ⇤ Verwerfen                                          ↯ Aktionen  ? Hilfe 
+ [▭] │  Leitstelle einladen                                                     
+  ⌔  │                                                                          
+  ▬  │Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden:  
+  ▟  │Er darf dann über SSH Fragen stellen, so weit es die gewählte Rolle       
+  ⬘  │erlaubt. Erst nach deiner Bestätigung mit sudo passiert etwas. Das Token  
+  ◍  │wird einmal gezeigt.                                                      
+  ➤  │                                                                          
      │Kennung                                                                  ▐
      │ _                                                                       ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
@@ -16,7 +16,7 @@
      │Rolle                                                                    ▕
      │ lesen                                                                 ▾ ▕
 ─────│─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │                                                                         ▕
+  ✲  │                                                                         ▕
      │                                                                         ▕
   »  │                                                                          
      │● noch nicht gespeichert                      [ Verwerfen ]  [ Speichern ]

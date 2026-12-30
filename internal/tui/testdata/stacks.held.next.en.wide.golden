@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ► Let all start  ✎ Raise limit  ❚ Next source  Tick  ⌕ Search  ≣ Menu     ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ↻ Reload  ✕ Quit  ⇤ Leave as it is                                                          
-  ▸ ▣ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups             ││   ▾ ⚠ New stacks wait for your decision.                                                  │
-  ▸ ◷ Monitoring          ││     12 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the   │
-  ▸ ▦ Software            ││     limit: 256 stacks in total, 10 new stacks at once.                                    │
-  ▸ ◌ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment          │  New stacks held back in /home/alice/stacks-example (rootless:alice)                        
+  ▸ ⊞ Overview            │ ✓ Let all start  ✎ Raise limit  ⊠ Next source  Tick  ⌕ Search  ≣ Menu     ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ↻ Reload  ✕ Quit  ⇤ Leave as it is                                                          
+  ▸ ⌔ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││   ▾ ⚠ New stacks wait for your decision.                                                  │
+  ▸ ▟ Monitoring          ││     12 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the   │
+  ▸ ⬘ Software            ││     limit: 256 stacks in total, 10 new stacks at once.                                    │
+  ▸ ◍ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ➤ Deployment          │  New stacks held back in /home/alice/stacks-example (rootless:alice)                        
        [Stacks]           │  Let them start once, raise the limit or leave them as they are. The other stacks run as    
         Changes           │  before.                                                                                    
         Runs              │                                                                                             
@@ -22,5 +22,5 @@
                           │  [ ] new-006  apps/new-006  starts                                                         ▐
                           │  [ ] new-007  apps/new-007  starts                                                         ▐
 ──────────────────────────│  [ ] new-008  apps/new-008  starts                                                         ▐
-    ⚙ Settings            │  [ ] new-009  apps/new-009  starts                                                         ▕
+    ✲ Settings            │  [ ] new-009  apps/new-009  starts                                                         ▕
   « Collapse              │  [ ] new-010  apps/new-010  starts                                                         ▕

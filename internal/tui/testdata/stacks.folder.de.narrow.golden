@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ➤ Deploy  ⇩ Update  ❚ Pause  ↯ Aktionen  ? Hilfe 
-  ◎  │ ⌕ Registries prüfen  ⌕ Alle prüfen  Details      
-  ▣  │ ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import      
-  ◈  │ ≣ Menü  ↻ Neu laden  ✕ Beenden                   
-  ◷  │          STACK                    VERSION  VERFÜG
-  ▦  │          ─────────────────────────────────────── 
-  ◌  │  ▾ [ ] ■ /srv/stacks-example (6)  Klon         … 
- [▤] │>     [ ] demo-stack               1.4.2    1.5.… 
+  ⊞  │ ➤ Deploy  ✦ Update  ❚ Pause  ↯ Aktionen  ? Hilfe 
+  ▭  │ ⬚ Registries prüfen  ⬚ Alle prüfen  Details      
+  ⌔  │ ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import      
+  ▬  │ ≣ Menü  ↻ Neu laden  ✕ Beenden                   
+  ▟  │          STACK                    VERSION  VERFÜG
+  ⬘  │          ─────────────────────────────────────── 
+  ◍  │  ▾ [ ] ■ /srv/stacks-example (6)  Klon         … 
+ [➤] │>     [ ] demo-stack               1.4.2    1.5.… 
      │      [ ] mail-relay               3.1      aktu… 
      │      [ ] old-tool                 -        unge… 
      │      [ ] photo-album              2.0.1    Fehl… 
@@ -16,7 +16,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

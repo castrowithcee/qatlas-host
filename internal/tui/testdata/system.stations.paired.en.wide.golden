@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▾ ◎ Host                │  STATION  ROLE     KEY FINGERPRINT                           KEYS KEPT  LAST ACCESS         
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │  STATION  ROLE     KEY FINGERPRINT                           KEYS KEPT  LAST ACCESS         
         Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789…  no         2026-10-28 09:30:00 
         Folders           │  lab      propose  SHA256:ZyXwVu9876543210ZyXwVu9876543210…  no         never               
@@ -12,12 +12,12 @@
        [Control stations] │                                                                                             
         Services          │                                                                                             
         Profiles          │                                                                                             
-  ▸ ▣ Security            │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ Paired with 203.0.113.7, port 22                             ║                            
-  ▸ ◷ Monitoring          │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ The other host knows this one as the control station office, ║                            
-  ▸ ◌ Network             │ ║ role read.                                                   ║                            
-  ▸ ▤ Deployment          │ ║ Host key checked: ssh-ed25519 SHA256:demoDemoDemo            ║                            
+  ▸ ⌔ Security            │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ Paired with 203.0.113.7, port 22                             ║                            
+  ▸ ▟ Monitoring          │ ║                                                              ║                            
+  ▸ ⬘ Software            │ ║ The other host knows this one as the control station office, ║                            
+  ▸ ◍ Network             │ ║ role read.                                                   ║                            
+  ▸ ➤ Deployment          │ ║ Host key checked: ssh-ed25519 SHA256:demoDemoDemo            ║                            
                           │ ║ This host keeps no backup keys of the other host.            ║                            
                           │ ║ The token does not work any more.                            ║                            
                           │ ║                                                              ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

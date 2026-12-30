@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▦ Software           ▕│ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
-  ▸ ◌ Network            ▕│ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
-  ▾ ▤ Deployment         ▐│  demo-stack-app-1                                                                           
+  ▸ ⬘ Software           ▕│ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
+  ▸ ◍ Network            ▕│ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▾ ➤ Deployment         ▐│  demo-stack-app-1                                                                           
         Stacks           ▐│  app started on port 8080                                                                   
         Changes          ▐│  GET /health 200                                 ╭────────────────────────────────────────╮ 
         Runs             ▕│  token is ***                                    │ ✓ Log saved to /home/demo/qhost/qhost- │ 
        [Containers]      ▕│                                                  │   container-demo-stack-app-1-20261030- │ 
 ──────────────────────────│                                                  │   180000.log                           │ 
-    ⚙ Settings            │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+    ✲ Settings            │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Collapse              │[ Following ]  [ Search ]  [ Period: all ]  [ Wrap╰────────────────────────────────────────╯3
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                   ⠋ Run web-shop 3:00:00

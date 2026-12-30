@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Schritt 4 von 18: Alter Server ist aus                                                     
-  ▸ ▣ Sicherheit          │  Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-Schlüsseln stören einander.       
-  ▾ ◈ Backups             │  Schalte den alten aus, bevor du weitermachst.                                              
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Schritt 4 von 18: Alter Server ist aus                                                     
+  ▸ ⌔ Sicherheit          │  Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-Schlüsseln stören einander.       
+  ▾ ▬ Backups             │  Schalte den alten aus, bevor du weitermachst.                                              
         Ziele             │                                                                                             
         Regelmäßiges Bac… │                                                                                             
        [Host wiederhers…] │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │ ╔═ Alter Server ═══════════════════════════════════════════ × ═╗                            
                           │ ║ ⚠ Ist der alte Server endgültig ausgeschaltet?               ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

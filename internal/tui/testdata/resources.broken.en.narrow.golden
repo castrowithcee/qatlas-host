@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Monitoring › Alerts                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Change  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     ↯ Actions  ? Help 
-  ◎  │╭────────────────────────────────────────────────────────────────────────╮
-  ▣  ││   ▾ ✗ The resources cannot be read.                                    │
-  ◈  ││     the settings file /var/lib/qhost/resource-alerts.json of the       │
- [◷] ││     resource alerts cannot be used (invalid). Fix or remove the file;  │
-  ▦  ││     until then the watch for scarce resources does not run             │
-  ◌  ││     [ Reload (R) ]                                                     │
-  ▤  │╰────────────────────────────────────────────────────────────────────────╯
+  ⊞  │ Change  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back     ↯ Actions  ? Help 
+  ▭  │╭────────────────────────────────────────────────────────────────────────╮
+  ⌔  ││   ▾ ✗ The resources cannot be read.                                    │
+  ▬  ││     the settings file /var/lib/qhost/resource-alerts.json of the       │
+ [▟] ││     resource alerts cannot be used (invalid). Fix or remove the file;  │
+  ⬘  ││     until then the watch for scarce resources does not run             │
+  ◍  ││     [ Reload (R) ]                                                     │
+  ➤  │╰────────────────────────────────────────────────────────────────────────╯
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

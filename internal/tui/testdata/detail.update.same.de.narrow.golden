@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
-  ◎  │  Update-Regeln eines Stacks                                              
-  ▣  │                                                                          
-  ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
-  ◷  │  bleiben unverändert.                                                    
-  ▦  │                                                                          
-  ◌  │[!] Nichts weicht von den gespeicherten Einstellungen ab. Korrigiere das  
- [▤] │Feld.                                                                     
+  ⊞  │ Auswählen  ⇤ Verwerfen                               ↯ Aktionen  ? Hilfe 
+  ▭  │  Update-Regeln eines Stacks                                              
+  ⌔  │                                                                          
+  ▬  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
+  ▟  │  bleiben unverändert.                                                    
+  ⬘  │                                                                          
+  ◍  │[!] Nichts weicht von den gespeicherten Einstellungen ab. Korrigiere das  
+ [➤] │Feld.                                                                     
      │ Modus                                                                   ▐
      │ automatisch                                                           ▾ ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
@@ -16,7 +16,7 @@
      │ patch                                                                 ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
 ─────│ Major-Sprung                                                            ▕
-  ⚙  │ direct                                                                ▾ ▕
+  ✲  │ direct                                                                ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
   »  │                                                                          
      │                                                                          

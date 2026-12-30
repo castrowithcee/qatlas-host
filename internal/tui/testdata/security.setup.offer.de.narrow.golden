@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Ersteinrichtung    
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Firewall einschalten         ↯ Aktionen  ? Hilfe 
-  ◎  │ ⇥ Überspringen  ▯ Einrichtungsdatei              
- [▣] │ ▯ Profil von Qatlas Host  ≣ Menü  ↻ Neu laden    
-  ◈  │ ✕ Beenden  ⇤ Zurück                              
-  ◷  │╭─ Ersteinrichtung ─────────────────────────────╮ 
-  ▦  ││ Administrator mit SSH-Schlüssel: demo-admin   │ 
-  ◌  ││ Anmeldung mit dem Schlüssel getestet: erledig │ 
-  ▤  ││ SSH: nur Schlüssel, keine Anmeldung als root: │ 
+  ⊞  │ Firewall einschalten         ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇥ Überspringen  ▯ Einrichtungsdatei              
+ [⌔] │ ▞ Profil von Qatlas Host  ≣ Menü  ↻ Neu laden    
+  ▬  │ ✕ Beenden  ⇤ Zurück                              
+  ▟  │╭─ Ersteinrichtung ─────────────────────────────╮ 
+  ⬘  ││ Administrator mit SSH-Schlüssel: demo-admin   │ 
+  ◍  ││ Anmeldung mit dem Schlüssel getestet: erledig │ 
+  ➤  ││ SSH: nur Schlüssel, keine Anmeldung als root: │ 
      ││ Passwort von root gesperrt: erledigt          │ 
      ││ SSH-Port (optional): 24680                    │ 
      ││ Firewall: offen                               │ 
@@ -24,7 +24,7 @@
      │  Port 24680, damit deine Anmeldung weiter        
      │  klappt.                                         
 ─────│                                                  
-  ⚙  │  Bestätige sie danach aus einer neuen SSH-       
+  ✲  │  Bestätige sie danach aus einer neuen SSH-       
      │  Anmeldung. Ohne das schaltet Qatlas Host die    
   »  │  Firewall nach 10m wieder aus.                   
      │                                                  

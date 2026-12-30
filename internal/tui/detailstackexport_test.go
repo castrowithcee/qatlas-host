@@ -89,7 +89,7 @@ func checkStackExportRun(t *testing.T, m *Model, f *fakeRoot) {
 func TestDetailStackExportCanKeepTheStackRunning(t *testing.T) {
 	m, f, _ := stackExportModel(t, i18n.German, control.StackMoveCheckResult{})
 	send(m, seq(keys("tab", "pick:next", "ctrl+s"), typed(backuptarget.ConfirmPart(exportPassphrase)), keys("ctrl+s"))...)
-	if screen := flat(m.render()); m.modal == nil || !strings.Contains(screen, "läuft") && strings.Contains(screen, "weiter") {
+	if screen := flat(m.render()); m.modal == nil || !strings.Contains(screen, "läuft") && strings.Contains(screen, "Weiter") {
 		t.Fatalf("the question does not say the stack keeps running:\n%s", screen)
 	}
 	send(m, "y")
@@ -97,7 +97,7 @@ func TestDetailStackExportCanKeepTheStackRunning(t *testing.T) {
 	if got := args[len(args)-3:]; !slices.Equal(got, []string{"demo-stack", "/home/ada/demo-stack.tar.age", hostchange.StackExportKeepRunning}) {
 		t.Fatalf("arguments %q", args)
 	}
-	if screen := flat(m.render()); !strings.Contains(screen, "lief") && strings.Contains(screen, "weiter") {
+	if screen := flat(m.render()); !strings.Contains(screen, "lief") && strings.Contains(screen, "Weiter") {
 		t.Fatalf("the result lacks its note:\n%s", screen)
 	}
 }

@@ -4,7 +4,7 @@
   ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║  
   ║                                                  ║  
   ║ Dieser Bildschirm                               ▐║  
-  ║ > ⌕ Alle prüfen                                K▐║BE
+  ║ > ⬚ Alle prüfen                                K▐║BE
   ║ >   Sucht in den Registries nach neueren Images ▐║─ 
   ║ >   aller Stacks jeder Engine.                  ▐║… 
  [║   + Hinzufügen                                 n▐║… 
@@ -17,7 +17,7 @@
   ║     zeigt eine Vorschau, was der Stack auf      ▐║  
   ║     diesem Host darf, dann fragt es nochmals. Es▐║  
   ║     geht auch auf einer leeren Seite.           ▐║  
-  ║     Nächstes Feld                            tab▐║  
+  ║   ⇥ Nächstes Feld                            tab▐║  
   ║     Setzt den Fokus auf den nächsten Teil des   ▕║  
   ║     Bildschirms.                                ▕║  
   ║     Voriges Feld                       shift+tab▕║  
@@ -27,13 +27,13 @@
   ║   ➤ Deploy                                     a▕║  
   ║     Rollt den Stack sofort aus seinem Repository▕║  
   ║     aus.                                        ▕║  
-  ║   ⇩ Update                                     u▕║  
+  ║   ✦ Update                                     u▕║  
   ║     Setzt den Stack auf die neuesten Versionen, ▕║  
   ║     die seine Regeln erlauben.                  ▕║  
   ║   ❚ Pause                                      p▕║  
   ║     Hält den Stack von Updates ab, bis du die   ▕║  
   ║     Pause aufhebst.                             ▕║  
-  ║   ⌕ Registries prüfen                          G▕║  
+  ║   ⬚ Registries prüfen                          G▕║  
   ║     Sucht in den Registries nach neueren Images ▕║  
   ║     des Stacks.                                 ▕║  
   ║     Öffnen oder bestätigen                 enter▕║  

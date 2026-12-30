@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Übersicht › Übersicht           
 ─────┬──────────────────────────────────────────────────
- [◉] │ Öffnen  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
-  ◎  │ ✕ Beenden  ⇤ Zurück                              
-  ▣  │  Host ───────────────────────────────────────────
-  ◈  │> Host-Dienst       -                             
-  ◷  │  Vorschläge        -                             
-  ▦  │  Überwachung ────────────────────────────────────
-  ◌  │  Die Auslastung des Hosts kann nicht gelesen     
-  ▤  │  werden.                                         
+ [⊞] │ Öffnen  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                              
+  ⌔  │  Host ───────────────────────────────────────────
+  ▬  │> Host-Dienst       -                             
+  ▟  │  Vorschläge        -                             
+  ⬘  │  Überwachung ────────────────────────────────────
+  ◍  │  Die Auslastung des Hosts kann nicht gelesen     
+  ➤  │  werden.                                         
      │  Deployment ─────────────────────────────────────
      │╭─ Laufend ─────────────╮ ╭─ Gestoppt ───────────╮
      ││           4           │ │          0           │
@@ -32,7 +32,7 @@
      │  wiki              ⚠ Warnungen                   
      │  Letzte Läufe                                    
 ─────│  web-shop          10-30 15:00  läuft            
-  ⚙  │  demo-stack        10-30 14:02  erfolgreich      
+  ✲  │  demo-stack        10-30 14:02  erfolgreich      
      │  web-shop          10-30 12:00  zurückgerollt    
   »  │  photo-album       10-29 03:10  Rollback         
      │                                 fehlgeschlagen   

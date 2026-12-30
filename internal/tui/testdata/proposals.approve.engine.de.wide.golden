@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⟜ Mit Remote  ⊗ Abbrechen  ✓ Ja, ausführen                              ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  ⚠ Begründung: „The demo stacks live in this folder and should be deployed from it.“       ▐
-  ▸ ▣ Sicherheit          │    Vorschlag p-0005 freigeben und diese Änderungen an /srv/files-example anwenden?         ▐
-  ▸ ◈ Backups             │                                                                                            ▐
-  ▸ ◷ Überwachung         │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so ▐
-  ▸ ▦ Software            │  wie das Hinzufügen des Ordners von Hand. Direkt davor werden der Vorschlag und seine      ▐
-  ▸ ◌ Netzwerk            │  Wirkung neu gelesen, und nichts wird angewendet, wenn eines von beiden vom Gezeigten      ▐
-  ▾ ▤ Deployment          │  abweicht. Das Ergebnis bleibt am Vorschlag. Der Ordner gehört zur Engine rootless:alice.  ▐
+  ▸ ⊞ Übersicht           │ ⟜ Mit Remote  ⊗ Abbrechen  ✓ Ja, ausführen                              ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  ⚠ Begründung: „The demo stacks live in this folder and should be deployed from it.“       ▐
+  ▸ ⌔ Sicherheit          │    Vorschlag p-0005 freigeben und diese Änderungen an /srv/files-example anwenden?         ▐
+  ▸ ▬ Backups             │                                                                                            ▐
+  ▸ ▟ Überwachung         │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so ▐
+  ▸ ⬘ Software            │  wie das Hinzufügen des Ordners von Hand. Direkt davor werden der Vorschlag und seine      ▐
+  ▸ ◍ Netzwerk            │  Wirkung neu gelesen, und nichts wird angewendet, wenn eines von beiden vom Gezeigten      ▐
+  ▾ ➤ Deployment          │  abweicht. Das Ergebnis bleibt am Vorschlag. Der Ordner gehört zur Engine rootless:alice.  ▐
         Stacks            │  Container dieser Stacks laufen bereits, ein Deploy würde daher doppelte Container erzeugen▐
         Änderungen        │  und deren Ports doppelt belegen. Qatlas Host warnt nur.                                   ▐
         Läufe             │                                                                                            ▐
@@ -34,7 +34,7 @@
                           │      funktioniert: deploy                                                                  ▕
                           │      funktioniert nicht: backup                                                            ▕
 ──────────────────────────│      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore              ▕
-    ⚙ Einstellungen       │      nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in    ▕
+    ✲ Einstellungen       │      nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in    ▕
   « Einklappen            │      .env                                                                                  ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

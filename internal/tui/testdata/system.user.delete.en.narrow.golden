@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
- [◎] │  Delete user                                                             
-  ▣  │                                                                          
-  ◈  │Locking is the usual way when someone leaves. Keeping the home keeps the  
-  ◷  │delete undoable.                                                          
-  ▦  │                                                                          
-  ◌  │Home                                                                      
-  ▤  │ keep the home and its files                                           ▾  
+  ⊞  │ Choose  ⇤ Discard                                      ↯ Actions  ? Help 
+ [▭] │  Delete user                                                             
+  ⌔  │                                                                          
+  ▬  │Locking is the usual way when someone leaves. Keeping the home keeps the  
+  ▟  │delete undoable.                                                          
+  ⬘  │                                                                          
+  ◍  │Home                                                                      
+  ➤  │ keep the home and its files                                           ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Deleting the home cannot be undone.                                       
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                    [ Discard ]  [ Save ] 

@@ -13,7 +13,7 @@ const (
 
 func cancelRunEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyCancelRun:   "cancel run",
+		textKeyCancelRun:   "Cancel run",
 		textTitleCancelRun: "Cancel run",
 		textAskCancelRun:   "Cancel the run of stack %s?",
 		textWhatCancelRun:  "The run ends as cancelled. The stack is rolled back if the run already changed it, and its data is restored from the backup of the run.",

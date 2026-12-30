@@ -24,7 +24,7 @@ const (
 func anomaliesEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageAnomalies:                "Unusual activity",
-		textKeyKnown:                     "mark known",
+		textKeyKnown:                     "Mark known",
 		textTitleKnown:                   "Mark as known",
 		textAskKnown:                     "Mark %s as a place you know? A later login from there is no longer reported as new.",
 		textWhatKnown:                    "sudo asks for your password. Qatlas Host only adds this address to its list of known places.",
@@ -48,7 +48,7 @@ func anomaliesEnglish() map[kittui.TextID]string {
 func anomaliesGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageAnomalies:                "Auffälligkeiten",
-		textKeyKnown:                     "als bekannt markieren",
+		textKeyKnown:                     "Als bekannt markieren",
 		textTitleKnown:                   "Als bekannt markieren",
 		textAskKnown:                     "%s als bekannten Ort markieren? Eine spätere Anmeldung von dort wird nicht mehr als neu gemeldet.",
 		textWhatKnown:                    "sudo fragt nach deinem Passwort. Qatlas Host trägt nur diese Adresse in seine Liste bekannter Orte ein.",

@@ -215,7 +215,7 @@ f2b_tui_measures() {
 	tui_wait 'BREAK-IN SUSPECTED' 15
 	tui_send Home
 	tui_cursor_shown
-	tui_wait_action 'run all proposals' 15
+	tui_wait_action 'Run all proposals' 15
 	tui_excerpt 'BREAK-IN SUSPECTED' 6
 	tui_send y
 	tui_wait 'Qatlas Host itself' 30

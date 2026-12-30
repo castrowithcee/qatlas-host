@@ -1,15 +1,15 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⬘ Installieren  Details  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  REZEPT           STAND        VERSION  BESCHREIBUNG                                        
-  ▸ ▣ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │  Demo-Editor      vorhanden    3.1-2    Ein erfundenes Werkzeug für die Tests.              
-  ▸ ◷ Überwachung         │  Demo-Betrachter  installiert  2.0-1    Ein erfundenes Werkzeug für die Tests.              
-  ▾ ▦ Software            │  Teststack        installiert           Betreibt einen Testcontainer als Stack. Nur für Te… 
+  ▸ ⊞ Übersicht           │ ⇩ Installieren  Details  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  REZEPT           STAND        VERSION  BESCHREIBUNG                                        
+  ▸ ⌔ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▬ Backups             │  Demo-Editor      vorhanden    3.1-2    Ein erfundenes Werkzeug für die Tests.              
+  ▸ ▟ Überwachung         │  Demo-Betrachter  installiert  2.0-1    Ein erfundenes Werkzeug für die Tests.              
+  ▾ ⬘ Software            │  Teststack        installiert           Betreibt einen Testcontainer als Stack. Nur für Te… 
        [Rezepte]          │> Testwerkzeug     fehlt                 Installiert ein Testpaket. Nur für Tests.           
         Routen            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

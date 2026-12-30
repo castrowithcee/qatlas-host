@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Leitstelle                                              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Wählen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
-  ◎  │ ⇤ Zurück                                                                 
-  ▣  │  Profil wählen. Angehakte Hosts: 1                                       
-  ◈  │                                                                          
-  ◷  │  Du siehst seinen Inhalt, bevor etwas gesendet wird.                     
-  ▦  │                                                                          
-  ◌  │  PROFIL            QUELLE          EBENE      BESCHREIBUNG               
-  ▤  │  ─────────────────────────────────────────────────────────────────────── 
- [⌖] │> secure-base       mitgeliefert    Grundlage  Sicherer Grundhost: gehär… 
+  ⊞  │ Wählen  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇤ Zurück                                                                 
+  ⌔  │  Profil wählen. Angehakte Hosts: 1                                       
+  ▬  │                                                                          
+  ▟  │  Du siehst seinen Inhalt, bevor etwas gesendet wird.                     
+  ⬘  │                                                                          
+  ◍  │  PROFIL            QUELLE          EBENE      BESCHREIBUNG               
+  ➤  │  ─────────────────────────────────────────────────────────────────────── 
+ [⊜] │> secure-base       mitgeliefert    Grundlage  Sicherer Grundhost: gehär… 
      │  web-host-traefik  mitgeliefert    Rolle      Web-Host mit Docker und T… 
      │  web-host-caddy    mitgeliefert    Rolle      Web-Host mit Docker und C… 
      │  test-server       mitgeliefert    Rolle      Testserver: führt die Tes… 
@@ -16,7 +16,7 @@
      │  roles/draft.yaml  Git-Repository  -          Lässt sich nicht senden: … 
      │  Andere Datei      Datei           -          Eine Datei, deren Pfad du… 
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

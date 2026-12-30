@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──╔═ Vorschlag freigeben ════════════════════════════════════ × ═╗────────
-  ◉  │  ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║? Hilfe 
-  ◎  │  ║   Vorschlag p-0030 freigeben und den Stack demo              ║ p-0030▐
-  ▣  │  ║   zurücksetzen? Danach ist er festgehalten.                  ║       ▐
-  ◈  │  ║                                                              ║       ▐
-  ◷  │  ║ Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag ║       ▐
-  ▦  │  ║ als freigegeben und setzt dann den Stack mit der gewählten   ║       ▐
-  ◌  │  ║ Datenbehandlung zurück, so wie qhost stack rollback es tut.  ║       ▐
- [▤] │  ║ Er lehnt ab und wendet nichts an, wenn der Vorschlag oder    ║       ▐
+  ⊞  │  ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║? Hilfe 
+  ▭  │  ║   Vorschlag p-0030 freigeben und den Stack demo              ║ p-0030▐
+  ⌔  │  ║   zurücksetzen? Danach ist er festgehalten.                  ║       ▐
+  ▬  │  ║                                                              ║       ▐
+  ▟  │  ║ Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag ║       ▐
+  ⬘  │  ║ als freigegeben und setzt dann den Stack mit der gewählten   ║       ▐
+  ◍  │  ║ Datenbehandlung zurück, so wie qhost stack rollback es tut.  ║       ▐
+ [➤] │  ║ Er lehnt ab und wendet nichts an, wenn der Vorschlag oder    ║       ▐
      │  ║ der Rückweg nicht der gezeigte ist. Das Ergebnis bleibt am   ║       ▐
      │  ║ Vorschlag.                                                   ║       ▐
      │  ║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║       ▐
@@ -16,7 +16,7 @@
      │  ║ !! Das Wiederherstellen verwirft alles, was seit diesem      ║       ▐
      │  ║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║       ▐
 ─────│  ║ rückgängig machen.                                           ║       ▐
-  ⚙  │  ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║       ▐
+  ✲  │  ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║       ▐
      │  ║   --restore-data --confirm --output json                     ║       ▕
   »  │  ║                                                              ║       ▕
      │  ║                              > Abbrechen <  [!Ja, mit sudo ] ║       ▕

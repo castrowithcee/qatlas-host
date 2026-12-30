@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ Actions  ? Help 
-  ▾ ◎ Host                │ ╔═ Change the host ════════════════════════════════════════ × ═╗S KEPT  LAST ACCESS         
+  ▸ ⊞ Overview            │                                                                           ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ╔═ Change the host ════════════════════════════════════════ × ═╗S KEPT  LAST ACCESS         
         Users             │ ║ ⚠ Invite a control station (id: camp, role: propose, valid   ║─────────────────────────── 
         Groups            │>║   for 1h)?                                                   ║        2026-10-28 09:30:00 
         Folders           │ ║                                                              ║        never               
@@ -12,12 +12,12 @@
        [Control stations] │ ║ enforces and a command that can only register the permanent  ║                            
         Services          │ ║ key of the station. The token with the private half is shown ║                            
         Profiles          │ ║ once on the next screen and kept nowhere. The page Changes   ║                            
-  ▸ ▣ Security            │ ║ takes the invitation back. The station can also keep the     ║                            
-  ▸ ◈ Backups             │ ║ keys of the backups of this host, each encrypted so that     ║                            
-  ▸ ◷ Monitoring          │ ║ only the station reads it. A station that pairs without this ║                            
-  ▸ ▦ Software            │ ║ stays without them.                                          ║                            
-  ▸ ◌ Network             │ ║ profiles: Assign a profile and, as root, match updates,      ║                            
-  ▸ ▤ Deployment          │ ║ recipes and areas to it without an approval, also with       ║                            
+  ▸ ⌔ Security            │ ║ takes the invitation back. The station can also keep the     ║                            
+  ▸ ▬ Backups             │ ║ keys of the backups of this host, each encrypted so that     ║                            
+  ▸ ▟ Monitoring          │ ║ only the station reads it. A station that pairs without this ║                            
+  ▸ ⬘ Software            │ ║ stays without them.                                          ║                            
+  ▸ ◍ Network             │ ║ profiles: Assign a profile and, as root, match updates,      ║                            
+  ▸ ➤ Deployment          │ ║ recipes and areas to it without an approval, also with       ║                            
                           │ ║ recipes off. Never admins, SSH or the firewall.              ║                            
                           │ ║ recipes: Install and set up software from a fixed list, as   ║                            
                           │ ║ root. Never with a secret, and no port is opened.            ║                            
@@ -34,7 +34,7 @@
                           │ ║   --keep-backup-keys=true                                    ║                            
                           │ ║                                                              ║                            
 ──────────────────────────│ ║                               > Cancel <  [!Yes, with sudo ] ║                            
-    ⚙ Settings            │ ╚══════════════════════════════════════════════════════════════╝                            
+    ✲ Settings            │ ╚══════════════════════════════════════════════════════════════╝                            
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

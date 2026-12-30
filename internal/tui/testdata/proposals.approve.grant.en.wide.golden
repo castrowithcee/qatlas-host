@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
-  ▸ ◎ Host                │  ⚠ Approve proposal p-0020 and add this grant?                                              
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Yes runs the command shown. It marks the proposal as approved and then adds the grant, the 
-  ▸ ◷ Monitoring          │  way qhost grant add adds it. It refuses and applies nothing if the proposal or the grant   
-  ▸ ▦ Software            │  is not the one you see. The grant holds for the user and every agent under that account.   
-  ▸ ◌ Network             │    ana (uid 1001) may update the stack demo without sudo, as a standing permission.         
-  ▾ ▤ Deployment          │    expiry asked for: after the end of 2030-01-31 (UTC)                                      
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Approve proposal p-0020 and add this grant?                                              
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Yes runs the command shown. It marks the proposal as approved and then adds the grant, the 
+  ▸ ▟ Monitoring          │  way qhost grant add adds it. It refuses and applies nothing if the proposal or the grant   
+  ▸ ⬘ Software            │  is not the one you see. The grant holds for the user and every agent under that account.   
+  ▸ ◍ Network             │    ana (uid 1001) may update the stack demo without sudo, as a standing permission.         
+  ▾ ➤ Deployment          │    expiry asked for: after the end of 2030-01-31 (UTC)                                      
         Stacks            │    Reason of the submitter, as written                                                      
         Changes           │    > Our deploy bot restarts the demo app after each release.                               
         Runs              │    expiry of the grant: after the end of 2030-01-15 (UTC)                                   
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

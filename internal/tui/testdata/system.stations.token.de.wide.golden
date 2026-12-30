@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⊗ Schließen                                                             ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │  Token für die Leitstelle office                                                            
+  ▸ ⊞ Übersicht           │ ⊗ Schließen                                                             ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │  Token für die Leitstelle office                                                            
         Benutzer          │                                                                                             
         Gruppen           │  qhost-pair-eyJ2IjoxLCJhZGRyZXNzIjoiMjAzLjAuMTEzLjciLCJwb3J0IjoyMiwiaG9zdF9rZXlfdHlwZSI6InN 
         Ordner            │  zaC1lZDI1NTE5IiwiaG9zdF9rZXlfZmluZ2VycHJpbnQiOiJTSEEyNTY6ZGVtb0RlbW9EZW1vIiwiaWQiOiJvZmZpY 
@@ -12,12 +12,12 @@
        [Leitstellen]      │  dem anderen Host unter Mit Host koppeln oder in 'sudo qhost control redeem' ein.           
         Dienste           │  Es gilt einmal und endet um 2026-10-30 16:00:42 UTC. Die Leitstelle verbindet sich mit     
         Profile           │  203.0.113.7, Port 22.                                                                      
-  ▸ ▣ Sicherheit          │  Im Hintergrund: Der Einmal-Schlüssel ist das Einzige im Token, das diesen Host öffnet. Er  
-  ▸ ◈ Backups             │  kann nur eines, den dauerhaften Schlüssel der Leitstelle anmelden, und SSH weist ihn nach  
-  ▸ ◷ Überwachung         │  der Endzeit ab. Die Leitstelle prüft den Host-Schlüssel im Token und tauscht dann den      
-  ▸ ▦ Software            │  Einmal-Schlüssel gegen ihren eigenen.                                                      
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⌔ Sicherheit          │  Im Hintergrund: Der Einmal-Schlüssel ist das Einzige im Token, das diesen Host öffnet. Er  
+  ▸ ▬ Backups             │  kann nur eines, den dauerhaften Schlüssel der Leitstelle anmelden, und SSH weist ihn nach  
+  ▸ ▟ Überwachung         │  der Endzeit ab. Die Leitstelle prüft den Host-Schlüssel im Token und tauscht dann den      
+  ▸ ⬘ Software            │  Einmal-Schlüssel gegen ihren eigenen.                                                      
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▸ ➤ Deployment          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

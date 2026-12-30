@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
-  ◎  │ ✓ Ja, ausführen                                  
-  ▣  │  ⚠ 12 neue Stacks trotz der Grenze zulassen?    ▐
-  ◈  │                                                 ▐
-  ◷  │  Danach starten 9 Stacks. 3 davon können noch   ▐
-  ▦  │  nicht starten, die Liste der Stacks nennt dann ▐
-  ◌  │  den Grund. Die Grenzen bleiben, wie sie sind.  ▐
- [▤] │                                                 ▐
+  ⊞  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✓ Ja, ausführen                                  
+  ⌔  │  ⚠ 12 neue Stacks trotz der Grenze zulassen?    ▐
+  ▬  │                                                 ▐
+  ▟  │  Danach starten 9 Stacks. 3 davon können noch   ▐
+  ⬘  │  nicht starten, die Liste der Stacks nennt dann ▐
+  ◍  │  den Grund. Die Grenzen bleiben, wie sie sind.  ▐
+ [➤] │                                                 ▐
      │    new-001                                      ▐
      │    new-002                                      ▐
      │    new-003                                      ▐
@@ -18,7 +18,7 @@
      │    new-008                                      ▐
      │    new-009                                      ▐
 ─────│    new-010                                      ▐
-  ⚙  │    ... und 2 weitere                            ▐
+  ✲  │    ... und 2 weitere                            ▐
      │                                                 ▐
   »  │    $ sudo qhost stack admit --source srv-main   ▐
      │      --yes --output json --all --expect-digest  ▕

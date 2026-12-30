@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │  Kanal testen                                                                        p-0031 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  von          ana (1001)                                                                    
-  ▸ ◷ Überwachung         │  eingereicht  10-30 14:00                                                                   
-  ▸ ▦ Software            │  läuft ab     11-13 14:00                                                                   
-  ▸ ◌ Netzwerk            │  Zustand      offen                                                                         
-  ▾ ▤ Deployment          │                                                                                             
+  ▸ ⊞ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │  Kanal testen                                                                        p-0031 
+  ▸ ⌔ Sicherheit          │                                                                                             
+  ▸ ▬ Backups             │  von          ana (1001)                                                                    
+  ▸ ▟ Überwachung         │  eingereicht  10-30 14:00                                                                   
+  ▸ ⬘ Software            │  läuft ab     11-13 14:00                                                                   
+  ▸ ◍ Netzwerk            │  Zustand      offen                                                                         
+  ▾ ➤ Deployment          │                                                                                             
         Stacks            │  Vorgeschlagen                                                                              
         Änderungen        │    Kanal: ops                                                                               
         Läufe             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

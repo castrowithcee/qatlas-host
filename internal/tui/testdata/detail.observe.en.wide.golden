@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ▯ Log  ⌫ Clear settings  ⌕ Check registries  ✎ Update rules  ▬ Backup     ↯ Actions  ? Help 
-  ▸ ◎ Host                │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  ⬚ Checks  ◿ Files  ◙ Grant        
-  ▸ ▣ Security            │ ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                    
-  ▸ ◈ Backups             │  mail-relay                                                                                ▐
-  ▸ ◷ Monitoring          │                                                                                            ▐
-  ▸ ▦ Software            │  mode         manual                                                                       ▐
-  ▸ ◌ Network             │  state        observed until 12:00                                                         ▐
-  ▾ ▤ Deployment          │  findings     none                                                                         ▐
+  ▸ ⊞ Overview            │ ▯ Log  ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup     ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  ⊡ Checks  ▱ Files  + Grant        
+  ▸ ⌔ Security            │ ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                    
+  ▸ ▬ Backups             │  mail-relay                                                                                ▐
+  ▸ ▟ Monitoring          │                                                                                            ▐
+  ▸ ⬘ Software            │  mode         manual                                                                       ▐
+  ▸ ◍ Network             │  state        observed until 12:00                                                         ▐
+  ▾ ➤ Deployment          │  findings     none                                                                         ▐
         Stacks            │  Observation  update bbbbbbbbbbbb until 12:00, 35 min left                                 ▐
          [Overview]       │  Update       APP_VERSION from 1.0.0 to 2.0.0                                              ▐
           Update rules    │    A failure until the end gets a restart. If it persists, Qatlas Host rolls the update    ▐
@@ -41,7 +41,7 @@
                           ││ succeeded  10-28 03:10  poll  31s                                                        │▐
                           ││   20261028T031000Z-0000000e                                                              │▐
 ──────────────────────────││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▐
-    ⚙ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+    ✲ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
   « Collapse              │╭─ Functions ──────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

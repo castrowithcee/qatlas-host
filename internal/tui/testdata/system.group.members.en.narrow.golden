@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Host › Groups                                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Toggle  ⇤ Discard                                      ↯ Actions  ? Help 
- [◎] │  Members of media                                                        
-  ▣  │                                                                          
-  ◈  │One confirmation covers all changes. A user whose primary group this is   
-  ◷  │cannot be added or removed.                                               
-  ▦  │                                                                          
-  ◌  │●Add                                                                      
-  ▤  │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root           was: none  
+  ⊞  │ Toggle  ⇤ Discard                                      ↯ Actions  ? Help 
+ [▭] │  Members of media                                                        
+  ⌔  │                                                                          
+  ▬  │One confirmation covers all changes. A user whose primary group this is   
+  ▟  │cannot be added or removed.                                               
+  ⬘  │                                                                          
+  ◍  │●Add                                                                      
+  ➤  │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root           was: none  
      │───────────────────────────────────────────────────────────────────────── 
      │●Remove                                                                   
      │ >[x] cleo                                                     was: none  
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │● 2 unsaved changes                                  [ Discard ]  [ Save ]

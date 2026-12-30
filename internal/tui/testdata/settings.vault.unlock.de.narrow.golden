@@ -1,9 +1,9 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + Hinzufügen  ✎ Ändern       ↯ Aktionen  ? Hilfe 
-  ◎  │ ⨀ Test senden  ⌫ Entfernen  ↻ Neu laden          
-  ▣  │ ⌕ Suchen  ⎈ Tresor  ⇤ Schließen                  
-  ◈  │Einstellungen                                   × 
+  ⊞  │ + Hinzufügen  ✎ Ändern       ↯ Aktionen  ? Hilfe 
+  ▭  │ ⨀ Test senden  ⌫ Entfernen  ↻ Neu laden          
+  ⌔  │ ⌕ Suchen  ⎈ Tresor  ⇤ Schließen                  
+  ▬  │Einstellungen                                   × 
   ╔═ Tresor öffnen ══════════════════════════════ × ═╗╮ 
   ║ Öffnen mit                                       ║│ 
   ║  Wiederherstellungsschlüssel                  ▾  ║╯ 
@@ -16,7 +16,7 @@
   ║                                                  ║ │
   ║                     [ Verwerfen ]  [ Speichern ] ║─╯
 ──╚══════════════════════════════════════════════════╝  
-  ⚙  │  ─────────────────────────────────────────────   
+  ✲  │  ─────────────────────────────────────────────   
      │> host-hook  webhook  failed      täglich  -      
   »  │                                                  
      │                                                  

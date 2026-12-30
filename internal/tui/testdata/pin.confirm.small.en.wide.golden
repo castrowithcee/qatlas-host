@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│                                                                           ↯ Actions  ? Help 
-  ▸ ◈ Backups            ▐│ ╔═ pin ════════════════════════════════════════════════════ × ═╗E     FINDINGS              
-  ▸ ◷ Monitoring         ▐│ ║ ⚠ Pin demo-stack?                                            ║────────────────            
-  ▸ ▦ Software           ▐│>║                                                              ║oyed  1 warning             
-  ▸ ◌ Network            ▕│ ║ The maintenance window and update leave the image versions   ║ing   none                  
-  ▾ ▤ Deployment         ▕│ ║ of the stack as they are until you unpin it.                 ║ved   none                  
+  ▸ ⌔ Security           ▕│                                                                           ↯ Actions  ? Help 
+  ▸ ▬ Backups            ▐│ ╔═ Pin ════════════════════════════════════════════════════ × ═╗E     FINDINGS              
+  ▸ ▟ Monitoring         ▐│ ║ ⚠ Pin demo-stack?                                            ║────────────────            
+  ▸ ⬘ Software           ▐│>║                                                              ║oyed  1 warning             
+  ▸ ◍ Network            ▕│ ║ The maintenance window and update leave the image versions   ║ing   none                  
+  ▾ ➤ Deployment         ▕│ ║ of the stack as they are until you unpin it.                 ║ved   none                  
        [Stacks]          ▕│ ║                                                              ║back  1 error               
 ──────────────────────────│ ║                                   > Cancel <  [ Yes, do it ] ║ing   none                  
-    ⚙ Settings            │ ╚══════════════════════════════════════════════════════════════╝ed    2 warnings            
+    ✲ Settings            │ ╚══════════════════════════════════════════════════════════════╝ed    2 warnings            
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

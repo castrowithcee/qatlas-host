@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Monitoring › Logs                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
-  ◎  │  The system log is not read yet. R reads it with sudo.                   
-  ▣  │                                                                          
-  ◈  │                                                                          
- [◷] │                                                                          
-  ▦  │                                                                          
-  ◌  │                                                                          
-  ▤  │                                                                          
+  ⊞  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
+  ▭  │  The system log is not read yet. R reads it with sudo.                   
+  ⌔  │                                                                          
+  ▬  │                                                                          
+ [▟] │                                                                          
+  ⬘  │                                                                          
+  ◍  │                                                                          
+  ➤  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -16,7 +16,7 @@
      │                                                                          
      │                                                                          
 ─────│                                                                          
-  ⚙  │                                                                          
+  ✲  │                                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

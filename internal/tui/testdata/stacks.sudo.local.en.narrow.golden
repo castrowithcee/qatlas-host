@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
-  ◎  │  ⚠ Take over the repository /srv/repo-example as 
-  ▣  │    a local stack folder?                         
-  ◈  │                                                  
-  ◷  │  Yes makes the changes listed below.             
-  ▦  │                                                  
-  ◌  │    folder: /srv/repo-example                     
- [▤] │    case: local (a repository without a remote,   
+  ⊞  │ ⊗ Cancel  ✓ Yes, do it         ↯ Actions  ? Help 
+  ▭  │  ⚠ Take over the repository /srv/repo-example as 
+  ⌔  │    a local stack folder?                         
+  ▬  │                                                  
+  ▟  │  Yes makes the changes listed below.             
+  ⬘  │                                                  
+  ◍  │    folder: /srv/repo-example                     
+ [➤] │    case: local (a repository without a remote,   
      │    deployed as it is)                            
      │    owner: qhost, group: qhost, mode: 0755        
      │    the service can write it: yes                 
@@ -32,7 +32,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

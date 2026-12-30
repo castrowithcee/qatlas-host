@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Edit  ⇤ Discard                                                           ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Backup of a stack                                                                          
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │ Backups for this stack                                                                      
-  ▸ ◌ Network             │ on                                                                                       ▾  
-  ▾ ▤ Deployment          │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⊞ Overview            │ Edit  ⇤ Discard                                                           ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Backup of a stack                                                                          
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │ Backups for this stack                                                                      
+  ▸ ◍ Network             │ on                                                                                       ▾  
+  ▾ ➤ Deployment          │──────────────────────────────────────────────────────────────────────────────────────────── 
         Stacks            │ Data directories                                                                            
           Overview        │ none                                                                                        
           Update rules    │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

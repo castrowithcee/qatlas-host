@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
-  ◎  │ ✓ Ja, ausführen                                  
-  ▣  │  ⚠ Soll es mit dem Stack demo-stack weitergehen,▐
-  ◈  │    im Ordner /srv/stacks-example/demo-stack,    ▐
-  ◷  │    nachdem du gelesen hast, was er auf diesem   ▐
-  ▦  │    Host darf?                                   ▐
-  ◌  │                                                 ▐
- [▤] │  Bisher wurde nichts geändert. Jeder kann ein   ▐
+  ⊞  │ ⊗ Abbrechen                  ↯ Aktionen  ? Hilfe 
+  ▭  │ ✓ Ja, ausführen                                  
+  ⌔  │  ⚠ Soll es mit dem Stack demo-stack weitergehen,▐
+  ▬  │    im Ordner /srv/stacks-example/demo-stack,    ▐
+  ▟  │    nachdem du gelesen hast, was er auf diesem   ▐
+  ⬘  │    Host darf?                                   ▐
+  ◍  │                                                 ▐
+ [➤] │  Bisher wurde nichts geändert. Jeder kann ein   ▐
      │  Archiv erzeugen, und sein Stack läuft mit den  ▐
      │  Rechten, die seine Dateien verlangen. Lies jede▐
      │  Zeile, vor allem die Warnungen. Blättere mit   ▐
@@ -32,7 +32,7 @@
      │    Zeile, bevor du bestätigst.                  ▕
      │    !! web: privileged true (volle Kontrolle über▕
 ─────│    diesen Host)                                 ▕
-  ⚙  │    !! web bindet /var/run/docker.sock ein, das  ▕
+  ✲  │    !! web bindet /var/run/docker.sock ein, das  ▕
      │    den Socket der Container-Engine erreicht     ▕
   »  │    (volle Kontrolle über diesen Host)           ▕
      │    ! db bindet den Ordner /etc/hosts dieses     ▕

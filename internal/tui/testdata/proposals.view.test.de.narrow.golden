@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
-  ◎  │ ✕ Beenden  ⇤ Zurück                                                      
-  ▣  │  Kanal testen                                                     p-0031 
-  ◈  │                                                                          
-  ◷  │  von          ana (1001)                                                 
-  ▦  │  eingereicht  10-30 14:00                                                
-  ◌  │  läuft ab     11-13 14:00                                                
- [▤] │  Zustand      offen                                                      
+  ⊞  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zurück                                                      
+  ⌔  │  Kanal testen                                                     p-0031 
+  ▬  │                                                                          
+  ▟  │  von          ana (1001)                                                 
+  ⬘  │  eingereicht  10-30 14:00                                                
+  ◍  │  läuft ab     11-13 14:00                                                
+ [➤] │  Zustand      offen                                                      
      │                                                                          
      │  Vorgeschlagen                                                           
      │    Kanal: ops                                                            
@@ -16,7 +16,7 @@
      │    Eine kurze Testnachricht geht einmal und ohne Wiederholung über den   
      │    Kanal ops (smtp). Ziel: Mail an ops@example.test über                 
 ─────│    mail.example.test. Die Nachricht verlässt diesen Host. Sonst ändert   
-  ⚙  │    sich nichts.                                                          
+  ✲  │    sich nichts.                                                          
      │                                                                          
   »  │                                                                          
      │                                                                          

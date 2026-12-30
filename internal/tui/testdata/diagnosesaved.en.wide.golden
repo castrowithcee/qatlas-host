@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Monitoring         ▕│ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
-  ▸ ▦ Software           ▐│ ▿ Level  ⬘ Diagnose  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                       
-  ▸ ◌ Network            ▐│  Service log                                    ╭─────────────────────────────────────────╮s
-  ▾ ▤ Deployment         ▐│  INFO service started version=1.2.3             │ ✓ Diagnostic package saved to           │ 
+  ▸ ▟ Monitoring         ▕│ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
+  ▸ ⬘ Software           ▐│ ▿ Level  ⬘ Diagnose  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                       
+  ▸ ◍ Network            ▐│  Service log                                    ╭─────────────────────────────────────────╮s
+  ▾ ➤ Deployment         ▐│  INFO service started version=1.2.3             │ ✓ Diagnostic package saved to           │ 
         Stacks           ▕│  DEBUG poll tick                                │   /home/demo/qhost/qhost-diagnose-demo- │ 
         Changes          ▕│  WARN maintenance window without a bound source │   20261030-170000.tar.gz. It holds the  │ 
        [Runs]            ▕│  ERROR registry unreachable                     │   host name and paths: check it before  │ 
 ──────────────────────────│                                                 │   you pass it on.                       │ 
-    ⚙ Settings            │                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+    ✲ Settings            │                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Collapse              │[ Following ]  [ Search ]  [ Period: all ]  [ Wra╰─────────────────────────────────────────╯4
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                   ⠋ Run web-shop 3:00:00

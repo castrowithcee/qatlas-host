@@ -51,7 +51,7 @@ const (
 
 func autoUpdatesEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyAutoUpdates: "automatic updates",
+		textKeyAutoUpdates: "Automatic updates",
 
 		textAutoNone:         "Qatlas Host cannot set up automatic updates on this system yet.",
 		textAutoStOwn:        "Automatic updates are set up by Qatlas Host.",
@@ -99,7 +99,7 @@ func autoUpdatesEnglish() map[kittui.TextID]string {
 
 func autoUpdatesGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyAutoUpdates: "automatische Updates",
+		textKeyAutoUpdates: "Automatische Updates",
 
 		textAutoNone:         "Automatische Updates kann Qatlas Host auf diesem System noch nicht einrichten.",
 		textAutoStOwn:        "Automatische Updates sind von Qatlas Host eingerichtet.",

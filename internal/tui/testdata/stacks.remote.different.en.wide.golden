@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ⊗ Cancel  ✓ Put and push                                                  ↯ Actions  ? Help 
-  ▸ ◎ Host               ▐│  ⚠ Put the state of the host in /srv/local-example as one commit on branch main of         ▐
-  ▸ ▣ Security           ▐│    ssh://git.example.test/ops/local-example.git and push it?                               ▐
-  ▸ ◈ Backups            ▐│                                                                                            ▐
-  ▸ ◷ Monitoring         ▐│  The files differ. Yes adds one commit with the files of the host on top of the remote     ▐
-  ▸ ▦ Software           ▐│  history and pushes it. The remote history is kept and never overwritten.                  ▐
-  ▸ ◌ Network            ▐│                                                                                            ▐
-  ▾ ▤ Deployment         ▐│    folder: /srv/local-example                                                              ▐
+  ▸ ⊞ Overview           ▐│ ⊗ Cancel  ✓ Put and push                                                  ↯ Actions  ? Help 
+  ▸ ▭ Host               ▐│  ⚠ Put the state of the host in /srv/local-example as one commit on branch main of         ▐
+  ▸ ⌔ Security           ▐│    ssh://git.example.test/ops/local-example.git and push it?                               ▐
+  ▸ ▬ Backups            ▐│                                                                                            ▐
+  ▸ ▟ Monitoring         ▐│  The files differ. Yes adds one commit with the files of the host on top of the remote     ▐
+  ▸ ⬘ Software           ▐│  history and pushes it. The remote history is kept and never overwritten.                  ▐
+  ▸ ◍ Network            ▐│                                                                                            ▐
+  ▾ ➤ Deployment         ▐│    folder: /srv/local-example                                                              ▐
        [Stacks]          ▐│    address: ssh://git.example.test/ops/local-example.git                                   ▐
         Changes          ▐│    branch: main                                                                            ▐
         Runs             ▐│    commit: 111111111111                                                                    ▐
@@ -18,7 +18,7 @@
         Notifications    ▕│    wiki/compose.yaml                                                                       ▕
         Webhooks         ▕│    wiki/data                                                                               ▕
 ──────────────────────────│    a                                                                                       ▕
-    ⚙ Settings            │    b                                                                                       ▕
+    ✲ Settings            │    b                                                                                       ▕
   « Collapse              │    c                                                                                       ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

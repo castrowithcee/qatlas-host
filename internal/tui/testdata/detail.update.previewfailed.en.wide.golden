@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Tag filters                                                                                
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Variable                                                                                     
-  ▸ ◷ Monitoring          │ APP_VERSION                                                                              ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network             │Pattern                                                                                      
-  ▾ ▤ Deployment          │ ^1_                                                                                         
+  ▸ ⊞ Overview            │ ⇤ Discard                                                                 ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Tag filters                                                                                
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │Variable                                                                                     
+  ▸ ▟ Monitoring          │ APP_VERSION                                                                              ▾  
+  ▸ ⬘ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◍ Network             │Pattern                                                                                      
+  ▾ ➤ Deployment          │ ^1_                                                                                         
         Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Overview        │a regular expression, e.g. ^[0-9.]+$                                                         
          [Update rules]   │Template                                                                                     
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                      [ Discard ]  [ Apply ] 
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │  No preview: the registry did not answer                                                    
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

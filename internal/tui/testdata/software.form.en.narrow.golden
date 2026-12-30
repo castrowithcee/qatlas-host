@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ⇤ Discard                                              ↯ Actions  ? Help 
-  ◎  │  Settings of Test tool                                                   
-  ▣  │                                                                          
-  ◈  │Test tool is set up with these settings. Saving shows what changes and    
-  ◷  │the exact commands before anything runs. A secret is never shown: leave   
- [▦] │its field empty to keep what the vault holds.                             
-  ◌  │                                                                          
-  ▤  │Greeting                                                                  
+  ⊞  │ ⇤ Discard                                              ↯ Actions  ? Help 
+  ▭  │  Settings of Test tool                                                   
+  ⌔  │                                                                          
+  ▬  │Test tool is set up with these settings. Saving shows what changes and    
+  ▟  │the exact commands before anything runs. A secret is never shown: leave   
+ [⬘] │its field empty to keep what the vault holds.                             
+  ◍  │                                                                          
+  ➤  │Greeting                                                                  
      │ hello_                                                                   
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │A word the tool shows.                                                    
@@ -16,7 +16,7 @@
      │───────────────────────────────────────────────────────────────────────── 
      │Token                                                                     
 ─────│ empty                                                                    
-  ⚙  │───────────────────────────────────────────────────────────────────────── 
+  ✲  │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
   »  │                                                                          
      │● not saved yet                                      [ Discard ]  [ Save ]

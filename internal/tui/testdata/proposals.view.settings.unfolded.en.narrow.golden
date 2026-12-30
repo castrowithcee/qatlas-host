@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✓ Approve  ⊘ Reject  Hide content  ≣ Menu  ↻ Reload    ↯ Actions  ? Help 
-  ◎  │ ✕ Quit  ⇤ Back                                                           
-  ▣  │  stack settings                                                   p-0011▐
-  ◈  │                                                                         ▐
-  ◷  │  from       ana (1001)                                                  ▐
-  ▦  │  submitted  10-30 17:00                                                 ▐
-  ◌  │  expires    11-13 17:00                                                 ▐
- [▤] │  state      open                                                        ▐
+  ⊞  │ ✓ Approve  ⊘ Reject  Hide content  ≣ Menu  ↻ Reload    ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                                           
+  ⌔  │  stack settings                                                   p-0011▐
+  ▬  │                                                                         ▐
+  ▟  │  from       ana (1001)                                                  ▐
+  ⬘  │  submitted  10-30 17:00                                                 ▐
+  ◍  │  expires    11-13 17:00                                                 ▐
+ [➤] │  state      open                                                        ▐
      │                                                                         ▐
      │  Effect if applied now                                                  ▐
      │    These settings would change:                                         ▕
@@ -16,7 +16,7 @@
      │       + after:  "sh"                                                    ▕
      │    !! backup.command[1]                                                 ▕
 ─────│       - before: -                                                       ▕
-  ⚙  │       + after:  "-c"                                                    ▕
+  ✲  │       + after:  "-c"                                                    ▕
      │    !! backup.command[2]                                                 ▕
   »  │       - before: -                                                       ▕
      │       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T          ▕

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + Eigenes Fenster  ⊜ Instanz  ⌫ Host folgen  Zone  ≣ Menü  ↻ Neu laden  ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ✕ Beenden                                                                                   
-  ▸ ▣ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◈ Backups             ││     ⚠ Das Wartungsfenster hat eine Warnung.                                               │
-  ▸ ◷ Überwachung         ││     Warnung: the host window file is damaged; the default window applies                  │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Netzwerk            │  Instanz: system                                                                            
-  ▾ ▤ Deployment          │╭─ system ─────────────────────────────────────────────────────────────────── Host-Fenster ─╮
+  ▸ ⊞ Übersicht           │ + Eigenes Fenster  ⊜ Instanz  ⌫ Host folgen  ⇥ Zone  ≣ Menü             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden                                                                      
+  ▸ ⌔ Sicherheit          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▬ Backups             ││     ⚠ Das Wartungsfenster hat eine Warnung.                                               │
+  ▸ ▟ Überwachung         ││     Warnung: the host window file is damaged; the default window applies                  │
+  ▸ ⬘ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◍ Netzwerk            │  Instanz: system                                                                            
+  ▾ ➤ Deployment          │╭─ system ─────────────────────────────────────────────────────────────────── Host-Fenster ─╮
         Stacks            ││ Tage: so                                                                                  │
         Änderungen        ││ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC                                                   │
         Läufe             ││ Wartungsfenster zu                                                                        │
@@ -26,5 +26,5 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             

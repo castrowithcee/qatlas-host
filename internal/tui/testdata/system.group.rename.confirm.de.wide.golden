@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▾ ◎ Host                │      NAME         GID    MITGLIEDER                                                         
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▾ ▭ Host                │      NAME         GID    MITGLIEDER                                                         
         Benutzer          │      ──────────────────────────────                                                         
        [Gruppen]          │  ▾ ■ Gruppen (5)                                                                            
         Ordner            │      ada          1000   ada                                                                
@@ -12,12 +12,12 @@
         Leitstellen       │  ▾ ■ Systemgruppen (8)                                                                      
         Dienste           │      root         0      root                                                               
         Profile           │      daemon       1      daemon                                                             
-  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ Die Gruppe media in studio umbenennen.                     ║                            
-  ▸ ◷ Überwachung         │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ Konfigurationen wie sudoers sprechen eine Gruppe über ihren  ║                            
-  ▸ ◌ Netzwerk            │ ║ Namen an und behalten den alten. Sie wirken nicht mehr, bis  ║                            
-  ▸ ▤ Deployment          │ ║ sie ebenfalls geändert sind. Läuft mit sudo, steht im        ║                            
+  ▸ ⌔ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ▬ Backups             │ ║ ⚠ Die Gruppe media in studio umbenennen.                     ║                            
+  ▸ ▟ Überwachung         │ ║                                                              ║                            
+  ▸ ⬘ Software            │ ║ Konfigurationen wie sudoers sprechen eine Gruppe über ihren  ║                            
+  ▸ ◍ Netzwerk            │ ║ Namen an und behalten den alten. Sie wirken nicht mehr, bis  ║                            
+  ▸ ➤ Deployment          │ ║ sie ebenfalls geändert sind. Läuft mit sudo, steht im        ║                            
                           │ ║ Journal und lässt sich rückgängig machen.                    ║                            
                           │ ║ $ groupmod -n studio media                                   ║                            
                           │ ║                                                              ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

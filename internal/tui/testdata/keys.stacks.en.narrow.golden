@@ -4,7 +4,7 @@
   ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║  
   ║                                                  ║  
   ║ This screen                                     ▐║  
-  ║ > ⌕ Check all                                  K▐║ND
+  ║ > ⬚ Check all                                  K▐║ND
   ║ >   Looks for newer images of all stacks of     ▐║─ 
   ║ >   every engine at the registries.             ▐║… 
  [║   + Add                                        n▐║… 
@@ -16,7 +16,7 @@
   ║     reads the archive and shows a preview of    ▐║  
   ║     what the stack may do on this host, then    ▐║  
   ║     asks again. It also works on an empty page. ▐║  
-  ║     Next field                               tab▐║  
+  ║   ⇥ Next field                               tab▐║  
   ║     Moves the focus to the next part of the     ▐║  
   ║     screen.                                     ▐║  
   ║     Previous field                     shift+tab▐║  
@@ -26,13 +26,13 @@
   ║   ➤ Deploy                                     a▕║  
   ║     Rolls out the stack from its repository     ▕║  
   ║     right away.                                 ▕║  
-  ║   ⇩ Update                                     u▕║  
+  ║   ✦ Update                                     u▕║  
   ║     Moves the stack to the newest versions its  ▕║  
   ║     rules allow.                                ▕║  
   ║   ❚ Pause                                      p▕║  
   ║     Stops the stack from being updated until you▕║  
   ║     lift the pause.                             ▕║  
-  ║   ⌕ Check registries                           G▕║  
+  ║   ⬚ Check registries                           G▕║  
   ║     Looks for newer images of the stack at the  ▕║  
   ║     registries.                                 ▕║  
   ║     Open or confirm                        enter▕║  

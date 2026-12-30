@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  ⇤ Verwerfen  ⇤ Zurück                     ↯ Aktionen  ? Hilfe 
-  ◎  │  Tag-Filter                                                              
-  ▣  │                                                                          
-  ◈  │Variable                                                                  
-  ◷  │ APP_VERSION                                                           ▾  
-  ▦  │───────────────────────────────────────────────────────────────────────── 
-  ◌  │Muster                                                                    
- [▤] │ leer                                                                     
+  ⊞  │ Auswählen  ⇤ Verwerfen  ⇤ Zurück                     ↯ Aktionen  ? Hilfe 
+  ▭  │  Tag-Filter                                                              
+  ⌔  │                                                                          
+  ▬  │Variable                                                                  
+  ▟  │ APP_VERSION                                                           ▾  
+  ⬘  │───────────────────────────────────────────────────────────────────────── 
+  ◍  │Muster                                                                    
+ [➤] │ leer                                                                     
      │───────────────────────────────────────────────────────────────────────── 
      │Vorlage                                                                   
      │ wählen, um das Muster zu füllen                                       ▾  
@@ -16,7 +16,7 @@
      │║ > wählen, um das Muster zu füllen▐║                                     
      │║   SemVer (1.2.3)                 ▐║                                     
 ─────│║   CalVer (2025.11.2)             ▐║                                     
-  ⚙  │║   Mit Präfix (v1.2.3)            ▕║                                     
+  ✲  │║   Mit Präfix (v1.2.3)            ▕║                                     
      │╚═══════════════════════════════════╝                                     
   »  │                                                                          
      │                                            [ Verwerfen ]  [ Übernehmen ] 

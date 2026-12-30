@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▣ Sicherheit          ││ Firewall: nftables                                                                       │ 
+  ▸ ⊞ Übersicht           │                                                                         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ⌔ Sicherheit          ││ Firewall: nftables                                                                       │ 
         Bewertung         ││ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur              │ 
         SSH               ││ Regeln: gelesen                                                                          │ 
         Firewall          ││╔═ Host ändern ════════════════════════════════════════════ × ═╗                          │ 
@@ -10,11 +10,11 @@
           Gesperrte Adre… │ ║   nftables abschalten?                                       ║ darum keine Ports. Du      
         Auffälligkeiten   │ ║                                                              ║ewahrt die Notiz in einer   
         Ersteinrichtung   │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
-  ▸ ◈ Backups             │╭║ machen.                                                      ║────────────────────── 1 ─╮ 
-  ▸ ◷ Überwachung         ││║ Schritt 1 ist erledigt: ufw ist neben nftables an. Öffne     ║                          │ 
-  ▸ ▦ Software            │╰║ jetzt ein weiteres Terminal und prüfe, dass du dich noch     ║──────────────────────────╯ 
-  ▸ ◌ Netzwerk            │ ║ anmelden kannst.                                             ║                            
-  ▸ ▤ Deployment          │ ║ Qatlas Host löscht die Regeln von nftables für eingehende    ║                            
+  ▸ ▬ Backups             │╭║ machen.                                                      ║────────────────────── 1 ─╮ 
+  ▸ ▟ Überwachung         ││║ Schritt 1 ist erledigt: ufw ist neben nftables an. Öffne     ║                          │ 
+  ▸ ⬘ Software            │╰║ jetzt ein weiteres Terminal und prüfe, dass du dich noch     ║──────────────────────────╯ 
+  ▸ ◍ Netzwerk            │ ║ anmelden kannst.                                             ║                            
+  ▸ ➤ Deployment          │ ║ Qatlas Host löscht die Regeln von nftables für eingehende    ║                            
                           │ ║ Verbindungen und verhindert, dass seine Dienste sie beim     ║                            
                           │ ║ nächsten Start laden. Danach entscheidet allein ufw, welche  ║                            
                           │ ║ Verbindungen hereinkommen. Antworte mit Nein, um beide       ║                            
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

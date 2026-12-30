@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Angehaktes wiederherstellen  ⇥ Auslassen  Markieren  ≣ Menü             ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ▣ Sicherheit          │  Schritt 5 von 18: Paketquellen und Pakete                                                  
-  ▾ ◈ Backups             │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen     
+  ▸ ⊞ Übersicht           │ Angehaktes wiederherstellen  ⇥ Auslassen  Markieren  ≣ Menü             ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⌔ Sicherheit          │  Schritt 5 von 18: Paketquellen und Pakete                                                  
+  ▾ ▬ Backups             │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen     
         Ziele             │  Quellen.                                                                                   
         Regelmäßiges Bac… │                                                                                             
        [Host wiederhers…] │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │          EINTRAG                   GUT ZU WISSEN                                            
-  ▸ ◌ Netzwerk            │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▤ Deployment          │  ▾ Paketquellen                                                                             
+  ▸ ▟ Überwachung         │                                                                                             
+  ▸ ⬘ Software            │          EINTRAG                   GUT ZU WISSEN                                            
+  ▸ ◍ Netzwerk            │          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ➤ Deployment          │  ▾ Paketquellen                                                                             
                           │>     [x] demo.list                 repo.example.org                                         
                           │  ▾ Pakete                                                                                   
                           │      [x] htop                                                                               
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │  repo.example.org                                                                           
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

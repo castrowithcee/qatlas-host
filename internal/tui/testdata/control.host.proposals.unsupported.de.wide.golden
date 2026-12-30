@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇄ Stack neu starten  ⇩ Stack aktualisieren  ➤ Stack ausrollen  ⟫ Gruppe  ⊤ Weg              
-  ▸ ▣ Sicherheit          │ ➤ Profil senden  ◉ Schlüssel zeigen  ⇰ Stacks umziehen  ≣ Menü  ↻ Neu laden  ✕ Beenden      
-  ▸ ◈ Backups             │ ⇤ Zurück                                                                                    
-  ▸ ◷ Überwachung         │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▦ Software            ││   ▾ ✗ Die Vorschläge des Hosts lassen sich nicht lesen.                                   │
-  ▸ ◌ Netzwerk            ││     Die Version von Qatlas Host auf dem Host kennt keine Vorschläge einer Leitstelle.     │
-  ▸ ▤ Deployment          ││     Nächster Schritt: Aktualisiere Qatlas Host auf dem Host und drücke dann R.            │
-    ⌖[Leitstelle]         ││     [ Neu laden (R) ]                                                                     │
+  ▸ ⊞ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇄ Stack neu starten  ✦ Stack aktualisieren  ➤ Stack ausrollen  ⟫ Gruppe  ⊤ Weg              
+  ▸ ⌔ Sicherheit          │ ➤ Profil senden  ◉ Schlüssel zeigen  ➜ Stacks umziehen  ≣ Menü  ↻ Neu laden  ✕ Beenden      
+  ▸ ▬ Backups             │ ⇤ Zurück                                                                                    
+  ▸ ▟ Überwachung         │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ⬘ Software            ││   ▾ ✗ Die Vorschläge des Hosts lassen sich nicht lesen.                                   │
+  ▸ ◍ Netzwerk            ││     Die Version von Qatlas Host auf dem Host kennt keine Vorschläge einer Leitstelle.     │
+  ▸ ➤ Deployment          ││     Nächster Schritt: Aktualisiere Qatlas Host auf dem Host und drücke dann R.            │
+    ⊜[Leitstelle]         ││     [ Neu laden (R) ]                                                                     │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────╮▕
                           ││ shop  gestört                                                                            │▕
@@ -38,7 +38,7 @@
                           ││ neu ein.                                                                                 │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────│╭─ Vorschläge ─────────────────────────────────────────────────────────────────────────────╮▐
-    ⚙ Einstellungen       ││ Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt.           │▐
+    ✲ Einstellungen       ││ Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt.           │▐
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

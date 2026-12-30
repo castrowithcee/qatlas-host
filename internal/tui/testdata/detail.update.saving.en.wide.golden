@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
-  ▸ ◎ Host                │  Update rules of a stack                                                                    
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │  Saving and pushing to example.test … 3 s                                                   
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │●Mode                                                                                       ▐
+  ▸ ⊞ Overview            │ Choose  ⇤ Discard                                                         ↯ Actions  ? Help 
+  ▸ ▭ Host                │  Update rules of a stack                                                                    
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
+  ▸ ▟ Monitoring          │                                                                                             
+  ▸ ⬘ Software            │  Saving and pushing to example.test … 3 s                                                   
+  ▸ ◍ Network             │                                                                                             
+  ▾ ➤ Deployment          │●Mode                                                                                       ▐
         Stacks            │ manual                                                                   ▾  was: automatic ▐
           Overview        │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
          [Update rules]   │ automatic updates in the maintenance window, manual only on request                        ▐
@@ -34,7 +34,7 @@
                           │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │                                                                                            ▕
 ──────────────────────────│                                                                                            ▕
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │● 1 unsaved change                                                      [ Discard ]  [ Save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                             ⠋ Saving and pushing to example.test 0:03 +1

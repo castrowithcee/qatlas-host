@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⬚ Prüfung  Zone  ≣ Menü           ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
-  ▸ ▣ Sicherheit          │  Prüfung eines Stacks                                                                       
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
-  ▸ ▦ Software            │  unverändert.                                                                               
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │ Container-Prüfung                                                                          ▐
+  ▸ ⊞ Übersicht           │ ✎ Update-Regeln  ▬ Backup  ▯ Compose  ⊡ Prüfung  ⇥ Zone  ≣ Menü         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⌔ Sicherheit          │  Prüfung eines Stacks                                                                       
+  ▸ ▬ Backups             │                                                                                             
+  ▸ ▟ Überwachung         │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
+  ▸ ⬘ Software            │  unverändert.                                                                               
+  ▸ ◍ Netzwerk            │                                                                                             
+  ▾ ➤ Deployment          │ Container-Prüfung                                                                          ▐
         Stacks            │ an                                                                                       ▾ ▐
           Übersicht       │────────────────────────────────────────────────────────────────────────────────────────────▐
           Update-Regeln   │ HTTP-Prüfung                                                                               ▐
@@ -34,7 +34,7 @@
                           │ Bereit innerhalb                                                                           ▕
                           │ 5m                                                                                         ▕
 ──────────────────────────│────────────────────────────────────────────────────────────────────────────────────────────▕
-    ⚙ Einstellungen       │                                                                                             
+    ✲ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

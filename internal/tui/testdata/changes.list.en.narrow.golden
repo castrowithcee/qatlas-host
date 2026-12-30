@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Changes            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ✓ Commit  ⬚ All ready          ↯ Actions  ? Help 
-  ◎  │ ∓ Folder  Files  ⌕ Search  Tick  ≣ Menu          
-  ▣  │ ↻ Reload  ✕ Quit  ⇤ Back                         
-  ◈  │╭────────────────────────────────────────────────╮
-  ◷  ││   ▾ ✗ Not every folder gives its changes.      │
-  ▦  ││     The changes of /srv/local-example could    │
-  ◌  ││     not be read: cannot open the repository    │
- [▤] ││     [ Reload (R) ]                             │
+  ⊞  │ ✓ Commit  ☐ All ready          ↯ Actions  ? Help 
+  ▭  │ ∓ Folder  Files  ⌕ Search  Tick  ≣ Menu          
+  ⌔  │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ▬  │╭────────────────────────────────────────────────╮
+  ▟  ││   ▾ ✗ Not every folder gives its changes.      │
+  ⬘  ││     The changes of /srv/local-example could    │
+  ◍  ││     not be read: cannot open the repository    │
+ [➤] ││     [ Reload (R) ]                             │
      │╰────────────────────────────────────────────────╯
      │      STACK                        FILES  STATE   
      │      ─────────────────────────────────────────── 
@@ -16,7 +16,7 @@
      │  [x]     demo-stack/compose.yaml         modifi…▕
      │  [ ] ▸ mail-relay                 1      ready  ▕
 ─────│╭─ demo-stack ─────────────────────────── ready ─╮
-  ⚙  ││ /srv/stacks-example                            │
+  ✲  ││ /srv/stacks-example                            │
      ││ + commits these files as one commit, pushes it │
   »  ││ where the folder has a remote, and rolls the   │
      │╰────────────────────────────────────────────────╯

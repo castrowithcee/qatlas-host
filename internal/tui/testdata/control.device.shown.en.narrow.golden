@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Close  ❐ Copy                ↯ Actions  ? Help 
-  ◎  │  This device is laptop                           
-  ▣  │                                                  
-  ◈  │  Key of the device: SHA256:demoDemoDemo          
-  ◷  │                                                  
-  ▦  │  Copy the text below, from qhost- to the point   
-  ◌  │  at its end, and choose 'add device' on the      
-  ▤  │  control station that is coupled already.        
- [⌖] │  Compare the name and the key there. Then come   
+  ⊞  │ ⊗ Close  ❐ Copy                ↯ Actions  ? Help 
+  ▭  │  This device is laptop                           
+  ⌔  │                                                  
+  ▬  │  Key of the device: SHA256:demoDemoDemo          
+  ▟  │                                                  
+  ⬘  │  Copy the text below, from qhost- to the point   
+  ◍  │  at its end, and choose 'add device' on the      
+  ➤  │  control station that is coupled already.        
+ [⊜] │  Compare the name and the key there. Then come   
      │  back with the list it makes.                    
      │                                                  
      │  qhost-device-DemoDemoDemoDemoDemoDemoDemoDemoDe 
@@ -42,7 +42,7 @@
      │                                                  
      │                                                  
 ─────│                                                  
-  ⚙  │                                                  
+  ✲  │                                                  
      │                                                  
   »  │                                                  
      │                                                  

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
-  ▸ ◎ Host                │ ⇄ Stack neu starten  ⇩ Stack aktualisieren  ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe     
-  ▸ ▣ Sicherheit          │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen  ⇰ Stacks umziehen  ≣ Menü  ↻ Neu laden          
-  ▸ ◈ Backups             │ ✕ Beenden  ⇤ Zurück                                                                         
-  ▸ ◷ Überwachung         ││ updates   Paketliste auffrischen                                                         │▕
-  ▸ ▦ Software            ││           alle Updates einspielen                                                        │▕
-  ▸ ◌ Netzwerk            ││           Sicherheitsupdates einspielen                                                  │▕
-  ▸ ▤ Deployment          ││ recipes   einige Rezepte installieren                                                    │▕
-    ⌖[Leitstelle]         ││           einige Rezepte einstellen                                                      │▕
+  ▸ ⊞ Übersicht           │ ⇩ Updates einspielen  ⬘ Rezept  ⇄ Einen Dienst neu starten              ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇄ Stack neu starten  ✦ Stack aktualisieren  ➤ Stack ausrollen  ⊗ Zurückziehen  ⟫ Gruppe     
+  ▸ ⌔ Sicherheit          │ ⊤ Weg  ➤ Profil senden  ◉ Schlüssel zeigen  ➜ Stacks umziehen  ≣ Menü  ↻ Neu laden          
+  ▸ ▬ Backups             │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ▟ Überwachung         ││ updates   Paketliste auffrischen                                                         │▕
+  ▸ ⬘ Software            ││           alle Updates einspielen                                                        │▕
+  ▸ ◍ Netzwerk            ││           Sicherheitsupdates einspielen                                                  │▕
+  ▸ ➤ Deployment          ││ recipes   einige Rezepte installieren                                                    │▕
+    ⊜[Leitstelle]         ││           einige Rezepte einstellen                                                      │▕
                           ││                                                                                          │▕
                           ││ Schlüssel dieser Leitstelle, den der Admin des Hosts zum Einschalten einer Gruppe unter  │▕
                           ││ Host > Leitstellen > Berechtigungen eingibt:                                             │▕
@@ -38,7 +38,7 @@
                           ││   Grund des Admins: Not before the maintenance window.                                   │▐
                           ││ 10-25 09:00  zurückgezogen: Alle verfügbaren Updates einspielen                          │▐
 ──────────────────────────││ 10-24 09:00  fehlgeschlagen: Den Dienst worker.service neu starten                       │▐
-    ⚙ Einstellungen       ││ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                               │▐
+    ✲ Einstellungen       ││ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                               │▐
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

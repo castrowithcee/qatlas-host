@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
-  ▸ ◎ Host                │  ⚠ Update demo-stack to version 2.0.0?                                                      
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  One time only: the stack goes through every major version on the way, one run per step     
-  ▸ ◷ Monitoring          │  (update.major stepwise). Watch the stack afterwards: a failure within the observation time 
-  ▸ ▦ Software            │  rolls the update back, and a migration after a major version may fail late. The ceiling in 
-  ▸ ◌ Network             │  the update rules stays as it is. The check of this stack only proves that the containers   
-  ▾ ▤ Deployment          │  run. A success does not prove a working migration.                                         
+  ▸ ⊞ Overview            │ ⊗ Cancel  ✓ Yes, do it                                                    ↯ Actions  ? Help 
+  ▸ ▭ Host                │  ⚠ Update demo-stack to version 2.0.0?                                                      
+  ▸ ⌔ Security            │                                                                                             
+  ▸ ▬ Backups             │  One time only: the stack goes through every major version on the way, one run per step     
+  ▸ ▟ Monitoring          │  (update.major stepwise). Watch the stack afterwards: a failure within the observation time 
+  ▸ ⬘ Software            │  rolls the update back, and a migration after a major version may fail late. The ceiling in 
+  ▸ ◍ Network             │  the update rules stays as it is. The check of this stack only proves that the containers   
+  ▾ ➤ Deployment          │  run. A success does not prove a working migration.                                         
         Stacks            │                                                                                             
          [Overview]       │  demo-stack                                                                                 
           Update rules    │    APP_VERSION  example/app                                                                 
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
-    ⚙ Settings            │                                                                                             
+    ✲ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

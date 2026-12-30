@@ -106,9 +106,9 @@ const (
 )
 
 var profileTexts = map[kittui.TextID]tuiparts.Pair{
-	textKeyProfile:    {"send a profile", "Profil senden"},
-	textKeyProfNext:   {"choose profile", "Profil wählen"},
-	textKeyProfChoose: {"choose", "wählen"},
+	textKeyProfile:    {"Send a profile", "Profil senden"},
+	textKeyProfNext:   {"Choose profile", "Profil wählen"},
+	textKeyProfChoose: {"Choose", "Wählen"},
 
 	textTitleCtlProfile:     {"Send a profile", "Profil senden"},
 	textLeadCtlProfile:      {"The next page shows the text of the profile. Nothing is sent before you confirm.", "Die nächste Seite zeigt den Inhalt des Profils. Es wird nichts gesendet, bevor du bestätigst."},

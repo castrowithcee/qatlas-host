@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
-  ▸ ◉ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
-  ▸ ◎ Host║ │ ⌕ Search…                                                                                    │ ║═════════╗
-  ▸ ▣ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║         ║
-  ▸ ◈ Back║   Appearance    ╔═ Stored data ════════════════════════════════════════════ × ═╗                 ║         ║
-  ▸ ◷ Moni║   General       ║ What this store holds and how long it keeps it.              ║                 ║═════════╝
-  ▸ ▦ Soft║   Schedule      ║                                                              ║                 ║─────────╮
-  ▸ ◌ Netw║   Host channels ║ Service       Host                                           ║                 ║         │
-  ▾ ▤ Depl║ > Storage       ║ Name          Usage history                                  ║                 ║         │
+  ▸ ⊞ Over║ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ ║s  ? Help 
+  ▸ ▭ Host║ │ ⌕ Search…                                                                                    │ ║═════════╗
+  ▸ ⌔ Secu║ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ ║         ║
+  ▸ ▬ Back║   Appearance    ╔═ Stored data ════════════════════════════════════════════ × ═╗                 ║         ║
+  ▸ ▟ Moni║   General       ║ What this store holds and how long it keeps it.              ║                 ║═════════╝
+  ▸ ⬘ Soft║   Schedule      ║                                                              ║                 ║─────────╮
+  ▸ ◍ Netw║   Host channels ║ Service       Host                                           ║                 ║         │
+  ▾ ➤ Depl║ > Storage       ║ Name          Usage history                                  ║                 ║         │
        [St║   Areas         ║ Size          3.0 MiB                                        ║                 ║─────────╯
         Ch║                 ║ Oldest entry  2026-10-02 03:04                               ║                 ║          
         Ru║                 ║ Retention     365d                                           ║                 ║          
@@ -18,7 +18,7 @@
         No║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
         We║                    │                                                                             ║          
 ──────────║                    │                                                                             ║          
-    ⚙ Sett║                                                                                                  ║          
-  « Collap║ enter details  u clean up  R reload  / search  esc close                                         ║          
+    ✲ Sett║                                                                                                  ║          
+  « Collap║ enter Details  u Clean up  R reload  / search  esc close                                         ║          
 ──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ▯ Log  ⇩ Update                ↯ Actions  ? Help 
-  ◎  │ Back to before update  ⌫ Clear settings          
-  ▣  │ ⌕ Check registries  ▿ Period  ✎ Update rules     
-  ◈  │ ▬ Backup  ▯ Compose  + Set secret                
-  ◷  │ ⌫ Delete secret  Restore backup  Open or close   
-  ▦  │ ⬚ Checks  ◿ Files  ◙ Grant  ⬚ Move check         
-  ◌  │ ⇪ Export  Collapse all  Expand all  ≣ Menu       
- [▤] │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ⊞  │ ▯ Log  ✦ Update                ↯ Actions  ? Help 
+  ▭  │ ↶ Back to before update  ⌫ Clear settings        
+  ⌔  │ ⬚ Check registries  ▿ Period  ✎ Update rules     
+  ▬  │ ▬ Backup  ▯ Compose  + Set secret                
+  ▟  │ ⌫ Delete secret  Restore backup  Open or close   
+  ⬘  │ ⊡ Checks  ▱ Files  + Grant  ⬚ Move check         
+  ◍  │ ⇪ Export  ⌃ Collapse all  ⌄ Expand all  ≣ Menu   
+ [➤] │ ↻ Reload  ✕ Quit  ⇤ Back                         
      ││ 20261016T031000Z-89abcdef                     │▕
      ││   0 B  incomplete                             │▕
      │╰───────────────────────────────────────────────╯▕
@@ -42,7 +42,7 @@
      ││   CPU        peak 80%, usually at most 20%,   │▕
      ││   limit 100%, 80% used                        │▕
 ─────││   Processes  peak 12, usually at most 10, no  │▕
-  ⚙  ││   limit                                       │▕
+  ✲  ││   limit                                       │▕
      ││   A limit was reached: memory limit 3 times   │▕
   »  ││   (2 processes ended), 5 new processes        │▕
      ││   refused, CPU held back in 12% of the time   │▕
