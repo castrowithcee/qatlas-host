@@ -1,0 +1,24 @@
+◆ Qatlas Host  v1.2.3   Deployment › Container                                  
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Log  ⇄ restart  stop  Details  ⌕ Suchen  Zurück      ↯ Aktionen  ⍰ Hilfe 
+  ◎  │      NAME                  ZUSTAND   IMAGE           LAUFZEIT  NEUSTARTS 
+  ▣  │      ─────────────────────────────────────────────────────────────────── 
+  ◈  │  ▾ ■ eigener Stack demo-stack (2)                                        
+  ◷  │>     demo-stack-app-1      ok        example.inval…  3h2m      0         
+  ▦  │      demo-stack-migrate-1  fertig    example.inval…  -         0         
+  ◌  │  ▾ ■ einzelne Container (1)                                              
+ [▤] │      example-cache         ok        example.inval…  45s       0         
+     │  ▾ ■ fremdes Projekt legacy-blog (2)                                     
+     │      legacy-blog-db-1      gestoppt  example.inval…  -         0         
+     │      legacy-blog-web-1     ok        example.inval…  5d1h      0         
+     │  ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner]… 
+     │      wiki-app-1            Neustart  example.inval…  -         14        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
+  »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

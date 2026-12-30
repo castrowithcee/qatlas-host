@@ -15,7 +15,7 @@ func (m *Model) containerButtons() []kittui.Hint {
 	var out []kittui.Hint
 	if state, ok := m.containerState(); ok {
 		out = append(out, kittui.Hint{Action: actContainerLogs, Label: textKeyLog})
-		if state == control.ContainerStopped {
+		if state == control.ContainerStopped || state == control.ContainerFinished {
 			out = append(out, kittui.Hint{Action: actStackStart, Label: textKeyStart})
 		} else {
 			out = append(out, kittui.Hint{Action: actStackRestart, Label: textKeyRestart}, kittui.Hint{Action: actStackStop, Label: textKeyStop})

@@ -18,6 +18,7 @@ const (
 	textCtStopped    kittui.TextID = "ct.state.stopped"
 	textCtStarting   kittui.TextID = "ct.state.starting"
 	textCtRunning    kittui.TextID = "ct.state.running"
+	textCtFinished   kittui.TextID = "ct.state.finished"
 
 	textCtGroupOwn      kittui.TextID = "ct.group.own"
 	textCtGroupForeign  kittui.TextID = "ct.group.foreign"
@@ -153,6 +154,7 @@ func containerEnglish() map[kittui.TextID]string {
 		textCtStopped:    "stopped",
 		textCtStarting:   "starting",
 		textCtRunning:    "running",
+		textCtFinished:   "finished",
 
 		textCtGroupOwn:      "own stack %s",
 		textCtGroupForeign:  "foreign project %s",
@@ -289,6 +291,7 @@ func containerGerman() map[kittui.TextID]string {
 		textCtStopped:    "gestoppt",
 		textCtStarting:   "startet",
 		textCtRunning:    "läuft",
+		textCtFinished:   "fertig",
 
 		textCtGroupOwn:      "eigener Stack %s",
 		textCtGroupForeign:  "fremdes Projekt %s",

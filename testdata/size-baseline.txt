@@ -184,7 +184,6 @@ cx internal/service/changelog_test.go:TestChangelogRangeFromImageLabel 19
 cx internal/service/container_actions.go:containerService.act 21
 cx internal/service/container_logs.go:containerService.handleLogs 57
 cx internal/service/container_logs_test.go:TestContainerLogsStackMergesRedactsAndMasks 16
-cx internal/service/containers.go:containerService.handleList 19
 cx internal/service/containers_test.go:TestContainerListKindsAndStates 19
 cx internal/service/containers_test.go:TestContainerMetricsAreBoundedAndOptIn 17
 cx internal/service/containers_test.go:TestContainerTextIsMasked 22
@@ -402,7 +401,6 @@ len internal/service/backup.go:registerBackupCommands 119
 len internal/service/container_actions.go:containerService.act 80
 len internal/service/container_logs.go:containerService.handleLogs 157
 len internal/service/container_logs_test.go:TestContainerLogsStackMergesRedactsAndMasks 63
-len internal/service/containers.go:containerService.handleList 84
 len internal/service/credentials.go:registerCredentialCommands 86
 len internal/service/grants_test.go:TestGrantAddPlansFirstThenStoresAndListsIt 86
 len internal/service/hookmarks.go:markerService.scan 84
