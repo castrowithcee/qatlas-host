@@ -145,7 +145,9 @@ const clearScreen = ansi.CursorHomePosition + ansi.EraseEntireScreen
 
 // handover hands the terminal to a command. Leaving the interface shows the main screen with what earlier commands
 // left there, such as an old sudo prompt, and the terminal echoes again until sudo turns the echo off: a password
-// typed at the old prompt would show in plain text. So the main screen is cleared before the command starts.
+// typed at the old prompt would show in plain text. So the main screen is cleared before the command starts. It is also
+// cleared after the command: bubbletea may wait half a second for answers of the terminal between leaving the interface
+// and Run, and what is typed at an old prompt meanwhile never reaches sudo.
 type handover struct {
 	cmd  *exec.Cmd
 	term io.Writer
@@ -188,7 +190,12 @@ func (h *handover) Run() error {
 	if start == nil {
 		start = (*exec.Cmd).Run
 	}
-	return start(h.cmd)
+	err := start(h.cmd)
+	if h.term != nil {
+		// The result of the command counts, not whether the screen could be cleared.
+		_, _ = io.WriteString(h.term, clearScreen)
+	}
+	return err
 }
 
 // hostRunError is the error of a run: the failure, and what the command wrote to standard error with the

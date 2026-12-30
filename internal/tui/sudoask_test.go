@@ -165,16 +165,18 @@ func TestContainerActionWithoutRootReadsTheAnswerOfAFailedCommand(t *testing.T) 
 	}
 }
 
-// Handing the terminal to sudo clears the main screen first: an old prompt left there must not invite typing the
-// password while the terminal still echoes. The clearing goes to the terminal, not into the report of the command.
-func TestHandoverClearsTheScreenBeforeTheCommand(t *testing.T) {
+// Handing the terminal to sudo clears the main screen before the command and after it: an old prompt left there must not
+// invite typing the password before sudo asks. The clearing goes to the terminal, not into the report of the command.
+func TestHandoverClearsTheScreenAroundTheCommand(t *testing.T) {
 	m, f := sudoCtModel(t, containersBackend(), ctReport("demo-stack-app-1"))
 	var term bytes.Buffer
 	var atStart []string
+	const sudoPrompt = "[sudo] password for demo: "
 	m.root.exec = func(c tea.ExecCommand, fn tea.ExecCallback) tea.Cmd {
 		c.(*handover).start = func(cmd *exec.Cmd) error {
 			atStart = append(atStart, term.String())
 			f.execs = append(f.execs, cmd)
+			_, _ = io.WriteString(&term, sudoPrompt)
 			_, _ = io.WriteString(cmd.Stdout, f.reportOf(cmd))
 			return nil
 		}
@@ -189,6 +191,9 @@ func TestHandoverClearsTheScreenBeforeTheCommand(t *testing.T) {
 	send(m, "ctrl+r", "y")
 	if len(atStart) != 1 || atStart[0] != clearScreen {
 		t.Fatalf("the terminal before the command: %q", atStart)
+	}
+	if got := term.String(); got != clearScreen+sudoPrompt+clearScreen {
+		t.Fatalf("the terminal after the command: %q", got)
 	}
 	if f.execs[0].Stdout == io.Writer(&term) {
 		t.Fatal("the command writes its report to the terminal")
